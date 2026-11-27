@@ -79,6 +79,10 @@ for li, line in enumerate(d['lines']):
         limit = (nxt['start'] if nxt else line['end'] + 0.3)
         P = acoustic_offset(prev['start'] + 0.2, limit)
         if P is None or P <= prev['start']: P = w['start']
+        # The envelope walk can overshoot the next spoken word's start
+        # by a frame step; a marker must never sit past it (consumers
+        # require non-decreasing word starts).
+        if nxt and P > nxt['start']: P = nxt['start']
         marker_fixes.append((li + 1, prev['word'], w['word'], w['start'], P))
         w['start'] = P  # end set in re-chain
 
