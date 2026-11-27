@@ -13,9 +13,11 @@ Steps:
      follow their first word.
 
 Input:  output/ang<N>.v5.json
-Output: output/ang<N>.final.json (+ data/ang<N>.v3.json under
-        --checker-dir when given — that is the file the Checker and
-        the Reader consume as their "V3" timing layer)
+Output: output/ang<N>.final.json (+ data/ang<N>.v4.json under
+        --checker-dir when given — the file the Checker offers as
+        its "V4 final" dataset; the Ang is also registered in
+        <checker-dir>/datasets.json, which drives the Checker's
+        V4-only selector)
 
 Usage: python stages/7_finalize.py <ang> [--checker-dir DIR] [--overrides-dir DIR]
 """
@@ -97,7 +99,16 @@ print(f'marker zero-width pass: {len(marker_fixes)} markers parked; {changed} wo
 json.dump(d, open(f'output/ang{ANG}.final.json', 'w'), ensure_ascii=False, indent=1)
 if CHECKER_DIR:
     os.makedirs(CHECKER_DIR, exist_ok=True)
-    json.dump(d, open(os.path.join(CHECKER_DIR, f'ang{ANG}.v3.json'), 'w'), ensure_ascii=False, indent=1)
-    print(f'wrote output/ang{ANG}.final.json + {CHECKER_DIR}/ang{ANG}.v3.json')
+    json.dump(d, open(os.path.join(CHECKER_DIR, f'ang{ANG}.v4.json'), 'w'), ensure_ascii=False, indent=1)
+    # Register this Ang in the Checker's dataset manifest so the V4
+    # selector offers it (the manifest is the Checker's source of
+    # truth for which Angs/Banis exist in the V4 dataset).
+    man_path = os.path.join(CHECKER_DIR, 'datasets.json')
+    man = json.load(open(man_path)) if os.path.exists(man_path) else {}
+    v4 = man.setdefault('v4', {'angs': [], 'banis': []})
+    if ANG not in v4['angs']:
+        v4['angs'] = sorted(v4['angs'] + [ANG])
+    json.dump(man, open(man_path, 'w'), ensure_ascii=False, indent=1)
+    print(f'wrote output/ang{ANG}.final.json + {CHECKER_DIR}/ang{ANG}.v4.json (datasets.json updated)')
 else:
     print(f'wrote output/ang{ANG}.final.json')

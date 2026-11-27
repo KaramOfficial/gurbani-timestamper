@@ -50,7 +50,7 @@ python run.py --ang 216
 # -> output/ang216.final.json
 
 # also drop the Checker/Reader file straight into a checker checkout:
-python run.py --angs 14,216,323 --checker-dir ../gurbani-checker-repo/data
+python run.py --angs 14,216,323 --checker-dir ../gurbani-checker-repo/data  # writes ang<N>.v4.json + updates datasets.json
 ```
 
 On Google Colab (GPU makes stages 1–2 fast): open

@@ -19,7 +19,7 @@ The pipeline (each stage is a readable script under stages/):
   6 build_v5    V3's onset-fixed words keep V3; every other word takes
                 its stage-5 start, calibrated by the median FA lag
   7 finalize    optional human overrides + the unspoken-marker
-                zero-width pass -> final JSON (+ Checker copy)
+                zero-width pass -> final JSON (+ Checker copy — written as ang<N>.v4.json, the "V4 final" dataset)
 
 Workdir layout (all data lives in the workdir, NOT in git):
   app_data/ang<N>.json   CTC baseline: written lines + word timings
@@ -58,7 +58,7 @@ def main():
     ap.add_argument("--ang", type=int, help="a single Ang number")
     ap.add_argument("--angs", help="comma-separated Ang numbers")
     ap.add_argument("--workdir", default=REPO, help="data workdir (default: this repo)")
-    ap.add_argument("--checker-dir", help="also write data/ang<N>.v3.json here at finalize")
+    ap.add_argument("--checker-dir", help="also write data/ang<N>.v4.json here at finalize")
     ap.add_argument("--from-stage", type=int, default=1, help="start at stage N (1-7)")
     ap.add_argument("--to-stage", type=int, default=7, help="stop after stage N (1-7)")
     ap.add_argument("--force", action="store_true", help="redo stages even if outputs exist")
