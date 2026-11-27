@@ -15,7 +15,7 @@ import onnxruntime as ort
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from detect_ic import load_tokens, featurize, MODEL, SR
-from rules.sggs import spoken_form, STRIP  # granth grammar: rules/sggs.py
+from rules.sggs import spoken_form, STRIP, ORDINAL  # granth grammar: rules/sggs.py
 
 ANG = int(sys.argv[1])
 toks = load_tokens()
