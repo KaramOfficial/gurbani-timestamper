@@ -48,6 +48,17 @@ _npy = os.path.join(BASE, "output", f"ang{ANG}.ctc.emissions.npy")
 EMISSIONS = _npy if os.path.exists(_npy) else os.path.join(BASE, "output", f"ang{ANG}.ctc.emissions.npz")
 CTC_JSON = os.path.join(BASE, "app_data", f"ang{ANG}.json")
 WAV = f"/tmp/ang{ANG}.wav"
+if not os.path.exists(WAV):
+    # The energy snap reads a 16 kHz mono WAV. Decode it from the
+    # Ang's mp3 on first use (the original lab workflow pre-made
+    # these files by hand; a fresh checkout must not depend on that).
+    import librosa
+    _y, _ = librosa.load(os.path.join(BASE, "audio", f"ang{ANG}.mp3"),
+                         sr=16000, mono=True)
+    _pcm = (np.clip(_y, -1, 1) * 32767).astype("<i2")
+    _w = wave.open(WAV, "wb")
+    _w.setnchannels(1); _w.setsampwidth(2); _w.setframerate(16000)
+    _w.writeframes(_pcm.tobytes()); _w.close()
 OUT = os.path.join(BASE, "output", f"ang{ANG}.v2.json")
 TEXT = os.path.join(BASE, "text", f"ang{ANG}.txt")
 
