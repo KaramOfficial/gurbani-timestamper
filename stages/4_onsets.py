@@ -162,5 +162,6 @@ for li, line in enumerate(out['lines']):
 json.dump(out, open(f'output/ang{ANG}.v3.json', 'w'), ensure_ascii=False, indent=1)
 short = sum(1 for a, b in zip(order, order[1:]) if W[b]['li'] == W[a]['li'] and final[b] - final[a] < 0.09)
 print(f"{stats} · anchors {len(anchor)} · short windows left: {short}")
-print(f"first word: {final[0]:.2f} · ਚਰਣਕਮਲ (L54 w0): {final[[i for i,w in enumerate(W) if w['li']==53 and w['wi']==0][0]]:.2f} (V2 327.20, onset 325.95)")
+if ANG == 196:  # Ang-196 regression spot-check (the word this stage was tuned on)
+    print(f"first word: {final[0]:.2f} · ਚਰਣਕਮਲ (L54 w0): {final[[i for i,w in enumerate(W) if w['li']==53 and w['wi']==0][0]]:.2f} (V2 327.20, onset 325.95)")
 print(f"wrote output/ang{ANG}.v3.json")
