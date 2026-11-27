@@ -86,13 +86,22 @@ for li, line in enumerate(d['lines']):
         marker_fixes.append((li + 1, prev['word'], w['word'], w['start'], P))
         w['start'] = P  # end set in re-chain
 
-for line in d['lines']:
+for li, line in enumerate(d['lines']):
     ws = line['words']
+    # A line's last word ends where the NEXT line's first word starts:
+    # a sung word (classically a title's digit word, e.g. ਮਾਲਾ ੫'s
+    # ਪੰਜਵਾ) can ring into the inter-line pause, past the stale CTC
+    # line boundary — chaining only within the line would leave its
+    # end before its (correct, later) start.
+    nxt_line_start = (d['lines'][li + 1]['words'][0]['start']
+                      if li + 1 < len(d['lines']) and d['lines'][li + 1]['words'] else None)
     for i, w in enumerate(ws):
         if is_marker(w): w['end'] = w['start']
         elif i + 1 < len(ws): w['end'] = ws[i + 1]['start']
-        else: w['end'] = line['end']
+        elif nxt_line_start is not None: w['end'] = max(nxt_line_start, round(w['start'] + 0.05, 2))
+        else: w['end'] = max(line['end'], round(w['start'] + 0.05, 2))
     line['start'] = ws[0]['start']
+    line['end'] = ws[-1]['end']
 
 changed = 0
 for li, (ol, nl) in enumerate(zip(old['lines'], d['lines'])):
