@@ -8,7 +8,7 @@ every token's entry frame = the char map; word start = first token entry.
 Writes output/ang<ang>.famap.json + coverage/score report.
 Usage: .venv/bin/python fa_map.py <ang>
 """
-import json, sys, unicodedata
+import json, os, sys, unicodedata
 import numpy as np
 import librosa
 import onnxruntime as ort
