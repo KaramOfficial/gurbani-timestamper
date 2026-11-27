@@ -42,15 +42,18 @@ import argparse, os, subprocess, sys
 
 REPO = os.path.dirname(os.path.abspath(__file__))
 STAGES = [
+    # (name, script, spec) — spec(ang) -> (args, outputs, any_ok).
+    # any_ok=True means ANY one of the outputs proves the stage ran
+    # (emissions is cached as .npy OR .npz depending on the writer).
     ("emissions", "1_emissions.py", lambda a: (["--audio", f"audio/ang{a}.mp3", "--out", f"output/ang{a}.ctc"],
-                                               [f"output/ang{a}.ctc.emissions.npy", f"output/ang{a}.ctc.emissions.npz"])),
-    ("align_v2",  "2_align_v2.py",  lambda a: ([str(a)], [f"output/ang{a}.v2.json"])),
+                                               [f"output/ang{a}.ctc.emissions.npy", f"output/ang{a}.ctc.emissions.npz"], True)),
+    ("align_v2",  "2_align_v2.py",  lambda a: ([str(a)], [f"output/ang{a}.v2.json"], False)),
     ("detect",    "3_detect.py",    lambda a: (["--audio", f"audio/ang{a}.mp3", "--out", f"output/ang{a}.detected.json"],
-                                               [f"output/ang{a}.detected.json"])),
-    ("onsets",    "4_onsets.py",    lambda a: ([str(a)], [f"output/ang{a}.v3.json"])),
-    ("famap",     "5_famap.py",     lambda a: ([str(a)], [f"output/ang{a}.famap.json"])),
-    ("build_v5",  "6_build_v5.py",  lambda a: ([str(a)], [f"output/ang{a}.v5.json"])),
-    ("finalize",  "7_finalize.py",  lambda a: ([str(a)], [f"output/ang{a}.final.json"])),
+                                               [f"output/ang{a}.detected.json"], False)),
+    ("onsets",    "4_onsets.py",    lambda a: ([str(a)], [f"output/ang{a}.v3.json"], False)),
+    ("famap",     "5_famap.py",     lambda a: ([str(a)], [f"output/ang{a}.famap.json"], False)),
+    ("build_v5",  "6_build_v5.py",  lambda a: ([str(a)], [f"output/ang{a}.v5.json"], False)),
+    ("finalize",  "7_finalize.py",  lambda a: ([str(a)], [f"output/ang{a}.final.json"], False)),
 ]
 
 def main():
@@ -78,10 +81,11 @@ def main():
         for n, (name, script, spec) in enumerate(STAGES, 1):
             if n < args.from_stage or n > args.to_stage:
                 continue
-            sargs, outs = spec(ang)
+            sargs, outs, any_ok = spec(ang)
             if name == "finalize" and args.checker_dir:
                 sargs += ["--checker-dir", os.path.abspath(args.checker_dir)]
-            if not args.force and all(os.path.exists(os.path.join(workdir, o)) for o in outs):
+            present = [os.path.exists(os.path.join(workdir, o)) for o in outs]
+            if not args.force and (any(present) if any_ok else all(present)):
                 print(f"  [{n} {name}] skip (exists)", flush=True)
                 continue
             print(f"  [{n} {name}] running...", flush=True)
@@ -90,8 +94,9 @@ def main():
             if r.returncode != 0:
                 print(f"  [{n} {name}] FAILED (exit {r.returncode}) — stopping Ang {ang}", flush=True)
                 break
-            missing = [o for o in outs if not os.path.exists(os.path.join(workdir, o))]
-            if missing:
+            present = [os.path.exists(os.path.join(workdir, o)) for o in outs]
+            if not (any(present) if any_ok else all(present)):
+                missing = [o for o, p in zip(outs, present) if not p]
                 print(f"  [{n} {name}] FAILED — expected output missing: {missing}", flush=True)
                 break
     print("\ndone")
