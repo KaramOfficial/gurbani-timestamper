@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Stage 7 — finalize one Ang (generalized from the Ang 196 work).
+
+Steps:
+  1. Optional human overrides: trace-verified word starts from
+     overrides/ang<N>.json ([[line, word_prefix, start], ...]) —
+     only for Angs a human has reviewed word-by-word. Absent = none.
+  2. The unspoken-marker zero-width pass: every verse marker ॥n॥ is
+     parked at the previous spoken word's measured acoustic end
+     (band-energy offset walk), so the previous word keeps its full
+     tail and the marker can never steal sound again.
+  3. Ends re-chained (a word ends where the next begins); line starts
+     follow their first word.
+
+Input:  output/ang<N>.v5.json
+Output: output/ang<N>.final.json (+ data/ang<N>.v3.json under
+        --checker-dir when given — that is the file the Checker and
+        the Reader consume as their "V3" timing layer)
+
+Usage: python stages/7_finalize.py <ang> [--checker-dir DIR] [--overrides-dir DIR]
+"""
+import json, os, sys
+import numpy as np, librosa
+
+ANG = int(sys.argv[1])
+args = sys.argv[2:]
+def opt(name):
+    return args[args.index(name) + 1] if name in args else None
+CHECKER_DIR = opt('--checker-dir')
+OVERRIDES_DIRS = [d for d in [opt('--overrides-dir'),
+                              os.path.join(os.getcwd(), 'overrides'),
+                              os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'overrides')] if d]
+
+wav, sr = librosa.load(f'audio/ang{ANG}.mp3', sr=22050, mono=True)
+hop = int(0.025 * sr); win = int(0.04 * sr); n = (len(wav) - win) // hop
+env = np.zeros(n)
+for i in range(n):
+    seg = wav[i * hop:i * hop + win]
+    S = np.abs(np.fft.rfft(seg * np.hanning(len(seg)))); f = np.fft.rfftfreq(len(seg), 1 / sr)
+    m = (f >= 400) & (f < 2000); env[i] = 10 * np.log10(np.mean(S[m] ** 2) + 1e-12)
+def mid(t): return env[min(n - 1, max(0, int(t / 0.025)))]
+def acoustic_offset(t_from, t_to):
+    # Walk BACK from the limit (next spoken start / line end): the
+    # pause is the quiet stretch just before it; P is just after the
+    # last window where the previous word's sound is still up.
+    # (Forward scanning fails: intra-word dips look like endings.)
+    t = t_to
+    while t > t_from:
+        if mid(t) >= 0:
+            return round(t + 0.025, 2)
+        t -= 0.025
+    return None
+
+d = json.load(open(f'output/ang{ANG}.v5.json'))
+old = json.loads(json.dumps(d))
+
+for od in OVERRIDES_DIRS:
+    ov_path = os.path.join(od, f'ang{ANG}.json')
+    if os.path.exists(ov_path):
+        for ln, wp, ns in json.load(open(ov_path)):
+            for w in d['lines'][ln - 1]['words']:
+                if w['word'].startswith(wp) and w['start'] is not None:
+                    w['start'] = ns; break
+            else: raise SystemExit(f'override target not found: L{ln} {wp}')
+        print(f'applied overrides from {ov_path}')
+        break
+
+def is_marker(w): return '॥' in w['word'] or '।' in w['word']
+marker_fixes = []
+for li, line in enumerate(d['lines']):
+    ws = line['words']
+    for i, w in enumerate(ws):
+        if not is_marker(w) or i == 0: continue
+        prev = ws[i - 1]
+        if is_marker(prev): continue
+        nxt = next((x for x in ws[i + 1:] if not is_marker(x)), None)
+        limit = (nxt['start'] if nxt else line['end'] + 0.3)
+        P = acoustic_offset(prev['start'] + 0.2, limit)
+        if P is None or P <= prev['start']: P = w['start']
+        marker_fixes.append((li + 1, prev['word'], w['word'], w['start'], P))
+        w['start'] = P  # end set in re-chain
+
+for line in d['lines']:
+    ws = line['words']
+    for i, w in enumerate(ws):
+        if is_marker(w): w['end'] = w['start']
+        elif i + 1 < len(ws): w['end'] = ws[i + 1]['start']
+        else: w['end'] = line['end']
+    line['start'] = ws[0]['start']
+
+changed = 0
+for li, (ol, nl) in enumerate(zip(old['lines'], d['lines'])):
+    for ow, nw in zip(ol['words'], nl['words']):
+        assert nw['start'] is not None and nw['end'] >= nw['start'] - 1e-9, (li + 1, nw)
+        if abs(ow['start'] - nw['start']) > 0.005: changed += 1
+print(f'marker zero-width pass: {len(marker_fixes)} markers parked; {changed} word starts changed vs v5')
+json.dump(d, open(f'output/ang{ANG}.final.json', 'w'), ensure_ascii=False, indent=1)
+if CHECKER_DIR:
+    os.makedirs(CHECKER_DIR, exist_ok=True)
+    json.dump(d, open(os.path.join(CHECKER_DIR, f'ang{ANG}.v3.json'), 'w'), ensure_ascii=False, indent=1)
+    print(f'wrote output/ang{ANG}.final.json + {CHECKER_DIR}/ang{ANG}.v3.json')
+else:
+    print(f'wrote output/ang{ANG}.final.json')

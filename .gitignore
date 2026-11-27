@@ -1,0 +1,9 @@
+# Data lives outside git (large; see README for where it comes from)
+app_data/
+audio/
+output/
+model/
+*.onnx
+*.npz
+*.npy
+__pycache__/

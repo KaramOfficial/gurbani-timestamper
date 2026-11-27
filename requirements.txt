@@ -1,0 +1,6 @@
+numpy
+librosa
+onnxruntime
+torch
+transformers
+ctc-forced-aligner

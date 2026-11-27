@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Gurbani Timestamper — pipeline orchestrator.
+
+Produces per-word timestamps for one Ang of a granth, in the JSON
+format the Gurbani Checker and Reader consume as their "V3" layer.
+
+The pipeline (each stage is a readable script under stages/):
+
+  1 emissions   wav2vec2 CTC posteriors for the whole Ang, cached
+  2 align_v2    per-line forced alignment (MID/WIDE windows) + energy
+                snap  ->  the V2 timestamps
+  3 detect      free decode (IndicConformer) -> detector anchors
+  4 onsets      acoustic onset correction for post-pause words, each
+                onset cross-checked against its own pause + stage 3
+                ->  the V3 timestamps
+  5 famap       ordered Viterbi char-map alignment (IndicConformer)
+                with the granth's spoken-form grammar (rules/) — this
+                is where title digits get their sung words
+  6 build_v5    V3's onset-fixed words keep V3; every other word takes
+                its stage-5 start, calibrated by the median FA lag
+  7 finalize    optional human overrides + the unspoken-marker
+                zero-width pass -> final JSON (+ Checker copy)
+
+Workdir layout (all data lives in the workdir, NOT in git):
+  app_data/ang<N>.json   CTC baseline: written lines + word timings
+  audio/ang<N>.mp3       the Ang's recitation audio
+  output/                every stage's products (see above)
+
+Runs are resumable: a stage whose output already exists is skipped
+(delete the file, or pass --force, to redo it).
+
+Examples:
+  python run.py --ang 216
+  python run.py --angs 14,216,323,338 --checker-dir ../gurbani-checker-repo/data
+  python run.py --ang 196 --from-stage 5 --force
+  GTS_MODEL=/path/to/indicconformer-pa-ctc-fp32.onnx python run.py --ang 216
+
+Models (see README): wav2vec2-large-xlsr-punjabi (HF, stage 1-2) and
+the IndicConformer Punjabi CTC ONNX (stages 3+5, env GTS_MODEL).
+"""
+import argparse, os, subprocess, sys
+
+REPO = os.path.dirname(os.path.abspath(__file__))
+STAGES = [
+    ("emissions", "1_emissions.py", lambda a: (["--audio", f"audio/ang{a}.mp3", "--out", f"output/ang{a}.ctc"],
+                                               [f"output/ang{a}.ctc.emissions.npy", f"output/ang{a}.ctc.emissions.npz"])),
+    ("align_v2",  "2_align_v2.py",  lambda a: ([str(a)], [f"output/ang{a}.v2.json"])),
+    ("detect",    "3_detect.py",    lambda a: (["--audio", f"audio/ang{a}.mp3", "--out", f"output/ang{a}.detected.json"],
+                                               [f"output/ang{a}.detected.json"])),
+    ("onsets",    "4_onsets.py",    lambda a: ([str(a)], [f"output/ang{a}.v3.json"])),
+    ("famap",     "5_famap.py",     lambda a: ([str(a)], [f"output/ang{a}.famap.json"])),
+    ("build_v5",  "6_build_v5.py",  lambda a: ([str(a)], [f"output/ang{a}.v5.json"])),
+    ("finalize",  "7_finalize.py",  lambda a: ([str(a)], [f"output/ang{a}.final.json"])),
+]
+
+def main():
+    ap = argparse.ArgumentParser(description="Run the Gurbani timestamper pipeline.")
+    ap.add_argument("--ang", type=int, help="a single Ang number")
+    ap.add_argument("--angs", help="comma-separated Ang numbers")
+    ap.add_argument("--workdir", default=REPO, help="data workdir (default: this repo)")
+    ap.add_argument("--checker-dir", help="also write data/ang<N>.v3.json here at finalize")
+    ap.add_argument("--from-stage", type=int, default=1, help="start at stage N (1-7)")
+    ap.add_argument("--to-stage", type=int, default=7, help="stop after stage N (1-7)")
+    ap.add_argument("--force", action="store_true", help="redo stages even if outputs exist")
+    ap.add_argument("--granth", default="sggs", help="rules module to use (default: sggs)")
+    args = ap.parse_args()
+
+    angs = [args.ang] if args.ang else [int(x) for x in (args.angs or "").split(",") if x.strip()]
+    if not angs:
+        ap.error("give --ang or --angs")
+    workdir = os.path.abspath(args.workdir)
+    os.makedirs(os.path.join(workdir, "output"), exist_ok=True)
+    env = dict(os.environ, GTS_WORKDIR=workdir, GTS_GRANTH=args.granth,
+               PYTHONPATH=os.path.join(REPO, "lib") + os.pathsep + REPO)
+
+    for ang in angs:
+        print(f"\n===== Ang {ang} =====", flush=True)
+        for n, (name, script, spec) in enumerate(STAGES, 1):
+            if n < args.from_stage or n > args.to_stage:
+                continue
+            sargs, outs = spec(ang)
+            if name == "finalize" and args.checker_dir:
+                sargs += ["--checker-dir", os.path.abspath(args.checker_dir)]
+            if not args.force and all(os.path.exists(os.path.join(workdir, o)) for o in outs):
+                print(f"  [{n} {name}] skip (exists)", flush=True)
+                continue
+            print(f"  [{n} {name}] running...", flush=True)
+            r = subprocess.run([sys.executable, os.path.join(REPO, "stages", script)] + sargs,
+                               cwd=workdir, env=env)
+            if r.returncode != 0:
+                print(f"  [{n} {name}] FAILED (exit {r.returncode}) — stopping Ang {ang}", flush=True)
+                break
+            missing = [o for o in outs if not os.path.exists(os.path.join(workdir, o))]
+            if missing:
+                print(f"  [{n} {name}] FAILED — expected output missing: {missing}", flush=True)
+                break
+    print("\ndone")
+
+if __name__ == "__main__":
+    main()
