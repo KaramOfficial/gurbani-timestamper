@@ -103,6 +103,21 @@ for li, line in enumerate(d['lines']):
     line['start'] = ws[0]['start']
     line['end'] = ws[-1]['end']
 
+# Final monotonic repair: a parked marker can land a hair AFTER the
+# next line's first word start (observed 0.02-0.09s on Angs 338/344/
+# 377), and consumers require non-decreasing starts across the whole
+# Ang. Clamp any start that breaks the order, then re-fix ends.
+_prev = None
+for line in d['lines']:
+    for w in line['words']:
+        if _prev is not None and w['start'] < _prev:
+            w['start'] = _prev
+        _prev = w['start']
+        if is_marker(w): w['end'] = w['start']
+        elif w['end'] < w['start']: w['end'] = w['start']
+    line['start'] = line['words'][0]['start']
+    line['end'] = line['words'][-1]['end']
+
 changed = 0
 for li, (ol, nl) in enumerate(zip(old['lines'], d['lines'])):
     for ow, nw in zip(ol['words'], nl['words']):
