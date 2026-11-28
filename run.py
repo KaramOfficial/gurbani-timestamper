@@ -38,7 +38,7 @@ Examples:
 Models (see README): wav2vec2-large-xlsr-punjabi (HF, stage 1-2) and
 the IndicConformer Punjabi CTC ONNX (stages 3+5, env GTS_MODEL).
 """
-import argparse, os, subprocess, sys
+import argparse, json, os, subprocess, sys
 
 REPO = os.path.dirname(os.path.abspath(__file__))
 STAGES = [
@@ -55,6 +55,24 @@ STAGES = [
     ("build_v5",  "6_build_v5.py",  lambda a: ([str(a)], [f"output/ang{a}.v5.json"], False)),
     ("finalize",  "7_finalize.py",  lambda a: ([str(a)], [f"output/ang{a}.final.json"], False)),
 ]
+
+
+def ensure_text(ang, workdir):
+    """Stage 2 reads text/ang<N>.txt; if it is missing, rebuild it from
+    app_data/ang<N>.json (lines sorted by line number)."""
+    tp = os.path.join(workdir, "text", f"ang{ang}.txt")
+    if os.path.exists(tp):
+        return
+    ap = os.path.join(workdir, "app_data", f"ang{ang}.json")
+    if not os.path.exists(ap):
+        return
+    d = json.load(open(ap, encoding="utf-8"))
+    lines = sorted(d["lines"], key=lambda L: L["line"])
+    os.makedirs(os.path.dirname(tp), exist_ok=True)
+    with open(tp, "w", encoding="utf-8") as f:
+        f.write("\n".join(L["text"] for L in lines) + "\n")
+    print(f"text/ang{ang}.txt generated from app_data ({len(lines)} lines)")
+
 
 def main():
     ap = argparse.ArgumentParser(description="Run the Gurbani timestamper pipeline.")
@@ -78,6 +96,7 @@ def main():
 
     for ang in angs:
         print(f"\n===== Ang {ang} =====", flush=True)
+        ensure_text(ang, workdir)
         for n, (name, script, spec) in enumerate(STAGES, 1):
             if n < args.from_stage or n > args.to_stage:
                 continue

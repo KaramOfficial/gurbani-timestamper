@@ -21,7 +21,7 @@ import numpy as np
 import onnxruntime as ort
 
 MODEL = os.environ.get("GTS_MODEL") or ("/home/hatch/workspace/cracker-offline/model/indicconformer-pa-ctc-fp32.onnx" if os.path.exists("/home/hatch/workspace/cracker-offline/model/indicconformer-pa-ctc-fp32.onnx") else "model/indicconformer-pa-ctc-fp32.onnx")
-TOKENS_JS = "/home/hatch/workspace/cracker-offline/tokens.js"
+TOKENS_JS = os.environ.get("GTS_TOKENS") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "tokens.js")
 SR, N_FFT, HOP, WIN, N_MELS = 16000, 512, 160, 400, 80
 
 

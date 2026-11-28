@@ -4,3 +4,4 @@ onnxruntime
 torch
 transformers
 ctc-forced-aligner
+faster-whisper
