@@ -94,6 +94,7 @@ def main():
     env = dict(os.environ, GTS_WORKDIR=workdir, GTS_GRANTH=args.granth,
                PYTHONPATH=os.path.join(REPO, "lib") + os.pathsep + REPO)
 
+    failed = []
     for ang in angs:
         print(f"\n===== Ang {ang} =====", flush=True)
         ensure_text(ang, workdir)
@@ -112,12 +113,20 @@ def main():
                                cwd=workdir, env=env)
             if r.returncode != 0:
                 print(f"  [{n} {name}] FAILED (exit {r.returncode}) — stopping Ang {ang}", flush=True)
+                failed.append(ang)
                 break
             present = [os.path.exists(os.path.join(workdir, o)) for o in outs]
             if not (any(present) if any_ok else all(present)):
                 missing = [o for o, p in zip(outs, present) if not p]
                 print(f"  [{n} {name}] FAILED — expected output missing: {missing}", flush=True)
+                failed.append(ang)
                 break
+    if failed:
+        # Never report success for a partial run: the Colab session of
+        # 2026-11-27 printed "done" + exit 0 for a pass in which every
+        # Ang had failed at stage 1.
+        print(f"\ndone — FAILED Angs: {failed}")
+        sys.exit(1)
     print("\ndone")
 
 if __name__ == "__main__":
