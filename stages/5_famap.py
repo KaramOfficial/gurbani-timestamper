@@ -14,7 +14,7 @@ import librosa
 import onnxruntime as ort
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-from detect_ic import load_tokens, featurize, MODEL, SR
+from detect_ic import load_tokens, featurize, make_session, MODEL, SR
 from rules.sggs import spoken_form, STRIP, ORDINAL  # granth grammar: rules/sggs.py
 
 ANG = int(sys.argv[1])
@@ -87,7 +87,7 @@ def viterbi(logp, seq):
 
 ref = json.load(open(f'app_data/ang{ANG}.json'))
 wav, _ = librosa.load(f'audio/ang{ANG}.mp3', sr=SR, mono=True)
-sess = ort.InferenceSession(MODEL, providers=['CPUExecutionProvider'])
+sess = make_session()
 dur = len(wav) / SR
 
 out_lines, n_ok, n_words = [], 0, 0

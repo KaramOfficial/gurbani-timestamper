@@ -37,8 +37,12 @@ Examples:
 
 Models (see README): wav2vec2-large-xlsr-punjabi (HF, stage 1-2) and
 the IndicConformer Punjabi CTC ONNX (stages 3+5, env GTS_MODEL).
+The IndicConformer session (lib/detect_ic.make_session) uses CUDA when
+available with CPU fallback; GTS_ORT_PROVIDERS overrides the provider
+list (e.g. =CPUExecutionProvider forces CPU). Every stage's wall time
+is printed, plus per-Ang and whole-run totals.
 """
-import argparse, json, os, subprocess, sys
+import argparse, json, os, subprocess, sys, time
 
 REPO = os.path.dirname(os.path.abspath(__file__))
 STAGES = [
@@ -95,9 +99,12 @@ def main():
                PYTHONPATH=os.path.join(REPO, "lib") + os.pathsep + REPO)
 
     failed = []
+    run_t0 = time.monotonic()
     for ang in angs:
         print(f"\n===== Ang {ang} =====", flush=True)
         ensure_text(ang, workdir)
+        ang_t0 = time.monotonic()
+        stage_times = []
         for n, (name, script, spec) in enumerate(STAGES, 1):
             if n < args.from_stage or n > args.to_stage:
                 continue
@@ -106,21 +113,30 @@ def main():
                 sargs += ["--checker-dir", os.path.abspath(args.checker_dir)]
             present = [os.path.exists(os.path.join(workdir, o)) for o in outs]
             if not args.force and (any(present) if any_ok else all(present)):
-                print(f"  [{n} {name}] skip (exists)", flush=True)
+                print(f"  [{n} {name}] skip (exists, 0.0s)", flush=True)
+                stage_times.append((name, 0.0))
                 continue
             print(f"  [{n} {name}] running...", flush=True)
+            t0 = time.monotonic()
             r = subprocess.run([sys.executable, os.path.join(REPO, "stages", script)] + sargs,
                                cwd=workdir, env=env)
+            dt = time.monotonic() - t0
+            stage_times.append((name, dt))
             if r.returncode != 0:
-                print(f"  [{n} {name}] FAILED (exit {r.returncode}) — stopping Ang {ang}", flush=True)
+                print(f"  [{n} {name}] FAILED (exit {r.returncode}) after {dt:.1f}s — stopping Ang {ang}", flush=True)
                 failed.append(ang)
                 break
             present = [os.path.exists(os.path.join(workdir, o)) for o in outs]
             if not (any(present) if any_ok else all(present)):
                 missing = [o for o, p in zip(outs, present) if not p]
-                print(f"  [{n} {name}] FAILED — expected output missing: {missing}", flush=True)
+                print(f"  [{n} {name}] FAILED after {dt:.1f}s — expected output missing: {missing}", flush=True)
                 failed.append(ang)
                 break
+            print(f"  [{n} {name}] done in {dt:.1f}s", flush=True)
+        ang_dt = time.monotonic() - ang_t0
+        breakdown = " · ".join(f"{nm} {dt:.1f}s" for nm, dt in stage_times)
+        print(f"  Ang {ang} total: {ang_dt:.1f}s  ({breakdown})", flush=True)
+    print(f"total wall time: {time.monotonic() - run_t0:.1f}s for {len(angs)} Ang(s)", flush=True)
     if failed:
         # Never report success for a partial run: the Colab session of
         # 2026-11-27 printed "done" + exit 0 for a pass in which every

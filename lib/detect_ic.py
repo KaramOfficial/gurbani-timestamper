@@ -25,6 +25,35 @@ TOKENS_JS = os.environ.get("GTS_TOKENS") or os.path.join(os.path.dirname(os.path
 SR, N_FFT, HOP, WIN, N_MELS = 16000, 512, 160, 400, 80
 
 
+def make_session(model=MODEL):
+    """ONNX session for the IndicConformer, shared by stage 3 (detect)
+    and stage 5 (famap). CUDA when onnxruntime offers it AND it actually
+    initializes, CPU otherwise — same model file, same weights, only the
+    execution provider changes. GTS_ORT_PROVIDERS (comma-separated list)
+    overrides the choice, e.g. GTS_ORT_PROVIDERS=CPUExecutionProvider
+    forces CPU for bit-exact A/B runs against older CPU-produced finals.
+    """
+    want = os.environ.get("GTS_ORT_PROVIDERS")
+    if want:
+        providers = [p.strip() for p in want.split(",") if p.strip()]
+        sess = ort.InferenceSession(model, providers=providers)
+        print(f"IndicConformer providers (GTS_ORT_PROVIDERS): {sess.get_providers()}")
+        return sess
+    avail = ort.get_available_providers()
+    providers = [p for p in ("CUDAExecutionProvider", "CPUExecutionProvider")
+                 if p in avail]
+    if "CUDAExecutionProvider" in providers:
+        try:
+            sess = ort.InferenceSession(model, providers=providers)
+            print(f"IndicConformer providers: {sess.get_providers()}")
+            return sess
+        except Exception as e:
+            print(f"CUDA session failed ({e}); falling back to CPU")
+    sess = ort.InferenceSession(model, providers=["CPUExecutionProvider"])
+    print(f"IndicConformer providers: {sess.get_providers()}")
+    return sess
+
+
 def load_tokens():
     src = open(TOKENS_JS, encoding="utf-8").read()
     arr = src[src.index("["):src.rindex("]") + 1]
@@ -127,7 +156,7 @@ def main():
     wav, _ = librosa.load(args.audio, sr=SR, mono=True)
     if args.max_s:
         wav = wav[:int(args.max_s * SR)]
-    sess = ort.InferenceSession(MODEL, providers=["CPUExecutionProvider"])
+    sess = make_session()
     segs = vad_segments(wav)
     print(f"{len(wav) / SR:.0f}s audio, {len(segs)} utterances")
     words, tokens, shift = [], [], None
