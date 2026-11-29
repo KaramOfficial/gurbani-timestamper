@@ -77,13 +77,60 @@ def ctc_form(nw: str) -> str:
     return t
 
 
+def select_w2v_device():
+    """Device for the wav2vec2 emissions pass (stage 1, and every other
+    compute_emissions caller). CUDA when torch reports it available,
+    CPU otherwise — same model file, same weights, only the device the
+    model and its inputs sit on changes. GTS_W2V_DEVICE (cuda/cpu)
+    overrides the choice, e.g. GTS_W2V_DEVICE=cpu reproduces the old
+    all-CPU path exactly for A/B runs against older CPU-produced
+    finals. GTS_W2V_DEVICE=cuda on a CUDA-less machine warns and falls
+    back to CPU rather than crashing. Mirrors the GTS_ORT_PROVIDERS
+    pattern of lib/detect_ic.make_session.
+    """
+    want = os.environ.get("GTS_W2V_DEVICE")
+    if want:
+        want = want.strip().lower()
+        if want == "cpu":
+            print("wav2vec2 device (GTS_W2V_DEVICE): cpu")
+            return torch.device("cpu")
+        if want == "cuda":
+            if torch.cuda.is_available():
+                print(f"wav2vec2 device (GTS_W2V_DEVICE): cuda "
+                      f"({torch.cuda.get_device_name(0)})")
+                return torch.device("cuda")
+            print("WARNING: GTS_W2V_DEVICE=cuda but CUDA is not "
+                  "available; falling back to CPU")
+            return torch.device("cpu")
+        print(f"WARNING: unknown GTS_W2V_DEVICE={want!r}; "
+              "ignoring it, using auto-detection")
+    if torch.cuda.is_available():
+        print(f"wav2vec2 device: cuda ({torch.cuda.get_device_name(0)})")
+        return torch.device("cuda")
+    print("wav2vec2 device: cpu")
+    return torch.device("cpu")
+
+
 def compute_emissions(model, processor, wav):
     """Frame-level log-posteriors, chunked to bound memory.
 
     The wav is normalized once over the full audio (same as the
     processor's default), then split into overlapping chunks; overlap
-    frames are trimmed so the concatenation is seamless.
+    frames are trimmed so the concatenation is seamless. Chunk sizes,
+    order and dtypes are fixed; the only variable is the device (see
+    select_w2v_device) — each chunk's inputs move to the device, and
+    its log-posteriors come back to CPU before becoming numpy.
     """
+    device = select_w2v_device()
+    if device.type == "cuda":
+        # Keep GPU math at full fp32, matching the CPU reference: TF32
+        # (Ampere and later, on by default for cuDNN convolutions)
+        # rounds mantissas to 10 bits — a much bigger numeric change
+        # than float accumulation order, and the wav2vec2 feature
+        # encoder is convolutions.
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
+    model = model.to(device)
     w = wav - wav.mean()
     std = w.std()
     if std > 1e-7:
@@ -100,8 +147,8 @@ def compute_emissions(model, processor, wav):
         e = min(n, pos + cs + (ov if pos + cs < n else 0))
         inputs = processor(w[s:e], sampling_rate=sr, return_tensors="pt")
         with torch.no_grad():
-            logits = model(inputs.input_values).logits
-        em_c = torch.log_softmax(logits, dim=-1).numpy().astype(np.float32)[0]
+            logits = model(inputs.input_values.to(device)).logits
+        em_c = torch.log_softmax(logits, dim=-1).cpu().numpy().astype(np.float32)[0]
         f_s = 0 if pos == 0 else of
         f_e = em_c.shape[0] if e == n else em_c.shape[0] - of
         parts.append(em_c[f_s:f_e])

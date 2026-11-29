@@ -39,8 +39,11 @@ Models (see README): wav2vec2-large-xlsr-punjabi (HF, stage 1-2) and
 the IndicConformer Punjabi CTC ONNX (stages 3+5, env GTS_MODEL).
 The IndicConformer session (lib/detect_ic.make_session) uses CUDA when
 available with CPU fallback; GTS_ORT_PROVIDERS overrides the provider
-list (e.g. =CPUExecutionProvider forces CPU). Every stage's wall time
-is printed, plus per-Ang and whole-run totals.
+list (e.g. =CPUExecutionProvider forces CPU). The wav2vec2 emissions
+(lib/ctc_align.select_w2v_device) likewise use CUDA when available;
+GTS_W2V_DEVICE (cuda/cpu) overrides the device (=cpu reproduces the
+old all-CPU path exactly). Every stage's wall time is printed, plus
+per-Ang and whole-run totals.
 """
 import argparse, json, os, subprocess, sys, time
 
