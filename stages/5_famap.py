@@ -5,8 +5,9 @@ line span by construction, spans widened +/-0.6 s).
 Per line: featurize span -> IndicConformer posteriors -> CTC Viterbi
 with the line's full written token sequence as a hard in-order prior ->
 every token's entry frame = the char map; word start = first token entry.
-Writes output/ang<ang>.famap.json + coverage/score report.
-Usage: .venv/bin/python fa_map.py <ang>
+Writes output/<stem>.famap.json + coverage/score report.
+Usage: .venv/bin/python fa_map.py <job-stem>  (a bare number N still
+means ang<N>, as before)
 """
 import json, os, sys, unicodedata
 import numpy as np
@@ -17,7 +18,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from detect_ic import load_tokens, featurize, make_session, MODEL, SR
 from rules.sggs import spoken_form, STRIP, ORDINAL  # granth grammar: rules/sggs.py
 
-ANG = int(sys.argv[1])
+_arg = sys.argv[1]
+STEM = f"ang{_arg}" if _arg.isdigit() else _arg
 toks = load_tokens()
 tok_id = {t: i for i, t in enumerate(toks)}
 BLANK = len(toks) - 1
@@ -85,8 +87,8 @@ def viterbi(logp, seq):
         s = s - back[t, s]
     return path, float(score)
 
-ref = json.load(open(f'app_data/ang{ANG}.json'))
-wav, _ = librosa.load(f'audio/ang{ANG}.mp3', sr=SR, mono=True)
+ref = json.load(open(f'app_data/{STEM}.json'))
+wav, _ = librosa.load(f'audio/{STEM}.mp3', sr=SR, mono=True)
 sess = make_session()
 dur = len(wav) / SR
 
@@ -123,5 +125,5 @@ for li, line in enumerate(ref['lines']):
                                  for p, t in enumerate(seq)]})
 low = [(l['line'], l['score']) for l in out_lines if l['score'] <= -2.5]
 print(f"lines {len(out_lines)} · words {n_words} · lines with good path score {n_ok} · low-score lines {low}")
-json.dump({'ang': ANG, 'lines': out_lines}, open(f'output/ang{ANG}.famap.json', 'w'), ensure_ascii=False, indent=1)
-print(f"wrote output/ang{ANG}.famap.json")
+json.dump({'ang': STEM, 'lines': out_lines}, open(f'output/{STEM}.famap.json', 'w'), ensure_ascii=False, indent=1)
+print(f"wrote output/{STEM}.famap.json")

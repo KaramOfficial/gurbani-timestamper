@@ -1,30 +1,37 @@
 #!/usr/bin/env python3
-"""Stage 7 — finalize one Ang (generalized from the Ang 196 work).
+"""Stage 7 — finalize one job (generalized from the Ang 196 work).
 
 Steps:
   1. Optional human overrides: trace-verified word starts from
-     overrides/ang<N>.json ([[line, word_prefix, start], ...]) —
-     only for Angs a human has reviewed word-by-word. Absent = none.
+     overrides/<stem>.json ([[line, word_prefix, start], ...]) —
+     only for jobs a human has reviewed word-by-word. Absent = none.
   2. The unspoken-marker zero-width pass: every verse marker ॥n॥ is
      parked at the previous spoken word's measured acoustic end
      (band-energy offset walk), so the previous word keeps its full
-     tail and the marker can never steal sound again.
+     tail and the marker can never steal sound again. Markers are
+     identified by lib/markers.is_marker — the one definition.
   3. Ends re-chained (a word ends where the next begins); line starts
      follow their first word.
 
-Input:  output/ang<N>.v5.json
-Output: output/ang<N>.final.json (+ data/ang<N>.v4.json under
-        --checker-dir when given — the file the Checker offers as
-        its "V4 final" dataset; the Ang is also registered in
-        <checker-dir>/datasets.json, which drives the Checker's
-        V4-only selector)
+Input:  output/<stem>.v5.json
+Output: output/<stem>.final.json (+ data/ang<N>.v4.json under
+        --checker-dir when given and the job is an Ang — the file the
+        Checker offers as its "V4 final" dataset; the Ang is also
+        registered in <checker-dir>/datasets.json, which drives the
+        Checker's V4-only selector)
 
-Usage: python stages/7_finalize.py <ang> [--checker-dir DIR] [--overrides-dir DIR]
+Usage: python stages/7_finalize.py <job-stem> [--checker-dir DIR] [--overrides-dir DIR]
+       (a bare number N still means ang<N>, as before)
 """
-import json, os, sys
+import json, os, re, sys
 import numpy as np, librosa
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
+from markers import is_marker as _is_marker
 
-ANG = int(sys.argv[1])
+_arg = sys.argv[1]
+STEM = f"ang{_arg}" if _arg.isdigit() else _arg
+_m = re.fullmatch(r"ang(\d+)", STEM)
+ANG_NUM = int(_m.group(1)) if _m else None  # Checker registration is Ang-only
 args = sys.argv[2:]
 def opt(name):
     return args[args.index(name) + 1] if name in args else None
@@ -33,7 +40,7 @@ OVERRIDES_DIRS = [d for d in [opt('--overrides-dir'),
                               os.path.join(os.getcwd(), 'overrides'),
                               os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'overrides')] if d]
 
-wav, sr = librosa.load(f'audio/ang{ANG}.mp3', sr=22050, mono=True)
+wav, sr = librosa.load(f'audio/{STEM}.mp3', sr=22050, mono=True)
 hop = int(0.025 * sr); win = int(0.04 * sr); n = (len(wav) - win) // hop
 env = np.zeros(n)
 for i in range(n):
@@ -53,11 +60,11 @@ def acoustic_offset(t_from, t_to):
         t -= 0.025
     return None
 
-d = json.load(open(f'output/ang{ANG}.v5.json'))
+d = json.load(open(f'output/{STEM}.v5.json'))
 old = json.loads(json.dumps(d))
 
 for od in OVERRIDES_DIRS:
-    ov_path = os.path.join(od, f'ang{ANG}.json')
+    ov_path = os.path.join(od, f'{STEM}.json')
     if os.path.exists(ov_path):
         for ln, wp, ns in json.load(open(ov_path)):
             for w in d['lines'][ln - 1]['words']:
@@ -67,7 +74,7 @@ for od in OVERRIDES_DIRS:
         print(f'applied overrides from {ov_path}')
         break
 
-def is_marker(w): return '॥' in w['word'] or '।' in w['word']
+def is_marker(w): return _is_marker(w['word'])
 marker_fixes = []
 for li, line in enumerate(d['lines']):
     ws = line['words']
@@ -124,19 +131,21 @@ for li, (ol, nl) in enumerate(zip(old['lines'], d['lines'])):
         assert nw['start'] is not None and nw['end'] >= nw['start'] - 1e-9, (li + 1, nw)
         if abs(ow['start'] - nw['start']) > 0.005: changed += 1
 print(f'marker zero-width pass: {len(marker_fixes)} markers parked; {changed} word starts changed vs v5')
-json.dump(d, open(f'output/ang{ANG}.final.json', 'w'), ensure_ascii=False, indent=1)
-if CHECKER_DIR:
+json.dump(d, open(f'output/{STEM}.final.json', 'w'), ensure_ascii=False, indent=1)
+if CHECKER_DIR and ANG_NUM is not None:
     os.makedirs(CHECKER_DIR, exist_ok=True)
-    json.dump(d, open(os.path.join(CHECKER_DIR, f'ang{ANG}.v4.json'), 'w'), ensure_ascii=False, indent=1)
+    json.dump(d, open(os.path.join(CHECKER_DIR, f'ang{ANG_NUM}.v4.json'), 'w'), ensure_ascii=False, indent=1)
     # Register this Ang in the Checker's dataset manifest so the V4
     # selector offers it (the manifest is the Checker's source of
     # truth for which Angs/Banis exist in the V4 dataset).
     man_path = os.path.join(CHECKER_DIR, 'datasets.json')
     man = json.load(open(man_path)) if os.path.exists(man_path) else {}
     v4 = man.setdefault('v4', {'angs': [], 'banis': []})
-    if ANG not in v4['angs']:
-        v4['angs'] = sorted(v4['angs'] + [ANG])
+    if ANG_NUM not in v4['angs']:
+        v4['angs'] = sorted(v4['angs'] + [ANG_NUM])
     json.dump(man, open(man_path, 'w'), ensure_ascii=False, indent=1)
-    print(f'wrote output/ang{ANG}.final.json + {CHECKER_DIR}/ang{ANG}.v4.json (datasets.json updated)')
+    print(f'wrote output/{STEM}.final.json + {CHECKER_DIR}/ang{ANG_NUM}.v4.json (datasets.json updated)')
 else:
-    print(f'wrote output/ang{ANG}.final.json')
+    if CHECKER_DIR:
+        print(f'note: --checker-dir ignored for non-Ang job {STEM} (Checker datasets are Ang-keyed)')
+    print(f'wrote output/{STEM}.final.json')

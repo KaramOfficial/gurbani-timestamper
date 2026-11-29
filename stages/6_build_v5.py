@@ -23,17 +23,26 @@ these independent witnesses agree (no word lists, no per-Ang tuning):
      peak can sit mid-burst, so it witnesses the burst's identity,
      not the exact onset).
 Rescued words keep the acoustic onset O and are excluded from the FA
-merge below.  Every rescue is logged to output/ang<N>.rescue.json.
-Usage: .venv/bin/python build_v5.py <ang>
+merge below.  Every rescue is logged to output/<stem>.rescue.json.
+
+Verse markers (lib/markers.py) own no time in this stage: they are
+never rescued, and the merge's minimum-gap chain runs over spoken
+words only — a marker neither takes a gap nor holds the next spoken
+word back.  Stage 7 parks every marker at zero width regardless.
+Usage: .venv/bin/python build_v5.py <job-stem>  (a bare number N
+still means ang<N>, as before)
 """
-import json, sys
+import json, os, sys
 import numpy as np
 import librosa
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
+from markers import is_marker, space_spoken_words
 
-ANG = int(sys.argv[1])
-ctc = json.load(open(f'app_data/ang{ANG}.json'))
-v3 = json.load(open(f'output/ang{ANG}.v3.json'))
-fa = json.load(open(f'output/ang{ANG}.famap.json'))
+_arg = sys.argv[1]
+STEM = f"ang{_arg}" if _arg.isdigit() else _arg
+ctc = json.load(open(f'app_data/{STEM}.json'))
+v3 = json.load(open(f'output/{STEM}.v3.json'))
+fa = json.load(open(f'output/{STEM}.famap.json'))
 
 W = []
 for li, line in enumerate(ctc['lines']):
@@ -43,7 +52,7 @@ for li, line in enumerate(ctc['lines']):
                   'fa': fa['lines'][li]['words'][wi]['fa_start']})
 
 # ---- orphan-syllable rescue (acoustic witnesses, 10 ms RMS as stage 4) ----
-_wav, _ = librosa.load(f'audio/ang{ANG}.mp3', sr=16000, mono=True)
+_wav, _ = librosa.load(f'audio/{STEM}.mp3', sr=16000, mono=True)
 _x = (_wav * 32768).astype(np.float32)
 _hop = 160; _nf = len(_x) // _hop
 _rms = np.sqrt((_x[:_nf * _hop].reshape(_nf, _hop) ** 2).mean(axis=1) + 1e-9)
@@ -85,7 +94,7 @@ _prev_v3 = -10.0
 for _i, _w in enumerate(W):
     t = _w['v3']
     _new = None
-    if _w['fa'] is not None and '॥' not in _w['word'] and '।' not in _w['word']:
+    if _w['fa'] is not None and not is_marker(_w['word']):
         for run in reversed(_quiet_runs(t - 2.6, t + 0.05)):
             if run[1] / 100.0 < _prev_v3 - 0.02: continue
             O = _onset_after(run)
@@ -105,7 +114,7 @@ for _i, _w in enumerate(W):
         _prev_final = t
     _prev_v3 = t
 if _rescue_log:
-    json.dump(_rescue_log, open(f'output/ang{ANG}.rescue.json', 'w'),
+    json.dump(_rescue_log, open(f'output/{STEM}.rescue.json', 'w'),
               ensure_ascii=False, indent=1)
     for r in _rescue_log:
         print(f"RESCUE L{r['line']} {r['word']}: {r['from']:.2f} -> {r['to']:.2f} (fa {r['fa']})")
@@ -130,13 +139,11 @@ for _i, w in enumerate(W):
     moved += 1
 for line in out['lines']:
     ws = line['words']
-    for i, wd in enumerate(ws):
-        if i and wd['start'] < ws[i - 1]['start'] + 0.05:
-            wd['start'] = round(ws[i - 1]['start'] + 0.05, 2)
+    space_spoken_words(ws)  # min-gap chain over spoken words; markers transparent
     for i, wd in enumerate(ws):
         wd['end'] = ws[i + 1]['start'] if i + 1 < len(ws) else line['end']
     line['start'] = ws[0]['start']
 short = sum(1 for line in out['lines'] for a, b in zip(line['words'], line['words'][1:]) if b['start'] - a['start'] < 0.09)
 print(f"V5: continuous words moved by FA {moved} · rejected (>0.60s) {rejected} · short windows {short}")
-json.dump(out, open(f'output/ang{ANG}.v5.json', 'w'), ensure_ascii=False, indent=1)
-print(f"wrote output/ang{ANG}.v5.json")
+json.dump(out, open(f'output/{STEM}.v5.json', 'w'), ensure_ascii=False, indent=1)
+print(f"wrote output/{STEM}.v5.json")

@@ -5,29 +5,46 @@ the word highlighting in the
 [Gurbani Checker](https://karamofficial.github.io/gurbani-checker/) and
 [Gurbani Reader](https://karamofficial.github.io/gurbani-reader/).
 
-Give it one Ang (page) of Sri Guru Granth Sahib Ji — the written text
-plus the recitation mp3 — and it produces a JSON where **every written
-word carries the second it is sung**, including the words that are
-only implied: title digits are expanded to what the reciter actually
-says (ਮਹਲਾ ੫ → ਪੰਜਵਾ), and unspoken print markers (॥੧॥, subscript
-digits) are parked at zero width so they can never steal sound from a
-real word.
+Give it a recitation — the written text plus the audio — and it
+produces a JSON where **every written word carries the second it is
+sung**, including the words that are only implied: title digits are
+expanded to what the reciter actually says (ਮਹਲਾ ੫ → ਪੰਜਵਾ), and
+unspoken print markers (॥੧॥, subscript digits) are parked at zero
+width so they can never steal sound from a real word.
+
+It was built for one Ang (page) of Sri Guru Granth Sahib Ji at a
+time, but nothing in the stages is Ang-shaped: any audio+text pair
+whose text JSON follows the app_data shape can be timestamped, and
+SGGS Angs and Nitnem Banis are presets over the same machinery.
 
 ## The pipeline
 
 Seven stages, each a readable script in `stages/`, orchestrated by
-`run.py`. Every stage's output is a file in `output/`; a stage whose
-output exists is skipped, so runs resume where they stopped.
+`timestamp.py` (`run.py` is a back-compatible wrapper with the flags
+it always had). Every stage's output is a file in `output/`, named by
+the job's stem; a stage whose output exists is skipped, so runs
+resume where they stopped.
 
 | # | Stage | What it does |
 |---|-------|--------------|
-| 1 | `1_emissions.py` | wav2vec2 CTC posteriors for the whole Ang, cached to disk |
+| 1 | `1_emissions.py` | wav2vec2 CTC posteriors for the whole text, cached to disk |
 | 2 | `2_align_v2.py` | Per-line forced alignment (MID/WIDE windows) + energy snap → **V2** |
-| 3 | `3_detect.py` | Free decode of the whole Ang (IndicConformer) → detector anchors |
+| 3 | `3_detect.py` | Free decode of the whole audio (IndicConformer) → detector anchors |
 | 4 | `4_onsets.py` | Acoustic onset correction: a word after a pause starts where its sound starts, verified against its own pause and the stage-3 anchors → **V3** |
-| 5 | `5_famap.py` | Ordered Viterbi char-map alignment (IndicConformer) with the granth grammar from `rules/` — title digits get their **sung** words here |
-| 6 | `6_build_v5.py` | Merge: words whose onset stage 4 verified keep V3; all others take the stage-5 start, shifted by the measured median FA lag; monotonic order enforced |
-| 7 | `7_finalize.py` | Optional human overrides (`overrides/ang<N>.json`) + the unspoken-marker zero-width pass → **final** |
+| 5 | `5_famap.py` | Ordered Viterbi char-map alignment (IndicConformer) with the granth grammar from `rules/` — title digits get their **sung** words here; verse markers get no token path at all |
+| 6 | `6_build_v5.py` | Merge: words whose onset stage 4 verified keep V3; all others take the stage-5 start, shifted by the measured median FA lag; monotonic order enforced over spoken words (markers are transparent — see below) |
+| 7 | `7_finalize.py` | Optional human overrides (`overrides/<stem>.json`) + the unspoken-marker zero-width pass → **final** |
+
+### Verse markers own no time
+
+A verse marker (॥੧॥, ॥੪॥੮੧॥੧੫੦॥, ।) is print, not speech — like a
+comma, it gets no time stretch. The rule is enforced in one place,
+`lib/markers.py`, and every stage honours it: markers receive no
+tokens in the stage-5 char map, are never rescued and never take or
+impose a minimum gap in the stage-6 merge, and are parked zero-width
+(start == end == the previous spoken word's measured end) in the
+final JSON. `compare_finals.py` likewise reports marker deltas
+separately and keeps them out of accuracy accounting.
 
 The method in one paragraph: never trust a single aligner. The CTC
 baseline says roughly where each line is; forced alignment refines it
@@ -43,34 +60,55 @@ never silently dropped.
 ```bash
 pip install -r requirements.txt
 
-# data for the Angs you want (see "Data and models" below):
+# --- SGGS Ang preset (data as in "Data and models" below):
 #   app_data/ang<N>.json   audio/ang<N>.mp3
-
-python run.py --ang 216
-# -> output/ang216.final.json
+python timestamp.py --ang 216
+# -> output/ang216.final.json      (python run.py --ang 216 works too)
 
 # also drop the Checker/Reader file straight into a checker checkout:
-python run.py --angs 14,216,323 --checker-dir ../gurbani-checker-repo/data  # writes ang<N>.v4.json + updates datasets.json
+python timestamp.py --angs 14,216,323 --checker-dir ../gurbani-checker-repo/data  # writes ang<N>.v4.json + updates datasets.json
+
+# --- Bani preset: the workdir holds the Bani's joined mp3 and its
+# written lines, laid out exactly like an Ang's files:
+#   app_data/japji.json   audio/japji.mp3
+python timestamp.py --bani japji
+# -> output/japji.final.json
+
+# --- Any audio+text pair: the text JSON is app_data-shaped
+# ({"lines": [{"line", "start", "end", "text", "words": [...]}, ...]} —
+# written lines with a rough baseline timing per word). The pair is
+# staged into the workdir under a job stem (--name, default: the
+# audio file's basename) and the final JSON lands at --out:
+python timestamp.py --audio kirtan.mp3 --text kirtan.json --out kirtan.final.json --name sohila
 ```
 
-On Google Colab (GPU makes stages 1–2 fast): open
-`colab/gurbani_timestamper_colab.ipynb` and follow it top to bottom.
+On Google Colab: open `colab/gurbani_timestamper_colab.ipynb` and
+follow it top to bottom. For the GPU build of the IndicConformer
+runtime, install `onnxruntime-gpu` after the requirements — the
+pipeline picks CUDA providers automatically when they are offered
+(and falls back to CPU exactly as before when they are not).
 
-Grammar sanity check (no models needed):
+Sanity checks (no models needed):
 
 ```bash
-python tests/test_grammar_sggs.py
+python tests/test_grammar_sggs.py    # granth grammar routing
+python tests/test_markers.py         # verse-marker rule
+python tests/test_cli_routing.py     # entry-point routing
+python tests/test_w2v_device.py      # wav2vec2 device selection
 ```
 
 ## Data and models
 
 Nothing large lives in git. A run needs, inside the workdir
-(`--workdir`, default = this repo):
+(`--workdir`, default = this repo), two files per job stem:
 
-- `app_data/ang<N>.json` — the written lines of the Ang with the CTC
-  baseline word timings. This is the published Checker data,
-  reassembled per Ang.
-- `audio/ang<N>.mp3` — the recitation. The SGGS recordings used here
+- `app_data/<stem>.json` — the written lines with baseline word
+  timings, in the app_data shape (`lines[].words[]` with `word`,
+  `start`, `end`). For SGGS Angs this is the published Checker data,
+  reassembled per Ang; for a Bani, the Bani's lines in the same
+  shape; for any other pair, the same shape built from whatever
+  baseline produced it.
+- `audio/<stem>.mp3` — the recitation. The SGGS recordings used here
   (Bhagat Jaswant Singh Ji's Sehaj Paath) are mirrored byte-identical
   at `karamofficial.github.io/gurbani-audio-1` (Ang 1–500), `-2`
   (501–1000), `-3` (1001–1430) as `ang<N>.mp3`.
@@ -124,11 +162,13 @@ one entry per ear-checked word, each traceable to a review.
 ## Layout
 
 ```
-run.py                  orchestrator (resumable, per-Ang)
+timestamp.py            orchestrator (resumable; any pair + --ang/--bani presets)
+run.py                  back-compatible wrapper over timestamp.py
+compare_finals.py       A/B compare of two finals (spoken vs marker deltas)
 stages/                 the seven stages, in order
-lib/                    model + alignment support code
+lib/                    model + alignment support code (incl. markers.py)
 rules/                  per-granth spoken-form grammar
-tests/                  grammar routing tests
-overrides/              ear-verified word starts, per Ang
+tests/                  grammar, marker, CLI-routing and device tests
+overrides/              ear-verified word starts, per job stem
 colab/                  ready-to-run Colab notebook
 ```

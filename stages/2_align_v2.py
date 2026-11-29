@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""V2.1 timestamps for one Ang (argv[1], default 1).
+"""V2.1 timestamps for one job (argv[1]: a job stem such as "ang216"
+or "japji"; a bare number N still means ang<N>, as before).
 
 Method (each step answers a failure seen in review):
   1. Per-line CTC forced alignment from cached emissions, run TWICE per
@@ -43,24 +44,25 @@ import chunk_align
 from ctc_align import FRAME_S, MODEL_PATH
 
 BASE = os.environ.get("GTS_WORKDIR", os.getcwd())
-ANG = int(sys.argv[1]) if len(sys.argv) > 1 else 1
-_npy = os.path.join(BASE, "output", f"ang{ANG}.ctc.emissions.npy")
-EMISSIONS = _npy if os.path.exists(_npy) else os.path.join(BASE, "output", f"ang{ANG}.ctc.emissions.npz")
-CTC_JSON = os.path.join(BASE, "app_data", f"ang{ANG}.json")
-WAV = f"/tmp/ang{ANG}.wav"
+_arg = sys.argv[1] if len(sys.argv) > 1 else "ang1"
+STEM = f"ang{_arg}" if _arg.isdigit() else _arg
+_npy = os.path.join(BASE, "output", f"{STEM}.ctc.emissions.npy")
+EMISSIONS = _npy if os.path.exists(_npy) else os.path.join(BASE, "output", f"{STEM}.ctc.emissions.npz")
+CTC_JSON = os.path.join(BASE, "app_data", f"{STEM}.json")
+WAV = f"/tmp/{STEM}.wav"
 if not os.path.exists(WAV):
     # The energy snap reads a 16 kHz mono WAV. Decode it from the
-    # Ang's mp3 on first use (the original lab workflow pre-made
+    # job's mp3 on first use (the original lab workflow pre-made
     # these files by hand; a fresh checkout must not depend on that).
     import librosa
-    _y, _ = librosa.load(os.path.join(BASE, "audio", f"ang{ANG}.mp3"),
+    _y, _ = librosa.load(os.path.join(BASE, "audio", f"{STEM}.mp3"),
                          sr=16000, mono=True)
     _pcm = (np.clip(_y, -1, 1) * 32767).astype("<i2")
     _w = wave.open(WAV, "wb")
     _w.setnchannels(1); _w.setsampwidth(2); _w.setframerate(16000)
     _w.writeframes(_pcm.tobytes()); _w.close()
-OUT = os.path.join(BASE, "output", f"ang{ANG}.v2.json")
-TEXT = os.path.join(BASE, "text", f"ang{ANG}.txt")
+OUT = os.path.join(BASE, "output", f"{STEM}.v2.json")
+TEXT = os.path.join(BASE, "text", f"{STEM}.txt")
 
 THRESH = 300.0
 FRAME_E = 0.01
@@ -270,7 +272,7 @@ def main():
                           "end": words[-1]["end"], "text": line_text,
                           "words": [{"word": w["word"], "start": w["start"],
                                      "end": w["end"]} for w in words]})
-    out = {"audio": "audio/ang1.mp3", "text": "text/ang1.txt",
+    out = {"audio": f"audio/{STEM}.mp3", "text": f"text/{STEM}.txt",
            "duration": ctc["duration"],
            "model": "V2.1: per-line CTC (mid/wide windows, guarded) "
                     "+ energy snap + burst-chain clamp",

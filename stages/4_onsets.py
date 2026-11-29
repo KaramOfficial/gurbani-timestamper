@@ -10,18 +10,20 @@ Rules (each learned from a measured failure on Ang 196):
   0.20 s of the onset — except line-start words, whose position
   guarantees identity.
 - Structural guard: no word window < 0.09 s (revert offending snaps).
-Usage: .venv/bin/python fix_onsets.py <ang>
+Usage: .venv/bin/python fix_onsets.py <job-stem>  (a bare number N
+still means ang<N>, as before)
 """
 import json, sys, unicodedata
 import numpy as np
 import librosa
 
-ANG = int(sys.argv[1])
+_arg = sys.argv[1]
+STEM = f"ang{_arg}" if _arg.isdigit() else _arg
 SR = 16000
-ref = json.load(open(f'app_data/ang{ANG}.json'))
-v2 = json.load(open(f'output/ang{ANG}.v2.json'))
-det = json.load(open(f'output/ang{ANG}.detected.json'))
-wav, _ = librosa.load(f'audio/ang{ANG}.mp3', sr=SR, mono=True)
+ref = json.load(open(f'app_data/{STEM}.json'))
+v2 = json.load(open(f'output/{STEM}.v2.json'))
+det = json.load(open(f'output/{STEM}.detected.json'))
+wav, _ = librosa.load(f'audio/{STEM}.mp3', sr=SR, mono=True)
 x = (wav * 32768).astype(np.float32)
 hop = 160; nf = len(x) // hop
 rms = np.sqrt((x[:nf * hop].reshape(nf, hop) ** 2).mean(axis=1) + 1e-9)
@@ -159,9 +161,9 @@ for i, w in enumerate(W):
 for li, line in enumerate(out['lines']):
     line['start'] = line['words'][0]['start']
     line['end'] = line['words'][-1]['end']
-json.dump(out, open(f'output/ang{ANG}.v3.json', 'w'), ensure_ascii=False, indent=1)
+json.dump(out, open(f'output/{STEM}.v3.json', 'w'), ensure_ascii=False, indent=1)
 short = sum(1 for a, b in zip(order, order[1:]) if W[b]['li'] == W[a]['li'] and final[b] - final[a] < 0.09)
 print(f"{stats} · anchors {len(anchor)} · short windows left: {short}")
-if ANG == 196:  # Ang-196 regression spot-check (the word this stage was tuned on)
+if STEM == 'ang196':  # Ang-196 regression spot-check (the word this stage was tuned on)
     print(f"first word: {final[0]:.2f} · ਚਰਣਕਮਲ (L54 w0): {final[[i for i,w in enumerate(W) if w['li']==53 and w['wi']==0][0]]:.2f} (V2 327.20, onset 325.95)")
-print(f"wrote output/ang{ANG}.v3.json")
+print(f"wrote output/{STEM}.v3.json")
