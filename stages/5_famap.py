@@ -68,7 +68,7 @@ def viterbi(logp, seq):
     neg = -1e30
     prev = np.full(Ls, neg); prev[0] = emit[0, 0]
     if Ls > 1: prev[1] = emit[0, 1]
-    back = np.zeros((T, Ls), dtype=np.int8)
+    back = np.zeros((T, Ls), dtype=np.int16)
     for t in range(1, T):
         c0 = prev
         c1 = np.full(Ls, neg); c1[1:] = prev[:-1]
@@ -76,7 +76,7 @@ def viterbi(logp, seq):
         ok = (S != BLANK) & (S != np.concatenate(([BLANK, BLANK], S[:-2])))
         c2 = np.where(ok, c2, neg)
         stack = np.stack([c0, c1, c2])
-        back[t] = stack.argmax(axis=0).astype(np.int8)
+        back[t] = stack.argmax(axis=0).astype(np.int16)
         prev = stack.max(axis=0) + emit[t]
     end_state = Ls - 1 if prev[Ls - 1] >= prev[Ls - 2] else Ls - 2
     score = prev[end_state] / T
