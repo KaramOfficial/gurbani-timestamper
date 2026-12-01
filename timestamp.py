@@ -190,11 +190,14 @@ def build_parser():
 
 def run_job(job, args, workdir, env):
     """Run (or resume) one job through the stage chain. Returns True
-    when every requested stage's outputs are in place."""
-    print(f"\n===== {job.stem} =====", flush=True)
+    when every requested stage's outputs are in place.
+
+    Console output is deliberately lean (owner rule, 2026-12-01): no
+    per-stage chatter. One short DONE line per finished job, and loud
+    FAILED / MISSING lines for anything that did not land — production
+    state is read from these prints, never guessed from downloads."""
     ensure_text(job.stem, workdir)
     job_t0 = time.monotonic()
-    stage_times = []
     for n, (name, script, (sargs, outs, any_ok)) in enumerate(stage_specs(job.stem), 1):
         if n < args.from_stage or n > args.to_stage:
             continue
@@ -202,36 +205,42 @@ def run_job(job, args, workdir, env):
             sargs = sargs + ["--checker-dir", os.path.abspath(args.checker_dir)]
         present = [os.path.exists(os.path.join(workdir, o)) for o in outs]
         if not args.force and (any(present) if any_ok else all(present)):
-            print(f"  [{n} {name}] skip (exists, 0.0s)", flush=True)
-            stage_times.append((name, 0.0))
             continue
-        print(f"  [{n} {name}] running...", flush=True)
         t0 = time.monotonic()
         r = subprocess.run([sys.executable, os.path.join(REPO, "stages", script)] + sargs,
                            cwd=workdir, env=env)
         dt = time.monotonic() - t0
-        stage_times.append((name, dt))
         if r.returncode != 0:
-            print(f"  [{n} {name}] FAILED (exit {r.returncode}) after {dt:.1f}s"
-                  f" — stopping {job.stem}", flush=True)
+            print(f"FAILED {job.stem} at stage {n} ({name}), exit {r.returncode}"
+                  f" after {dt:.1f}s", flush=True)
             return False
         present = [os.path.exists(os.path.join(workdir, o)) for o in outs]
         if not (any(present) if any_ok else all(present)):
             missing = [o for o, p in zip(outs, present) if not p]
-            print(f"  [{n} {name}] FAILED after {dt:.1f}s — expected output"
-                  f" missing: {missing}", flush=True)
+            print(f"FAILED {job.stem} at stage {n} ({name}) after {dt:.1f}s"
+                  f" — MISSING output: {missing}", flush=True)
             return False
-        print(f"  [{n} {name}] done in {dt:.1f}s", flush=True)
     job_dt = time.monotonic() - job_t0
-    breakdown = " · ".join(f"{nm} {dt:.1f}s" for nm, dt in stage_times)
-    print(f"  {job.stem} total: {job_dt:.1f}s  ({breakdown})", flush=True)
     if job.out:
         src = os.path.join(workdir, "output", f"{job.stem}.final.json")
         if os.path.exists(src):
             dst = os.path.abspath(job.out)
             os.makedirs(os.path.dirname(dst) or ".", exist_ok=True)
             shutil.copyfile(src, dst)
-            print(f"  final -> {dst}", flush=True)
+    final_path = os.path.join(workdir, "output", f"{job.stem}.final.json")
+    if os.path.exists(final_path):
+        n_lines = None
+        try:
+            with open(final_path) as f:
+                n_lines = len(json.load(f).get("lines", []))
+        except (OSError, ValueError):
+            pass
+        lines_part = f" lines={n_lines}" if n_lines is not None else ""
+        print(f"DONE {job.stem}{lines_part} final=output/{job.stem}.final.json"
+              f" ({job_dt:.0f}s)", flush=True)
+    else:
+        print(f"DONE {job.stem} (stages {args.from_stage}-{args.to_stage},"
+              f" no final expected) ({job_dt:.0f}s)", flush=True)
     return True
 
 
@@ -262,7 +271,7 @@ def main(argv=None):
         else:
             missing = [p for p in job_files(job, workdir) if not os.path.exists(p)]
             if missing:
-                print(f"{job.stem}: missing input file(s): "
+                print(f"MISSING INPUT {job.stem}: "
                       + ", ".join(os.path.relpath(p, workdir) for p in missing),
                       flush=True)
                 failed.append(job.stem)
@@ -271,13 +280,26 @@ def main(argv=None):
             failed.append(job.stem)
     print(f"total wall time: {time.monotonic() - run_t0:.1f}s for {len(jobs)} job(s)",
           flush=True)
-    if failed:
-        # Never report success for a partial run: the Colab session of
-        # 2026-11-27 printed "done" + exit 0 for a pass in which every
-        # Ang had failed at stage 1.
-        print(f"\ndone — FAILED jobs: {failed}")
+    # End-of-run truth, stated plainly: which expected finals are MISSING.
+    # Never report success for a partial run: the Colab session of
+    # 2026-11-27 printed "done" + exit 0 for a pass in which every
+    # Ang had failed at stage 1.
+    missing_finals = []
+    if args.to_stage >= 7:
+        for job in jobs:
+            if not os.path.exists(os.path.join(workdir, "output",
+                                               f"{job.stem}.final.json")):
+                missing_finals.append(job.stem)
+    if failed or missing_finals:
+        if failed:
+            print(f"FAILED jobs ({len(failed)}): {failed}", flush=True)
+        if missing_finals:
+            print(f"MISSING finals ({len(missing_finals)}): {missing_finals}",
+                  flush=True)
         sys.exit(1)
-    print("\ndone")
+    if args.to_stage >= 7:
+        print(f"all {len(jobs)} finals present", flush=True)
+    print("done")
 
 
 if __name__ == "__main__":
