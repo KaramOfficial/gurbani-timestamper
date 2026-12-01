@@ -53,13 +53,30 @@ def flatten(bani):
     return out
 
 
+def clamp(lines, duration):
+    """No line or word may end past the audio duration. Chunk assignment
+    is by line start, so a chunk's last line can carry an end time from
+    the joined track that runs past the chunk's cut — align_v2 then
+    requests audio beyond EOF and dies with std::bad_alloc (Anand
+    c01–c07, 2026-12-01). Clamp every time to the job's duration."""
+    out = []
+    for l in lines:
+        l = dict(l)
+        l["start"] = min(l["start"], duration)
+        l["end"] = min(l["end"], duration)
+        l["words"] = [dict(w, start=min(w["start"], duration),
+                             end=min(w["end"], duration)) for w in l["words"]]
+        out.append(l)
+    return out
+
+
 def app_data(stem, lines, duration, audio_name):
     return {
         "audio": audio_name,
         "text": "\n".join(l["text"] for l in lines),
         "duration": duration,
         "model": MODEL,
-        "lines": lines,
+        "lines": clamp(lines, duration),
         "diagnostics": {"source": "bani_prep.py", "stem": stem},
     }
 
