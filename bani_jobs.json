@@ -196,7 +196,7 @@
    "audio_url": "https://karamofficial.github.io/gurbani-checker/data/anand-sahib/chunks/chunk01.mp3",
    "global_start": 0.0,
    "line_from": 0,
-   "n_lines": 31
+   "n_lines": 30
   },
   {
    "stem": "anand_sahib_c02",
@@ -204,7 +204,7 @@
    "mode": "chunk",
    "audio_url": "https://karamofficial.github.io/gurbani-checker/data/anand-sahib/chunks/chunk02.mp3",
    "global_start": 315.654,
-   "line_from": 31,
+   "line_from": 30,
    "n_lines": 28
   },
   {
@@ -213,7 +213,7 @@
    "mode": "chunk",
    "audio_url": "https://karamofficial.github.io/gurbani-checker/data/anand-sahib/chunks/chunk03.mp3",
    "global_start": 623.284,
-   "line_from": 59,
+   "line_from": 58,
    "n_lines": 28
   },
   {
@@ -222,7 +222,7 @@
    "mode": "chunk",
    "audio_url": "https://karamofficial.github.io/gurbani-checker/data/anand-sahib/chunks/chunk04.mp3",
    "global_start": 932.414,
-   "line_from": 87,
+   "line_from": 86,
    "n_lines": 26
   },
   {
@@ -231,7 +231,7 @@
    "mode": "chunk",
    "audio_url": "https://karamofficial.github.io/gurbani-checker/data/anand-sahib/chunks/chunk05.mp3",
    "global_start": 1234.714,
-   "line_from": 113,
+   "line_from": 112,
    "n_lines": 28
   },
   {
@@ -240,7 +240,7 @@
    "mode": "chunk",
    "audio_url": "https://karamofficial.github.io/gurbani-checker/data/anand-sahib/chunks/chunk06.mp3",
    "global_start": 1536.614,
-   "line_from": 141,
+   "line_from": 140,
    "n_lines": 25
   },
   {
@@ -249,7 +249,7 @@
    "mode": "chunk",
    "audio_url": "https://karamofficial.github.io/gurbani-checker/data/anand-sahib/chunks/chunk07.mp3",
    "global_start": 1842.143,
-   "line_from": 166,
+   "line_from": 165,
    "n_lines": 23
   },
   {
@@ -258,8 +258,8 @@
    "mode": "chunk",
    "audio_url": "https://karamofficial.github.io/gurbani-checker/data/anand-sahib/chunks/chunk08.mp3",
    "global_start": 2154.894,
-   "line_from": 189,
-   "n_lines": 21
+   "line_from": 188,
+   "n_lines": 22
   },
   {
    "stem": "rehraas_sahib_c01",

@@ -54,18 +54,20 @@ def flatten(bani):
 
 
 def clamp(lines, duration):
-    """No line or word may end past the audio duration. Chunk assignment
-    is by line start, so a chunk's last line can carry an end time from
-    the joined track that runs past the chunk's cut — align_v2 then
-    requests audio beyond EOF and dies with std::bad_alloc (Anand
-    c01–c07, 2026-12-01). Clamp every time to the job's duration."""
+    """Keep every time inside [0, duration]. After majority-overlap
+    assignment (below), a line's end can still overrun its chunk's cut
+    by a little when most of the line sits inside the chunk — cap it at
+    the duration so align_v2 never requests audio beyond EOF (it dies
+    with std::bad_alloc when a window runs past the end). A line moved
+    in from the previous chunk can start slightly before 0 — floor it."""
     out = []
     for l in lines:
         l = dict(l)
-        l["start"] = min(l["start"], duration)
-        l["end"] = min(l["end"], duration)
-        l["words"] = [dict(w, start=min(w["start"], duration),
-                             end=min(w["end"], duration)) for w in l["words"]]
+        l["start"] = max(0.0, min(l["start"], duration))
+        l["end"] = max(0.0, min(l["end"], duration))
+        l["words"] = [dict(w, start=max(0.0, min(w["start"], duration)),
+                             end=max(0.0, min(w["end"], duration)))
+                      for w in l["words"]]
         out.append(l)
     return out
 
@@ -124,19 +126,33 @@ def main():
             man = json.load(open(os.path.join(
                 args.checker_dir, folder, "chunks", "chunks.json"),
                 encoding="utf-8"))
+            # Assign each line to the chunk holding the MAJORITY of its
+            # span. Start-time assignment stranded Anand's chunk-final
+            # lines: each starts ~0.1s before the cut but runs 9–16s
+            # into the next chunk, so the earlier chunk's audio holds
+            # almost none of the line and align_v2 dies trying to fit
+            # all its words into a sliver (std::bad_alloc, 2026-12-01).
+            # Majority overlap puts such a line whole into the chunk
+            # that actually contains its singing.
+            chunks = man["chunks"]
             assigned = [None] * len(flat)
-            for ci, ch in enumerate(man["chunks"], 1):
+            per_chunk = [[] for _ in chunks]
+            for i, (_, l) in enumerate(flat):
+                best, best_ov = None, 0.0
+                for ci, ch in enumerate(chunks):
+                    g, dur = ch["global_start"], ch["duration"]
+                    ov = min(l["end"], g + dur) - max(l["start"], g)
+                    if ov > best_ov:
+                        best, best_ov = ci, ov
+                if best is None:  # starts after the last chunk ends
+                    best = len(chunks) - 1
+                assigned[i] = best + 1
+                per_chunk[best].append(i)
+            for ci, ch in enumerate(chunks, 1):
                 g, dur = ch["global_start"], ch["duration"]
-                idx = [i for i, (_, l) in enumerate(flat)
-                       if g - 0.001 <= l["start"] < g + dur - 0.001]
-                if ci == len(man["chunks"]):
-                    idx += [i for i, (_, l) in enumerate(flat)
-                            if l["start"] >= g + dur - 0.001]
+                idx = per_chunk[ci - 1]
                 lines = []
                 for n, i in enumerate(idx, 1):
-                    if assigned[i] is not None:
-                        problems.append(f"{folder}: line {i} in two chunks")
-                    assigned[i] = ci
                     l = shift(flat[i][1], g); l["line"] = n; lines.append(l)
                 cstem = f"{stem}_c{ci:02d}"
                 ad = app_data(cstem, lines, dur, ch["file"])
