@@ -1,0 +1,40 @@
+[
+ {
+  "line": 44,
+  "k": 4,
+  "kind": "internal",
+  "next_k": 5,
+  "next_line": 44,
+  "t": 328.34,
+  "verdict": "pick",
+  "word": "ਕਰੈ;",
+  "boundary": 329.3,
+  "cands": [
+   [
+    328.34,
+    "valley 13 dB"
+   ]
+  ],
+  "note": "ਕਰੈ ends ~328.3, then breath until ਏਊ starts ~328.85; A is in the pause (best cut ~328.8), far better than V4 inside ਏਊ.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 47,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 47,
+  "t": null,
+  "verdict": "none",
+  "word": "ਤਨੁ",
+  "boundary": 345.0,
+  "cands": [
+   [
+    345.44,
+    "by expected length"
+   ]
+  ],
+  "note": "ਤ burst/onset not clearly visible and the dip at A is weak; cannot confirm the ਤਨੁ|ਮਨੁ split.",
+  "by": "claude (review agent)"
+ }
+]

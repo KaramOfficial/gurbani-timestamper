@@ -1,0 +1,44 @@
+[
+ {
+  "line": 24,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 24,
+  "t": null,
+  "verdict": "none",
+  "word": "ਬਿਚਰਤੇ",
+  "boundary": 273.74,
+  "cands": [
+   [
+    275.13,
+    "by expected length"
+   ]
+  ],
+  "note": "V4 (ਬਿਚਰਤੇ 0.13 s) is clearly wrong, but the cut could be at the dip ~274.5 or at the burst ~275.13 (A); cannot tell te from nir.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 35,
+  "k": 3,
+  "kind": "internal",
+  "next_k": 4,
+  "next_line": 35,
+  "t": 423.5,
+  "verdict": "keep",
+  "word": "ਨਾਮ",
+  "boundary": 423.5,
+  "cands": [
+   [
+    422.78,
+    "valley 7 dB"
+   ],
+   [
+    422.51,
+    "by expected length"
+   ]
+  ],
+  "note": "naa + final ਮ murmur to 423.45; ਧ burst at V4 423.50; A is mid-vowel.",
+  "by": "claude (review agent)"
+ }
+]

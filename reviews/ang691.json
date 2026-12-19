@@ -1,0 +1,52 @@
+[
+ {
+  "line": 19,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 19,
+  "t": 192.37,
+  "verdict": "keep",
+  "word": "ਕਰਤਾ.",
+  "boundary": 192.37,
+  "cands": [
+   [
+    192.39,
+    "valley 33 dB"
+   ],
+   [
+    192.01,
+    "by expected length"
+   ]
+  ],
+  "note": "ka-ra-taa ends 192.3; ਆਪਿ onset ~192.37; V4 and A (192.39) essentially equal.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 19,
+  "k": 2,
+  "kind": "internal",
+  "next_k": 3,
+  "next_line": 19,
+  "t": 192.89,
+  "verdict": "keep",
+  "word": "ਆਪਿ",
+  "boundary": 192.89,
+  "cands": [
+   [
+    193.33,
+    "valley 39 dB"
+   ],
+   [
+    193.11,
+    "valley 13 dB"
+   ],
+   [
+    193.42,
+    "by expected length"
+   ]
+  ],
+  "note": "ਆਪਿ has a glottal onset at 192.38 (aa-pi to 192.85); ਭੁਗਤਾ = bhu (192.92), g, then a ਤ burst at 193.33 and taa, which fits V4; the candidates leave ਭੁਗਤਾ as one vowel.",
+  "by": "claude (review agent)"
+ }
+]

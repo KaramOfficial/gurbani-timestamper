@@ -1,0 +1,98 @@
+[
+ {
+  "line": 7,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 7,
+  "t": 65.65,
+  "verdict": "pick",
+  "word": "ਭੁਖਿਆ",
+  "boundary": 65.66,
+  "cands": [
+   [
+    65.65,
+    "valley 30 dB"
+   ],
+   [
+    65.41,
+    "by expected length"
+   ]
+  ],
+  "note": "ਭੁਖਿਆ voice ends ~65.55; A sits in the dip right before the ਭੁਖ onset (V4 nearly identical).",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 8,
+  "k": 4,
+  "kind": "internal",
+  "next_k": 5,
+  "next_line": 8,
+  "t": 77.96,
+  "verdict": "keep",
+  "word": "ਤ",
+  "boundary": 77.96,
+  "cands": [
+   [
+    77.25,
+    "valley 13 dB"
+   ],
+   [
+    77.89,
+    "valley 12 dB"
+   ],
+   [
+    77.55,
+    "by expected length"
+   ]
+  ],
+  "note": "ਇਕ voice onset is at 77.96 after a long silence; V4 sits right before it.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 18,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 18,
+  "t": null,
+  "verdict": "none",
+  "word": "ਕੋ",
+  "boundary": 167.92,
+  "cands": [
+   [
+    168.75,
+    "valley 47 dB"
+   ],
+   [
+    168.13,
+    "valley 21 dB"
+   ],
+   [
+    168.44,
+    "by expected length"
+   ]
+  ],
+  "note": "Three voiced segments after the pause (168.13, 168.45, 168.76) vs ko+daa+ti suggests C, but the voice band has no dip at C and the V4 segment could also be ko; unsure.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 23,
+  "k": 3,
+  "kind": "internal",
+  "next_k": 4,
+  "next_line": 23,
+  "t": 202.21,
+  "verdict": "pick",
+  "word": "ਦਿਸੈ",
+  "boundary": 201.82,
+  "cands": [
+   [
+    202.21,
+    "valley 17 dB"
+   ]
+  ],
+  "note": "di + s-frication + sai vowel end at the 202.2 dip; ਦੂਰਿ (doo, r-dip, ri) starts at A.",
+  "by": "claude (review agent)"
+ }
+]

@@ -1,0 +1,21 @@
+[
+ {
+  "line": 41,
+  "k": 2,
+  "kind": "internal",
+  "next_k": 3,
+  "next_line": 41,
+  "t": 337.53,
+  "verdict": "keep",
+  "word": "ਸੋਈ",
+  "boundary": 337.53,
+  "cands": [
+   [
+    337.81,
+    "by expected length"
+   ]
+  ],
+  "note": "ਸੋਈ ends with dip at 337.5, ਮਿਲੈ nasal murmur starts 337.55; A is mid-word.",
+  "by": "claude (review agent)"
+ }
+]

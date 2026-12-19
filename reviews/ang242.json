@@ -1,0 +1,109 @@
+[
+ {
+  "line": 1,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 1,
+  "t": 2.55,
+  "verdict": "pick",
+  "word": "ਮਹਲਾ",
+  "boundary": 3.4,
+  "cands": [
+   [
+    2.85,
+    "valley 9 dB"
+   ],
+   [
+    2.55,
+    "by expected length"
+   ]
+  ],
+  "note": "seen marks: onset after dip at 2.5 (by expected length)",
+  "by": "claude (main reviewer, had seen your marks)"
+ },
+ {
+  "line": 7,
+  "k": 7,
+  "kind": "tail",
+  "next_k": 0,
+  "next_line": 8,
+  "t": 71.16,
+  "verdict": "keep",
+  "word": "ਸੰਪਾਨੀ",
+  "boundary": 71.16,
+  "cands": [
+   [
+    71.47,
+    "trail-off"
+   ],
+   [
+    71.31,
+    "halfway"
+   ]
+  ],
+  "note": "Voice ends right at V4 71.16; everything after is breath/noise.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 13,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 13,
+  "t": 130.03,
+  "verdict": "pick",
+  "word": "ਰੈਣਿ",
+  "boundary": 130.05,
+  "cands": [
+   [
+    130.03,
+    "valley 23 dB"
+   ],
+   [
+    129.52,
+    "by expected length"
+   ]
+  ],
+  "note": "A is just before the ਦ burst after breath; V4 is essentially the same point.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 13,
+  "k": 2,
+  "kind": "internal",
+  "next_k": 3,
+  "next_line": 13,
+  "t": 131.73,
+  "verdict": "keep",
+  "word": "ਦੁਹੇਲੜੀਆ",
+  "boundary": 131.73,
+  "cands": [
+   [
+    132.18,
+    "by expected length"
+   ]
+  ],
+  "note": "Clear dip at 131.7 then ਜ affrication at 131.75; A is mid-vowel of ਜੀਉ.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 30,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 30,
+  "t": 309.62,
+  "verdict": "keep",
+  "word": "ਨਦਰੀ",
+  "boundary": 309.62,
+  "cands": [
+   [
+    309.74,
+    "by expected length"
+   ]
+  ],
+  "note": "ਸ frication of ਸਹਜਿ begins ~309.52, before V4; A would give the frication to ਨਦਰੀ (true cut ~309.52).",
+  "by": "claude (review agent)"
+ }
+]

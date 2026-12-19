@@ -1,0 +1,189 @@
+[
+ {
+  "line": 9,
+  "k": 2,
+  "kind": "internal",
+  "next_k": 3,
+  "next_line": 9,
+  "t": 67.07,
+  "verdict": "keep",
+  "word": "ਸੰਤ",
+  "boundary": 67.07,
+  "cands": [
+   [
+    65.44,
+    "valley 22 dB"
+   ],
+   [
+    65.71,
+    "by expected length"
+   ]
+  ],
+  "note": "A/B are at the start of ਸੰਤ (s frication), not the boundary; V4 at the ਧ burst after a closure silence is plausible.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 10,
+  "k": 3,
+  "kind": "internal",
+  "next_k": 4,
+  "next_line": 10,
+  "t": 73.31,
+  "verdict": "keep",
+  "word": "ਕਰਤਾ",
+  "boundary": 73.31,
+  "cands": [
+   [
+    73.77,
+    "by expected length"
+   ]
+  ],
+  "note": "Bursts at 72.32 (ਕ) and 72.72 (ਤ), then a high-F2 'e' from 73.33 followed by a ਕ burst ~73.85, which fits ਏਕ starting at V4; A would split ਏ.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 18,
+  "k": 7,
+  "kind": "internal",
+  "next_k": 8,
+  "next_line": 18,
+  "t": 127.66,
+  "verdict": "keep",
+  "word": "ਭਾਈ",
+  "boundary": 127.66,
+  "cands": [
+   [
+    127.72,
+    "by expected length"
+   ]
+  ],
+  "note": "ਰੇ onset at ~127.67 after a dip; V4 is just before it.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 40,
+  "k": 2,
+  "kind": "tail",
+  "next_k": 0,
+  "next_line": 41,
+  "t": 285.53,
+  "verdict": "pick",
+  "word": "੫",
+  "boundary": 284.33,
+  "cands": [
+   [
+    285.53,
+    "trail-off"
+   ],
+   [
+    284.93,
+    "halfway"
+   ]
+  ],
+  "note": "ਪੰਜਵਾ sung 284.37-285.40 as three syllables; A sits in the quiet after it",
+  "by": "claude (main reviewer)"
+ },
+ {
+  "line": 41,
+  "k": 6,
+  "kind": "internal",
+  "next_k": 7,
+  "next_line": 41,
+  "t": 297.43,
+  "verdict": "pick",
+  "word": "ਦੁਰਮਤਿ.",
+  "boundary": 296.98,
+  "cands": [
+   [
+    297.43,
+    "by expected length"
+   ]
+  ],
+  "note": "t burst at 296.98 starts the ti of ਦੁਰਮਤਿ (ends 297.4, then pause per the period); ਅਪੁਨੀ starts ~297.95, A at end of ti voice is acceptable.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 42,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 42,
+  "t": 302.79,
+  "verdict": "keep",
+  "word": "ਨਿਮਾਣੀ",
+  "boundary": 302.79,
+  "cands": [
+   [
+    303.56,
+    "valley 8 dB"
+   ],
+   [
+    303.51,
+    "by expected length"
+   ]
+  ],
+  "note": "ਸ frication at 302.82 starts ਸੇਵ; candidates split se|v",
+  "by": "claude (main reviewer)"
+ },
+ {
+  "line": 46,
+  "k": 8,
+  "kind": "internal",
+  "next_k": 9,
+  "next_line": 46,
+  "t": 362.67,
+  "verdict": "pick",
+  "word": "ਹਰਿ",
+  "boundary": 362.67,
+  "cands": [
+   [
+    362.67,
+    "valley 42 dB"
+   ],
+   [
+    362.51,
+    "by expected length"
+   ]
+  ],
+  "note": "ਹਰਿ ends 362.48, silence, ਦੁਆਰੀ onset at 362.67 (A = V4).",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 47,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 47,
+  "t": 366.49,
+  "verdict": "pick",
+  "word": "ਅਚਾਰ",
+  "boundary": 366.59,
+  "cands": [
+   [
+    366.49,
+    "by expected length"
+   ]
+  ],
+  "note": "A in quiet just before the ਇਹੀ onset at ~366.52; V4 clips the onset",
+  "by": "claude (main reviewer)"
+ },
+ {
+  "line": 47,
+  "k": 4,
+  "kind": "internal",
+  "next_k": 5,
+  "next_line": 47,
+  "t": 370.65,
+  "verdict": "keep",
+  "word": "ਆਗਿਆ",
+  "boundary": 370.65,
+  "cands": [
+   [
+    371.03,
+    "by expected length"
+   ]
+  ],
+  "note": "dip at 370.6; A is mid ਮਾ",
+  "by": "claude (main reviewer)"
+ }
+]

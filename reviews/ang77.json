@@ -1,0 +1,209 @@
+[
+ {
+  "line": 1,
+  "k": 2,
+  "kind": "internal",
+  "next_k": 3,
+  "next_line": 1,
+  "t": 3.56,
+  "verdict": "pick",
+  "word": "ਸੰਪੈ",
+  "boundary": 3.58,
+  "cands": [
+   [
+    3.56,
+    "valley 50 dB"
+   ],
+   [
+    3.26,
+    "by expected length"
+   ]
+  ],
+  "note": "A is in the deep valley right before the ਮ nasal onset of ਮਾਇਆ (V4 almost the same); B is inside ਸੰਪੈ's vowel.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 1,
+  "k": 3,
+  "kind": "internal",
+  "next_k": 4,
+  "next_line": 1,
+  "t": 4.44,
+  "verdict": "keep",
+  "word": "ਮਾਇਆ",
+  "boundary": 4.44,
+  "cands": [
+   [
+    4.76,
+    "valley 51 dB"
+   ],
+   [
+    4.72,
+    "by expected length"
+   ]
+  ],
+  "note": "Stop burst at 4.44 starts ਝੂਠੀ (jhoo short, ਠ burst at 4.76); ਮਾਇਆ has no stop, so V4 is right.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 6,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 6,
+  "t": null,
+  "verdict": "none",
+  "word": "ਹਰਿ",
+  "boundary": 68.15,
+  "cands": [
+   [
+    68.61,
+    "by expected length"
+   ]
+  ],
+  "note": "Real ਹਰਿ|ਸੇਵਹੁ cut looks near 68.76 just before the brief s spike; A at 68.61 is before the ri transition, V4 too early.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 17,
+  "k": 3,
+  "kind": "internal",
+  "next_k": 4,
+  "next_line": 17,
+  "t": 225.84,
+  "verdict": "keep",
+  "word": "ਕੈ.",
+  "boundary": 225.84,
+  "cands": [
+   [
+    225.57,
+    "valley 10 dB"
+   ],
+   [
+    225.25,
+    "by expected length"
+   ]
+  ],
+  "note": "ਕੈ voicing ends ~225.4, quiet gap, ਵਣਜਾਰਿਆ onset at 225.85 where V4 is.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 18,
+  "k": 4,
+  "kind": "internal",
+  "next_k": 5,
+  "next_line": 18,
+  "t": 240.17,
+  "verdict": "pick",
+  "word": "ਵਣਜਾਰਿਆ",
+  "boundary": 239.86,
+  "cands": [
+   [
+    240.17,
+    "valley 53 dB"
+   ],
+   [
+    240.25,
+    "by expected length"
+   ]
+  ],
+  "note": "ਵਣਜਾਰਿਆ voice runs to 240.05, silent gap, ਮਿਤ੍ਰਾ onset at 240.18; A just before it.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 23,
+  "k": 3,
+  "kind": "internal",
+  "next_k": 4,
+  "next_line": 23,
+  "t": 299.32,
+  "verdict": "keep",
+  "word": "ਕੈ.",
+  "boundary": 299.32,
+  "cands": [
+   [
+    298.91,
+    "valley 9 dB"
+   ],
+   [
+    298.99,
+    "valley 6 dB"
+   ],
+   [
+    298.7,
+    "by expected length"
+   ]
+  ],
+  "note": "kai voiced 298.22-298.75, then breath/pause until ਵਣਜਾਰਿਆ onset at 299.33; V4 is right before the onset, candidates are in the pause or inside kai.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 24,
+  "k": 4,
+  "kind": "internal",
+  "next_k": 5,
+  "next_line": 24,
+  "t": 317.46,
+  "verdict": "keep",
+  "word": "ਵਣਜਾਰਿਆ",
+  "boundary": 317.46,
+  "cands": [
+   [
+    317.78,
+    "valley 49 dB"
+   ],
+   [
+    318.03,
+    "by expected length"
+   ]
+  ],
+  "note": "The stop burst at 317.78 fits the ਤ of ਮਿਤ੍ਰਾ, not a ਮ onset, so ਮਿ likely starts at the V4 dip at 317.46; moderately confident.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 29,
+  "k": 3,
+  "kind": "internal",
+  "next_k": 4,
+  "next_line": 29,
+  "t": 382.14,
+  "verdict": "keep",
+  "word": "ਕੈ.",
+  "boundary": 382.14,
+  "cands": [
+   [
+    381.63,
+    "valley 10 dB"
+   ],
+   [
+    381.46,
+    "by expected length"
+   ]
+  ],
+  "note": "ਕੈ voice ends 381.5; breath in the pause; V4 is right before ਵਣਜਾਰਿਆ onset.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 30,
+  "k": 4,
+  "kind": "internal",
+  "next_k": 5,
+  "next_line": 30,
+  "t": 398.9,
+  "verdict": "keep",
+  "word": "ਵਣਜਾਰਿਆ",
+  "boundary": 398.9,
+  "cands": [
+   [
+    399.23,
+    "valley 45 dB"
+   ],
+   [
+    399.29,
+    "by expected length"
+   ]
+  ],
+  "note": "Short i-like segment 398.95-399.1 is 'mi', then ਤ burst ~399.2; V4 correct.",
+  "by": "claude (review agent)"
+ }
+]

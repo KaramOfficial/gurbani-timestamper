@@ -1,0 +1,25 @@
+[
+ {
+  "line": 2,
+  "k": 8,
+  "kind": "tail",
+  "next_k": 0,
+  "next_line": 3,
+  "t": null,
+  "verdict": "none",
+  "word": "ਮਾਹਿ",
+  "boundary": 28.49,
+  "cands": [
+   [
+    28.8,
+    "trail-off"
+   ],
+   [
+    28.64,
+    "halfway"
+   ]
+  ],
+  "note": "Main voice ends at V4 (~28.5), but a weak 28.55-28.78 sound may be a breathy tail of ਹਿ or just breath; can't tell if it belongs to ਮਾਹਿ.",
+  "by": "claude (review agent)"
+ }
+]

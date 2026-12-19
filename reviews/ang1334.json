@@ -1,0 +1,25 @@
+[
+ {
+  "line": 5,
+  "k": 7,
+  "kind": "tail",
+  "next_k": 0,
+  "next_line": 6,
+  "t": 64.84,
+  "verdict": "keep",
+  "word": "ਸਮਾਹਿ",
+  "boundary": 64.84,
+  "cands": [
+   [
+    65.13,
+    "trail-off"
+   ],
+   [
+    64.98,
+    "halfway"
+   ]
+  ],
+  "note": "sa-maa-hi complete by 64.82; V4 fits, the rest is breath.",
+  "by": "claude (review agent)"
+ }
+]

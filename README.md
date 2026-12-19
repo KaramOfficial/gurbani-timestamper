@@ -64,6 +64,8 @@ pip install -r requirements.txt
 #   app_data/ang<N>.json   audio/ang<N>.mp3
 python timestamp.py --ang 216
 # -> output/ang216.final.json      (python run.py --ang 216 works too)
+#    output/ang216.refined.json    stage 8: boundaries refined against the audio
+#    output/ang216.review.json     per-word report + boundaries still open for review
 
 # also drop the Checker/Reader file straight into a checker checkout:
 python timestamp.py --angs 14,216,323 --checker-dir ../gurbani-checker-repo/data  # writes ang<N>.v4.json + updates datasets.json
@@ -95,6 +97,7 @@ python tests/test_grammar_sggs.py    # granth grammar routing
 python tests/test_markers.py         # verse-marker rule
 python tests/test_cli_routing.py     # entry-point routing
 python tests/test_w2v_device.py      # wav2vec2 device selection
+python tests/test_refine.py          # stage-8 refinement (synthetic audio, no models)
 ```
 
 ## Data and models
@@ -159,16 +162,46 @@ for Ang 196), record it in `overrides/ang<N>.json`:
 marker pass. Overrides are trace-verified facts, not tuning knobs:
 one entry per ear-checked word, each traceable to a review.
 
+## Stage 8: boundary refinement and review
+
+Stage 8 (`stages/8_refine.py`, logic in `lib/refine.py`) keeps the
+stage-7 timings as the base and only moves a boundary when the audio
+backs it:
+
+- **Expected length.** Each word's sung form (digits and ਮਃ expanded
+  through the granth rules) gets a syllable weight from its letters
+  and vowel signs. Times the reciter's pace (median seconds per unit
+  over the line's confident words) gives an expected length. It is a
+  guide: reciters stretch words at pauses and line ends.
+- **Line ends** extend to where the voice trails off, automatically
+  when the voice is unbroken, otherwise into the review list.
+- **Squeezed words** (under 0.55 x expected) take time from a
+  neighbour that can spare it, or from a gap stage 7 left unassigned,
+  but only to a clear energy valley close by.
+- **Ordinary boundaries** inside loud sound move to the rising edge of
+  a clear valley within 0.1 s; a word-final ਸ-type hiss stays with its
+  word. No move under 30 ms, and no move that would squeeze a word.
+- **Disagreements** (a squeezed run beside a stretched word, a valley
+  out of reach, a line-end sound after a gap) are not moved: they go
+  to `output/<stem>.review.json` with 2-3 candidate times.
+  `lib/review_crop.py` renders a spectrogram + waveform + energy crop
+  with the candidates marked; a reviewer picks one, keeps the old
+  boundary, or leaves it open. Decisions live in
+  `reviews/<stem>.json` (`{"line", "k", "kind", "t", "verdict",
+  "note"}`; `t` null = still open) and are applied on the next run.
+  Open items stay flagged for a listener.
+
 ## Layout
 
 ```
 timestamp.py            orchestrator (resumable; any pair + --ang/--bani presets)
 run.py                  back-compatible wrapper over timestamp.py
 compare_finals.py       A/B compare of two finals (spoken vs marker deltas)
-stages/                 the seven stages, in order
+stages/                 the eight stages, in order (8 = boundary refinement)
 lib/                    model + alignment support code (incl. markers.py)
 rules/                  per-granth spoken-form grammar
 tests/                  grammar, marker, CLI-routing and device tests
 overrides/              ear-verified word starts, per job stem
+reviews/                reviewed boundary decisions for stage 8, per job stem
 colab/                  ready-to-run Colab notebook
 ```

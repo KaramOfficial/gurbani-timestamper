@@ -1,0 +1,90 @@
+[
+ {
+  "line": 6,
+  "k": 2,
+  "kind": "internal",
+  "next_k": 3,
+  "next_line": 6,
+  "t": 87.93,
+  "verdict": "keep",
+  "word": "ਮਹਲਾ",
+  "boundary": 87.93,
+  "cands": [
+   [
+    87.96,
+    "valley 43 dB"
+   ],
+   [
+    87.84,
+    "by expected length"
+   ]
+  ],
+  "note": "ਪ burst of ਪਹਿਲਾ sits at V4 87.93; A is just after the burst, B before the closure.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 23,
+  "k": 2,
+  "kind": "internal",
+  "next_k": 3,
+  "next_line": 23,
+  "t": 220.81,
+  "verdict": "pick",
+  "word": "ਤ",
+  "boundary": 221.34,
+  "cands": [
+   [
+    220.81,
+    "valley 36 dB"
+   ],
+   [
+    220.66,
+    "by expected length"
+   ]
+  ],
+  "note": "ta = 220.32-220.65 after its t burst; dip then onset at ~220.8 starts e-ka of ਏਕ (220.8-221.9); V4 put two syllables in ਤ.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 25,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 25,
+  "t": 239.6,
+  "verdict": "pick",
+  "word": "ਏਕ",
+  "boundary": 239.62,
+  "cands": [
+   [
+    239.6,
+    "valley 20 dB"
+   ],
+   [
+    239.37,
+    "by expected length"
+   ]
+  ],
+  "note": "ਏਕ (e + ਕ burst 238.78 + ka) ends ~239.3; A is in the valley right at the onset of ਕ੍ਰਿਸ੍ਨੰ (~239.6), with V4 nearly identical.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 25,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 25,
+  "t": 240.65,
+  "verdict": "keep",
+  "word": "ਕ੍ਰਿਸ੍ਨੰ",
+  "boundary": 240.65,
+  "cands": [
+   [
+    240.73,
+    "by expected length"
+   ]
+  ],
+  "note": "ਤ burst at ~240.65 matches V4; A is inside ਤ's vowel.",
+  "by": "claude (review agent)"
+ }
+]

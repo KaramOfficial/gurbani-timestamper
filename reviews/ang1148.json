@@ -1,0 +1,71 @@
+[
+ {
+  "line": 9,
+  "k": 2,
+  "kind": "internal",
+  "next_k": 3,
+  "next_line": 9,
+  "t": null,
+  "verdict": "none",
+  "word": "ਨਾਮ",
+  "boundary": 64.74,
+  "cands": [
+   [
+    63.04,
+    "valley 7 dB"
+   ],
+   [
+    62.79,
+    "by expected length"
+   ]
+  ],
+  "note": "Stop burst at ~63.62 looks like ਭ of ਭਗਵੰਤ (ਗ burst at 64.74); true cut ~63.60, not V4 or A (63.04 is inside ਨਾਮ).",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 16,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 16,
+  "t": null,
+  "verdict": "none",
+  "word": "ਕਹੁ",
+  "boundary": 108.68,
+  "cands": [
+   [
+    109.1,
+    "valley 7 dB"
+   ]
+  ],
+  "note": "Syllable count is ambiguous (extra segment 109.1-109.3); A plausible as nasal onset of ਨਾਨਕ but not sure.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 35,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 35,
+  "t": 233.59,
+  "verdict": "pick",
+  "word": "ਭ੍ਰਮ",
+  "boundary": 234.37,
+  "cands": [
+   [
+    233.59,
+    "valley 37 dB"
+   ],
+   [
+    233.11,
+    "valley 7 dB"
+   ],
+   [
+    233.28,
+    "by expected length"
+   ]
+  ],
+  "note": "ਭ੍ਰਮ = bhra (232.7-233.1) + m(a) (233.12-233.45); A is at the dip and ਭ burst of ਭਉ (~233.57). V4 is the onset of ਮੇਟਿ.",
+  "by": "claude (review agent)"
+ }
+]

@@ -1,0 +1,75 @@
+[
+ {
+  "line": 21,
+  "k": 9,
+  "kind": "tail",
+  "next_k": 0,
+  "next_line": 22,
+  "t": 169.13,
+  "verdict": "keep",
+  "word": "ਜੀਉ",
+  "boundary": 169.13,
+  "cands": [
+   [
+    169.3,
+    "trail-off"
+   ],
+   [
+    169.22,
+    "halfway"
+   ]
+  ],
+  "note": "Voice already decayed to ~-30 dB at V4 169.13; the candidates only add breath noise.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 22,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 22,
+  "t": 171.82,
+  "verdict": "pick",
+  "word": "ਮਹਲਾ",
+  "boundary": 172.54,
+  "cands": [
+   [
+    171.82,
+    "valley 39 dB"
+   ],
+   [
+    172.15,
+    "valley 6 dB"
+   ],
+   [
+    171.87,
+    "by expected length"
+   ]
+  ],
+  "note": "ਪ burst at 171.82 after ma-ha-laa; pan-ja-vaa follows with ਜ frication at 172.17.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 34,
+  "k": 9,
+  "kind": "tail",
+  "next_k": 0,
+  "next_line": 35,
+  "t": 281.82,
+  "verdict": "keep",
+  "word": "ਜੀਉ",
+  "boundary": 281.82,
+  "cands": [
+   [
+    282.07,
+    "trail-off"
+   ],
+   [
+    281.94,
+    "halfway"
+   ]
+  ],
+  "note": "Voice ends ~281.77; V4 fits, later sound is breath.",
+  "by": "claude (review agent)"
+ }
+]

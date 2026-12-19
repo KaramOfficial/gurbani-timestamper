@@ -1,0 +1,86 @@
+[
+ {
+  "line": 5,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 5,
+  "t": 58.46,
+  "verdict": "keep",
+  "word": "ਕਟਿਓ.",
+  "boundary": 58.46,
+  "cands": [
+   [
+    58.85,
+    "by expected length"
+   ]
+  ],
+  "note": "Weak nasal murmur 58.3-58.45 before strong vowel starts ਨ; V4 fits, A is mid-vowel.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 13,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 13,
+  "t": 157.85,
+  "verdict": "keep",
+  "word": "ਪੂਜਾ",
+  "boundary": 157.85,
+  "cands": [
+   [
+    157.95,
+    "by expected length"
+   ]
+  ],
+  "note": "ਚ affricate frication starts at ~157.85 right at V4 (then k closure and kra); A would give the ch to ਪੂਜਾ.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 19,
+  "k": 5,
+  "kind": "tail",
+  "next_k": 0,
+  "next_line": 20,
+  "t": 218.94,
+  "verdict": "keep",
+  "word": "ਗਾਵਉ",
+  "boundary": 218.94,
+  "cands": [
+   [
+    219.23,
+    "trail-off"
+   ],
+   [
+    219.08,
+    "halfway"
+   ]
+  ],
+  "note": "Voice of ਗਾਵਉ ends ~218.88, before V4; the candidates only add noise.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 31,
+  "k": 2,
+  "kind": "internal",
+  "next_k": 3,
+  "next_line": 31,
+  "t": 382.98,
+  "verdict": "pick",
+  "word": "ਸੁਜਸੁ",
+  "boundary": 383.09,
+  "cands": [
+   [
+    382.98,
+    "valley 30 dB"
+   ],
+   [
+    382.59,
+    "valley 10 dB"
+   ]
+  ],
+  "note": "ਸੁਜਸੁ ends with breath/frication ~382.9; prevoicing murmur of ਗ starts ~382.98 (A), burst at V4.",
+  "by": "claude (review agent)"
+ }
+]

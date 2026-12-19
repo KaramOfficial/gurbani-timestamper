@@ -1,0 +1,124 @@
+[
+ {
+  "line": 7,
+  "k": 3,
+  "kind": "tail",
+  "next_k": 0,
+  "next_line": 8,
+  "t": 54.08,
+  "verdict": "keep",
+  "word": "ਗਾਵਹਿ",
+  "boundary": 54.08,
+  "cands": [
+   [
+    54.38,
+    "trail-off"
+   ],
+   [
+    54.23,
+    "halfway"
+   ]
+  ],
+  "note": "Harmonic voice of ਗਾਵਹਿ ends at 54.07; 54.1-54.55 is diffuse non-harmonic breath, so candidates add a separate sound.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 12,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 12,
+  "t": null,
+  "verdict": "none",
+  "word": "ਗੋਡਕਰੀ",
+  "boundary": 97.58,
+  "cands": [
+   [
+    97.74,
+    "by expected length"
+   ]
+  ],
+  "note": "Unclear whether the 97.58 broadband onset is ਕ of ਗੋਡਕਰੀ or ਅਰੁ's onset; A (97.74) is mid-vowel either way.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 14,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 14,
+  "t": null,
+  "verdict": "none",
+  "word": "ਧਨਾਸਰੀ",
+  "boundary": 111.18,
+  "cands": [
+   [
+    111.06,
+    "by expected length"
+   ]
+  ],
+  "note": "ਏ is not clearly separated from the end of ਧਨਾਸਰੀ inside the 110.5-111.3 vowel; no clear evidence for A or V4.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 36,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 36,
+  "t": null,
+  "verdict": "none",
+  "word": "ਗਉਰਾ",
+  "boundary": 282.34,
+  "cands": [
+   [
+    282.4,
+    "by expected length"
+   ]
+  ],
+  "note": "Only one voiced segment for ਗਉਰਾ ਅਉ; neighbouring labels look misaligned, can't place the cut.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 43,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 43,
+  "t": 330.66,
+  "verdict": "keep",
+  "word": "ਸਿਰੀਰਾਗ",
+  "boundary": 330.66,
+  "cands": [
+   [
+    330.79,
+    "valley 14 dB"
+   ]
+  ],
+  "note": "ਸ frication of ਸਿਉ runs 330.66-330.8 right after the dip; V4 at its start fits, A gives the s to ਸਿਰੀਰਾਗ.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 53,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 53,
+  "t": 413.11,
+  "verdict": "pick",
+  "word": "ਨਟ",
+  "boundary": 413.8,
+  "cands": [
+   [
+    413.11,
+    "valley 26 dB"
+   ],
+   [
+    412.89,
+    "by expected length"
+   ]
+  ],
+  "note": "ਨਟ ends with ਟ release 'ṭa' to 412.88, silence, ਅਉ onset at 413.12; A is right before it.",
+  "by": "claude (review agent)"
+ }
+]

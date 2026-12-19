@@ -1,0 +1,198 @@
+[
+ {
+  "line": 6,
+  "k": 3,
+  "kind": "internal",
+  "next_k": 4,
+  "next_line": 6,
+  "t": 50.82,
+  "verdict": "keep",
+  "word": "ਪੁਰਖੁ",
+  "boundary": 50.82,
+  "cands": [
+   [
+    50.14,
+    "valley 39 dB"
+   ],
+   [
+    50.23,
+    "valley 12 dB"
+   ]
+  ],
+  "note": "pu-ra-khu fill 49.12-50.75 (kh aspiration at 50.13), ਸ frication of ਸਤਿਗੁਰੂ at ~50.78; A/B would give khu to ਸਤਿਗੁਰੂ.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 7,
+  "k": 3,
+  "kind": "internal",
+  "next_k": 4,
+  "next_line": 7,
+  "t": 63.07,
+  "verdict": "pick",
+  "word": "ਭਗਤੁ.",
+  "boundary": 63.28,
+  "cands": [
+   [
+    63.07,
+    "valley 22 dB"
+   ],
+   [
+    63.14,
+    "valley 8 dB"
+   ],
+   [
+    62.74,
+    "by expected length"
+   ]
+  ],
+  "note": "bha-ga-tu end 62.95; ਸ frication of ਸਤਿਗੁਰੂ starts ~63.05 (A).",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 7,
+  "k": 4,
+  "kind": "internal",
+  "next_k": 5,
+  "next_line": 7,
+  "t": null,
+  "verdict": "none",
+  "word": "ਸਤਿਗੁਰੂ",
+  "boundary": 64.08,
+  "cands": [
+   [
+    64.28,
+    "weak valley 3 dB"
+   ],
+   [
+    64.42,
+    "by expected length"
+   ]
+  ],
+  "note": "Can't tell whether the breathy 64.1-64.27 stretch is the end of ਰੂ or the ਹ of ਹਮਾਰਾ; V4 and A are both small dips.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 10,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 10,
+  "t": 106.71,
+  "verdict": "pick",
+  "word": "ਸਲੋਕੁ",
+  "boundary": 107.85,
+  "cands": [
+   [
+    106.22,
+    "valley 40 dB"
+   ],
+   [
+    106.71,
+    "valley 40 dB"
+   ],
+   [
+    106.26,
+    "valley 7 dB"
+   ]
+  ],
+  "note": "s-frication, sa-lo, k burst 106.22, ku to 106.6; ਮਹਲਾ onset at 106.71 (B).",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 13,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 13,
+  "t": 128.05,
+  "verdict": "pick",
+  "word": "ਮਃ",
+  "boundary": 127.05,
+  "cands": [
+   [
+    128.05,
+    "valley 41 dB"
+   ],
+   [
+    128.3,
+    "valley 10 dB"
+   ]
+  ],
+  "note": "ਮਹਲਾ spans 127.03-128.0; A is in the valley at the ਪ burst of ਪਹਿਲਾ (~128.05). B is inside 'pa'.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 20,
+  "k": 2,
+  "kind": "internal",
+  "next_k": 3,
+  "next_line": 20,
+  "t": 171.64,
+  "verdict": "pick",
+  "word": "ਇਕੁ",
+  "boundary": 171.31,
+  "cands": [
+   [
+    171.64,
+    "valley 7 dB"
+   ],
+   [
+    171.69,
+    "by expected length"
+   ]
+  ],
+  "note": "ਕ burst at 171.3 plus 'u' belong to ਇਕੁ; ਵਰਤੈ starts at the formant change/dip ~171.64.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 22,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 22,
+  "t": 186.29,
+  "verdict": "pick",
+  "word": "ਮਃ",
+  "boundary": 185.45,
+  "cands": [
+   [
+    186.29,
+    "valley 41 dB"
+   ],
+   [
+    186.59,
+    "valley 21 dB"
+   ],
+   [
+    186.19,
+    "by expected length"
+   ]
+  ],
+  "note": "ma-ha-laa ends ~186.18, ਤ burst at ~186.28 starts ਤੀਜਾ; A is at the burst onset.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 34,
+  "k": 5,
+  "kind": "internal",
+  "next_k": 6,
+  "next_line": 34,
+  "t": 282.92,
+  "verdict": "pick",
+  "word": "ਕਰਤਾ;",
+  "boundary": 282.93,
+  "cands": [
+   [
+    282.92,
+    "valley 19 dB"
+   ],
+   [
+    282.51,
+    "by expected length"
+   ]
+  ],
+  "note": "ਕਰਤਾ voice ends 282.2, breath pause, ਕੋਈ k onset 282.93; A is right before the onset.",
+  "by": "claude (review agent)"
+ }
+]

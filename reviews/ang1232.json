@@ -1,0 +1,44 @@
+[
+ {
+  "line": 6,
+  "k": 4,
+  "kind": "internal",
+  "next_k": 5,
+  "next_line": 6,
+  "t": 78.39,
+  "verdict": "pick",
+  "word": "੧",
+  "boundary": 77.04,
+  "cands": [
+   [
+    78.39,
+    "valley 27 dB"
+   ]
+  ],
+  "note": "pa-hi-laa ends 77.85, breath, ਘ onset at 78.4; A is just before it.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 11,
+  "k": 7,
+  "kind": "internal",
+  "next_k": 8,
+  "next_line": 11,
+  "t": 140.61,
+  "verdict": "keep",
+  "word": "ਪੀਰ",
+  "boundary": 140.61,
+  "cands": [
+   [
+    140.63,
+    "valley 38 dB"
+   ],
+   [
+    140.22,
+    "by expected length"
+   ]
+  ],
+  "note": "ਪਰਾਈ p burst at ~140.62 sits between V4 (before) and A (after); V4 is the correct side.",
+  "by": "claude (review agent)"
+ }
+]

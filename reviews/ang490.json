@@ -1,0 +1,44 @@
+[
+ {
+  "line": 15,
+  "k": 13,
+  "kind": "tail",
+  "next_k": 0,
+  "next_line": 16,
+  "t": 186.98,
+  "verdict": "keep",
+  "word": "ਜੀ",
+  "boundary": 186.98,
+  "cands": [
+   [
+    187.35,
+    "trail-off"
+   ],
+   [
+    187.16,
+    "halfway"
+   ]
+  ],
+  "note": "ਜੀ voice dies at ~186.95; what follows is breath/aspiration before ਹਰਿ, so the candidates add a separate sound.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 25,
+  "k": 6,
+  "kind": "internal",
+  "next_k": 7,
+  "next_line": 25,
+  "t": 313.41,
+  "verdict": "keep",
+  "word": "ਪਾਇਆ",
+  "boundary": 313.41,
+  "cands": [
+   [
+    313.98,
+    "by expected length"
+   ]
+  ],
+  "note": "paa-i-aa ends 313.35, dip at V4, ਜ onset ~313.5; A is mid-vowel of ਜਾਇ.",
+  "by": "claude (review agent)"
+ }
+]

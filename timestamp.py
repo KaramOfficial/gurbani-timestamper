@@ -84,6 +84,8 @@ def stage_specs(stem):
         ("famap",     "5_famap.py",     ([stem], [f"output/{stem}.famap.json"], False)),
         ("build_v5",  "6_build_v5.py",  ([stem], [f"output/{stem}.v5.json"], False)),
         ("finalize",  "7_finalize.py",  ([stem], [f"output/{stem}.final.json"], False)),
+        ("refine",    "8_refine.py",    ([stem], [f"output/{stem}.refined.json",
+                                                  f"output/{stem}.review.json"], False)),
     ]
 
 
@@ -181,8 +183,8 @@ def build_parser():
     ap.add_argument("--workdir", default=REPO, help="data workdir (default: this repo)")
     ap.add_argument("--checker-dir", help="Ang jobs only: also write "
                                           "data/ang<N>.v4.json here at finalize")
-    ap.add_argument("--from-stage", type=int, default=1, help="start at stage N (1-7)")
-    ap.add_argument("--to-stage", type=int, default=7, help="stop after stage N (1-7)")
+    ap.add_argument("--from-stage", type=int, default=1, help="start at stage N (1-8)")
+    ap.add_argument("--to-stage", type=int, default=8, help="stop after stage N (1-8; 8 = boundary refinement)")
     ap.add_argument("--force", action="store_true", help="redo stages even if outputs exist")
     ap.add_argument("--granth", default="sggs", help="rules module to use (default: sggs)")
     return ap
@@ -222,7 +224,9 @@ def run_job(job, args, workdir, env):
             return False
     job_dt = time.monotonic() - job_t0
     if job.out:
-        src = os.path.join(workdir, "output", f"{job.stem}.final.json")
+        src = os.path.join(workdir, "output", f"{job.stem}.refined.json")
+        if args.to_stage < 8 or not os.path.exists(src):
+            src = os.path.join(workdir, "output", f"{job.stem}.final.json")
         if os.path.exists(src):
             dst = os.path.abspath(job.out)
             os.makedirs(os.path.dirname(dst) or ".", exist_ok=True)
@@ -236,7 +240,9 @@ def run_job(job, args, workdir, env):
         except (OSError, ValueError):
             pass
         lines_part = f" lines={n_lines}" if n_lines is not None else ""
-        print(f"DONE {job.stem}{lines_part} final=output/{job.stem}.final.json"
+        refined = f"output/{job.stem}.refined.json"
+        ref_part = f" refined={refined}" if os.path.exists(os.path.join(workdir, refined)) else ""
+        print(f"DONE {job.stem}{lines_part} final=output/{job.stem}.final.json{ref_part}"
               f" ({job_dt:.0f}s)", flush=True)
     else:
         print(f"DONE {job.stem} (stages {args.from_stage}-{args.to_stage},"

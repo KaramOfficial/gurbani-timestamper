@@ -1,0 +1,63 @@
+[
+ {
+  "line": 21,
+  "k": 2,
+  "kind": "internal",
+  "next_k": 3,
+  "next_line": 21,
+  "t": 230.5,
+  "verdict": "keep",
+  "word": "ਅਗਿਆਨੀ",
+  "boundary": 230.5,
+  "cands": [
+   [
+    230.64,
+    "by expected length"
+   ]
+  ],
+  "note": "dip at 230.48",
+  "by": "claude (main reviewer)"
+ },
+ {
+  "line": 24,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 24,
+  "t": 262.38,
+  "verdict": "keep",
+  "word": "ਗੂਜਰੀ",
+  "boundary": 262.38,
+  "cands": [
+   [
+    262.58,
+    "valley 10 dB"
+   ],
+   [
+    262.95,
+    "by expected length"
+   ]
+  ],
+  "note": "weak 262.40-262.55 is the ਮ nasal murmur; V4 sits in the dip before it",
+  "by": "claude (main reviewer)"
+ },
+ {
+  "line": 24,
+  "k": 2,
+  "kind": "internal",
+  "next_k": 3,
+  "next_line": 24,
+  "t": null,
+  "verdict": "none",
+  "word": "੩",
+  "boundary": 264.71,
+  "cands": [
+   [
+    264.9,
+    "by expected length"
+   ]
+  ],
+  "note": "ਜ burst at 265.2 looks like part of ਤੀਜਾ (boundary ~265.65?); no candidate there",
+  "by": "claude (main reviewer)"
+ }
+]

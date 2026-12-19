@@ -1,0 +1,79 @@
+[
+ {
+  "line": 2,
+  "k": 5,
+  "kind": "internal",
+  "next_k": 6,
+  "next_line": 2,
+  "t": 24.93,
+  "verdict": "pick",
+  "word": "ਜੀਵਊ;",
+  "boundary": 26.0,
+  "cands": [
+   [
+    24.93,
+    "valley 31 dB"
+   ],
+   [
+    25.11,
+    "valley 12 dB"
+   ],
+   [
+    25.02,
+    "by expected length"
+   ]
+  ],
+  "note": "Long breath pause, then prevoicing murmur of ਬ at 24.93 and burst 25.11; ਬਿਨੁ runs to 26.0.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 4,
+  "k": 10,
+  "kind": "tail",
+  "next_k": 0,
+  "next_line": 5,
+  "t": 55.07,
+  "verdict": "pick",
+  "word": "ਜਾਇ",
+  "boundary": 54.91,
+  "cands": [
+   [
+    55.23,
+    "trail-off"
+   ],
+   [
+    55.07,
+    "halfway"
+   ]
+  ],
+  "note": "Voice is still decaying at V4 (~-10 dB) and has died by ~55.0; B is just after, before breath at ~55.13.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 23,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 23,
+  "t": 255.14,
+  "verdict": "keep",
+  "word": "ਮੇਰੇ",
+  "boundary": 255.14,
+  "cands": [
+   [
+    255.24,
+    "valley 6 dB"
+   ],
+   [
+    255.52,
+    "valley 8 dB"
+   ],
+   [
+    255.6,
+    "by expected length"
+   ]
+  ],
+  "note": "me + re end at 255.12, then nasal murmur starts ਮਨ; V4 fits.",
+  "by": "claude (review agent)"
+ }
+]

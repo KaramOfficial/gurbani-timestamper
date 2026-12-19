@@ -1,0 +1,25 @@
+[
+ {
+  "line": 25,
+  "k": 6,
+  "kind": "tail",
+  "next_k": 0,
+  "next_line": 26,
+  "t": 295.04,
+  "verdict": "pick",
+  "word": "ਅਭਾਗੁ",
+  "boundary": 294.81,
+  "cands": [
+   [
+    295.27,
+    "trail-off"
+   ],
+   [
+    295.04,
+    "halfway"
+   ]
+  ],
+  "note": "ਅਭਾਗੁ voice continues past V4 to ~294.9; B just after it dies, A adds breath.",
+  "by": "claude (review agent)"
+ }
+]

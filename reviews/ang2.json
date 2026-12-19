@@ -1,0 +1,109 @@
+[
+ {
+  "line": 7,
+  "k": 2,
+  "kind": "tail",
+  "next_k": 0,
+  "next_line": 8,
+  "t": 40.97,
+  "verdict": "pick",
+  "word": "ਵੇਪਰਵਾਹੁ",
+  "boundary": 40.85,
+  "cands": [
+   [
+    41.08,
+    "trail-off"
+   ],
+   [
+    40.97,
+    "halfway"
+   ]
+  ],
+  "note": "Voice dies away ~40.9; V4 is still inside the decaying voice, B is just after, A drifts into low residual.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 17,
+  "k": 3,
+  "kind": "internal",
+  "next_k": 4,
+  "next_line": 17,
+  "t": 126.0,
+  "verdict": "keep",
+  "word": "ਪਾਇਆ",
+  "boundary": 126.0,
+  "cands": [
+   [
+    126.59,
+    "by expected length"
+   ]
+  ],
+  "note": "Nasal dip at ~126.0 marks the ਮ onset; A falls inside a steady held vowel.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 18,
+  "k": 2,
+  "kind": "internal",
+  "next_k": 3,
+  "next_line": 18,
+  "t": 131.23,
+  "verdict": "keep",
+  "word": "ਗੁਣੀ",
+  "boundary": 131.23,
+  "cands": [
+   [
+    131.76,
+    "by expected length"
+   ]
+  ],
+  "note": "A falls inside a long sustained vowel of ਨਿਧਾਨੁ with no dip; V4 at the spectral change near 131.23 fits better.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 46,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 46,
+  "t": 381.63,
+  "verdict": "pick",
+  "word": "ਸੁਣਿਐ;",
+  "boundary": 380.81,
+  "cands": [
+   [
+    381.63,
+    "valley 23 dB"
+   ],
+   [
+    381.74,
+    "by expected length"
+   ]
+  ],
+  "note": "ਸ frication at 381.0 starts su-ni-ai; ਜ affricate onset of ਜੋਗ right at A after dip.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 48,
+  "k": 3,
+  "kind": "tail",
+  "next_k": null,
+  "next_line": null,
+  "t": 400.6,
+  "verdict": "pick",
+  "word": "ਵਿਗਾਸੁ",
+  "boundary": 400.34,
+  "cands": [
+   [
+    400.86,
+    "trail-off"
+   ],
+   [
+    400.6,
+    "halfway"
+   ]
+  ],
+  "note": "Final 'u' voicing runs to ~400.52; B is just after voice dies, A adds faint noise.",
+  "by": "claude (review agent)"
+ }
+]

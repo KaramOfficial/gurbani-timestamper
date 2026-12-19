@@ -38,7 +38,7 @@ def main():
     check("angs list", [j.stem for j in jobs] == ["ang14", "ang216", "ang323"])
 
     specs = stage_specs("ang216")
-    check("7 stages", len(specs) == 7)
+    check("8 stages", len(specs) == 8)
     by_name = {name: spec for name, _, spec in specs}
     check("emissions args", by_name["emissions"][0] ==
           ["--audio", "audio/ang216.mp3", "--out", "output/ang216.ctc"])
@@ -48,6 +48,9 @@ def main():
     check("detect args", by_name["detect"][0] ==
           ["--audio", "audio/ang216.mp3", "--out", "output/ang216.detected.json"])
     check("finalize output", by_name["finalize"][1] == ["output/ang216.final.json"])
+    check("refine args", by_name["refine"][0] == ["ang216"])
+    check("refine outputs", by_name["refine"][1] ==
+          ["output/ang216.refined.json", "output/ang216.review.json"])
 
     # --- Bani preset: stem is the Bani's name; files laid out like an Ang's
     jobs = resolve_jobs(parse("--bani", "japji", "--workdir", "/wd"))

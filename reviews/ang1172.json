@@ -1,0 +1,159 @@
+[
+ {
+  "line": 8,
+  "k": 5,
+  "kind": "tail",
+  "next_k": 0,
+  "next_line": 9,
+  "t": 72.88,
+  "verdict": "keep",
+  "word": "ਅੰਤੁ",
+  "boundary": 72.88,
+  "cands": [
+   [
+    73.23,
+    "trail-off"
+   ],
+   [
+    73.06,
+    "halfway"
+   ]
+  ],
+  "note": "ਅੰਤੁ voice dies at ~72.87; 72.9-73.25 is non-harmonic breath noise, so candidates add a separate sound.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 30,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 30,
+  "t": 220.84,
+  "verdict": "keep",
+  "word": "ਇਹੁ",
+  "boundary": 220.84,
+  "cands": [
+   [
+    221.04,
+    "by expected length"
+   ]
+  ],
+  "note": "i-hu end ~220.8; low-amplitude ਮ murmur then ma from ~220.8; A at 221.04 is inside ਮਨੁ.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 34,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 34,
+  "t": 248.47,
+  "verdict": "keep",
+  "word": "ਪਉਣ",
+  "boundary": 248.47,
+  "cands": [
+   [
+    248.49,
+    "valley 38 dB"
+   ],
+   [
+    248.32,
+    "by expected length"
+   ]
+  ],
+  "note": "V4 is right before the ਪ burst of ਪਾਣੀ (~248.47); A is just after it.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 34,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 34,
+  "t": 249.3,
+  "verdict": "keep",
+  "word": "ਪਾਣੀ",
+  "boundary": 249.3,
+  "cands": [
+   [
+    249.34,
+    "weak valley 5 dB"
+   ],
+   [
+    249.73,
+    "by expected length"
+   ]
+  ],
+  "note": "ਕ burst at ~249.30 matches V4; A is after the burst.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 37,
+  "k": 3,
+  "kind": "internal",
+  "next_k": 4,
+  "next_line": 37,
+  "t": 274.22,
+  "verdict": "pick",
+  "word": "ਰੋਗੁ",
+  "boundary": 274.22,
+  "cands": [
+   [
+    274.22,
+    "valley 41 dB"
+   ],
+   [
+    274.16,
+    "by expected length"
+   ]
+  ],
+  "note": "ro + gu end at 274.1, dip, ਗਵਾਇਆ g onset at 274.22; A (=V4) right before it.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 42,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 42,
+  "t": 302.37,
+  "verdict": "pick",
+  "word": "ਬਸੰਤੁ",
+  "boundary": 302.37,
+  "cands": [
+   [
+    302.37,
+    "valley 40 dB"
+   ],
+   [
+    302.29,
+    "by expected length"
+   ]
+  ],
+  "note": "A = V4, dip before ਮ",
+  "by": "claude (main reviewer)"
+ },
+ {
+  "line": 42,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 42,
+  "t": 303.78,
+  "verdict": "pick",
+  "word": "ਮਹਲਾ",
+  "boundary": 303.04,
+  "cands": [
+   [
+    303.78,
+    "valley 39 dB"
+   ],
+   [
+    303.88,
+    "by expected length"
+   ]
+  ],
+  "note": "ਤ burst at 303.76 starts ਤੀਜਾ",
+  "by": "claude (main reviewer)"
+ }
+]

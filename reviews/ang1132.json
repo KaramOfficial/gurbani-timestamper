@@ -1,0 +1,40 @@
+[
+ {
+  "line": 15,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 15,
+  "t": null,
+  "verdict": "none",
+  "word": "ਮਹਲਾ",
+  "boundary": 167.89,
+  "cands": [
+   [
+    167.94,
+    "by expected length"
+   ]
+  ],
+  "note": "ma-ha-laa runs to ~168.5 and the ਤ burst at ~168.78 starts ਤੀਜਾ; true cut ~168.76.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 26,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 26,
+  "t": 305.53,
+  "verdict": "pick",
+  "word": "ਮਹਲਾ",
+  "boundary": 305.58,
+  "cands": [
+   [
+    305.53,
+    "by expected length"
+   ]
+  ],
+  "note": "ma-ha-laa 304.83-305.5, t burst of ਤੀਜਾ at ~305.51; A within ~0.02 s of the burst, V4 cuts into tee.",
+  "by": "claude (review agent)"
+ }
+]

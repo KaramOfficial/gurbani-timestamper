@@ -1,0 +1,21 @@
+[
+ {
+  "line": 41,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 41,
+  "t": 266.83,
+  "verdict": "pick",
+  "word": "ਕਿਨ",
+  "boundary": 266.62,
+  "cands": [
+   [
+    266.83,
+    "valley 16 dB"
+   ]
+  ],
+  "note": "ਕਿਨ = ki plus a nasal murmur to ~266.8; A is in the dip before ਹੀ's breathy onset.",
+  "by": "claude (review agent)"
+ }
+]

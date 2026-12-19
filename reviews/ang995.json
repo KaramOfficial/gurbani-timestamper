@@ -1,0 +1,48 @@
+[
+ {
+  "line": 2,
+  "k": 7,
+  "kind": "tail",
+  "next_k": 0,
+  "next_line": 3,
+  "t": 23.56,
+  "verdict": "keep",
+  "word": "ਮਿਲਾਇ",
+  "boundary": 23.56,
+  "cands": [
+   [
+    23.86,
+    "trail-off"
+   ],
+   [
+    23.71,
+    "halfway"
+   ]
+  ],
+  "note": "Main voice dies ~23.6, near V4; B is inside a later weak separate sound, and A adds that sound.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 14,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 14,
+  "t": 143.11,
+  "verdict": "keep",
+  "word": "ਬੇਸੁਆ",
+  "boundary": 143.11,
+  "cands": [
+   [
+    143.29,
+    "valley 10 dB"
+   ],
+   [
+    143.5,
+    "by expected length"
+   ]
+  ],
+  "note": "be-su-aa ends 143.05; ra-va segments then ਤ burst 143.8 fit V4.",
+  "by": "claude (review agent)"
+ }
+]

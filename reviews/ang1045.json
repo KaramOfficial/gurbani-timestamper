@@ -1,0 +1,52 @@
+[
+ {
+  "line": 13,
+  "k": 3,
+  "kind": "internal",
+  "next_k": 4,
+  "next_line": 13,
+  "t": 108.17,
+  "verdict": "keep",
+  "word": "ਮੇਟਣਾ.",
+  "boundary": 108.17,
+  "cands": [
+   [
+    108.92,
+    "valley 31 dB"
+   ],
+   [
+    108.68,
+    "by expected length"
+   ]
+  ],
+  "note": "me + t burst + ta-naa fill 106.95-108.05; 108.17 starts with weak nasal murmur then vowel = ਨ, so V4 fits; A/B misplace it.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 27,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 27,
+  "t": 234.73,
+  "verdict": "keep",
+  "word": "ਦੂਤ;",
+  "boundary": 234.73,
+  "cands": [
+   [
+    233.77,
+    "valley 33 dB"
+   ],
+   [
+    234.27,
+    "valley 7 dB"
+   ],
+   [
+    233.97,
+    "by expected length"
+   ]
+  ],
+  "note": "ਦੂਤ voice ends 234.1, breath in pause, ਕ burst at V4 234.73; candidates are inside ਦੂਤ.",
+  "by": "claude (review agent)"
+ }
+]

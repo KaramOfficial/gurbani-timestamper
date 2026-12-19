@@ -1,0 +1,86 @@
+[
+ {
+  "line": 7,
+  "k": 6,
+  "kind": "internal",
+  "next_k": 7,
+  "next_line": 7,
+  "t": 86.09,
+  "verdict": "keep",
+  "word": "ਰੇ;",
+  "boundary": 86.09,
+  "cands": [
+   [
+    85.57,
+    "by expected length"
+   ]
+  ],
+  "note": "ਰੇ voice ends 85.5, breath in the pause, ਪ burst at V4 86.08.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 11,
+  "k": 6,
+  "kind": "internal",
+  "next_k": 7,
+  "next_line": 11,
+  "t": 126.61,
+  "verdict": "pick",
+  "word": "ਧਨੁ.",
+  "boundary": 126.63,
+  "cands": [
+   [
+    126.61,
+    "valley 13 dB"
+   ],
+   [
+    126.49,
+    "valley 8 dB"
+   ],
+   [
+    126.34,
+    "by expected length"
+   ]
+  ],
+  "note": "ਧਨੁ voicing ends 126.38, breath, then ਕ burst at ~126.63; A is just before the burst.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 32,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 32,
+  "t": null,
+  "verdict": "none",
+  "word": "ਪਾਨੀ",
+  "boundary": 349.26,
+  "cands": [
+   [
+    349.57,
+    "by expected length"
+   ]
+  ],
+  "note": "Cannot tell whether the weak segment 349.27-349.45 after the dip is the nee of ਪਾਨੀ or a nasal onset of ਮੈਲਾ; A at 349.57 has no dip.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 36,
+  "k": 3,
+  "kind": "internal",
+  "next_k": 4,
+  "next_line": 36,
+  "t": 381.14,
+  "verdict": "keep",
+  "word": "ਪਵਨੁ",
+  "boundary": 381.14,
+  "cands": [
+   [
+    379.5,
+    "by expected length"
+   ]
+  ],
+  "note": "ਪਵਨੁ covers pa-va (379.2-379.8) and stretched nu (380.05-381.05); ਸ frication of ਸਮਾਇਆ starts at V4. A is inside voice.",
+  "by": "claude (review agent)"
+ }
+]

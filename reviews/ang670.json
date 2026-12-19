@@ -1,0 +1,25 @@
+[
+ {
+  "line": 32,
+  "k": 4,
+  "kind": "internal",
+  "next_k": 5,
+  "next_line": 32,
+  "t": 358.62,
+  "verdict": "keep",
+  "word": "ਹੀ",
+  "boundary": 358.62,
+  "cands": [
+   [
+    358.75,
+    "valley 23 dB"
+   ],
+   [
+    358.94,
+    "by expected length"
+   ]
+  ],
+  "note": "ਸ frication of ਸੰਗੇ runs ~358.55-358.75 before the voiced san; V4 at its start fits, A would give the s to ਹੀ.",
+  "by": "claude (review agent)"
+ }
+]

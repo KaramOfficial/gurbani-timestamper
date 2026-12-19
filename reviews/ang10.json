@@ -1,0 +1,71 @@
+[
+ {
+  "line": 15,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 15,
+  "t": 154.17,
+  "verdict": "keep",
+  "word": "ਰਾਗੁ",
+  "boundary": 154.17,
+  "cands": [
+   [
+    153.71,
+    "valley 21 dB"
+   ],
+   [
+    153.62,
+    "by expected length"
+   ]
+  ],
+  "note": "raa + gu (burst at 153.7) then gap; ਗੂਜਰੀ onset at 154.17 matches 5 syllables.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 26,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 26,
+  "t": 265.87,
+  "verdict": "pick",
+  "word": "ਰਾਗੁ",
+  "boundary": 265.88,
+  "cands": [
+   [
+    265.87,
+    "valley 44 dB"
+   ],
+   [
+    265.41,
+    "valley 13 dB"
+   ],
+   [
+    265.37,
+    "by expected length"
+   ]
+  ],
+  "note": "raa 264.6-265.37 and gu 265.4-265.75 both belong to ਰਾਗੁ; ਆਸਾ starts after the gap at 265.88, so A; B/C would split ਰਾਗੁ.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 30,
+  "k": 2,
+  "kind": "internal",
+  "next_k": 3,
+  "next_line": 30,
+  "t": 306.37,
+  "verdict": "keep",
+  "word": "ਤੁਮਾਰੇ",
+  "boundary": 306.37,
+  "cands": [
+   [
+    306.79,
+    "by expected length"
+   ]
+  ],
+  "note": "tu-maa-re fill 305.6-306.33; ਜ affricate onset of ਜੀ at V4; A is the end of ਜੀ.",
+  "by": "claude (review agent)"
+ }
+]

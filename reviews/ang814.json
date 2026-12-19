@@ -1,0 +1,136 @@
+[
+ {
+  "line": 6,
+  "k": 6,
+  "kind": "internal",
+  "next_k": 7,
+  "next_line": 6,
+  "t": 56.62,
+  "verdict": "pick",
+  "word": "ਪ੍ਰਭ",
+  "boundary": 56.94,
+  "cands": [
+   [
+    56.62,
+    "valley 45 dB"
+   ],
+   [
+    56.04,
+    "valley 17 dB"
+   ],
+   [
+    56.31,
+    "by expected length"
+   ]
+  ],
+  "note": "pra 55.62-56.0 + bha 56.05-56.45 form ਪ੍ਰਭ; a stop burst at ~56.62 after a dip can only be the ਭ onset of ਭਾਇਆ.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 10,
+  "k": 2,
+  "kind": "internal",
+  "next_k": 3,
+  "next_line": 10,
+  "t": null,
+  "verdict": "none",
+  "word": "ਆਪਿ",
+  "boundary": 86.89,
+  "cands": [
+   [
+    87.4,
+    "valley 8 dB"
+   ]
+  ],
+  "note": "Bursts at 86.32 and 86.89 and segments don't map cleanly to ਕਾਟੇ/ਆਪਿ/ਪ੍ਰਭਿ syllables.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 17,
+  "k": 5,
+  "kind": "tail",
+  "next_k": 0,
+  "next_line": 18,
+  "t": 164.05,
+  "verdict": "pick",
+  "word": "ਸਰਣਾਈ",
+  "boundary": 163.98,
+  "cands": [
+   [
+    164.11,
+    "trail-off"
+   ],
+   [
+    164.05,
+    "halfway"
+   ]
+  ],
+  "note": "Voice dies ~164.0, just after V4; B is right after it dies, and A is at the start of breath noise. Small difference.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 30,
+  "k": 5,
+  "kind": "tail",
+  "next_k": 0,
+  "next_line": 31,
+  "t": 288.3,
+  "verdict": "pick",
+  "word": "ਪਰਮਾਨੰਦ",
+  "boundary": 288.0,
+  "cands": [
+   [
+    288.6,
+    "trail-off"
+   ],
+   [
+    288.3,
+    "halfway"
+   ]
+  ],
+  "note": "Voice dies ~288.2; B is just after it, A adds breath noise.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 38,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 38,
+  "t": 350.52,
+  "verdict": "keep",
+  "word": "ਆਪਿ",
+  "boundary": 350.52,
+  "cands": [
+   [
+    350.99,
+    "valley 40 dB"
+   ]
+  ],
+  "note": "ਆਪਿ = aa,p,pi 349.98-350.42; ਮੁਕਤੁ = mu(nasal ramp at V4),k burst 350.97,ka,t burst 351.6,tu.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 40,
+  "k": 6,
+  "kind": "tail",
+  "next_k": null,
+  "next_line": null,
+  "t": 379.63,
+  "verdict": "pick",
+  "word": "ਹੀਨੁ",
+  "boundary": 379.4,
+  "cands": [
+   [
+    379.86,
+    "trail-off"
+   ],
+   [
+    379.63,
+    "halfway"
+   ]
+  ],
+  "note": "Voiced ਹੀਨੁ ends at ~379.62; the following 379.65-379.85 sound is non-harmonic breath, so B, not A.",
+  "by": "claude (review agent)"
+ }
+]

@@ -1,0 +1,171 @@
+[
+ {
+  "line": 7,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 7,
+  "t": 28.36,
+  "verdict": "pick",
+  "word": "ਮਃ",
+  "boundary": 27.04,
+  "cands": [
+   [
+    28.36,
+    "valley 52 dB"
+   ],
+   [
+    28.62,
+    "valley 11 dB"
+   ],
+   [
+    28.78,
+    "valley 8 dB"
+   ]
+  ],
+  "note": "ma-ha-laa = 27.03-28.3, dip then p burst at 28.37 starts pa-hi-laa; A is right before the burst.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 11,
+  "k": 2,
+  "kind": "internal",
+  "next_k": 3,
+  "next_line": 11,
+  "t": 50.72,
+  "verdict": "pick",
+  "word": "ਏਕੁ",
+  "boundary": 50.73,
+  "cands": [
+   [
+    50.72,
+    "valley 19 dB"
+   ],
+   [
+    50.46,
+    "by expected length"
+   ]
+  ],
+  "note": "e and ku segments end 50.5, silence, t burst of ਤੁਈ at 50.73; A just before it.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 17,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 17,
+  "t": 81.76,
+  "verdict": "pick",
+  "word": "ਮਃ",
+  "boundary": 80.46,
+  "cands": [
+   [
+    81.76,
+    "valley 47 dB"
+   ],
+   [
+    82.01,
+    "valley 11 dB"
+   ]
+  ],
+  "note": "ma-ha-laa 80.45-81.65; ਪ burst of ਪਹਿਲਾ at 81.75 just after A.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 22,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 22,
+  "t": 102.93,
+  "verdict": "pick",
+  "word": "ਮਃ",
+  "boundary": 101.73,
+  "cands": [
+   [
+    102.93,
+    "valley 45 dB"
+   ],
+   [
+    103.17,
+    "valley 11 dB"
+   ],
+   [
+    103.07,
+    "by expected length"
+   ]
+  ],
+  "note": "ਮਹਲਾ (ma-ha-laa) runs 101.73-102.85; A sits in the valley at the ਪ burst of ਪਹਿਲਾ (~102.92).",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 36,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 36,
+  "t": null,
+  "verdict": "none",
+  "word": "ਸਲੋਕੁ",
+  "boundary": 202.69,
+  "cands": [
+   [
+    199.45,
+    "valley 46 dB"
+   ],
+   [
+    199.3,
+    "by expected length"
+   ]
+  ],
+  "note": "seen marks: image alone points to A 199.45, your marks say ~200.0",
+  "by": "claude (main reviewer, had seen your marks)"
+ },
+ {
+  "line": 36,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 36,
+  "t": null,
+  "verdict": "none",
+  "word": "ਮਃ",
+  "boundary": 202.85,
+  "cands": [
+   [
+    200.12,
+    "valley 37 dB"
+   ],
+   [
+    200.36,
+    "valley 6 dB"
+   ],
+   [
+    200.25,
+    "by expected length"
+   ]
+  ],
+  "note": "seen marks; group end unclear",
+  "by": "claude (main reviewer, had seen your marks)"
+ },
+ {
+  "line": 43,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 43,
+  "t": null,
+  "verdict": "none",
+  "word": "ਮਃ",
+  "boundary": 272.43,
+  "cands": [
+   [
+    272.98,
+    "by expected length"
+   ]
+  ],
+  "note": "ma-ha-laa runs to ~273.55 and the ਪ burst at ~273.64 starts ਪਹਿਲਾ; true cut ~273.62, A and V4 both wrong.",
+  "by": "claude (review agent)"
+ }
+]

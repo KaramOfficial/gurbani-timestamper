@@ -1,0 +1,25 @@
+[
+ {
+  "line": 61,
+  "k": 5,
+  "kind": "tail",
+  "next_k": null,
+  "next_line": null,
+  "t": 441.19,
+  "verdict": "pick",
+  "word": "ਸੂਰਾ",
+  "boundary": 440.94,
+  "cands": [
+   [
+    441.43,
+    "trail-off"
+   ],
+   [
+    441.19,
+    "halfway"
+   ]
+  ],
+  "note": "Voice of ਸੂਰਾ continues to ~441.15; B is just after it dies, A adds later noise.",
+  "by": "claude (review agent)"
+ }
+]

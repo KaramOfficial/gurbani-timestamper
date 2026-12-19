@@ -1,0 +1,90 @@
+[
+ {
+  "line": 3,
+  "k": 8,
+  "kind": "tail",
+  "next_k": 0,
+  "next_line": 4,
+  "t": 35.44,
+  "verdict": "pick",
+  "word": "ਪਾਵਣਿਆ",
+  "boundary": 35.3,
+  "cands": [
+   [
+    35.57,
+    "trail-off"
+   ],
+   [
+    35.44,
+    "halfway"
+   ]
+  ],
+  "note": "Voice is still strong at V4 and dies ~35.35; B is just after, and A reaches into later breath.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 9,
+  "k": 7,
+  "kind": "tail",
+  "next_k": 0,
+  "next_line": 10,
+  "t": 89.61,
+  "verdict": "keep",
+  "word": "ਪਾਵਣਿਆ",
+  "boundary": 89.61,
+  "cands": [
+   [
+    89.99,
+    "trail-off"
+   ],
+   [
+    89.8,
+    "halfway"
+   ]
+  ],
+  "note": "Voice ends ~89.58; V4 fits, candidates are inside breath noise.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 22,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 22,
+  "t": 207.57,
+  "verdict": "keep",
+  "word": "ਅਭੇਉ",
+  "boundary": 207.57,
+  "cands": [
+   [
+    208.15,
+    "by expected length"
+   ]
+  ],
+  "note": "ਅਭੇਉ voice ends 207.45 with dip at 207.55; ਹਰਿ voiced 207.6-208.4 so A is inside it.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 27,
+  "k": 5,
+  "kind": "internal",
+  "next_k": 6,
+  "next_line": 27,
+  "t": 256.71,
+  "verdict": "keep",
+  "word": "ਮੁਕਤਿ",
+  "boundary": 256.71,
+  "cands": [
+   [
+    254.88,
+    "valley 50 dB"
+   ],
+   [
+    254.78,
+    "by expected length"
+   ]
+  ],
+  "note": "mu-ka-ti with k and t bursts spans 254.6-256.0; ਕਰਾਵਣਿਆ starts with burst at V4.",
+  "by": "claude (review agent)"
+ }
+]

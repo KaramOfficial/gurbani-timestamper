@@ -1,0 +1,25 @@
+[
+ {
+  "line": 7,
+  "k": 6,
+  "kind": "tail",
+  "next_k": 0,
+  "next_line": 8,
+  "t": 75.86,
+  "verdict": "keep",
+  "word": "ਪਾਇਆ",
+  "boundary": 75.86,
+  "cands": [
+   [
+    75.99,
+    "trail-off"
+   ],
+   [
+    75.92,
+    "halfway"
+   ]
+  ],
+  "note": "Voice ends ~75.85, exactly at V4; later sound is breath.",
+  "by": "claude (review agent)"
+ }
+]

@@ -1,0 +1,25 @@
+[
+ {
+  "line": 9,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 9,
+  "t": 68.83,
+  "verdict": "pick",
+  "word": "ਸਚਾ",
+  "boundary": 69.48,
+  "cands": [
+   [
+    68.83,
+    "valley 29 dB"
+   ],
+   [
+    68.72,
+    "by expected length"
+   ]
+  ],
+  "note": "ਸਚਾ ends ~68.65; ਆਪਿ = aa (glottal onset 68.83) + ਪ burst 69.46 + pi, so A is at the right onset and V4 cuts ਆਪਿ in half.",
+  "by": "claude (review agent)"
+ }
+]

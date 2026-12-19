@@ -1,0 +1,52 @@
+[
+ {
+  "line": 11,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 11,
+  "t": null,
+  "verdict": "none",
+  "word": "ਆਪੁ.",
+  "boundary": 99.7,
+  "cands": [
+   [
+    100.41,
+    "valley 29 dB"
+   ],
+   [
+    100.54,
+    "valley 8 dB"
+   ],
+   [
+    100.19,
+    "by expected length"
+   ]
+  ],
+  "note": "aa 99.15-99.55 then p closure and pu 99.72-100.3 make ਆਪੁ; dip at 100.38 then weak nasal murmur is ਨ, j frication of ਜਾਣਨੀ at ~100.54. (not applied: would leave ਨ with no time)",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 24,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 24,
+  "t": 218.07,
+  "verdict": "pick",
+  "word": "ਸਲੋਕ",
+  "boundary": 219.67,
+  "cands": [
+   [
+    218.07,
+    "valley 37 dB"
+   ],
+   [
+    217.86,
+    "by expected length"
+   ]
+  ],
+  "note": "ਸਲੋਕ k release vowel ends 217.88, gap, ਮਹਲਾ onset at 218.07 (A); B cuts the vowel.",
+  "by": "claude (review agent)"
+ }
+]

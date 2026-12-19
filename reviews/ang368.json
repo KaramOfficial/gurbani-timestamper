@@ -1,0 +1,52 @@
+[
+ {
+  "line": 15,
+  "k": 9,
+  "kind": "tail",
+  "next_k": 0,
+  "next_line": 16,
+  "t": 176.1,
+  "verdict": "keep",
+  "word": "ਨਾਮੁ",
+  "boundary": 176.1,
+  "cands": [
+   [
+    176.47,
+    "trail-off"
+   ],
+   [
+    176.28,
+    "halfway"
+   ]
+  ],
+  "note": "Voice of ਨਾਮੁ dies ~176.08, at V4; the candidates only add breath noise.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 18,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 18,
+  "t": 204.6,
+  "verdict": "keep",
+  "word": "ਕਬ",
+  "boundary": 204.6,
+  "cands": [
+   [
+    204.13,
+    "valley 18 dB"
+   ],
+   [
+    203.71,
+    "valley 9 dB"
+   ],
+   [
+    204.04,
+    "by expected length"
+   ]
+  ],
+  "note": "Bursts k(203.72), b(204.13), k(204.6): ਕਬ includes b release vowel to 204.5, ਕੋਊ starts at V4.",
+  "by": "claude (review agent)"
+ }
+]

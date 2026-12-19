@@ -1,0 +1,98 @@
+[
+ {
+  "line": 14,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 14,
+  "t": 121.49,
+  "verdict": "pick",
+  "word": "ਸਲੋਕੁ",
+  "boundary": 123.01,
+  "cands": [
+   [
+    121.49,
+    "valley 33 dB"
+   ],
+   [
+    120.97,
+    "valley 12 dB"
+   ],
+   [
+    121.3,
+    "by expected length"
+   ]
+  ],
+  "note": "s-a-lo 119.7-120.9 + ku 120.95-121.3 is ਸਲੋਕੁ, silence, then ma-ha-laa 121.5-122.95 before the p of ੫; A right before ma onset.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 22,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 22,
+  "t": 208.59,
+  "verdict": "pick",
+  "word": "ਨਾਨਕ.",
+  "boundary": 208.6,
+  "cands": [
+   [
+    208.59,
+    "valley 34 dB"
+   ],
+   [
+    208.14,
+    "by expected length"
+   ]
+  ],
+  "note": "A = V4, before ਪ burst",
+  "by": "claude (main reviewer)"
+ },
+ {
+  "line": 22,
+  "k": 2,
+  "kind": "internal",
+  "next_k": 3,
+  "next_line": 22,
+  "t": 209.61,
+  "verdict": "keep",
+  "word": "ਪਾਇਆ",
+  "boundary": 209.61,
+  "cands": [
+   [
+    209.86,
+    "valley 16 dB"
+   ],
+   [
+    210.03,
+    "by expected length"
+   ]
+  ],
+  "note": "dip at 209.6 separates; A would give the ਅ of ਅਗਮ to ਪਾਇਆ",
+  "by": "claude (main reviewer)"
+ },
+ {
+  "line": 38,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 38,
+  "t": 356.42,
+  "verdict": "pick",
+  "word": "ਸਲੋਕ",
+  "boundary": 358.3,
+  "cands": [
+   [
+    356.42,
+    "valley 37 dB"
+   ],
+   [
+    356.66,
+    "valley 10 dB"
+   ]
+  ],
+  "note": "ਸਲੋਕ k release vowel ends 356.35; weak nasal ਮ murmur from 356.43 belongs to ਮਹਲਾ (A).",
+  "by": "claude (review agent)"
+ }
+]

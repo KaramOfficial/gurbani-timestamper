@@ -1,0 +1,143 @@
+[
+ {
+  "line": 3,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 3,
+  "t": 14.07,
+  "verdict": "keep",
+  "word": "ਪੈਰੀ",
+  "boundary": 14.07,
+  "cands": [
+   [
+    14.36,
+    "by expected length"
+   ]
+  ],
+  "note": "ਪ burst at 14.07 starts ਪੈ; V4 right, A is mid-vowel.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 15,
+  "k": 3,
+  "kind": "internal",
+  "next_k": 4,
+  "next_line": 15,
+  "t": 112.5,
+  "verdict": "keep",
+  "word": "ਕਰਮੀ",
+  "boundary": 112.5,
+  "cands": [
+   [
+    112.81,
+    "by expected length"
+   ]
+  ],
+  "note": "ka-ra-mee end 112.35, dip at 112.45, va-hai 112.5-113.55; A at 112.81 is inside ਵਹੈ with no dip.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 19,
+  "k": 3,
+  "kind": "internal",
+  "next_k": 4,
+  "next_line": 19,
+  "t": 143.12,
+  "verdict": "pick",
+  "word": "ਪਾਈਐ;",
+  "boundary": 142.08,
+  "cands": [
+   [
+    143.12,
+    "valley 25 dB"
+   ]
+  ],
+  "note": "ਪਾਈਐ voice ends 142.5, breath in pause, breathy ਹ onset of ਹਿਰਦੈ at 143.12 (A).",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 24,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 24,
+  "t": 192.66,
+  "verdict": "keep",
+  "word": "ਪੁਰੀਆ",
+  "boundary": 192.66,
+  "cands": [
+   [
+    192.74,
+    "weak valley 5 dB"
+   ],
+   [
+    192.82,
+    "by expected length"
+   ]
+  ],
+  "note": "Aspirated ਖ burst at V4 192.66; A/B are after the burst.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 30,
+  "k": 5,
+  "kind": "internal",
+  "next_k": 6,
+  "next_line": 30,
+  "t": 262.35,
+  "verdict": "keep",
+  "word": "ਕੋਟੀ",
+  "boundary": 262.35,
+  "cands": [
+   [
+    262.48,
+    "by expected length"
+   ]
+  ],
+  "note": "The dip at V4 carries the breathy ਹ (grey spike) of ਹੂ; A would give the ਹ to ਕੋਟੀ.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 38,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 38,
+  "t": null,
+  "verdict": "none",
+  "word": "ਮੰਨਿਐ.",
+  "boundary": 330.67,
+  "cands": [
+   [
+    330.85,
+    "valley 17 dB"
+   ]
+  ],
+  "note": "Short voiced bit 330.7-330.83 before the ਦ burst at 330.85 may be ਮੰਨਿਐ's end (A) or prevoicing (V4); unsure, lean A.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 40,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 40,
+  "t": 351.44,
+  "verdict": "pick",
+  "word": "ਸਲੋਕ",
+  "boundary": 353.13,
+  "cands": [
+   [
+    351.44,
+    "valley 34 dB"
+   ],
+   [
+    351.66,
+    "valley 15 dB"
+   ]
+  ],
+  "note": "ਸਲੋਕ = sa-lo + ਕ burst/release (to 351.25); A is at the weak nasal onset of ਮਹਲਾ after the dip, and B would give 'ma' to ਸਲੋਕ.",
+  "by": "claude (review agent)"
+ }
+]

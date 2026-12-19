@@ -1,0 +1,48 @@
+[
+ {
+  "line": 16,
+  "k": 6,
+  "kind": "internal",
+  "next_k": 7,
+  "next_line": 16,
+  "t": 193.93,
+  "verdict": "pick",
+  "word": "ਤੂੰ",
+  "boundary": 194.63,
+  "cands": [
+   [
+    193.93,
+    "valley 19 dB"
+   ],
+   [
+    193.82,
+    "by expected length"
+   ]
+  ],
+  "note": "ਤੂੰ ends 193.42; new onset at 193.93 is 'aa' of ਆਪਿ, with 'pi' (high F2) after the dip at 194.63.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 36,
+  "k": 6,
+  "kind": "tail",
+  "next_k": null,
+  "next_line": null,
+  "t": 445.17,
+  "verdict": "pick",
+  "word": "ਤੇਰੇ",
+  "boundary": 444.82,
+  "cands": [
+   [
+    445.17,
+    "trail-off"
+   ],
+   [
+    445.0,
+    "halfway"
+   ]
+  ],
+  "note": "Voice decays through 445.0 and reaches the floor at ~445.17; A is where it has just died away, B is still in the decay.",
+  "by": "claude (review agent)"
+ }
+]

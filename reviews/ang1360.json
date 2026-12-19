@@ -1,0 +1,75 @@
+[
+ {
+  "line": 7,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 7,
+  "t": 78.13,
+  "verdict": "pick",
+  "word": "ਮਹਲਾ",
+  "boundary": 79.38,
+  "cands": [
+   [
+    78.2,
+    "valley 38 dB"
+   ],
+   [
+    78.13,
+    "by expected length"
+   ]
+  ],
+  "note": "ਪ burst of ਪੰਜਵਾ is at ~78.16; B is in the dip just before it, while A is just after the burst.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 30,
+  "k": 6,
+  "kind": "tail",
+  "next_k": 0,
+  "next_line": 31,
+  "t": null,
+  "verdict": "none",
+  "word": "ਉਧਾਰਣਹ",
+  "boundary": 351.96,
+  "cands": [
+   [
+    352.3,
+    "trail-off"
+   ],
+   [
+    352.13,
+    "halfway"
+   ]
+  ],
+  "note": "Harmonic voice ends 351.95; 352.0-352.25 is diffuse noise that may be the final ਹ aspiration (then A) or just breath (then V4); unsure.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 38,
+  "k": 2,
+  "kind": "internal",
+  "next_k": 3,
+  "next_line": 38,
+  "t": 410.75,
+  "verdict": "keep",
+  "word": "ਗੁਰ",
+  "boundary": 410.75,
+  "cands": [
+   [
+    409.72,
+    "valley 10 dB"
+   ],
+   [
+    410.11,
+    "valley 7 dB"
+   ],
+   [
+    409.87,
+    "by expected length"
+   ]
+  ],
+  "note": "gu-r(a) runs 409.7-410.5 with only a tap dip at 410.1; nasal onset of ਮੰਤ੍ਰਣਹ at 410.75 matches V4.",
+  "by": "claude (review agent)"
+ }
+]

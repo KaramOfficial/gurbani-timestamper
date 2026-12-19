@@ -1,0 +1,174 @@
+[
+ {
+  "line": 4,
+  "k": 3,
+  "kind": "internal",
+  "next_k": 4,
+  "next_line": 4,
+  "t": 29.64,
+  "verdict": "pick",
+  "word": "ਅਤੀਤੁ",
+  "boundary": 29.66,
+  "cands": [
+   [
+    29.64,
+    "valley 24 dB"
+   ],
+   [
+    29.38,
+    "by expected length"
+   ]
+  ],
+  "note": "ਅਤੀਤੁ 'tu' ends 29.4, silence, ਅਨਰਾਗੀ onset at ~29.65; A is just before, V4 nearly same.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 6,
+  "k": 3,
+  "kind": "tail",
+  "next_k": 0,
+  "next_line": 7,
+  "t": 44.92,
+  "verdict": "keep",
+  "word": "ਦੇਉ",
+  "boundary": 44.92,
+  "cands": [
+   [
+    45.27,
+    "trail-off"
+   ],
+   [
+    45.09,
+    "halfway"
+   ]
+  ],
+  "note": "Voice of ਦੇਉ dies at V4 44.92; candidates only add breath noise.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 24,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 24,
+  "t": 161.46,
+  "verdict": "pick",
+  "word": "ਆਪਿ",
+  "boundary": 161.44,
+  "cands": [
+   [
+    161.46,
+    "valley 39 dB"
+   ],
+   [
+    161.3,
+    "by expected length"
+   ]
+  ],
+  "note": "aa + p closure + pi end at 161.25, silence, ਉਧਰੇ onset at ~161.47; A (~V4) right before it.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 24,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 24,
+  "t": 162.4,
+  "verdict": "keep",
+  "word": "ਉਧਰੇ;",
+  "boundary": 162.4,
+  "cands": [
+   [
+    162.96,
+    "valley 18 dB"
+   ]
+  ],
+  "note": "ਸ frication of ਸਭਿ starts exactly at V4 162.40, then sa-bhi; A would give sa to ਉਧਰੇ.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 40,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 40,
+  "t": null,
+  "verdict": "none",
+  "word": "ਮਹਲਾ",
+  "boundary": 271.39,
+  "cands": [
+   [
+    271.35,
+    "by expected length"
+   ]
+  ],
+  "note": "ma-ha-laa runs to ~271.95 and the ਤ burst at ~272.18 starts ਤੀਜਾ; true cut ~272.15.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 51,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 51,
+  "t": 357.64,
+  "verdict": "pick",
+  "word": "ਮਹਲਾ",
+  "boundary": 357.71,
+  "cands": [
+   [
+    357.64,
+    "by expected length"
+   ]
+  ],
+  "note": "t burst of ਤੀਜਾ at ~357.64 after ma-ha-laa 356.93-357.6; A sits at the burst, V4 cuts after it into tee.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 57,
+  "k": 3,
+  "kind": "internal",
+  "next_k": 4,
+  "next_line": 57,
+  "t": 403.75,
+  "verdict": "pick",
+  "word": "ਚਿਤੁ",
+  "boundary": 403.89,
+  "cands": [
+   [
+    403.75,
+    "valley 37 dB"
+   ],
+   [
+    403.68,
+    "by expected length"
+   ]
+  ],
+  "note": "ਚਿਤੁ ends ~403.68; A is at the ਲ onset after the dip, while V4 gives the ਲ onset to ਚਿਤੁ.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 57,
+  "k": 4,
+  "kind": "tail",
+  "next_k": null,
+  "next_line": null,
+  "t": 405.01,
+  "verdict": "keep",
+  "word": "ਲਾਇਆ",
+  "boundary": 405.01,
+  "cands": [
+   [
+    405.2,
+    "trail-off"
+   ],
+   [
+    405.11,
+    "halfway"
+   ]
+  ],
+  "note": "Voice has already died by ~404.85, before V4; the candidates are later in the noise.",
+  "by": "claude (review agent)"
+ }
+]

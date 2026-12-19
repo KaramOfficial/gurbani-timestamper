@@ -1,0 +1,426 @@
+[
+ {
+  "line": 2,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 2,
+  "t": 11.16,
+  "verdict": "keep",
+  "word": "ਬ੍ਰਹਮਗਿਆਨੀ;",
+  "boundary": 11.16,
+  "cands": [
+   [
+    11.27,
+    "valley 8 dB"
+   ],
+   [
+    11.42,
+    "by expected length"
+   ]
+  ],
+  "note": "Prevoicing murmur of ਬ starts at V4 11.16, burst at 11.28; murmur belongs to ਬੰਧਨ, A also acceptable.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 5,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 5,
+  "t": 31.01,
+  "verdict": "keep",
+  "word": "ਬ੍ਰਹਮਗਿਆਨੀ",
+  "boundary": 31.01,
+  "cands": [
+   [
+    31.83,
+    "valley 7 dB"
+   ],
+   [
+    31.75,
+    "by expected length"
+   ]
+  ],
+  "note": "ਬ੍ਰਹਮਗਿਆਨੀ ends 30.98 and ਕਾ k burst at 31.0; A/B at 31.8 are the end of ਕਾ, not this boundary.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 8,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 8,
+  "t": 50.88,
+  "verdict": "keep",
+  "word": "ਬ੍ਰਹਮਗਿਆਨੀ",
+  "boundary": 50.88,
+  "cands": [
+   [
+    51.37,
+    "by expected length"
+   ]
+  ],
+  "note": "V4 is right before the ਕ burst at 50.88; A is inside ਕੈ's vowel.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 10,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 10,
+  "t": 62.9,
+  "verdict": "keep",
+  "word": "ਬ੍ਰਹਮਗਿਆਨੀ",
+  "boundary": 62.9,
+  "cands": [
+   [
+    63.53,
+    "by expected length"
+   ]
+  ],
+  "note": "ਕ burst at V4 62.90; A is the end of the ਕੈ vowel.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 12,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 12,
+  "t": 74.68,
+  "verdict": "keep",
+  "word": "ਬ੍ਰਹਮਗਿਆਨੀ",
+  "boundary": 74.68,
+  "cands": [
+   [
+    75.05,
+    "by expected length"
+   ]
+  ],
+  "note": "ਕ burst at 74.68 matches V4; A is inside the ਕੈ vowel.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 16,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 16,
+  "t": 100.5,
+  "verdict": "keep",
+  "word": "ਬ੍ਰਹਮਗਿਆਨੀ",
+  "boundary": 100.5,
+  "cands": [
+   [
+    100.54,
+    "weak valley 3 dB"
+   ],
+   [
+    100.88,
+    "by expected length"
+   ]
+  ],
+  "note": "Dip 100.45-100.5 then ਕੈ k burst at ~100.52; V4 is before the burst, A is on/after it.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 18,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 18,
+  "t": 112.79,
+  "verdict": "keep",
+  "word": "ਬ੍ਰਹਮਗਿਆਨੀ",
+  "boundary": 112.79,
+  "cands": [
+   [
+    112.96,
+    "by expected length"
+   ]
+  ],
+  "note": "ਕ burst exactly at V4 112.79; A is inside the ਕੈ vowel.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 20,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 20,
+  "t": 126.6,
+  "verdict": "keep",
+  "word": "ਬ੍ਰਹਮਗਿਆਨੀ;",
+  "boundary": 126.6,
+  "cands": [
+   [
+    126.81,
+    "valley 9 dB"
+   ]
+  ],
+  "note": "ਸ frication of ਸਦਾ starts ~126.58, right at V4; A would hand the ਸ to the previous word.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 25,
+  "k": 4,
+  "kind": "tail",
+  "next_k": 0,
+  "next_line": 26,
+  "t": null,
+  "verdict": "none",
+  "word": "ਬਿਨਾਸ",
+  "boundary": 166.07,
+  "cands": [
+   [
+    166.49,
+    "trail-off"
+   ],
+   [
+    166.28,
+    "halfway"
+   ]
+  ],
+  "note": "Voice ends 166.05 but final ਸ frication/noise continues to ~166.6-166.7; A and B both sit inside it, neither at its end.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 31,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 31,
+  "t": 199.74,
+  "verdict": "keep",
+  "word": "ਬ੍ਰਹਮਗਿਆਨੀ",
+  "boundary": 199.74,
+  "cands": [
+   [
+    199.9,
+    "by expected length"
+   ]
+  ],
+  "note": "ਕ burst at ~199.74 matches V4; A is inside ਕਾ.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 33,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 33,
+  "t": 213.76,
+  "verdict": "keep",
+  "word": "ਬ੍ਰਹਮਗਿਆਨੀ",
+  "boundary": 213.76,
+  "cands": [
+   [
+    213.84,
+    "by expected length"
+   ]
+  ],
+  "note": "k burst at ~213.74 just before V4, voice from 213.78; A cuts into ਕਉ voice onset, V4 within ~0.02 s of ideal.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 34,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 34,
+  "t": 219.52,
+  "verdict": "keep",
+  "word": "ਬ੍ਰਹਮਗਿਆਨੀ",
+  "boundary": 219.52,
+  "cands": [
+   [
+    219.57,
+    "weak valley 6 dB"
+   ],
+   [
+    219.85,
+    "by expected length"
+   ]
+  ],
+  "note": "ਕ burst at V4 219.52 before ਕਉ voicing; A/B are inside ਕਉ.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 37,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 37,
+  "t": 239.92,
+  "verdict": "keep",
+  "word": "ਬ੍ਰਹਮਗਿਆਨੀ",
+  "boundary": 239.92,
+  "cands": [
+   [
+    239.97,
+    "weak valley 4 dB"
+   ],
+   [
+    240.32,
+    "by expected length"
+   ]
+  ],
+  "note": "V4 is right before the ਕ burst (~239.93); A is just after the burst and B is in the vowel.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 40,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 40,
+  "t": 259.37,
+  "verdict": "keep",
+  "word": "ਬ੍ਰਹਮਗਿਆਨੀ",
+  "boundary": 259.37,
+  "cands": [
+   [
+    259.41,
+    "weak valley 3 dB"
+   ],
+   [
+    259.55,
+    "by expected length"
+   ]
+  ],
+  "note": "V4 sits just before the ਕ burst at ~259.38; A and B are after it.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 42,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 42,
+  "t": 273.66,
+  "verdict": "keep",
+  "word": "ਬ੍ਰਹਮਗਿਆਨੀ",
+  "boundary": 273.66,
+  "cands": [
+   [
+    273.72,
+    "weak valley 6 dB"
+   ],
+   [
+    273.79,
+    "by expected length"
+   ]
+  ],
+  "note": "Dip then ਕੀ k burst at ~273.66 right at V4; A/B fall after the burst into the voice onset.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 43,
+  "k": 2,
+  "kind": "internal",
+  "next_k": 3,
+  "next_line": 43,
+  "t": 283.67,
+  "verdict": "keep",
+  "word": "ਗਤਿ;",
+  "boundary": 283.67,
+  "cands": [
+   [
+    282.56,
+    "valley 34 dB"
+   ],
+   [
+    283.02,
+    "valley 10 dB"
+   ],
+   [
+    282.68,
+    "by expected length"
+   ]
+  ],
+  "note": "breath 282.9-283.6 after ਗਤਿ; ਬ੍ਰ starts at V4",
+  "by": "claude (main reviewer)"
+ },
+ {
+  "line": 44,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 44,
+  "t": 288.78,
+  "verdict": "keep",
+  "word": "ਬ੍ਰਹਮਗਿਆਨੀ",
+  "boundary": 288.78,
+  "cands": [
+   [
+    289.41,
+    "by expected length"
+   ]
+  ],
+  "note": "ਕ burst at 288.77 is where V4 is; A would sit at the end of ਕਾ.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 49,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 49,
+  "t": 329.74,
+  "verdict": "keep",
+  "word": "ਬ੍ਰਹਮਗਿਆਨੀ;",
+  "boundary": 329.74,
+  "cands": [
+   [
+    330.15,
+    "weak valley 3 dB"
+   ],
+   [
+    330.35,
+    "by expected length"
+   ]
+  ],
+  "note": "ਪ burst at V4 329.74; candidates are inside ਪੂਰਨ.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 50,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 50,
+  "t": 336.62,
+  "verdict": "keep",
+  "word": "ਬ੍ਰਹਮਗਿਆਨੀ",
+  "boundary": 336.62,
+  "cands": [
+   [
+    336.71,
+    "by expected length"
+   ]
+  ],
+  "note": "Short voiced bit after the deep dip at 336.58 is the ਅ of ਅਨਾਥ (a-naa-tha), so V4 at the onset fits; A would give it to the previous word.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 51,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 51,
+  "t": 342.47,
+  "verdict": "keep",
+  "word": "ਬ੍ਰਹਮਗਿਆਨੀ",
+  "boundary": 342.47,
+  "cands": [
+   [
+    342.9,
+    "by expected length"
+   ]
+  ],
+  "note": "ਕ burst at 342.47 matches V4; A is inside the ਕਾ vowel.",
+  "by": "claude (review agent)"
+ }
+]

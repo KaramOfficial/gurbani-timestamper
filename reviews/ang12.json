@@ -1,0 +1,197 @@
+[
+ {
+  "line": 8,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 8,
+  "t": null,
+  "verdict": "none",
+  "word": "ਮਨ.",
+  "boundary": 56.19,
+  "cands": [
+   [
+    55.12,
+    "by expected length"
+   ]
+  ],
+  "note": "ਮਨ spans ~54.2-55.35 and ਏਕੁ starts at the ~55.6 onset; A (55.12) is inside ਮਨ's voice. The real boundary is ~55.55-55.6.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 12,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 12,
+  "t": 91.82,
+  "verdict": "keep",
+  "word": "ਆਸਾ",
+  "boundary": 91.82,
+  "cands": [
+   [
+    92.06,
+    "valley 10 dB"
+   ],
+   [
+    91.9,
+    "valley 6 dB"
+   ],
+   [
+    92.29,
+    "by expected length"
+   ]
+  ],
+  "note": "high harmonics drop at 91.82 = ਮ onset; ma-ha-laa segments line up after V4",
+  "by": "claude (main reviewer)"
+ },
+ {
+  "line": 12,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 12,
+  "t": null,
+  "verdict": "none",
+  "word": "ਮਹਲਾ",
+  "boundary": 93.47,
+  "cands": [
+   [
+    93.47,
+    "valley 46 dB"
+   ],
+   [
+    93.0,
+    "by expected length"
+   ]
+  ],
+  "note": "93.47-93.90 is one short segment; cannot tell whether ੫ is sung",
+  "by": "claude (main reviewer)"
+ },
+ {
+  "line": 13,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 13,
+  "t": 93.96,
+  "verdict": "keep",
+  "word": "ਭਈ",
+  "boundary": 93.96,
+  "cands": [
+   [
+    94.08,
+    "valley 7 dB"
+   ],
+   [
+    94.41,
+    "by expected length"
+   ]
+  ],
+  "note": "V4 sits just before the ਪ burst at 93.97 and the tap dip at 94.07 fits pa-raa; A/B would split ਪਰਾਪਤਿ.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 22,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 22,
+  "t": 158.48,
+  "verdict": "pick",
+  "word": "ਸਰਣਿ",
+  "boundary": 158.49,
+  "cands": [
+   [
+    158.48,
+    "valley 47 dB"
+   ],
+   [
+    158.2,
+    "by expected length"
+   ]
+  ],
+  "note": "A sits just before the ਪ burst after the silence; V4 is essentially the same.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 33,
+  "k": 4,
+  "kind": "internal",
+  "next_k": 5,
+  "next_line": 33,
+  "t": 264.88,
+  "verdict": "keep",
+  "word": "ਸਦੜੇ",
+  "boundary": 264.88,
+  "cands": [
+   [
+    265.05,
+    "by expected length"
+   ]
+  ],
+  "note": "Dip at 264.85 then weak nasal murmur (n of ਨਿਤ) from 264.88; A would give that murmur to ਸਦੜੇ.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 35,
+  "k": 2,
+  "kind": "internal",
+  "next_k": 3,
+  "next_line": 35,
+  "t": null,
+  "verdict": "none",
+  "word": "ਮਹਲਾ",
+  "boundary": 282.92,
+  "cands": [
+   [
+    281.31,
+    "by expected length"
+   ]
+  ],
+  "note": "ma-ha-laa runs to ~281.9 and a ਪ burst at ~281.95 starts ਪਹਿਲਾ; true cut ~281.93, neither A nor V4.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 40,
+  "k": 3,
+  "kind": "internal",
+  "next_k": 4,
+  "next_line": 40,
+  "t": 318.67,
+  "verdict": "pick",
+  "word": "ਪਹਰਾ;",
+  "boundary": 318.7,
+  "cands": [
+   [
+    318.67,
+    "valley 18 dB"
+   ],
+   [
+    318.35,
+    "by expected length"
+   ]
+  ],
+  "note": "Aspirated ਥ burst at ~318.68; A sits just before it, V4 just after.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 40,
+  "k": 4,
+  "kind": "internal",
+  "next_k": 5,
+  "next_line": 40,
+  "t": 319.19,
+  "verdict": "pick",
+  "word": "ਥਿਤੀ",
+  "boundary": 319.01,
+  "cands": [
+   [
+    319.19,
+    "weak valley 3 dB"
+   ]
+  ],
+  "note": "After the ਤ burst at 319.0 there is a short high-F2 'ii' up to ~319.17, then formants shift into 'vaa'; A fits.",
+  "by": "claude (review agent)"
+ }
+]

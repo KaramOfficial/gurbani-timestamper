@@ -1,0 +1,67 @@
+[
+ {
+  "line": 15,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 15,
+  "t": 130.42,
+  "verdict": "pick",
+  "word": "ਬਾਬਾ",
+  "boundary": 130.44,
+  "cands": [
+   [
+    130.42,
+    "valley 46 dB"
+   ],
+   [
+    130.33,
+    "by expected length"
+   ]
+  ],
+  "note": "ਬਾਬਾ ends ~130.3; A is at the end of the valley just before the ਆਇਆ onset, while V4 is slightly into the rise.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 19,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 19,
+  "t": 168.3,
+  "verdict": "keep",
+  "word": "ਆਪਿ",
+  "boundary": 168.3,
+  "cands": [
+   [
+    168.53,
+    "weak valley 3 dB"
+   ]
+  ],
+  "note": "Dip at 168.25 then weaker nasal 'ni' from 168.3; V4 fits, A splits ni|raa.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 37,
+  "k": 4,
+  "kind": "internal",
+  "next_k": 5,
+  "next_line": 37,
+  "t": 334.77,
+  "verdict": "pick",
+  "word": "ਕਹੀਐ;",
+  "boundary": 334.06,
+  "cands": [
+   [
+    334.77,
+    "valley 16 dB"
+   ],
+   [
+    334.81,
+    "by expected length"
+   ]
+  ],
+  "note": "ਕਹੀਐ voice runs past V4 to 334.2, breath, ਜ onset at ~334.8; A just before onset.",
+  "by": "claude (review agent)"
+ }
+]

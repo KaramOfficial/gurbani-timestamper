@@ -1,0 +1,25 @@
+[
+ {
+  "line": 20,
+  "k": 4,
+  "kind": "internal",
+  "next_k": 5,
+  "next_line": 20,
+  "t": 174.37,
+  "verdict": "pick",
+  "word": "ਮਹਲਾ",
+  "boundary": 174.37,
+  "cands": [
+   [
+    174.37,
+    "valley 51 dB"
+   ],
+   [
+    174.25,
+    "by expected length"
+   ]
+  ],
+  "note": "ਮਹਲਾ voice ends 174.22, silence, p burst of ਪੰਜਵਾ at 174.37; A (=V4) sits at the burst onset.",
+  "by": "claude (review agent)"
+ }
+]

@@ -1,0 +1,132 @@
+[
+ {
+  "line": 7,
+  "k": 4,
+  "kind": "internal",
+  "next_k": 5,
+  "next_line": 7,
+  "t": 88.49,
+  "verdict": "keep",
+  "word": "ਮਾਨੀਐ",
+  "boundary": 88.49,
+  "cands": [
+   [
+    89.26,
+    "by expected length"
+   ]
+  ],
+  "note": "maa-nii-ai ends 88.4, dip, ਰੇ onset at V4; A is inside the ਰੇ vowel.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 8,
+  "k": 5,
+  "kind": "internal",
+  "next_k": 6,
+  "next_line": 8,
+  "t": 108.22,
+  "verdict": "keep",
+  "word": "ਪੂਜੀਐ",
+  "boundary": 108.22,
+  "cands": [
+   [
+    108.42,
+    "by expected length"
+   ]
+  ],
+  "note": "ਪੂਜੀਐ voice decays to the dip at 108.2; ਕਰਿ k burst at 108.22 matches V4, A is inside ka.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 10,
+  "k": 10,
+  "kind": "tail",
+  "next_k": 0,
+  "next_line": 11,
+  "t": 151.94,
+  "verdict": "keep",
+  "word": "ਦਾਸਾ",
+  "boundary": 151.94,
+  "cands": [
+   [
+    152.29,
+    "trail-off"
+   ],
+   [
+    152.12,
+    "halfway"
+   ]
+  ],
+  "note": "Voice dies ~151.88; V4 fits, later sound is breath.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 12,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 12,
+  "t": 157.89,
+  "verdict": "pick",
+  "word": "ਜਪਤ",
+  "boundary": 157.89,
+  "cands": [
+   [
+    157.89,
+    "valley 19 dB"
+   ],
+   [
+    157.7,
+    "by expected length"
+   ]
+  ],
+  "note": "ja-pa-ta with p/t bursts ends 157.7; ਤ burst of ਤੇਊ at 157.89 (A = V4).",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 12,
+  "k": 2,
+  "kind": "internal",
+  "next_k": 3,
+  "next_line": 12,
+  "t": 158.9,
+  "verdict": "keep",
+  "word": "ਤੇਊ",
+  "boundary": 158.9,
+  "cands": [
+   [
+    159.02,
+    "weak valley 4 dB"
+   ],
+   [
+    159.09,
+    "by expected length"
+   ]
+  ],
+  "note": "After the dip at 158.85, weak low-frequency prevoicing leads into the ਜ burst at ~159.03; V4 gives it to ਜਨਾਂ (A just before the burst is also acceptable).",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 28,
+  "k": 2,
+  "kind": "internal",
+  "next_k": 3,
+  "next_line": 28,
+  "t": 393.74,
+  "verdict": "keep",
+  "word": "ਭਇਓ",
+  "boundary": 393.74,
+  "cands": [
+   [
+    394.35,
+    "valley 17 dB"
+   ],
+   [
+    394.43,
+    "by expected length"
+   ]
+  ],
+  "note": "A broadband affricate onset at ~393.78 (ਜ) and a voiced ਬ closure at ~394.33 fit ja-ba starting at V4; ਭਇਓ has no consonant there to explain them.",
+  "by": "claude (review agent)"
+ }
+]

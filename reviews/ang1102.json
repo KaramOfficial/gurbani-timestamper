@@ -1,0 +1,286 @@
+[
+ {
+  "line": 4,
+  "k": 2,
+  "kind": "internal",
+  "next_k": 3,
+  "next_line": 4,
+  "t": 43.22,
+  "verdict": "pick",
+  "word": "ਮਃ",
+  "boundary": 42.0,
+  "cands": [
+   [
+    43.22,
+    "valley 36 dB"
+   ],
+   [
+    43.52,
+    "valley 11 dB"
+   ],
+   [
+    43.3,
+    "by expected length"
+   ]
+  ],
+  "note": "ma-ha-laa ends 43.1, silence, ਪ burst at ~43.21; A is at the burst.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 6,
+  "k": 7,
+  "kind": "tail",
+  "next_k": 0,
+  "next_line": 7,
+  "t": 67.78,
+  "verdict": "keep",
+  "word": "ਛੋੜਿ",
+  "boundary": 67.78,
+  "cands": [
+   [
+    68.18,
+    "trail-off"
+   ],
+   [
+    67.98,
+    "halfway"
+   ]
+  ],
+  "note": "Voice of ਛੋੜਿ ends at V4 ~67.77; after it there is only breath noise.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 7,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 7,
+  "t": 70.11,
+  "verdict": "pick",
+  "word": "ਮਃ",
+  "boundary": 68.82,
+  "cands": [
+   [
+    70.11,
+    "valley 32 dB"
+   ],
+   [
+    70.39,
+    "valley 8 dB"
+   ],
+   [
+    69.97,
+    "by expected length"
+   ]
+  ],
+  "note": "ma-ha-laa 68.55-69.97, silence, p burst of ਪੰਜਵਾ at ~70.10; A is at the burst onset.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 12,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 12,
+  "t": 113.11,
+  "verdict": "keep",
+  "word": "ਸੇਜੜੀਆ",
+  "boundary": 113.11,
+  "cands": [
+   [
+    113.34,
+    "valley 8 dB"
+   ],
+   [
+    113.59,
+    "by expected length"
+   ]
+  ],
+  "note": "ਸ frication 113.11-113.33 belongs to ਸੋਇੰਨ; V4 is right before it.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 21,
+  "k": 3,
+  "kind": "internal",
+  "next_k": 4,
+  "next_line": 21,
+  "t": 207.23,
+  "verdict": "keep",
+  "word": "ਪਾਇਆ",
+  "boundary": 207.23,
+  "cands": [
+   [
+    207.43,
+    "weak valley 5 dB"
+   ],
+   [
+    207.74,
+    "by expected length"
+   ]
+  ],
+  "note": "ਸ frication at 207.22-207.3 starts ਸਾਧ right after the dip; A would give the s and onset to ਪਾਇਆ.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 23,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 23,
+  "t": null,
+  "verdict": "none",
+  "word": "ਸਲੋਕ",
+  "boundary": 234.95,
+  "cands": [
+   [
+    230.85,
+    "valley 31 dB"
+   ],
+   [
+    230.54,
+    "by expected length"
+   ]
+  ],
+  "note": "title run inside a 6 s ਸਲੋਕ; ਕ release ~229.95 possible, valley 230.85 also; unsure",
+  "by": "claude (main reviewer)"
+ },
+ {
+  "line": 23,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 23,
+  "t": null,
+  "verdict": "none",
+  "word": "ਮਃ",
+  "boundary": 235.11,
+  "cands": [
+   [
+    232.51,
+    "valley 33 dB"
+   ],
+   [
+    232.3,
+    "by expected length"
+   ]
+  ],
+  "note": "depends on the ਸਲੋਕ boundary above; left for the listener",
+  "by": "claude (main reviewer)"
+ },
+ {
+  "line": 25,
+  "k": 4,
+  "kind": "internal",
+  "next_k": 5,
+  "next_line": 25,
+  "t": 253.61,
+  "verdict": "pick",
+  "word": "ਤਉ.",
+  "boundary": 254.3,
+  "cands": [
+   [
+    253.61,
+    "valley 44 dB"
+   ],
+   [
+    253.51,
+    "by expected length"
+   ]
+  ],
+  "note": "ਤਉ voicing ends 253.42, silence, ਆਉ onset at 253.62; A is right before it.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 26,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 26,
+  "t": 260.03,
+  "verdict": "pick",
+  "word": "ਮਃ",
+  "boundary": 258.66,
+  "cands": [
+   [
+    260.03,
+    "valley 31 dB"
+   ],
+   [
+    260.31,
+    "valley 7 dB"
+   ]
+  ],
+  "note": "ਮਹਲਾ voice ends 259.98, p burst of ਪੰਜਵਾ at ~260.01; A within ~0.02 s of the burst, B would split pan off.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 34,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 34,
+  "t": 325.39,
+  "verdict": "pick",
+  "word": "ਸਾਧਿਕ",
+  "boundary": 325.41,
+  "cands": [
+   [
+    325.39,
+    "valley 30 dB"
+   ],
+   [
+    324.95,
+    "by expected length"
+   ]
+  ],
+  "note": "saa-dhi-k(a) ends 324.9, breath, ਗਿਆਨੀ onset ~325.39; A marginally before onset (V4 nearly same).",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 45,
+  "k": 2,
+  "kind": "internal",
+  "next_k": 3,
+  "next_line": 45,
+  "t": 443.87,
+  "verdict": "keep",
+  "word": "ਪੜੇ",
+  "boundary": 443.87,
+  "cands": [
+   [
+    444.03,
+    "by expected length"
+   ]
+  ],
+  "note": "ਕ burst of ਕਾ at ~443.83 (ideal cut ~443.80); V4 is within 0.05 s, and A is inside the vowel.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 45,
+  "k": 8,
+  "kind": "internal",
+  "next_k": 9,
+  "next_line": 45,
+  "t": 452.65,
+  "verdict": "keep",
+  "word": "ਜਸ",
+  "boundary": 452.65,
+  "cands": [
+   [
+    451.82,
+    "valley 25 dB"
+   ],
+   [
+    451.28,
+    "valley 11 dB"
+   ],
+   [
+    451.58,
+    "by expected length"
+   ]
+  ],
+  "note": "ja, s spike 451.7, release vowel to 452.45; ਭਾਰਾ = bh burst at V4, r-dip 453.05, raa.",
+  "by": "claude (review agent)"
+ }
+]

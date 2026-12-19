@@ -1,0 +1,155 @@
+[
+ {
+  "line": 1,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 1,
+  "t": 1.26,
+  "verdict": "pick",
+  "word": "ਸਰਮ",
+  "boundary": 1.26,
+  "cands": [
+   [
+    1.26,
+    "valley 30 dB"
+   ],
+   [
+    1.15,
+    "by expected length"
+   ]
+  ],
+  "note": "ਸਰਮ voice ends 1.07, silence, ਖੰਡ kh burst at 1.27; A (=V4) sits right before the burst; ਖੰਡ squeeze comes from its other edge.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 2,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 2,
+  "t": null,
+  "verdict": "none",
+  "word": "ਘਾੜਤਿ",
+  "boundary": 2.93,
+  "cands": [
+   [
+    3.08,
+    "valley 10 dB"
+   ],
+   [
+    3.13,
+    "by expected length"
+   ]
+  ],
+  "note": "Continuous voice 2.9-3.8 with no clear syllable dips; cannot place the ਘਾੜਤਿ/ਘੜੀਐ split confidently.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 3,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 3,
+  "t": 9.2,
+  "verdict": "keep",
+  "word": "ਕੀਆ",
+  "boundary": 9.2,
+  "cands": [
+   [
+    9.67,
+    "by expected length"
+   ]
+  ],
+  "note": "Clear voice-band dip at 9.20 before ਗਲਾ onset; A is mid-vowel.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 8,
+  "k": 3,
+  "kind": "internal",
+  "next_k": 4,
+  "next_line": 8,
+  "t": 43.85,
+  "verdict": "keep",
+  "word": "ਕੋਈ",
+  "boundary": 43.85,
+  "cands": [
+   [
+    44.33,
+    "by expected length"
+   ]
+  ],
+  "note": "Clear dip at V4 between ko-ii and ho-ru; A is mid-vowel of ਹੋਰੁ.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 42,
+  "k": 2,
+  "kind": "internal",
+  "next_k": 3,
+  "next_line": 42,
+  "t": 284.22,
+  "verdict": "keep",
+  "word": "ਨਾਦ",
+  "boundary": 284.22,
+  "cands": [
+   [
+    283.83,
+    "valley 16 dB"
+   ],
+   [
+    283.74,
+    "by expected length"
+   ]
+  ],
+  "note": "ਦ burst 283.82 + release vowel belong to ਨਾਦ; deep dip at 284.2 is the boundary",
+  "by": "claude (main reviewer)"
+ },
+ {
+  "line": 42,
+  "k": 5,
+  "kind": "internal",
+  "next_k": 6,
+  "next_line": 42,
+  "t": 287.85,
+  "verdict": "pick",
+  "word": "ਕੇਤੇ",
+  "boundary": 287.94,
+  "cands": [
+   [
+    287.93,
+    "valley 41 dB"
+   ],
+   [
+    287.85,
+    "by expected length"
+   ]
+  ],
+  "note": "B: closure before the ਤ burst at 287.89",
+  "by": "claude (main reviewer)"
+ },
+ {
+  "line": 48,
+  "k": 8,
+  "kind": "tail",
+  "next_k": null,
+  "next_line": null,
+  "t": 365.13,
+  "verdict": "pick",
+  "word": "ਬੀਚਾਰੇ",
+  "boundary": 364.92,
+  "cands": [
+   [
+    365.34,
+    "trail-off"
+   ],
+   [
+    365.13,
+    "halfway"
+   ]
+  ],
+  "note": "Voice continues to ~365.08; B is just after it dies, V4 cuts the last vowel.",
+  "by": "claude (review agent)"
+ }
+]

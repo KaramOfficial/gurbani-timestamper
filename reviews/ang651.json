@@ -1,0 +1,132 @@
+[
+ {
+  "line": 1,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 1,
+  "t": null,
+  "verdict": "none",
+  "word": "ਮਃ",
+  "boundary": 2.72,
+  "cands": [
+   [
+    3.18,
+    "by expected length"
+   ]
+  ],
+  "note": "ਮਹਲਾ runs ~2.5-3.75 and the ਤ burst of ਤੀਜਾ is at ~3.87, so the boundary should be ~3.85; A (3.18) is inside ਮਹਲਾ's voice.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 5,
+  "k": 7,
+  "kind": "tail",
+  "next_k": 0,
+  "next_line": 6,
+  "t": 48.28,
+  "verdict": "keep",
+  "word": "ਪਾਹੁ",
+  "boundary": 48.28,
+  "cands": [
+   [
+    48.64,
+    "trail-off"
+   ],
+   [
+    48.46,
+    "halfway"
+   ]
+  ],
+  "note": "ਪਾਹੁ's voice ends at V4 48.28; the 48.3-48.62 sound is separate breath noise that A/B would add.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 6,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 6,
+  "t": null,
+  "verdict": "none",
+  "word": "ਮਃ",
+  "boundary": 49.06,
+  "cands": [
+   [
+    49.44,
+    "by expected length"
+   ]
+  ],
+  "note": "ma-ha-laa runs to ~49.95 and the ਤ burst at ~50.1 starts ਤੀਜਾ; true cut ~50.07, A and V4 wrong.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 21,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 21,
+  "t": 202.09,
+  "verdict": "pick",
+  "word": "ਗੁਰ",
+  "boundary": 202.2,
+  "cands": [
+   [
+    202.09,
+    "by expected length"
+   ]
+  ],
+  "note": "ਗੁਰ voicing ends ~202.08 where ਸ frication begins; A is at its start, V4 is mid-ਸ.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 22,
+  "k": 0,
+  "kind": "internal",
+  "next_k": 1,
+  "next_line": 22,
+  "t": null,
+  "verdict": "none",
+  "word": "ਮਃ",
+  "boundary": 212.4,
+  "cands": [
+   [
+    210.83,
+    "valley 39 dB"
+   ],
+   [
+    211.13,
+    "valley 18 dB"
+   ],
+   [
+    210.7,
+    "by expected length"
+   ]
+  ],
+  "note": "ਤੀਜਾ t burst is at ~210.78 (tee 210.85-211.05, jaa 211.12-211.5); A at 210.83 is just after the burst and C at 210.70 inside the laa decay, so neither is right; ~210.77 fits.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 34,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 34,
+  "t": 315.8,
+  "verdict": "pick",
+  "word": "ਮਃ",
+  "boundary": 314.83,
+  "cands": [
+   [
+    315.8,
+    "valley 39 dB"
+   ],
+   [
+    315.68,
+    "by expected length"
+   ]
+  ],
+  "note": "ma-ha-laa to 315.65, dip, ਤ burst of ਤੀਜਾ at ~315.78 (A).",
+  "by": "claude (review agent)"
+ }
+]

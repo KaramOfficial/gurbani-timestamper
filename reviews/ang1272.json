@@ -1,0 +1,113 @@
+[
+ {
+  "line": 13,
+  "k": 7,
+  "kind": "internal",
+  "next_k": 8,
+  "next_line": 13,
+  "t": null,
+  "verdict": "none",
+  "word": "ਰੂਪ",
+  "boundary": 119.89,
+  "cands": [
+   [
+    118.34,
+    "valley 32 dB"
+   ],
+   [
+    118.62,
+    "by expected length"
+   ]
+  ],
+  "note": "ਦਿਖਾਵਨੀ's four syllables sit at 119.9-121.2 so A/B (118.3-118.6) are wrong, but V4 119.89 looks ~0.15 s late (prevoicing at ~119.55 and d burst at ~119.72).",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 14,
+  "k": 9,
+  "kind": "internal",
+  "next_k": 10,
+  "next_line": 14,
+  "t": 137.31,
+  "verdict": "keep",
+  "word": "ਛਾਵਨੀ",
+  "boundary": 137.31,
+  "cands": [
+   [
+    137.43,
+    "by expected length"
+   ]
+  ],
+  "note": "Dip at 137.28 then nasal murmur starts ਨੀਕੀ; V4 fits.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 15,
+  "k": 8,
+  "kind": "tail",
+  "next_k": 0,
+  "next_line": 16,
+  "t": 152.23,
+  "verdict": "keep",
+  "word": "ਨੀਕੀ",
+  "boundary": 152.23,
+  "cands": [
+   [
+    152.42,
+    "trail-off"
+   ],
+   [
+    152.32,
+    "halfway"
+   ]
+  ],
+  "note": "Voice of ਨੀਕੀ ends ~152.2, at V4; after it there is only residual/breath.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 16,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 16,
+  "t": 156.01,
+  "verdict": "pick",
+  "word": "ਮਹਲਾ",
+  "boundary": 157.32,
+  "cands": [
+   [
+    156.17,
+    "valley 36 dB"
+   ],
+   [
+    156.01,
+    "by expected length"
+   ]
+  ],
+  "note": "ਮਹਲਾ voice ends 156.0, ਪ burst at ~156.1; B is before the burst, A just after it.",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 47,
+  "k": 6,
+  "kind": "internal",
+  "next_k": 7,
+  "next_line": 47,
+  "t": 404.88,
+  "verdict": "keep",
+  "word": "ਅਨਹਤਾ",
+  "boundary": 404.88,
+  "cands": [
+   [
+    405.03,
+    "valley 10 dB"
+   ],
+   [
+    405.33,
+    "by expected length"
+   ]
+  ],
+  "note": "ਰ starts at 404.9; ਸ frication at 405.42 is inside ਰਸ",
+  "by": "claude (main reviewer)"
+ }
+]

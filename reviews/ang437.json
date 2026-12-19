@@ -1,0 +1,63 @@
+[
+ {
+  "line": 12,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 12,
+  "t": null,
+  "verdict": "none",
+  "word": "ਮਹਲਾ",
+  "boundary": 118.28,
+  "cands": [
+   [
+    117.93,
+    "by expected length"
+   ]
+  ],
+  "note": "ਪ burst of ਪਹਿਲਾ at ~117.60 after ma-ha-laa; correct cut ~117.60, neither V4 nor A (117.93).",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 21,
+  "k": 1,
+  "kind": "internal",
+  "next_k": 2,
+  "next_line": 21,
+  "t": 194.52,
+  "verdict": "keep",
+  "word": "ਪਿਤ",
+  "boundary": 194.52,
+  "cands": [
+   [
+    194.53,
+    "valley 40 dB"
+   ],
+   [
+    194.32,
+    "by expected length"
+   ]
+  ],
+  "note": "ਪਿਤ includes the ਤ burst at 194.08 and its release vowel; V4 sits right before the ਭ burst (A is the same point, B cuts the release).",
+  "by": "claude (review agent)"
+ },
+ {
+  "line": 21,
+  "k": 2,
+  "kind": "internal",
+  "next_k": 3,
+  "next_line": 21,
+  "t": 195.25,
+  "verdict": "keep",
+  "word": "ਭਾਈ,",
+  "boundary": 195.25,
+  "cands": [
+   [
+    195.78,
+    "valley 50 dB"
+   ]
+  ],
+  "note": "ਭਾਈ is bhaa-ee to 195.15, ਸ frication starts at 195.25 = V4; A would give 'su' to ਭਾਈ.",
+  "by": "claude (review agent)"
+ }
+]
