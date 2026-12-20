@@ -290,6 +290,10 @@ W = dict(
     lead_room=0.8,  # s: how far before V4's first word a line's search may start
     line_break=0.2,
     sent_open=1,
+    break_unvoiced=1,
+    after_break=1,
+    piece_lead=4,
+    glide_cut=1,
     fix=0, fix_pad=1.0, fix_grow=1.5, fix_min=0.25, fix_n=2, fix_v4=0.0, fix_v4s=0.8, fix_gain=0.0,
     break_back=3.0,  # s: how far before the next line's V4 start to look for the breath
     break_letter=2.0,  # weight of the next line's first letter right after a candidate breath  # s: quiet run between lines that closes a line's region (0: off)
@@ -442,14 +446,23 @@ class Line:
             # first-letter spike marks it, and the blank before it is the
             # release of the word before (its mukta, hiss or held vowel)
             lp_ = w["lead_nas"] if first_class(s_) == "nas" else w["lead"]
-            key = ("ctc", id(self.lp), s_, dmax_m, lp_, w["spell"])
+            key = ("ctc", id(self.lp), s_, dmax_m, lp_, w["spell"], w["piece_lead"])
             if CACHE is not None and key in CACHE:
                 self.ctc.append(CACHE[key]); continue
             vs = VARIANTS.get(s_, [s_]) if s_ else [""]
             ids_list = []
             for v in vs:
                 ids_list += (spellings(v, w["spell"]) if (v and w["spell"] > 1) else [tokenize(v)])
-            tabs = [ctc_table(self.lp, ids, dmax_m, lp_) for ids in ids_list]
+            # a merged first piece (▁ਵਿਚ) spikes at its end, so the word
+            # gets about 120 ms before the spike for each extra letter in it
+            toks_ = _tokens()[0]
+            def _free(ids):
+                if not ids or not w["piece_lead"]:
+                    return 2
+                nm = toks_[ids[0]].lstrip("▁") if ids[0] < len(toks_) else ""
+                nl = sum(1 for c in nm if unicodedata.category(c)[0] in "LM")
+                return 2 + int(w["piece_lead"]) * max(0, nl - 1)
+            tabs = [ctc_table(self.lp, ids, dmax_m, lp_, _free(ids)) for ids in ids_list]
             self.ctc.append(np.maximum.reduce(tabs))
             if CACHE is not None:
                 CACHE[key] = self.ctc[-1]
@@ -833,6 +846,9 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
         t0 = max(prev_end, ws[0]["start"] - w["lead_room"])
         if prev_brk is not None and prev_brk[1] < ws[0]["start"]:
             t0 = max(prev_end, min(t0, prev_brk[1] - 0.05))
+        if prev_brk is not None and w["after_break"]:
+            # a line starts after the breath that closed the line before
+            t0 = max(t0, prev_brk[1] - 0.05)
         # the line before already found this line's first word (its sentinel):
         # V4's start can be late by a whole word, so the search opens there
         if w["sent_open"] and prev_sent is not None and prev_sent < t0 + w["lead_room"]:
@@ -859,6 +875,38 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
                     i = j
                 else:
                     i += 1
+            if w["break_unvoiced"]:
+                # an inhale is often hiss-like (noise, unvoiced) with only a
+                # little silence in it; take the stretch from its first to
+                # its last quiet frame when no voicing interrupts it
+                uv = ~F.voiced[lo_:hi_]
+                # a voicing blip of 50 ms or less does not end an inhale
+                k_ = 0
+                while k_ < len(uv):
+                    if not uv[k_]:
+                        m_ = k_
+                        while m_ < len(uv) and not uv[m_]:
+                            m_ += 1
+                        if k_ > 0 and m_ < len(uv) and (m_ - k_) * HOP <= 0.05:
+                            uv[k_:m_] = True
+                        k_ = m_
+                    else:
+                        k_ += 1
+                qb = q
+                i = 0
+                while i < len(uv):
+                    if uv[i]:
+                        j = i
+                        while j < len(uv) and uv[j]:
+                            j += 1
+                        idx = np.nonzero(qb[i:j])[0]
+                        if len(idx):
+                            c0, c1 = i + int(idx[0]), i + int(idx[-1]) + 1
+                            if (c1 - c0) * HOP >= w["line_break"] and qb[c0:c1].mean() >= 0.4 and (c0, c1) not in runs:
+                                runs.append((c0, c1))
+                        i = j
+                    else:
+                        i += 1
             if runs:
                 # the next line starts after its breath with its own first
                 # letter: prefer the run that the model's start of that
@@ -976,6 +1024,35 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
             if k and j < ends[k - 1]:
                 ends[k - 1] = j
             starts[k] = j
+        # a glide (ਵ ਯ) sung straight on from the word before has no pop or
+        # silence: the model marks it where it opens into its vowel, but the
+        # glide is heard from the bottom of its dip in level. Without
+        # this the word before ends with the glide ("ਕੀ ਵਾਰ" heard as "ਕੀਵ ਵਾਰ").
+        for k in range(1, n if w["glide_cut"] else 0):
+            if not sung[k] or sung[k][0] not in "ਵਯ" or pins.get((li, sp[k])) is not None:
+                continue
+            if ends[k - 1] != starts[k]:
+                continue
+            g1 = a0 + starts[k]
+            g0 = g1 - int(round(0.15 / HOP))
+            seg = F.v[g0:g1 + 1]
+            if len(seg) < 5 or not F.voiced[g0:g1 + 1].all():
+                continue
+            jm = int(np.argmin(seg))
+            top = float(seg[:jm + 1].max())
+            depth = top - float(seg[jm])
+            if depth < 2.0:
+                continue
+            # the cut goes where the level stops falling and turns back up:
+            # the end of the glide's trough (as in your timing of ਵਾਵਣਹਾਰੇ)
+            jc = jm
+            while jc + 1 < len(seg) and seg[jc + 1] <= seg[jm] + 0.5:
+                jc += 1
+            new_s = g0 + jc - a0
+            if new_s - starts[k - 1] < Lx.minlen or new_s >= starts[k]:
+                continue
+            ends[k - 1] = new_s
+            starts[k] = new_s
         out = []
         for k in range(n):
             ms, cs = curve_candidates(Ss[k], dp_starts[k], total)

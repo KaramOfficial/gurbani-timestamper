@@ -27,3 +27,9 @@ Tail rule (`trim.py`, applied in `build_page.py`): a word ends where its sound d
 - V4's first pass (lib/chunk_align.py) drops digits; v5 reads the typed-out forms everywhere (sung_forms / rules.sggs).
 - New set new50.json: 51 lines from 14 untuned Angs (pick_new.py). Run time 2 min 45 s for all 51 here.
 - Page: grey sung-only words and a ॥ verse marker that plays the whole line.
+
+## Round 7 (Karam's flags on 548/19 and 466/17, fixed as general rules)
+- `break_unvoiced`: an inhale is hiss-like with a little silence; an unvoiced stretch (voicing blips ≤50 ms ignored) whose quiet/breath frames span ≥0.2 s and fill ≥40% of it counts as a line break. `after_break`: the next line's search opens at the end of that break. (ਚਉਥਾ no longer takes ਇਕ.)
+- `piece_lead`: a merged first piece (▁ਵਿਚ) spikes at its end, so the lead penalty starts 4 model frames (160 ms) later per extra letter in it. (ਵਿਚਿ from 144.14.)
+- `glide_cut`: a ਵ/ਯ word sung straight on (no gap, voiced throughout) starts at the end of the level trough before the model's spike, if the trough is ≥2 dB deep. Matches Karam's final for ਵਾਵਣਹਾਰੇ (288.57 vs 288.59) and fixes ਕੀ ਵਾਰ.
+- Finals 306/340 (was 300); 17 boundaries closer to finals, 6 further; earcheck.py all OK. 114 lines in 2 min 42 s.
