@@ -29,6 +29,8 @@ def done(d):
     if d == TM:
         import glob
         return {int(os.path.basename(f)[3:].split('.')[0]) for f in glob.glob(f'{TM}/ang*.v5.json') + glob.glob(f'{TM}/ang*.error.json')}
+    if d == LP:
+        return {int(os.path.basename(f)[3:].split('.')[0]) for f in __import__('glob').glob(f'{LP}/ang*.lp.npz')}
     p = f'{d}/progress.json'
     return set(json.load(open(p))['done']) if os.path.exists(p) else set()
 
