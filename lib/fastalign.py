@@ -168,6 +168,24 @@ def fast_line(F, sess, sung, a0, a1, pace, w):
     # per word: model-frame span of its states, and its first token frame
     starts, ends = [0] * len(sung), [0] * len(sung)
     by, qe = _cues(F, a0, a1, w)
+    cmask = cmask_end = cend = None
+    if w["fast_tail"]:
+        q = F.quiet[a0:a1 + 1].astype(int)
+        cend = np.zeros(T + 2, bool)
+        cend[1:len(q)][np.diff(q) == 1] = True  # into silence
+        vo = F.v_off[a0:a1 + 1]
+        cend[:len(vo)] |= vo > 0.3
+    if w["fast_cand"]:
+        import candidates as CD
+        C = CD.candidates(F, a0, a1, w["fast_cand_flux"])
+        cmask = np.zeros(T + 1, bool)
+        cmask_end = np.zeros(T + 1, bool)
+        for i, ty in C.items():
+            for d_ in (-1, 0, 1):
+                if 0 <= i - a0 + d_ <= T:
+                    cmask[i - a0 + d_] = True
+                    if set(ty) & {"silence_in", "voice_off", "dip", "spectral", "pop", "hiss"}:
+                        cmask_end[i - a0 + d_] = True
     tspan = {}
     for k in idx:
         fr = np.nonzero(pw == k)[0]
@@ -194,6 +212,9 @@ def fast_line(F, sess, sung, a0, a1, pace, w):
             j = np.arange(lo, hi + 1)
             pen = (w["fast_lead_nas"] if cls == "nas" else w["lead"]) * np.maximum(0, s0 - j - free) / ratio
             sc = w["cut"] * by[cls][lo:hi + 1] - pen
+            if cmask is not None and cmask[lo:hi + 1].any():
+                # a word starts only where the sound changes
+                sc = np.where(cmask[lo:hi + 1], sc + w["fast_cand_bonus"], NEG)
             starts[k] = lo + int(np.argmax(sc))
         else:
             starts[k] = s0
@@ -211,6 +232,14 @@ def fast_line(F, sess, sung, a0, a1, pace, w):
         loud = np.nonzero(lv >= top - w["fast_end_db"])[0]
         en = st + int(loud[-1]) + 1 + int(round(0.02 / V.HOP)) if len(loud) else s1
         en = max(en, s1)  # never before its own last letter
+        if cend is not None:
+            # the word ends where its sound has gone: the first silence or
+            # voice-off edge from the loudness drop on (a soft tail fades
+            # past the drop), if one comes before the next word
+            lim = min(e_hi, en + int(round(w["fast_tail"] / V.HOP)))
+            near = [c for c in range(max(st + 1, en - 2), lim + 1) if c < len(cend) and cend[c]]
+            if near:
+                en = near[0]
         ends[k] = min(max(en, st + 1), e_hi, T)
     # confidence
     ok = True

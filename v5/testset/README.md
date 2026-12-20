@@ -47,3 +47,9 @@ Tail rule (`trim.py`, applied in `build_page.py`): a word ends where its sound d
 - v5's full search runs only where the quick pass finds no path or a word's length is far off (ratio < 0.25 or > 5); none of the 114 test lines needed it. `fast_band` (off) searches v5's scoring only near the fast cuts.
 - Results: original 23 lines 305/340 within 50 ms of finals (v5 306, V4 142); all ear checks hold (ਖਰਚੁ ends 90 ms earlier, inside the silence). 114 lines: 39 s vs 3 min 21 s. Timing step alone (posteriors cached): ~0.01 s/line vs ~5 s/line.
 - Transliteration: none in gurbani-timestamper or gurbani-checker data; gurbani-reader-v5 has only a romanized-to-Gurmukhi search helper. The fast pass doesn't use length estimates, so it wouldn't speed it up.
+
+## Candidate cuts (Karam's idea, 2026-12-20)
+- `lib/candidates.py` lists every place the sound changes: silence edges, pops, hiss starts, voice on/off, level dips (≥2 dB), spectral-change peaks. About 11 per second.
+- Karam's finals sit within 20 ms of a candidate 88–90% of the time (chance, at times shifted 0.15–0.4 s: 26–38%); within 50 ms 98–99% (chance 46–59%). `cand_cover.py`.
+- Limiting the fast pass's starts/ends to candidates (`fast_cand=1`) scores 304/340 vs 305 without: the fast pass already lands on these same changes. Of the 35 cuts still off, most are on a candidate, just a neighbouring one (wrong pick, not a missing candidate); a few are word-end tails. `fast_tail` (snap ends to the next silence edge) made it worse (301); both stay off.
+- Anchors by full-word matching: the fast pass's Viterbi already fits the whole stream of sung Gurmukhi letters (final ਔਂਕੜ/ਸਿਹਾਰੀ kept) onto the model output in order, which is the sliding-window fit; breaths are walls.
