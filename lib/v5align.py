@@ -84,6 +84,36 @@ def tokenize(sung):
     return ids
 
 
+def spellings(sung, limit=6):
+    """All ways to spell a sung form with the model's pieces, shortest
+    first, at most `limit`, within one piece of the shortest. The model may
+    fire any of them (ਦੁਖੁ as ▁ਦ ੁ ਖੁ, not only the longest match ▁ਦੁ ਖੁ),
+    so the letter score takes the best."""
+    from functools import lru_cache
+    toks, tid = _tokens()
+    out = [[]]
+    for part in unicodedata.normalize("NFC", sung).split():
+        w = "".join(c for c in part if unicodedata.category(c)[0] in "LM")
+
+        @lru_cache(maxsize=None)
+        def rec(pos, fst):
+            if pos >= len(w):
+                return [()]
+            res = []
+            for L in range(min(6, len(w) - pos), 0, -1):
+                cand = ("▁" + w[pos:pos + L]) if fst else w[pos:pos + L]
+                if cand in tid:
+                    res += [(tid[cand],) + r for r in rec(pos + L, False)]
+            if not res:
+                res = [(tid["▁"],) + r for r in rec(pos, False)] if fst else rec(pos + 1, False)
+            return sorted(set(res), key=len)[:40]
+        segs = rec(0, True) or [()]
+        m = len(segs[0])
+        segs = [list(x) for x in segs if len(x) <= m + 1][:limit]
+        out = [o + sg for o in out for sg in segs][:limit]
+    return [o for o in out if o]
+
+
 # ------------------------------------------------------------ features
 
 class Features:
@@ -243,11 +273,15 @@ W = dict(
     gap_voiced=0.8, gap_hiss=0.25,  # per 10 ms frame of voice/hiss in a gap
     min_len=0.08, max_len=4.5,
     core=0.04,      # voiced core (s)
-    anchor=0.15,    # breath/silence run that splits a line (s)
+    anchor=0.25,    # breath/silence run that splits a line (s); 0.15 read stop closures (ਜ in ਪੰਕਜੁ, ਦ in ਦੁਖੁ) as breaths
     lead=1.0,       # per 40 ms frame of blank before a word's first letter
     lead_nas=4.0,   # the same for a word that starts with a nasal or liquid
     inner=0.0,      # per unit of another word's start spike inside a span (off: hurt the finals)
+    spell=1,        # >1: letter score takes the best of this many spellings (spellings)
     merge_ws=0,     # 1: letter score ignores the model's word-start mark (merge_word_start)
+    nas_rise=0,     # 1: nasal/liquid starts move to the rise into the vowel after the spike
+    repeat=1,       # 1: a line sung twice gives the repeat to its verse marker
+    repeat_min=6.0,  # s: last word's V4 length that suggests a repeat (and > 4x expected)
     line_break=0.2,  # s: quiet run between lines that closes a line's region (0: off)
     letter_cues=1,  # 1: start cues follow the word's first letter (first_class)
     dip=1.0,        # level dip inside voicing (nasal / liquid onset: ਮ ਨ ਲ ਵ ...)
@@ -398,10 +432,14 @@ class Line:
             # first-letter spike marks it, and the blank before it is the
             # release of the word before (its mukta, hiss or held vowel)
             lp_ = w["lead_nas"] if first_class(s_) == "nas" else w["lead"]
-            key = ("ctc", id(self.lp), s_, dmax_m, lp_)
+            key = ("ctc", id(self.lp), s_, dmax_m, lp_, w["spell"])
             if CACHE is not None and key in CACHE:
                 self.ctc.append(CACHE[key]); continue
-            tabs = [ctc_table(self.lp, tokenize(v), dmax_m, lp_) for v in (VARIANTS.get(s_, [s_]) if s_ else [""])]
+            vs = VARIANTS.get(s_, [s_]) if s_ else [""]
+            ids_list = []
+            for v in vs:
+                ids_list += (spellings(v, w["spell"]) if (v and w["spell"] > 1) else [tokenize(v)])
+            tabs = [ctc_table(self.lp, ids, dmax_m, lp_) for ids in ids_list]
             self.ctc.append(np.maximum.reduce(tabs))
             if CACHE is not None:
                 CACHE[key] = self.ctc[-1]
@@ -427,6 +465,7 @@ class Line:
         first = np.r_[True, mfr[1:] != mfr[:-1]]
         ws10 = np.where(first, pws[mfr], 0.0)
         self.cws = np.r_[0, np.cumsum(ws10)]
+        self.ws_prob = pws[mfr]
         self.lead_win = [int(round((0.12 if first_class(sg) == "stop" else 0.06) / HOP)) for sg in sung]
         # cut quality, pooled over +-10 ms
         pool = lambda x: np.maximum(np.maximum(x, np.roll(x, 1)), np.roll(x, -1))
@@ -667,7 +706,20 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
         ws = [L["words"][k] for k in sp]
         sung = [sungs[li][k] for k in sp]
         nref = 0
-        if refrains and li in refrains:
+        rep = None
+        if w["repeat"] and not (refrains and li in refrains):
+            # a line sung again where Gurbani (or a section) ends: V4 stretched
+            # the last word over the second singing. The words are placed on
+            # the first singing and the repeat goes to the verse marker.
+            lastw = ws[-1]
+            e_last = max(0.3, syllable_weight(sung[-1]) * ang_pace) if sung[-1] else 0.5
+            if lastw["end"] - lastw["start"] > max(w["repeat_min"], 4 * e_last) and any(
+                    is_marker(x["word"]) for x in L["words"]):
+                rep = [x for x in sung if x]
+                rep_end = lastw["end"]
+                lastw["end"] = round(lastw["start"] + 1.5 * e_last, 2)
+        refr_li = (refrains or {}).get(li) or rep
+        if refr_li:
             # the refrain sung after this pauri belongs to its closing marker:
             # each refrain word rides as an extra word between the last
             # written word and the next line, so the last word keeps only
@@ -679,14 +731,14 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
                 if spoken[lj]:
                     t_next = lines[lj]["words"][spoken[lj][0]]["start"]
                     break
-            t_next = t_next if t_next is not None else t_end + 1.5 * len(refrains[li])
-            step = max(0.2, (t_next - t_end) / len(refrains[li]))
-            for j, rw in enumerate(refrains[li]):
+            t_next = t_next if t_next is not None else t_end + 1.5 * len(refr_li)
+            step = max(0.2, (t_next - t_end) / len(refr_li))
+            for j, rw in enumerate(refr_li):
                 ws.append({"word": rw, "start": round(t_end + j * step, 2), "end": round(t_end + (j + 1) * step, 2),
                            "_ref": mk})
                 sung.append(rw)
                 sp = sp + [mk]
-            nref = len(refrains[li])
+            nref = len(refr_li)
         v4s = [x["start"] for x in ws]
         v4e = [x["end"] for x in ws]
         pa = [_pause_after(x["word"]) for x in ws]
@@ -762,6 +814,36 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
         Lx.exp[:n] = exp2[:n]
         starts, ends, total, Ss, Se = Lx.search()
         dp_starts, dp_ends = list(starts), list(ends)
+        # a nasal or liquid onset (ਮ ਨ ਵ ਲ ...) is heard where the sound
+        # opens into the vowel: the steepest rise in level just after the
+        # model's word-start spike. Before it is still the word before (its
+        # vowel or mukta); "ਆ ਮਿਤ੍ਰਾ" must not become "ਆਮਿਤ੍ਰਾ".
+        if w["nas_rise"]:
+            ws_p = Lx.ws_prob
+            for k in range(1, n):
+                if first_class(sung[k]) != "nas" or pins.get((li, sp[k])) is not None:
+                    continue
+                s0 = starts[k]
+                lo, hi = max(0, s0 - 5), min(Lx.T - 1, s0 + 15)
+                if hi <= lo:
+                    continue
+                spk = lo + int(np.argmax(ws_p[lo:hi]))
+                if ws_p[spk] < 0.3:
+                    continue
+                g0 = a0 + spk
+                seg = F.v[g0:g0 + 9]
+                if len(seg) < 4:
+                    continue
+                slope = seg[2:] - seg[:-2]
+                j = int(np.argmax(slope))
+                if slope[j] < 2.0:
+                    continue
+                new_s = spk + j + 1
+                if new_s <= s0 or ends[k] - new_s < Lx.minlen:
+                    continue
+                if ends[k - 1] >= s0 - 1:
+                    ends[k - 1] = new_s
+                starts[k] = new_s
         # stop-initial words take their closure (and the cut moves with it
         # when the word before ends there)
         for k in range(n if w["closure"] else 0):
@@ -802,7 +884,7 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
             mx = L["words"][out[-1]["k"]]
             rs = [o for o in out if o.get("refrain")]
             mx["start"], mx["end"] = rs[0]["start"], rs[-1]["end"]
-            mx["sung"] = " ".join(refrains[li])
+            mx["sung"] = " ".join(refr_li)
         prev_end = out[-1]["end"]
         report["lines"].append(dict(line=li + 1, words=out, total=round(total, 2), pace=round(pace, 3),
                                     region=[round(t0, 2), round(t1, 2)]))
