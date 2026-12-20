@@ -53,3 +53,9 @@ Tail rule (`trim.py`, applied in `build_page.py`): a word ends where its sound d
 - Karam's finals sit within 20 ms of a candidate 88–90% of the time (chance, at times shifted 0.15–0.4 s: 26–38%); within 50 ms 98–99% (chance 46–59%). `cand_cover.py`.
 - Limiting the fast pass's starts/ends to candidates (`fast_cand=1`) scores 304/340 vs 305 without: the fast pass already lands on these same changes. Of the 35 cuts still off, most are on a candidate, just a neighbouring one (wrong pick, not a missing candidate); a few are word-end tails. `fast_tail` (snap ends to the next silence edge) made it worse (301); both stay off.
 - Anchors by full-word matching: the fast pass's Viterbi already fits the whole stream of sung Gurmukhi letters (final ਔਂਕੜ/ਸਿਹਾਰੀ kept) onto the model output in order, which is the sliding-window fit; breaths are walls.
+
+## Pause rule (Karam: why was ਵਿਚਿ ਆਪੁ missed?)
+- Cause: the voice start at 145.37 was on the candidate list, but the model marks ਆਪ as one merged piece at its ਪ (145.74); the start pick pays for distance from that mark, so it stayed at 145.77, and ਵਿਚਿ's end ran up to it.
+- `fast_pause_start=1` (on): a word sung after a pause of 120 ms or more starts where its sound comes back (voice for vowel, nasal and voiced starts; hiss or pop for sibilants and voiceless stops) when that sound runs unbroken to the model's mark (within 0.8 s). The word before ends at the pause, unless the silence is a stop's closure inside the word (ends in a pop or hiss, at most 0.3 s, and the next word doesn't start right after it).
+- Finals: Fast 309/340 (was 305), Candidate 308, v5 306. Ear checks hold. 114 lines 38 s.
+- Tried and left off: no start inside silence (`fast_no_silent_start`), decay counted as a pause (`fast_pause_db`): no change.

@@ -218,6 +218,38 @@ def fast_line(F, sess, sung, a0, a1, pace, w):
             starts[k] = lo + int(np.argmax(sc))
         else:
             starts[k] = s0
+        if w["fast_pause_start"]:
+            # a word sung after a pause starts where the sound comes back,
+            # however late the model marks it: if the sound runs unbroken
+            # from that point to the model's mark, it is this word's (the
+            # word before has all its letters before the pause)
+            # a vowel, nasal or voiced start comes back with the voice; a
+            # hiss or a voiceless pop counts only for a word that opens on one
+            snd = (~F.quiet[a0:a1]) if cls in ("sib", "stop") else F.voiced[a0:a1].astype(bool)
+            if w["fast_pause_db"]:
+                # a pause is also where the level falls far below the line's
+                # sung level (a decay into near-silence), not only true silence
+                ref_ = float(np.percentile(F.v[a0:a1], 90))
+                snd = snd & (F.v[a0:a1] >= ref_ - w["fast_pause_db"])
+            j = min(s0, T - 1)
+            if snd[j]:
+                r = j
+                while r - 1 >= prev_tok_end and snd[r - 1]:
+                    r -= 1
+                pause = 0
+                while r - 1 - pause >= 0 and not snd[r - 1 - pause]:
+                    pause += 1
+                if (r < starts[k] and r > prev_tok_end and pause * V.HOP >= w["fast_pause_min"]
+                        and (s0 - r) * V.HOP <= w["fast_pause_reach"]):
+                    starts[k] = r
+            # and no word starts inside a silence: move up to where its sound
+            # (voice, or hiss/pop for a word opening on one) begins
+            if w["fast_no_silent_start"]:
+                j = starts[k]
+                while j < min(s0, T - 1) and not snd[j]:
+                    j += 1
+                if j > starts[k] and F.quiet[a0 + starts[k]]:
+                    starts[k] = j
         prev_tok_end = s1
     # ends: where the word's own sound drops away (a held vowel runs on past
     # its last letter), never past the next word's start
@@ -227,6 +259,29 @@ def fast_line(F, sess, sung, a0, a1, pace, w):
         nk = idx[n_ + 1] if n_ + 1 < len(idx) else None
         e_hi = starts[nk] if nk is not None else min(T, s1 + int(round(0.5 / V.HOP)))
         e_hi = max(e_hi, st + 2)
+        if w["fast_pause_start"]:
+            # nor across a pause: a word ends before a silence of 120 ms or more
+            qq = F.quiet[a0:a1]
+            need = int(round(w["fast_pause_min"] / V.HOP))
+            j = max(st + 1, s1 - 1)
+            while j < e_hi:
+                if not qq[j]:
+                    j += 1
+                    continue
+                r0 = j
+                while j < len(qq) and qq[j]:
+                    j += 1
+                # a silent hold that ends in a pop is a stop's closure inside
+                # the word (ਚ in ਖਰਚੁ), not a pause
+                # the next word starting right after the silence makes it the
+                # gap between them
+                rel = max(F.burst[a0 + j - 1:a0 + j + 3].max(), F.fric_on[a0 + j - 1:a0 + j + 3].max()) \
+                    if a0 + j + 3 <= len(F.burst) else 0.0
+                nxt_close = nk is not None and starts[nk] - j <= int(round(0.15 / V.HOP))
+                closure = rel > 0.3 and (j - r0) * V.HOP <= w["fast_closure_max"] and not nxt_close
+                if j - r0 >= need and not closure:
+                    e_hi = max(st + 2, min(e_hi, r0 + int(round(0.02 / V.HOP))))
+                    break
         lv = F.v[a0 + st:a0 + e_hi]
         top = float(np.percentile(lv[:max(2, s1 - st)], 80))
         loud = np.nonzero(lv >= top - w["fast_end_db"])[0]
