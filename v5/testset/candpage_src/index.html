@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Candidate cuts: results</title>
+<meta name="claude:search" content="Results of testing candidate word cuts for a Gurbani timestamper: spectrograms around word boundaries with the listener's final cuts, the fast pass's cuts and every sound-change candidate marked, each playable.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mut:light-dark(#5a6070,#9aa1b2);--line:light-dark(#dfe2e8,#272c36);--panel:light-dark(#f4f6f9,#161a22);--acc:light-dark(#1d7a46,#5fd08f)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Noto Sans Gurmukhi",sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:24px;margin:0 0 8px} h2{font-size:19px;margin:32px 0 6px} h3{font-size:16px;margin:0 0 4px}
+.lede{color:var(--mut);margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px}
+.stat b{display:block;font-size:22px} .stat span{color:var(--mut);font-size:13px}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mut);margin:8px 0 4px}
+.key i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;background:var(--panel)}
+.card img{width:100%;border-radius:6px;display:block;margin:8px 0}
+.meta{color:var(--mut);font-size:14px;margin:0}
+.g{font-size:18px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:15px;padding:8px 14px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+button.alt{background:transparent;color:var(--acc)}
+button.on{outline:3px solid var(--mut)}
+</style></head><body><main>
+<h1>Candidate cuts: results</h1>
+<p class="lede">Every place the sound changes, tested against your final timings on the 23 original lines (340 cuts).</p>
+<div class="stats"><div class="stat"><b>88%</b><span>of your cuts within 20 ms of a candidate (chance about 30%)</span></div><div class="stat"><b>98%</b><span>within 50 ms (chance about 50%)</span></div><div class="stat"><b>11 / s</b><span>candidates per second</span></div></div>
+<p>Limiting the fast pass to candidates scored 304 of 340 against 305 without, and v5's 306. Most of the 35 cuts still off sit on a candidate, just the one next to what the fast pass picked.</p>
+<div class="key"><span><i style="background:#fff;outline:1px solid #888"></i>Your cut</span><span><i style="background:#7CFC00"></i>Fast pass (dashed)</span><span><i style="background:#33e0ff"></i>Candidates (ticks at the bottom)</span></div>
+<p class="lede">Each picture spans 0.7 s either side. "Your version" and "Fast version" play the word with each timing.</p>
+<h2>Vowel-onset boundaries</h2>
+<p class="lede">Words that open on a vowel or ਹ, where there is no pop. Your start sits on a visible change.</p>
+<article class="card">
+<h3>Ang 594, line 11 · <span class="g">ਹੀ.</span> start</h3>
+<p class="meta">Your cut 109.70 · fast pass 109.54 (-0.16 s) · nearest candidate to your cut: level dip, 0 ms away</p>
+<img src="img/35.png" alt="Spectrogram around ਹੀ. with the cuts marked" loading="lazy">
+<div class="row"><button data-i="35" data-a="109.7" data-b="110.09">Your version</button><button data-i="35" data-a="109.54" data-b="110.11">Fast version</button><button data-i="35" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 77, line 11 · <span class="g">ਉਦਰੈ</span> start</h3>
+<p class="meta">Your cut 147.82 · fast pass 147.66 (-0.16 s) · nearest candidate to your cut: sound resumes, 10 ms away</p>
+<img src="img/36.png" alt="Spectrogram around ਉਦਰੈ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="36" data-a="147.82" data-b="148.77">Your version</button><button data-i="36" data-a="147.66" data-b="148.78">Fast version</button><button data-i="36" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 368, line 2 · <span class="g">ਆਸਾ,</span> start</h3>
+<p class="meta">Your cut 14.40 · fast pass 14.38 (-0.02 s) · nearest candidate to your cut: pop, sound resumes, spectral change, 20 ms away</p>
+<img src="img/37.png" alt="Spectrogram around ਆਸਾ, with the cuts marked" loading="lazy">
+<div class="row"><button data-i="37" data-a="14.4" data-b="15.28">Your version</button><button data-i="37" data-a="14.38" data-b="15.3">Fast version</button><button data-i="37" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 99, line 12 · <span class="g">ਅਥਾਹ</span> start</h3>
+<p class="meta">Your cut 85.12 · fast pass 85.10 (-0.02 s) · nearest candidate to your cut: voice starts, 0 ms away</p>
+<img src="img/38.png" alt="Spectrogram around ਅਥਾਹ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="38" data-a="85.12" data-b="86.01">Your version</button><button data-i="38" data-a="85.1" data-b="86.0">Fast version</button><button data-i="38" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 951, line 8 · <span class="g">ਅੰਤਰਿ</span> start</h3>
+<p class="meta">Your cut 64.46 · fast pass 64.45 (-0.01 s) · nearest candidate to your cut: sound resumes, 10 ms away</p>
+<img src="img/39.png" alt="Spectrogram around ਅੰਤਰਿ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="39" data-a="64.46" data-b="65.76">Your version</button><button data-i="39" data-a="64.45" data-b="65.76">Fast version</button><button data-i="39" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 77, line 2 · <span class="g">ਹਰਿ</span> start</h3>
+<p class="meta">Your cut 20.60 · fast pass 20.56 (-0.04 s) · nearest candidate to your cut: pop, spectral change, 30 ms away</p>
+<img src="img/40.png" alt="Spectrogram around ਹਰਿ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="40" data-a="20.6" data-b="21.48">Your version</button><button data-i="40" data-a="20.56" data-b="21.49">Fast version</button><button data-i="40" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article>
+<h2>The 35 cuts still off</h2>
+<p class="lede">Where the fast pass is more than 50 ms from your cut.</p>
+<article class="card">
+<h3>Ang 77, line 11 · <span class="g">ਪਹਰੈ</span> end</h3>
+<p class="meta">Your cut 138.86 · fast pass 139.42 (+0.56 s) · nearest candidate to your cut: silence starts, 0 ms away</p>
+<img src="img/0.png" alt="Spectrogram around ਪਹਰੈ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="0" data-a="137.54" data-b="138.86">Your version</button><button data-i="0" data-a="137.53" data-b="139.42">Fast version</button><button data-i="0" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 77, line 11 · <span class="g">ਉਦਰੈ</span> start</h3>
+<p class="meta">Your cut 147.82 · fast pass 147.66 (-0.16 s) · nearest candidate to your cut: sound resumes, 10 ms away</p>
+<img src="img/1.png" alt="Spectrogram around ਉਦਰੈ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="1" data-a="147.82" data-b="148.77">Your version</button><button data-i="1" data-a="147.66" data-b="148.78">Fast version</button><button data-i="1" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 77, line 9 · <span class="g">ਰੈਣਿ.</span> start</h3>
+<p class="meta">Your cut 125.10 · fast pass 125.02 (-0.08 s) · nearest candidate to your cut: spectral change, 10 ms away</p>
+<img src="img/2.png" alt="Spectrogram around ਰੈਣਿ. with the cuts marked" loading="lazy">
+<div class="row"><button data-i="2" data-a="125.1" data-b="126.55">Your version</button><button data-i="2" data-a="125.02" data-b="126.54">Fast version</button><button data-i="2" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 77, line 9 · <span class="g">ਦੀ</span> end</h3>
+<p class="meta">Your cut 129.57 · fast pass 129.43 (-0.14 s) · nearest candidate to your cut: voice stops, 40 ms away</p>
+<img src="img/3.png" alt="Spectrogram around ਦੀ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="3" data-a="128.7" data-b="129.57">Your version</button><button data-i="3" data-a="128.68" data-b="129.43">Fast version</button><button data-i="3" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 96, line 28 · <span class="g">ਹਉ</span> start</h3>
+<p class="meta">Your cut 269.11 · fast pass 269.20 (+0.09 s) · nearest candidate to your cut: hiss, 20 ms away</p>
+<img src="img/4.png" alt="Spectrogram around ਹਉ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="4" data-a="269.11" data-b="270.04">Your version</button><button data-i="4" data-a="269.2" data-b="270.06">Fast version</button><button data-i="4" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 92, line 10 · <span class="g">ਪਛਾਣਿ;</span> start</h3>
+<p class="meta">Your cut 88.88 · fast pass 88.82 (-0.06 s) · nearest candidate to your cut: spectral change, 20 ms away</p>
+<img src="img/5.png" alt="Spectrogram around ਪਛਾਣਿ; with the cuts marked" loading="lazy">
+<div class="row"><button data-i="5" data-a="88.88" data-b="90.15">Your version</button><button data-i="5" data-a="88.82" data-b="90.14">Fast version</button><button data-i="5" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 92, line 10 · <span class="g">ਰਹਾਉ</span> end</h3>
+<p class="meta">Your cut 95.60 · fast pass 95.52 (-0.08 s) · nearest candidate to your cut: sound resumes, voice starts, 30 ms away</p>
+<img src="img/6.png" alt="Spectrogram around ਰਹਾਉ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="6" data-a="94.35" data-b="95.6">Your version</button><button data-i="6" data-a="94.32" data-b="95.52">Fast version</button><button data-i="6" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 92, line 10 · <span class="g">ਦੂਜਾ</span> end</h3>
+<p class="meta">Your cut 96.66 · fast pass 96.57 (-0.09 s) · nearest candidate to your cut: silence starts, 20 ms away</p>
+<img src="img/7.png" alt="Spectrogram around ਦੂਜਾ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="7" data-a="95.6" data-b="96.66">Your version</button><button data-i="7" data-a="95.57" data-b="96.57">Fast version</button><button data-i="7" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 144, line 36 · <span class="g">ਸਲੋਕੁ</span> start</h3>
+<p class="meta">Your cut 198.27 · fast pass 198.22 (-0.05 s) · nearest candidate to your cut: hiss, 10 ms away</p>
+<img src="img/8.png" alt="Spectrogram around ਸਲੋਕੁ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="8" data-a="198.27" data-b="200.07">Your version</button><button data-i="8" data-a="198.22" data-b="200.05">Fast version</button><button data-i="8" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 144, line 36 · <span class="g">ਮਃ</span> start</h3>
+<p class="meta">Your cut 200.12 · fast pass 200.07 (-0.05 s) · nearest candidate to your cut: voice starts, 10 ms away</p>
+<img src="img/9.png" alt="Spectrogram around ਮਃ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="9" data-a="200.12" data-b="201.17">Your version</button><button data-i="9" data-a="200.07" data-b="201.16">Fast version</button><button data-i="9" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 96, line 24 · <span class="g">ਚਉਪਦੇ</span> start</h3>
+<p class="meta">Your cut 237.50 · fast pass 237.45 (-0.05 s) · nearest candidate to your cut: hiss, 0 ms away</p>
+<img src="img/10.png" alt="Spectrogram around ਚਉਪਦੇ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="10" data-a="237.5" data-b="238.5">Your version</button><button data-i="10" data-a="237.45" data-b="238.49">Fast version</button><button data-i="10" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 96, line 24 · <span class="g">੧</span> end</h3>
+<p class="meta">Your cut 240.57 · fast pass 240.42 (-0.15 s) · nearest candidate to your cut: silence starts, 0 ms away</p>
+<img src="img/11.png" alt="Spectrogram around ੧ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="11" data-a="239.43" data-b="240.57">Your version</button><button data-i="11" data-a="239.41" data-b="240.42">Fast version</button><button data-i="11" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 377, line 25 · <span class="g">ਆਸਾ</span> start</h3>
+<p class="meta">Your cut 174.38 · fast pass 174.30 (-0.08 s) · nearest candidate to your cut: voice starts, 20 ms away</p>
+<img src="img/12.png" alt="Spectrogram around ਆਸਾ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="12" data-a="174.38" data-b="175.17">Your version</button><button data-i="12" data-a="174.3" data-b="175.2">Fast version</button><button data-i="12" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 368, line 2 · <span class="g">ਮਹਲਾ</span> start</h3>
+<p class="meta">Your cut 10.07 · fast pass 10.02 (-0.05 s) · nearest candidate to your cut: spectral change, 10 ms away</p>
+<img src="img/13.png" alt="Spectrogram around ਮਹਲਾ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="13" data-a="10.07" data-b="11.44">Your version</button><button data-i="13" data-a="10.02" data-b="11.46">Fast version</button><button data-i="13" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 368, line 2 · <span class="g">੪</span> end</h3>
+<p class="meta">Your cut 12.64 · fast pass 13.26 (+0.62 s) · nearest candidate to your cut: silence starts, 20 ms away</p>
+<img src="img/14.png" alt="Spectrogram around ੪ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="14" data-a="11.56" data-b="12.64">Your version</button><button data-i="14" data-a="11.55" data-b="13.26">Fast version</button><button data-i="14" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 368, line 2 · <span class="g">ਰਾਗੁ</span> start</h3>
+<p class="meta">Your cut 13.19 · fast pass 13.26 (+0.07 s) · nearest candidate to your cut: voice starts, 20 ms away</p>
+<img src="img/15.png" alt="Spectrogram around ਰਾਗੁ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="15" data-a="13.19" data-b="14.28">Your version</button><button data-i="15" data-a="13.26" data-b="14.27">Fast version</button><button data-i="15" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 368, line 2 · <span class="g">ਕੇ</span> end</h3>
+<p class="meta">Your cut 19.23 · fast pass 19.30 (+0.07 s) · nearest candidate to your cut: voice stops, 20 ms away</p>
+<img src="img/16.png" alt="Spectrogram around ਕੇ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="16" data-a="18.39" data-b="19.23">Your version</button><button data-i="16" data-a="18.36" data-b="19.3">Fast version</button><button data-i="16" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 296, line 30 · <span class="g">ੴ</span> start</h3>
+<p class="meta">Your cut 221.34 · fast pass 221.75 (+0.41 s) · nearest candidate to your cut: voice starts, 10 ms away</p>
+<img src="img/17.png" alt="Spectrogram around ੴ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="17" data-a="221.34" data-b="225.44">Your version</button><button data-i="17" data-a="221.75" data-b="225.43">Fast version</button><button data-i="17" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 296, line 30 · <span class="g">ਸਤਿਗੁਰ</span> start</h3>
+<p class="meta">Your cut 225.99 · fast pass 226.19 (+0.20 s) · nearest candidate to your cut: sound resumes, 10 ms away</p>
+<img src="img/18.png" alt="Spectrogram around ਸਤਿਗੁਰ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="18" data-a="225.99" data-b="228.44">Your version</button><button data-i="18" data-a="226.19" data-b="228.45">Fast version</button><button data-i="18" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 530, line 3 · <span class="g">ਦੇਵਗੰਧਾਰੀ੫॥</span> end</h3>
+<p class="meta">Your cut 26.61 · fast pass 25.53 (-1.08 s) · nearest candidate to your cut: level dip, voice stops, 10 ms away</p>
+<img src="img/19.png" alt="Spectrogram around ਦੇਵਗੰਧਾਰੀ੫॥ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="19" data-a="23.26" data-b="26.61">Your version</button><button data-i="19" data-a="23.25" data-b="25.53">Fast version</button><button data-i="19" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 77, line 6 · <span class="g">ਹਰਿ</span> start</h3>
+<p class="meta">Your cut 66.52 · fast pass 66.58 (+0.06 s) · nearest candidate to your cut: level dip, 50 ms away</p>
+<img src="img/20.png" alt="Spectrogram around ਹਰਿ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="20" data-a="66.52" data-b="67.59">Your version</button><button data-i="20" data-a="66.58" data-b="67.59">Fast version</button><button data-i="20" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 77, line 6 · <span class="g">ਅਸਥਿਰੁ.</span> start</h3>
+<p class="meta">Your cut 79.71 · fast pass 79.61 (-0.10 s) · nearest candidate to your cut: spectral change, voice starts, 20 ms away</p>
+<img src="img/21.png" alt="Spectrogram around ਅਸਥਿਰੁ. with the cuts marked" loading="lazy">
+<div class="row"><button data-i="21" data-a="79.71" data-b="81.23">Your version</button><button data-i="21" data-a="79.61" data-b="81.23">Fast version</button><button data-i="21" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 77, line 2 · <span class="g">ਜਿਸ</span> end</h3>
+<p class="meta">Your cut 12.82 · fast pass 12.71 (-0.11 s) · nearest candidate to your cut: level dip, 150 ms away</p>
+<img src="img/22.png" alt="Spectrogram around ਜਿਸ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="22" data-a="12.09" data-b="12.82">Your version</button><button data-i="22" data-a="12.07" data-b="12.71">Fast version</button><button data-i="22" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 77, line 2 · <span class="g">ਨੋ</span> start</h3>
+<p class="meta">Your cut 12.86 · fast pass 12.71 (-0.15 s) · nearest candidate to your cut: level dip, 190 ms away</p>
+<img src="img/23.png" alt="Spectrogram around ਨੋ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="23" data-a="12.86" data-b="13.53">Your version</button><button data-i="23" data-a="12.71" data-b="13.53">Fast version</button><button data-i="23" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 77, line 2 · <span class="g">ਹਰਿ</span> start</h3>
+<p class="meta">Your cut 21.68 · fast pass 21.61 (-0.07 s) · nearest candidate to your cut: hiss, 10 ms away</p>
+<img src="img/24.png" alt="Spectrogram around ਹਰਿ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="24" data-a="21.68" data-b="22.63">Your version</button><button data-i="24" data-a="21.61" data-b="22.62">Fast version</button><button data-i="24" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 99, line 12 · <span class="g">ਸਿਮਰਿ</span> start</h3>
+<p class="meta">Your cut 89.02 · fast pass 89.18 (+0.16 s) · nearest candidate to your cut: hiss, sound resumes, 10 ms away</p>
+<img src="img/25.png" alt="Spectrogram around ਸਿਮਰਿ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="25" data-a="89.02" data-b="90.5">Your version</button><button data-i="25" data-a="89.18" data-b="90.53">Fast version</button><button data-i="25" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 96, line 31 · <span class="g">ਜੀਉ</span> start</h3>
+<p class="meta">Your cut 315.13 · fast pass 315.21 (+0.08 s) · nearest candidate to your cut: voice stops, 10 ms away</p>
+<img src="img/26.png" alt="Spectrogram around ਜੀਉ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="26" data-a="315.13" data-b="316.36">Your version</button><button data-i="26" data-a="315.21" data-b="316.17">Fast version</button><button data-i="26" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 96, line 31 · <span class="g">ਜੀਉ</span> end</h3>
+<p class="meta">Your cut 316.36 · fast pass 316.17 (-0.19 s) · nearest candidate to your cut: silence starts, 0 ms away</p>
+<img src="img/27.png" alt="Spectrogram around ਜੀਉ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="27" data-a="315.13" data-b="316.36">Your version</button><button data-i="27" data-a="315.21" data-b="316.17">Fast version</button><button data-i="27" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 594, line 11 · <span class="g">ਘਰ</span> end</h3>
+<p class="meta">Your cut 109.66 · fast pass 109.54 (-0.12 s) · nearest candidate to your cut: level dip, 40 ms away</p>
+<img src="img/28.png" alt="Spectrogram around ਘਰ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="28" data-a="109.29" data-b="109.66">Your version</button><button data-i="28" data-a="109.26" data-b="109.54">Fast version</button><button data-i="28" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 594, line 11 · <span class="g">ਹੀ.</span> start</h3>
+<p class="meta">Your cut 109.70 · fast pass 109.54 (-0.16 s) · nearest candidate to your cut: level dip, 0 ms away</p>
+<img src="img/29.png" alt="Spectrogram around ਹੀ. with the cuts marked" loading="lazy">
+<div class="row"><button data-i="29" data-a="109.7" data-b="110.09">Your version</button><button data-i="29" data-a="109.54" data-b="110.11">Fast version</button><button data-i="29" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 208, line 18 · <span class="g">ਭ੍ਰਮ</span> start</h3>
+<p class="meta">Your cut 203.75 · fast pass 203.68 (-0.07 s) · nearest candidate to your cut: spectral change, voice starts, 10 ms away</p>
+<img src="img/30.png" alt="Spectrogram around ਭ੍ਰਮ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="30" data-a="203.75" data-b="204.57">Your version</button><button data-i="30" data-a="203.68" data-b="204.56">Fast version</button><button data-i="30" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 208, line 18 · <span class="g">ਜਾਲੀ.</span> start</h3>
+<p class="meta">Your cut 205.24 · fast pass 205.19 (-0.05 s) · nearest candidate to your cut: voice starts, 30 ms away</p>
+<img src="img/31.png" alt="Spectrogram around ਜਾਲੀ. with the cuts marked" loading="lazy">
+<div class="row"><button data-i="31" data-a="205.24" data-b="206.13">Your version</button><button data-i="31" data-a="205.19" data-b="206.13">Fast version</button><button data-i="31" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 208, line 18 · <span class="g">ਬਿਸ੍ਵਾਸਾ</span> end</h3>
+<p class="meta">Your cut 215.74 · fast pass 215.55 (-0.19 s) · nearest candidate to your cut: level dip, 10 ms away</p>
+<img src="img/32.png" alt="Spectrogram around ਬਿਸ੍ਵਾਸਾ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="32" data-a="213.6" data-b="215.74">Your version</button><button data-i="32" data-a="213.58" data-b="215.55">Fast version</button><button data-i="32" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 951, line 8 · <span class="g">ਵਾਹੁ</span> end</h3>
+<p class="meta">Your cut 76.52 · fast pass 76.72 (+0.20 s) · nearest candidate to your cut: silence starts, 0 ms away</p>
+<img src="img/33.png" alt="Spectrogram around ਵਾਹੁ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="33" data-a="75.45" data-b="76.52">Your version</button><button data-i="33" data-a="75.42" data-b="76.72">Fast version</button><button data-i="33" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article><article class="card">
+<h3>Ang 951, line 8 · <span class="g">ਵਾਹੁ</span> start</h3>
+<p class="meta">Your cut 76.64 · fast pass 76.72 (+0.08 s) · nearest candidate to your cut: pop, spectral change, 0 ms away</p>
+<img src="img/34.png" alt="Spectrogram around ਵਾਹੁ with the cuts marked" loading="lazy">
+<div class="row"><button data-i="34" data-a="76.64" data-b="77.68">Your version</button><button data-i="34" data-a="76.72" data-b="77.69">Fast version</button><button data-i="34" data-a="-1" data-b="-1" class="alt">Whole clip</button></div>
+</article>
+</main>
+<script>
+const CL=[["clips/0.mp3", 138.16], ["clips/1.mp3", 146.96], ["clips/2.mp3", 124.32], ["clips/3.mp3", 128.73], ["clips/4.mp3", 268.41], ["clips/5.mp3", 88.12], ["clips/6.mp3", 94.82], ["clips/7.mp3", 95.87], ["clips/8.mp3", 197.52], ["clips/9.mp3", 199.37], ["clips/10.mp3", 236.75], ["clips/11.mp3", 239.72], ["clips/12.mp3", 173.6], ["clips/13.mp3", 9.32], ["clips/14.mp3", 11.94], ["clips/15.mp3", 12.49], ["clips/16.mp3", 18.53], ["clips/17.mp3", 220.64], ["clips/18.mp3", 225.29], ["clips/19.mp3", 24.83], ["clips/20.mp3", 65.82], ["clips/21.mp3", 78.91], ["clips/22.mp3", 12.01], ["clips/23.mp3", 12.01], ["clips/24.mp3", 20.91], ["clips/25.mp3", 88.32], ["clips/26.mp3", 314.43], ["clips/27.mp3", 315.47], ["clips/28.mp3", 108.84], ["clips/29.mp3", 108.84], ["clips/30.mp3", 202.98], ["clips/31.mp3", 204.49], ["clips/32.mp3", 214.85], ["clips/33.mp3", 75.82], ["clips/34.mp3", 75.94], ["clips/35.mp3", 108.84], ["clips/36.mp3", 146.96], ["clips/37.mp3", 13.68], ["clips/38.mp3", 84.4], ["clips/39.mp3", 63.75], ["clips/40.mp3", 19.86]];const A={};let cur=null,stopAt=null,btn=null;
+function get(i){if(!A[i]){A[i]=new Audio(CL[i][0]);A[i].preload='auto';A[i].addEventListener('timeupdate',()=>{if(cur===A[i]&&stopAt!==null&&A[i].currentTime>=stopAt){A[i].pause();done()}});A[i].addEventListener('ended',done)}return A[i]}
+function done(){if(btn)btn.classList.remove('on');btn=null}
+document.addEventListener('click',ev=>{const b=ev.target.closest('button[data-i]');if(!b)return;
+ const i=+b.dataset.i,a=+b.dataset.a,e=+b.dataset.b,t0=CL[i][1];if(cur){cur.pause();done()}
+ const au=get(i);cur=au;btn=b;b.classList.add('on');
+ if(a<0){au.currentTime=0;stopAt=null}else{au.currentTime=Math.max(0,a-t0-0.03);stopAt=e-t0+0.05}
+ au.play();});
+</script></body></html>
