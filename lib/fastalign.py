@@ -1,0 +1,237 @@
+"""Fast line alignment: V4's quick pass with v5's fixes.
+
+One CTC Viterbi pass over the line's typed-out (sung) text, which is
+O(frames x letters) instead of v5's search over every word length. Inside
+the pass:
+  - breaths are walls: a frame inside a breath or silence run can only be
+    the gap between two words, never inside one;
+  - each letter holds at least a minimum number of model frames, so a short
+    word can't be squeezed to nothing;
+  - a merged first piece (▁ਵਿਚ) may start up to 160 ms per extra letter
+    before its spike.
+Each cut is then placed in the gap between the words, at the start cue that
+fits the next word's first letter (pop for a stop, hiss for a sibilant,
+voice start or level dip otherwise), and each end at the voice-off.
+
+The line is only kept when every word passes a confidence check (length
+against the expected length, letters actually heard, not mostly quiet).
+Otherwise the caller runs the full v5 search on that line.
+"""
+import numpy as np
+
+import v5align as V
+
+NEG = -1e9
+
+
+def _cues(F, a0, a1, w):
+    """Start cues by first-letter class and the end cue, over [a0, a1)."""
+    pool = lambda x: np.maximum(np.maximum(x, np.roll(x, 1)), np.roll(x, -1))
+    dip = pool(V.level_dip(F))
+    pb, pf, pv = pool(F.burst), pool(F.fric_on), pool(F.v_on)
+    base_s = w["von"] * pv + w["quiet"] * F.q_before - w["mid"] * F.mid
+    qe = (w["voff"] * pool(F.v_off) + w["quiet"] * F.q_at + w["burst"] * pool(np.roll(F.burst, -1))
+          - w["mid"] * F.mid)
+    # sound resuming after a pause: the first sounding frame after 100 ms
+    # that is mostly quiet or unvoiced. A word sung after a pause starts
+    # there, whatever its first letter (the model often marks it later).
+    snd = F.voiced | F.hiss
+    n = len(snd)
+    k = 10
+    c = np.r_[0, np.cumsum((~snd).astype(float))]
+    prev_q = (c[np.arange(n)] - c[np.maximum(0, np.arange(n) - k)]) / k
+    resume = (snd & (prev_q >= 0.8)).astype(float)
+    base_s = base_s + w["fast_resume"] * pool(resume)
+    sl = slice(a0, a1)
+    by = {"stop": (base_s + w["burst"] * pb)[sl], "sib": (base_s + w["fric"] * pf)[sl],
+          "nas": (base_s + w["dip"] * dip)[sl], "other": base_s[sl]}
+    return by, qe[sl]
+
+
+def inhale_mask(F, a0, a1, min_s):
+    """Frames inside an inhale: an unvoiced stretch (voicing blips of 50 ms
+    or less ignored) whose quiet or breath frames span at least min_s and
+    fill at least 40% of that span. Same test as the line breaks use."""
+    uv = ~F.voiced[a0:a1].copy()
+    q = F.quiet[a0:a1]
+    n = len(uv)
+    k = 0
+    while k < n:
+        if not uv[k]:
+            m = k
+            while m < n and not uv[m]:
+                m += 1
+            if k > 0 and m < n and (m - k) * V.HOP <= 0.05:
+                uv[k:m] = True
+            k = m
+        else:
+            k += 1
+    out = np.zeros(n, bool)
+    i = 0
+    while i < n:
+        if uv[i]:
+            j = i
+            while j < n and uv[j]:
+                j += 1
+            idx = np.nonzero(q[i:j])[0]
+            if len(idx):
+                c0, c1 = i + int(idx[0]), i + int(idx[-1]) + 1
+                if (c1 - c0) * V.HOP >= min_s and q[c0:c1].mean() >= 0.4:
+                    out[c0:c1] = True
+            i = j
+        else:
+            i += 1
+    return out
+
+
+def _letters(tok):
+    import unicodedata
+    return sum(1 for c in tok.lstrip("▁") if unicodedata.category(c)[0] in "LM")
+
+
+def fast_line(F, sess, sung, a0, a1, pace, w):
+    """Align the words `sung` (typed-out text, None for unsung) over 10 ms
+    frames [a0, a1). Returns dict(starts, ends, ok, why, conf) in local
+    10 ms frames, or None when no path fits."""
+    toks_, _ = V._tokens()
+    lp, sh = V.posteriors(sess, F.wav, a0 * V.HOP, a1 * V.HOP)
+    M, Vn = lp.shape
+    blank = Vn - 1
+    ratio = sh / V.HOP
+    T = a1 - a0
+    idx = [k for k, s in enumerate(sung) if s]
+    if not idx:
+        return dict(ok=False, why=[(-1, ['no words'])])
+    ids = {k: V.tokenize(V.VARIANTS.get(sung[k], [sung[k]])[0]) for k in idx}
+    if any(not ids[k] for k in idx):
+        return dict(ok=False, why=[(-1, ['untokenized'])])
+    # minimum frames per letter: each token is a chain of minf states that
+    # must be walked through, so a letter holds at least minf model frames
+    minf = max(1, int(round(w["fast_min_letter"] / sh)))
+    # states: gap blank, then per word its tokens (chains) with optional
+    # in-word blanks, then a gap blank
+    st_tok, st_word, st_gap, loop, skip_src = [], [], [], [], []
+    last_tok_end = None  # index of the previous token chain's last state
+
+    def add(t, k, gap, lp_, sk=-1):
+        st_tok.append(t); st_word.append(k); st_gap.append(gap); loop.append(lp_); skip_src.append(sk)
+
+    add(blank, -1, True, True)
+    prev_tok = None
+    for k in idx:
+        for j, t in enumerate(ids[k]):
+            if j:
+                add(blank, k, False, True)
+            sk = last_tok_end if (last_tok_end is not None and prev_tok != t) else -1
+            for c in range(minf):
+                add(t, k, False, c == minf - 1, sk if c == 0 else -1)
+            last_tok_end = len(st_tok) - 1
+            prev_tok = t
+        add(blank, -1, True, True)
+    S = len(st_tok)
+    st_tok = np.array(st_tok); st_word = np.array(st_word); st_gap = np.array(st_gap)
+    loop = np.array(loop); skip_src = np.array(skip_src)
+    is_tok = st_tok != blank
+    has_skip = skip_src >= 0
+    # breath walls, per model frame
+    anch = V.anchors_mask(F, a0, a1, w["anchor"]) | inhale_mask(F, a0, a1, w["line_break"])
+    mf = np.minimum((np.arange(T) / ratio).astype(int), M - 1)
+    wall = np.zeros(M, bool)
+    for m in range(M):
+        fr = anch[mf == m]
+        wall[m] = len(fr) > 0 and fr.mean() > 0.5
+    E = lp[:, st_tok]  # [M, S]
+    E = np.where(wall[:, None] & ~st_gap[None, :], NEG, E)
+    dp = np.full(S, NEG)
+    dp[0] = E[0, 0]
+    dp[1] = E[0, 1]
+    bp = np.zeros((M, S), np.int32)  # predecessor state
+    ar = np.arange(S)
+    for m in range(1, M):
+        stay = np.where(loop, dp, NEG)
+        prev1 = np.r_[NEG, dp[:-1]]
+        prev2 = np.where(has_skip, dp[np.maximum(skip_src, 0)], NEG)
+        cand = np.stack([stay, prev1, prev2])
+        arg = np.argmax(cand, 0)
+        best = cand[arg, ar]
+        bp[m] = np.where(arg == 0, ar, np.where(arg == 1, ar - 1, skip_src))
+        dp = best + E[m]
+    end_s = S - 1 if dp[S - 1] >= dp[S - 2] else S - 2
+    if dp[end_s] < NEG / 2:
+        return dict(ok=False, why=[(-1, ['no path'])])
+    path = np.zeros(M, int)
+    s = end_s
+    for m in range(M - 1, -1, -1):
+        path[m] = s
+        s = bp[m, s]
+    pw = st_word[path]
+    # per word: model-frame span of its states, and its first token frame
+    starts, ends = [0] * len(sung), [0] * len(sung)
+    by, qe = _cues(F, a0, a1, w)
+    tspan = {}
+    for k in idx:
+        fr = np.nonzero(pw == k)[0]
+        if not len(fr):
+            return dict(ok=False, why=[(k, ['no frames'])])
+        tspan[k] = (int(fr[0] * ratio), int((fr[-1] + 1) * ratio))
+    why = []
+    conf = {}
+    # starts first: each in the gap before its first letter, bounded by the
+    # previous word's last letter
+    prev_tok_end = 0
+    for n_, k in enumerate(idx):
+        s0, s1 = tspan[k]
+        cls = V.first_class(sung[k])
+        extra = _letters(toks_[ids[k][0]]) - 1 if ids[k][0] < len(toks_) else 0
+        # the start is the best cue for this first letter near the model's
+        # mark, paying (as in v5) for every frame it sits before the mark
+        # beyond the free lead; a merged piece gets more free lead
+        free = (2 + w["piece_lead"] * max(0, extra)) * ratio
+        allow = w["fast_lead"] + free * V.HOP
+        lo = max(prev_tok_end, s0 - int(round(allow / V.HOP)))
+        hi = min(T - 1, s0 + int(round(ratio)))
+        if hi >= lo:
+            j = np.arange(lo, hi + 1)
+            pen = (w["fast_lead_nas"] if cls == "nas" else w["lead"]) * np.maximum(0, s0 - j - free) / ratio
+            sc = w["cut"] * by[cls][lo:hi + 1] - pen
+            starts[k] = lo + int(np.argmax(sc))
+        else:
+            starts[k] = s0
+        prev_tok_end = s1
+    # ends: where the word's own sound drops away (a held vowel runs on past
+    # its last letter), never past the next word's start
+    for n_, k in enumerate(idx):
+        s0, s1 = tspan[k]
+        st = starts[k]
+        nk = idx[n_ + 1] if n_ + 1 < len(idx) else None
+        e_hi = starts[nk] if nk is not None else min(T, s1 + int(round(0.5 / V.HOP)))
+        e_hi = max(e_hi, st + 2)
+        lv = F.v[a0 + st:a0 + e_hi]
+        top = float(np.percentile(lv[:max(2, s1 - st)], 80))
+        loud = np.nonzero(lv >= top - w["fast_end_db"])[0]
+        en = st + int(loud[-1]) + 1 + int(round(0.02 / V.HOP)) if len(loud) else s1
+        en = max(en, s1)  # never before its own last letter
+        ends[k] = min(max(en, st + 1), e_hi, T)
+    # confidence
+    ok = True
+    for k in idx:
+        d = (ends[k] - starts[k]) * V.HOP
+        e = max(0.12, V.syllable_weight(sung[k]) * pace)
+        r = d / e
+        fr = np.nonzero(pw == k)[0]
+        heard = float(np.mean([np.exp(lp[m, st_tok[path[m]]]) for m in fr if is_tok[path[m]]])) if len(fr) else 0.0
+        qf = float(F.quiet[a0 + starts[k]:a0 + ends[k]].mean()) if ends[k] > starts[k] else 1.0
+        c = dict(ratio=round(r, 2), heard=round(heard, 2), quiet=round(qf, 2))
+        conf[k] = c
+        bad = []
+        last = k == idx[-1]
+        if r < w["fast_rmin"] or (r > w["fast_rmax"] and not last):
+            bad.append("length")
+        if heard < w["fast_heard"]:
+            bad.append("letters")
+        if qf > 0.5:
+            bad.append("quiet")
+        if bad:
+            ok = False
+            why.append((k, bad))
+    return dict(starts=starts, ends=ends, ok=ok, why=why, conf=conf)

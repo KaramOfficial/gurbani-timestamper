@@ -41,3 +41,9 @@ Tail rule (`trim.py`, applied in `build_page.py`): a word ends where its sound d
 - Finals 306/340; earcheck all OK; changed lines on the page with Listen marks.
 
 - Page: a word slice now plays past its end only through quiet, never into the next sound (w[8] cap). The last word of a line had nothing to stop it and played 0.22 s on into the next line (ਪੰਜਵਾ into ਭਈ, Ang 12).
+
+## Fast pipeline (branch claude/v5-fast)
+- `lib/fastalign.py`: one CTC Viterbi pass per line over the typed-out text (O(frames x letters)), with breath and inhale stretches as walls (only the gap between words may sit there), each letter held at least 60 ms (a chain of states), starts chosen by the first-letter cue near the model's mark with v5's lead penalty (free lead grows for merged pieces), ends where the word's own sound drops away. Weight `fast=1` turns it on inside `align_job`; all of v5's line handling (breaks, sentinels, repeats, refrains, neighbouring Ang) and the post rules (dip rule, which now covers voiced stops ਗ ਜ ਡ ਦ ਬ) run on its output.
+- v5's full search runs only where the quick pass finds no path or a word's length is far off (ratio < 0.25 or > 5); none of the 114 test lines needed it. `fast_band` (off) searches v5's scoring only near the fast cuts.
+- Results: original 23 lines 305/340 within 50 ms of finals (v5 306, V4 142); all ear checks hold (ਖਰਚੁ ends 90 ms earlier, inside the silence). 114 lines: 39 s vs 3 min 21 s. Timing step alone (posteriors cached): ~0.01 s/line vs ~5 s/line.
+- Transliteration: none in gurbani-timestamper or gurbani-checker data; gurbani-reader-v5 has only a romanized-to-Gurmukhi search helper. The fast pass doesn't use length estimates, so it wouldn't speed it up.

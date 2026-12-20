@@ -295,7 +295,8 @@ W = dict(
     break_burst=0.6,
     piece_lead=4,
     glide_cut=1,
-    dip_letters="ਵਯਮਨਣ",
+    dip_letters="ਵਯਮਨਣਗਜਡਦਬ",
+    fast=0, fast_min_letter=0.06, fast_rmin=0.25, fast_rmax=5.0, fast_heard=0.0, fast_lead=0.2, fast_band=0.0, fast_lead_nas=1.0, fast_end_db=20.0, fast_resume=0.0,
     fix=0, fix_pad=1.0, fix_grow=1.5, fix_min=0.25, fix_n=2, fix_v4=0.0, fix_v4s=0.8, fix_gain=0.0,
     break_back=3.0,  # s: how far before the next line's V4 start to look for the breath
     break_letter=2.0,  # weight of the next line's first letter right after a candidate breath  # s: quiet run between lines that closes a line's region (0: off)
@@ -570,15 +571,20 @@ class Line:
         G[0, 0] = 0.0
         for a in range(1, T + 1):
             G[0, a] = G[0, a - 1] + gapf[a - 1]
+        band = getattr(self, "band", None)
         for k in range(n):
-            b = np.arange(T + 1)
-            for d in range(self.minlen, lmax[k] + 1):
+            smin, smax, emin, emax = band[k] if band and band[k] else (0, T, 0, T)
+            b = np.arange(emin, emax + 1)
+            Ek, Ak = E[k, emin:emax + 1], argA[k, emin:emax + 1]
+            for d in range(max(self.minlen, emin - smax), min(lmax[k], emax - smin) + 1):
                 a = b - d
-                valid = a >= 0
-                sc = np.where(valid, G[k, np.maximum(a, 0)] + self.span(k, a, d), NEG)
-                better = sc > E[k]
-                E[k] = np.where(better, sc, E[k])
-                argA[k] = np.where(better, a, argA[k])
+                valid = (a >= smin) & (a <= smax)
+                if not valid.any():
+                    continue
+                sc = np.where(valid, G[k, np.clip(a, 0, T)] + self.span(k, a, d), NEG)
+                better = sc > Ek
+                Ek[:] = np.where(better, sc, Ek)
+                Ak[:] = np.where(better, a, Ak)
             g = G[k + 1]
             g[0] = E[k, 0]
             for a in range(1, T + 1):
@@ -589,12 +595,16 @@ class Line:
         tail = np.r_[np.cumsum(gapf[::-1])[::-1], 0.0]
         Hg[n] = tail
         for k in range(n - 1, -1, -1):
-            a = np.arange(T + 1)
-            for d in range(self.minlen, lmax[k] + 1):
+            smin, smax, emin, emax = band[k] if band and band[k] else (0, T, 0, T)
+            a = np.arange(smin, smax + 1)
+            Hk = Hs[k, smin:smax + 1]
+            for d in range(max(self.minlen, emin - smax), min(lmax[k], emax - smin) + 1):
                 b = a + d
-                valid = b <= T
-                sc = np.where(valid, self.span(k, a, d) + Hg[k + 1, np.minimum(b, T)], NEG)
-                Hs[k] = np.maximum(Hs[k], sc)
+                valid = (b >= emin) & (b <= emax)
+                if not valid.any():
+                    continue
+                sc = np.where(valid, self.span(k, a, d) + Hg[k + 1, np.clip(b, 0, T)], NEG)
+                Hk[:] = np.maximum(Hk, sc)
             h = Hg[k]
             h[T] = Hs[k, T]
             for x in range(T - 1, -1, -1):
@@ -615,6 +625,21 @@ class Line:
         Sstart = G[:n] + Hs                 # [n, T+1]
         Send = E + Hg[1:]
         return starts, ends, total, Sstart, Send
+
+
+class _FastLine:
+    """What the steps after the search read from a Line, for the quick pass."""
+
+    def __init__(self, F, a0, a1, sung, pace, w):
+        sl = slice(a0, a1)
+        self.T = a1 - a0
+        self.minlen = max(2, int(round(w["min_len"] / HOP)))
+        self.exp = np.array([max(0.12, syllable_weight(s) * pace) if s else 0.0 for s in sung])
+        c = lambda x: np.r_[0, np.cumsum(x[sl].astype(float))]
+        self.cv = c(F.voiced)
+        self.cq = c(F.quiet)
+        self.anch = anchors_mask(F, a0, a1, w["anchor"])
+        self.ws_prob = np.zeros(self.T)
 
 
 def curve_candidates(curve, best_i, total, sep=5, k=3):
@@ -969,30 +994,57 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
         wt = [syllable_weight(s) if s else 0 for s in sung]
         v4dur = sum(max(0.0, x["end"] - x["start"]) for x in ws)
         pace = min(max(v4dur / max(sum(wt), 1e-6), 0.6 * ang_pace), 1.8 * ang_pace)
-        Lx = Line(F, sess, ws_s, sung_s, a0, a1, v4s_s, v4e_s, pa_s, pace, w)
-        Lx.pins = {k: int(round(pins[(li, x)] / HOP)) - a0 for k, x in enumerate(sp) if (li, x) in pins}
-        starts, ends, total, Ss, Se = Lx.search()
-        # phrase pace: split the chosen spans at anchors
-        n = len(ws)
-        groups, cur = [], [0]
-        for k in range(1, n):
-            gap = Lx.anch[ends[k - 1]:starts[k]].any() if starts[k] > ends[k - 1] else False
-            if gap:
-                groups.append(cur); cur = [k]
-            else:
-                cur.append(k)
-        groups.append(cur)
-        exp2 = Lx.exp.copy()
-        for g in groups:
-            dur = sum((ends[k] - starts[k]) * HOP for k in g)
-            wsum = sum(wt[k] for k in g)
-            if wsum > 0 and len(g) >= 2:
-                p2 = min(max(dur / wsum, 0.6 * pace), 1.6 * pace)
-                for k in g:
-                    exp2[k] = max(0.12, wt[k] * p2)
-        Lx.exp[:n] = exp2[:n]
-        starts, ends, total, Ss, Se = Lx.search()
-        dp_starts, dp_ends = list(starts), list(ends)
+        fast = None
+        if w["fast"] and not any((li, x) in pins for x in sp):
+            import fastalign
+            fast = fastalign.fast_line(F, sess, sung_s, a0, a1, pace, w)
+        if fast is not None and w["fast_band"] and fast.get("starts") is not None:
+            fast_band = True
+        else:
+            fast_band = False
+        if fast is not None and fast["ok"] and not w["fast_band"]:
+            # the quick pass is sure of every word: no full search
+            Lx = _FastLine(F, a0, a1, sung_s, pace, w)
+            starts, ends = fast["starts"], fast["ends"]
+            total, Ss, Se = 0.0, None, None
+            n = len(ws)
+            dp_starts, dp_ends = list(starts), list(ends)
+            fast_used = True
+        else:
+            fast_used = False
+        if not fast_used:
+          Lx = Line(F, sess, ws_s, sung_s, a0, a1, v4s_s, v4e_s, pa_s, pace, w)
+          if fast_band:
+              # v5's scoring, searched only within a band around the quick
+              # pass's cuts
+              B_ = int(round(w["fast_band"] / HOP))
+              T_ = a1 - a0
+              Lx.band = [(max(0, fast["starts"][k] - B_), min(T_, fast["starts"][k] + B_),
+                          max(0, fast["ends"][k] - B_), min(T_, fast["ends"][k] + B_)) if sung_s[k] else None
+                         for k in range(len(sung_s))]
+          Lx.pins = {k: int(round(pins[(li, x)] / HOP)) - a0 for k, x in enumerate(sp) if (li, x) in pins}
+          starts, ends, total, Ss, Se = Lx.search()
+          # phrase pace: split the chosen spans at anchors
+          n = len(ws)
+          groups, cur = [], [0]
+          for k in range(1, n):
+              gap = Lx.anch[ends[k - 1]:starts[k]].any() if starts[k] > ends[k - 1] else False
+              if gap:
+                  groups.append(cur); cur = [k]
+              else:
+                  cur.append(k)
+          groups.append(cur)
+          exp2 = Lx.exp.copy()
+          for g in groups:
+              dur = sum((ends[k] - starts[k]) * HOP for k in g)
+              wsum = sum(wt[k] for k in g)
+              if wsum > 0 and len(g) >= 2:
+                  p2 = min(max(dur / wsum, 0.6 * pace), 1.6 * pace)
+                  for k in g:
+                      exp2[k] = max(0.12, wt[k] * p2)
+          Lx.exp[:n] = exp2[:n]
+          starts, ends, total, Ss, Se = Lx.search()
+          dp_starts, dp_ends = list(starts), list(ends)
         # a nasal or liquid onset (ਮ ਨ ਵ ਲ ...) is heard where the sound
         # opens into the vowel: the steepest rise in level just after the
         # model's word-start spike. Before it is still the word before (its
@@ -1081,8 +1133,11 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
             starts[k] = new_s
         out = []
         for k in range(n):
-            ms, cs = curve_candidates(Ss[k], dp_starts[k], total)
-            me, ce = curve_candidates(Se[k], dp_ends[k], total)
+            if Ss is None:
+                ms, cs, me, ce = 9.0, [], 9.0, []
+            else:
+                ms, cs = curve_candidates(Ss[k], dp_starts[k], total)
+                me, ce = curve_candidates(Se[k], dp_ends[k], total)
             out.append(dict(k=sp[k], word=ws[k]["word"], sung=sung[k],
                             start=round((a0 + starts[k]) * HOP, 2), end=round((a0 + ends[k]) * HOP, 2),
                             v4=[ws[k]["start"], ws[k]["end"]], exp=round(float(Lx.exp[k]), 2),
@@ -1105,7 +1160,7 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
         prev_end = out[-1]["end"]
         prev_brk = brk
         prev_sent = (a0 + starts[n]) * HOP if len(starts) > n else None
-        report["lines"].append(dict(line=li + 1, words=out, total=round(total, 2), pace=round(pace, 3),
+        report["lines"].append(dict(line=li + 1, words=out, total=round(total, 2), pace=round(pace, 3), path="fast" if fast_used else ("v5 band" if fast_band else "v5") if (not w["fast"] or fast_band) else ("v5" if not w["fast"] else "v5 (fast unsure: " + ", ".join(f"{sung_s[k] if k >= 0 else 'line'} {'/'.join(b)}" for k, b in (fast or {}).get("why", [])) + ")"),
                                     region=[round(t0, 2), round(t1, 2)]))
     _park(lines)
     return d, report

@@ -1,5 +1,5 @@
 """usage: make_html.py OUTDIR  (reads OUTDIR/data.json, OUTDIR/header.html) -> OUTDIR/index.html"""
-import sys, json
+import sys, json, os
 OUT = sys.argv[1]
 s = open('/home/claude/testset/raw/hard22.html').read()
 s = s.replace('<title>Refined timestamps: hard lines</title>', '<title>Timestamper v5: test set</title>')
@@ -13,7 +13,7 @@ a = s.find('<script id="data" type="application/json">') + len('<script id="data
 data = json.dumps(json.load(open(OUT + '/data.json')), ensure_ascii=False).replace('</', '<\\/')
 s = s[:a] + data + s[b:]
 rep = [
- ("const VERS=[['ref','New','--grn'],['v4','Old (V4)','--mut']];", "const VERS=[['ref','New (v5)','--grn'],['v4','Old (V4)','--mut'],['fin','Your final','--pru']];"),
+ ("const VERS=[['ref','New','--grn'],['v4','Old (V4)','--mut']];", "const VERS=[['ref','"+os.environ.get('REFLABEL','New (v5)')+"','--grn'],['v4','"+os.environ.get('V4LABEL','Old (V4)')+"','--mut'],['fin','Your final','--pru']];"),
  ("let a=w[1]-0.05,b=w[2]+0.22;", "let a=w[1]-0.05,b=w[8]?Math.min(w[2]+0.22,w[8]):w[2]+0.22;"),
  ("b=Math.max(...L.map(w=>w[2]))+0.4;", "b=Math.max(...L.map(w=>w[8]?Math.min(w[2]+0.4,Math.max(w[2],w[8])):w[2]+0.4));"),
  ("${VERS.map(v=>`<button data-i=\"${i}\"", "${VERS.filter(v=>e.v[v[0]]).map(v=>`<button data-i=\"${i}\""),
