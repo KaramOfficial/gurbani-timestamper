@@ -34,10 +34,12 @@ for spec in sys.argv[2:]:
     else:
         F = V.Features(wav); pickle.dump(F, open(fp, 'wb'))
     pins = V.load_pins(f'{REPO}/overrides/ang{a}.json', d)
+    prev = [json.load(open(f'{V4D}/ang{b}.v4.json')) for b in range(a - 1, max(0, a - 15), -1)]
+    refr = V.find_refrains(d, prev)
     t = time.time(); out = None; rep = {'lines': [None] * len(d['lines'])}
     for l in lines:
-        sub = dict(d); sub['lines'] = [L if i + 1 in (l, l + 1) else dict(L, words=[]) for i, L in enumerate(d['lines'])]
-        o, r = V.align_job(sub, wav, sess, get_rules('sggs'), w=wj, pins=pins, F=F)
+        sub = dict(d); sub['lines'] = [L if i + 1 in ((l - 1, l, l + 1) if os.environ.get('PREV', '1') == '1' else (l, l + 1)) else dict(L, words=[]) for i, L in enumerate(d['lines'])]
+        o, r = V.align_job(sub, wav, sess, get_rules('sggs'), w=wj, pins=pins, F=F, refrains=refr)
         rep['lines'][l - 1] = r['lines'][l - 1]; rep['weights'] = r['weights']
     os.makedirs(f'{WK}/out/{suffix}', exist_ok=True)
     json.dump({'lines': lines, 'rep': rep}, open(f'{WK}/out/{suffix}/ang{a}.json', 'w'), ensure_ascii=False)

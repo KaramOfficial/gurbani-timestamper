@@ -89,6 +89,9 @@ for fn, label, short in sets:
                 why.append(f"your final {f[1]:.2f}–{f[2]:.2f} (start {ds:+.2f}, end {de:+.2f})")
                 if okb < 2: flags.append('off your final by over 50 ms')
                 finr.append([w['word'], f[1], f[2], 0, [], sung, 0])
+            if w.get('refrain'):
+                ref.append([w['word'], w['start'], w['end'], 0, flags, 'refrain, in the verse marker', 1, 'sung after the pauri, not written here; timed and given to the verse marker'])
+                continue
             ref.append([w['word'], w['start'], w['end'], 0, flags, sung, 0, '; '.join(why)])
             v4.append([w['word'], w['v4'][0], w['v4'][1], 0, [], sung, 0])
         stats['words'] += len(ws); stats['low'] += nlow; stats['bounds'] += 2 * len(ws)
@@ -99,6 +102,13 @@ for fn, label, short in sets:
         hard = f"{label}" + (f": {e['hard']}" if e.get('hard') else '')
         EX.append(dict(title=title, hard=hard, set=short, ang=a, line=ln, text=txt, clip=clip, t0=round(lo, 3), t1=round(hi, 3),
                        env=envn.tolist(), v=v, nlow=nlow))
+FL = json.load(open(os.environ['FLAGGED'])) if os.environ.get('FLAGGED') else []
+first = []
+for a_, l_, said, now in FL:
+    for x in EX:
+        if x['ang'] == a_ and x['line'] == l_:
+            x['hard'] = f'You flagged: {said}. Now: {now}'; x['set'] = 'Flagged'; first.append(x)
+EX = first + [x for x in EX if x not in first]
 json.dump(EX, open(OUT + '/data.json', 'w'), ensure_ascii=False)
 json.dump(stats, open(OUT + '/stats.json', 'w'), ensure_ascii=False, indent=1)
 print(json.dumps(stats, ensure_ascii=False))
