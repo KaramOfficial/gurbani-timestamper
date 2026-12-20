@@ -19,7 +19,7 @@ LP = {}
 def load_lp(lpdir, a):
     if a not in LP:
         LP.clear()  # keep at most one Ang's arrays plus the one being loaded
-        LP[a] = -np.load(os.path.join(lpdir, f'ang{a}.lp.npz'))['q'].astype(np.float64) / QS
+        LP[a] = -np.load(os.path.join(lpdir, f'ang{a}.lp.npz' if isinstance(a, int) else f'{a}.lp.npz'))['q'].astype(np.float64) / QS
     return LP[a]
 
 
