@@ -159,6 +159,39 @@ for Ang 196), record it in `overrides/ang<N>.json`:
 marker pass. Overrides are trace-verified facts, not tuning knobs:
 one entry per ear-checked word, each traceable to a review.
 
+## Word boundaries (`lib/segmenter.py`)
+
+CTC posteriors are peaky: a word's tokens fire on one or two frames and
+the rest is blank. Taking edges straight from the spikes squeezes words
+and clips held endings before a verse marker. The boundary step instead
+cuts each line into words in one exact dynamic programme (a semi-Markov
+segmentation on a 20 ms grid) that maximises a single score:
+
+- **sound**: the CTC log-likelihood of each word's tokens over its whole
+  span, summed over all alignments and spellings, blanks included (blank
+  frames belong to the word that holds them, not to a gap);
+- **duration**: a log-normal prior around syllable weight x line pace
+  (pace measured from the line, twice; a line sung twice in its window
+  is detected from how many tokens the model hears);
+- **edges**: quiet frames cost nothing anywhere outside words, loud ones
+  cost something; a sibilant counts as loud by its high band, so a
+  leading ਸ is not cut off; blank time before a word's first token or
+  after its last is priced separately (held vowels, mukta endings).
+
+The weights are not set by hand: `tools/seg_run.py --learn` fits them to
+words a person has marked (`tools/seg_data.py` builds the test set) and
+writes `boundary_weights.json`; `--cv` checks them on held-out Angs.
+
+Every edge gets a confidence from the max-marginals. `tools/seg_review.py
+render` draws a waveform+spectrogram crop for each doubtful edge with the
+real alternatives marked; `apply` pins the picks and re-solves, and
+words nobody could settle stay flagged for a person. A line whose words
+fit its audio badly (`found` false) is not given made-up timings:
+`segment_in_windows` looks for it at the end of the previous Ang's
+recording or the start of the next one, where a shabad that straddles
+the page turn is often sung. `tools/seg_check.py` runs independent
+squeezed / cut-off / speech-gap checks.
+
 ## Layout
 
 ```
@@ -166,7 +199,9 @@ timestamp.py            orchestrator (resumable; any pair + --ang/--bani presets
 run.py                  back-compatible wrapper over timestamp.py
 compare_finals.py       A/B compare of two finals (spoken vs marker deltas)
 stages/                 the seven stages, in order
-lib/                    model + alignment support code (incl. markers.py)
+lib/                    model + alignment support code (incl. markers.py, segmenter.py)
+tools/                  boundary-step test set, fitting, review and checks
+boundary_weights.json   learned weights of the boundary step
 rules/                  per-granth spoken-form grammar
 tests/                  grammar, marker, CLI-routing and device tests
 overrides/              ear-verified word starts, per job stem
