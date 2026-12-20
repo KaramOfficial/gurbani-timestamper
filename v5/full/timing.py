@@ -1,0 +1,86 @@
+"""Stage 2 (no GPU): the whole v5 pipeline for full Angs, from the saved
+letter log-probs (gpu_pass.py). Rerun whenever rules change.
+Writes OUT/ang<N>.v5.json (aligned text) and OUT/ang<N>.v5.rep.json (confidence,
+Listen marks, repeats), plus OUT/progress.json.
+usage: timing.py LP_DIR V4_DIR AUDIO_DIR OUT ang ...   (env FORCE=1 redoes saved Angs)
+"""
+import sys, os, json, time
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.join(HERE, '..', '..')
+sys.path.insert(0, os.path.join(REPO, 'lib')); sys.path.insert(0, REPO)
+import v5align as V
+from rules import get_rules
+from gpu_pass import QS, FR
+
+LP = {}
+
+
+def load_lp(lpdir, a):
+    if a not in LP:
+        LP.clear()  # keep at most one Ang's arrays plus the one being loaded
+        LP[a] = -np.load(os.path.join(lpdir, f'ang{a}.lp.npz'))['q'].astype(np.float64) / QS
+    return LP[a]
+
+
+class Saved:
+    """Stands in for the ONNX session: V._posteriors slices the saved arrays."""
+    def __init__(self, lpdir): self.lpdir = lpdir; self.ang = None
+
+
+def make_posteriors(S):
+    def _post(sess, wav, t0, t1):
+        lp = load_lp(S.lpdir, wav_ang[id(wav)])
+        k = int(round(t0 / 0.01)); p = k % 4; j0 = (k - p) // 4
+        j1 = j0 + int(round((t1 - t0) / FR))
+        x = lp[p, max(0, j0):min(lp.shape[1], j1)]
+        return x, FR
+    return _post
+
+
+wav_ang = {}
+
+
+def main():
+    lpdir, v4d, adir, out = sys.argv[1:5]
+    angs = [int(x) for x in sys.argv[5:]]
+    os.makedirs(out, exist_ok=True)
+    pf = os.path.join(out, 'progress.json')
+    prog = json.load(open(pf)) if os.path.exists(pf) and not os.environ.get('FORCE') else {'done': [], 'secs': {}}
+    S = Saved(lpdir)
+    V._posteriors = make_posteriors(S)
+    rules = get_rules('sggs')
+    todo = [a for a in angs if a not in prog['done']]
+    t_all = time.time()
+    for i, a in enumerate(todo, 1):
+        t = time.time()
+        d = json.load(open(f'{v4d}/ang{a}.v4.json'))
+        wav = V.load_audio(f'{adir}/ang{a}.mp3'); wav_ang[id(wav)] = a
+        F = V.Features(wav)
+        pins = V.load_pins(os.path.join(REPO, 'overrides', f'ang{a}.json'), d)
+        prev = [json.load(open(f'{v4d}/ang{b}.v4.json')) for b in range(a - 1, max(0, a - 15), -1)
+                if os.path.exists(f'{v4d}/ang{b}.v4.json')]
+        refr = V.find_refrains(d, prev)
+        d, reps = V.plan_repeats(d, rules)
+        refr.update(reps)
+        o, rep = V.align_job(d, wav, S, rules, pins=pins, F=F, refrains=refr)
+        mis = V.misplaced_first_line(d, rules)
+        if mis is not None and a > 1 and os.path.exists(f'{adir}/ang{a-1}.mp3') \
+                and os.path.exists(os.path.join(lpdir, f'ang{a-1}.lp.npz')):
+            pd = json.load(open(f'{v4d}/ang{a-1}.v4.json'))
+            pw = V.load_audio(f'{adir}/ang{a-1}.mp3'); wav_ang[id(pw)] = a - 1
+            r = V.align_in_previous(d, mis, pd, pw, S, rules, F=V.Features(pw))
+            if r is not None:
+                r['audio'] = f'ang{a-1}'; rep['lines'][mis] = r
+        json.dump(o, open(f'{out}/ang{a}.v5.json', 'w'), ensure_ascii=False)
+        json.dump(rep, open(f'{out}/ang{a}.v5.rep.json', 'w'), ensure_ascii=False)
+        dt = time.time() - t
+        prog['done'].append(a); prog['secs'][str(a)] = round(dt, 1)
+        json.dump(prog, open(pf + '.tmp', 'w')); os.replace(pf + '.tmp', pf)
+        el = time.time() - t_all
+        print(f"Ang {a:>5} | {dt:5.1f} s | {len(prog['done'])} timed in all | this run {i}/{len(todo)},"
+              f" avg {el/i:4.1f} s/Ang, left ~{el/i*(len(todo)-i)/60:.0f} min", flush=True)
+
+
+if __name__ == '__main__':
+    main()
