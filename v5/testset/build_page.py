@@ -106,6 +106,14 @@ for fn, label, short in sets:
             hard = f'{label}: sung at the end of the {stem.replace("ang", "Ang ")} recording, and v5 found it there; V4 had squeezed it into the first 2 s of its own Ang, so Old (V4) is left out here'
         EX.append(dict(title=title, hard=hard, set=short, ang=a, line=ln, text=txt, clip=clip, t0=round(lo, 3), t1=round(hi, 3),
                        env=envn.tolist(), v=v, nlow=nlow))
+LI = {(x[0], x[1]): x for x in json.load(open(os.environ['LISTEN']))} if os.environ.get('LISTEN') else {}
+for x in EX:
+    li_ = LI.get((x['ang'], x['line']))
+    if li_:
+        x['listen'] = li_[3]
+        for wd in x['v']['ref']:
+            if wd[0] in li_[2]:
+                wd[4] = ['listen'] + wd[4]
 FL = json.load(open(os.environ['FLAGGED'])) if os.environ.get('FLAGGED') else []
 first = []
 for a_, l_, said, now in FL:

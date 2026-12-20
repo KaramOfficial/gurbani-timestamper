@@ -17,11 +17,16 @@ rep = [
  ("${VERS.map(v=>`<button data-i=\"${i}\"", "${VERS.filter(v=>e.v[v[0]]).map(v=>`<button data-i=\"${i}\""),
  ("ts-marks-v3", "ts-marks-v5"),
  ("[${m.ver==='ref'?'New':'Old V4'}", "[${m.ver==='ref'?'New v5':m.ver==='fin'?'Your final':'Old V4'}"),
- ("<h3>${i+1}. ${esc(e.title)} <span", "<h3>${i+1}. ${esc(e.title)}${e.nlow?` <span class=\"lc\">${e.nlow} low-confidence</span>`:''} <span"),
+ ("<h3>${i+1}. ${esc(e.title)} <span", "<h3>${i+1}. ${e.listen?'<span class=\"lt\">Listen</span> ':''}${esc(e.title)}${e.nlow?` <span class=\"lc\">${e.nlow} low-confidence</span>`:''} <span"),
+ ("<section class=\"ex\" id=\"x${i}\">", "<section class=\"ex${e.listen?' lx':''}\" id=\"x${i}\">"),
+ ("<button class=\"w${f?' f':''}", "<button class=\"w${f?' f':''}${isNew&&w[4]&&w[4].includes('listen')?' ls':''}"),
+ ("<p class=\"gur\" id=\"g${i}\"></p>", "${e.listen?`<p class=\"lq\">${esc(e.listen)}</p>`:''}<p class=\"gur\" id=\"g${i}\"></p>"),
+ ("<div class=\"top\"><button class=\"act alt\" id=\"expall\" aria-pressed=\"false\">Expand all</button>", "<div class=\"top\"><button class=\"act alt\" id=\"expall\" aria-pressed=\"false\">Expand all</button><button class=\"act alt\" id=\"lonly\" aria-pressed=\"false\">Only Listen (${EX.filter(e=>e.listen).length})</button>"),
 ]
 for o, n in rep:
     assert o in s, o
     s = s.replace(o, n)
-s = s.replace('</style>', '.lc{color:var(--car);font-size:15px;font-weight:400}\n</style>', 1)
+s = s.replace('</style>', '.lc{color:var(--car);font-size:15px;font-weight:400}\n.lt{display:inline-block;background:var(--lis);color:#fff;border-radius:6px;padding:1px 8px;font-size:14px;font-weight:600;vertical-align:2px}\n.lq{margin:4px 0 8px;padding:6px 10px;border-left:4px solid var(--lis);background:var(--panel);max-width:76ch}\n:root{--lis:light-dark(#7b2cbf,#c77dff)}\n.ex.lx{border-left:6px solid var(--lis);padding-left:12px;background:color-mix(in srgb,var(--lis) 7%,transparent)}\n.w.ls{border:2px solid var(--lis);box-shadow:0 0 0 2px color-mix(in srgb,var(--lis) 25%,transparent)}\n.w.ls i{color:var(--lis)}\n#lonly[aria-pressed=true]{background:var(--lis);border-color:var(--lis);color:#fff}\n</style>', 1)
+s = s.replace("document.body.insertAdjacentHTML('beforeend','<div class=\"bar\">", "document.getElementById('lonly').addEventListener('click',ev=>{const b=ev.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);EX.forEach((e,i)=>{document.getElementById('x'+i).hidden=on&&!e.listen})});\ndocument.body.insertAdjacentHTML('beforeend','<div class=\"bar\">", 1)
 open(OUT + '/index.html', 'w').write(s)
 print(len(s))

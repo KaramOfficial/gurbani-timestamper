@@ -1,0 +1,9 @@
+[[8,42,["ਵਾਵਣਹਾਰੇ"],"Does ਵਾਵਣਹਾਰੇ still take the ੇ of ਤੇਰੇ? It may start about 30 ms early"],
+ [77,2,["ਨੋ"],"Does ਨੋ still take the mukta of ਜਿਸ? It starts at 12.71; your final is 12.86"],
+ [12,12,["੫"],"Does ਪੰਜਵਾ still end late, into the next word?"],
+ [1356,24,["ਬਿਚਰਤੇ"],"Is all of ਬਿਚਰਤੇ there now, not only ਤੇ?"],
+ [1389,4,["ਗਹੀ"],"The learned weights moved ਗਹੀ's start 0.5 s earlier; right or wrong?"],
+ [726,20,["ਲੈ"],"The learned weights moved ਲੈ's start 0.6 s later; right or wrong?"],
+ [1377,33,["ਆਪਣ","ਲਗੈ"],"The learned weights moved ਆਪਣ and ਲਗੈ about 0.1 s earlier; right or wrong?"],
+ [1430,55,["ਪੁਤ੍ਰਨ","ਕੇ","ਨਾਮਾ"],"Is this line really sung twice? Some words come out 3 to 4 s long"],
+ [8,1,["ਸਰਮ"],"Found at the end of the Ang 7 recording; is that the right place?"]]
