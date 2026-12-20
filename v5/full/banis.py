@@ -66,12 +66,32 @@ def main():
             if os.path.exists(out) and not os.environ.get('FORCE'): print(stem, 'timed already'); continue
             mp3, js = fetch(work, folder, stem); t = time.time()
             bani = json.load(open(js)); refs = flat_refs(bani)
-            d = {'lines': [copy.deepcopy(L[i]) for L, i in refs], 'duration': bani.get('duration')}
-            wav = V.load_audio(mp3); T.wav_ang[id(wav)] = stem
-            rules = get_rules(granth)
-            refr = V.find_refrains(d, [])
-            d2, reps = V.plan_repeats(d, rules); refr.update(reps)
-            o, rep = V.align_job(d2, wav, S, rules, F=V.Features(wav), refrains=refr)
+            lines = [copy.deepcopy(L[i]) for L, i in refs]
+            full = V.load_audio(mp3); rules = get_rules(granth)
+            # long Banis run in pieces of ~20 min, cut at line starts (one 4-hour run does not fit in memory)
+            pieces, cur = [], []
+            for ln in lines:
+                if cur and ln['start'] - cur[0]['start'] > 1200 and ln['words']:
+                    pieces.append(cur); cur = []
+                cur.append(ln)
+            pieces.append(cur)
+            o = {'lines': []}; rep = {'lines': [], 'pieces': []}
+            for pc in pieces:
+                st = [x['start'] for x in pc if x['words']]
+                off = max(0.0, (min(st) if st else pc[0]['start']) - 5.0); off = round(off / 0.04) * 0.04
+                end = min(len(full) / 16000, max(x['end'] for x in pc) + 10.0)
+                wav = full[int(off * 16000):int(end * 16000)]; T.wav_ang[id(wav)] = (stem, off)
+                sh = lambda x: dict(x, start=x['start'] - off, end=x['end'] - off)
+                d = {'lines': [dict(sh(x), words=[sh(w) for w in x['words']]) for x in pc], 'duration': end - off}
+                refr = V.find_refrains(d, [])
+                d2, reps = V.plan_repeats(d, rules); refr.update(reps)
+                po, pr = V.align_job(d2, wav, S, rules, F=V.Features(wav), refrains=refr)
+                for x in po['lines']:
+                    x['start'] = x.get('start', 0) + off; x['end'] = x.get('end', 0) + off
+                    for w in x['words']:
+                        w['start'] += off; w['end'] += off
+                o['lines'] += po['lines']; rep['lines'] += pr.get('lines', []); rep['pieces'].append([off, end])
+                print(f'  {stem}: piece at {off:.0f} s, {len(pc)} lines', flush=True)
             res = copy.deepcopy(bani)
             for (L, i), nl in zip(flat_refs(res), o['lines']):
                 L[i]['words'] = nl['words']; L[i]['start'] = nl.get('start', L[i]['start']); L[i]['end'] = nl.get('end', L[i]['end'])

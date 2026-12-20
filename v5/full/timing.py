@@ -30,8 +30,12 @@ class Saved:
 
 def make_posteriors(S):
     def _post(sess, wav, t0, t1):
-        lp = load_lp(S.lpdir, wav_ang[id(wav)])
-        k = int(round(t0 / 0.01)); p = k % 4; j0 = (k - p) // 4
+        key = wav_ang[id(wav)]
+        off = 0.0
+        if isinstance(key, tuple):  # a piece of a longer recording: (name, offset in s, multiple of 0.04)
+            key, off = key
+        lp = load_lp(S.lpdir, key)
+        k = int(round((t0 + off) / 0.01)); p = k % 4; j0 = (k - p) // 4
         j1 = j0 + int(round((t1 - t0) / FR))
         x = lp[p, max(0, j0):min(lp.shape[1], j1)]
         return x, FR
