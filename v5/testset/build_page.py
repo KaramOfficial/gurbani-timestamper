@@ -33,7 +33,8 @@ for fn, label, short in sets:
             stats['skipped'].append(f'Ang {a} line {ln} (no result)'); continue
         v4L = json.load(open(f'{V4D}/ang{a}.v4.json'))['lines'][ln - 1]['words']
         ws = rl['words']
-        lvA = level(f'{WK}/audio/ang{a}.mp3')
+        stem = rl.get('audio', f'ang{a}')
+        lvA = level(f'{WK}/audio/{stem}.mp3')
         for w in ws:
             w['dp_end'] = w['end']
             if TDB > 0:
@@ -43,17 +44,18 @@ for fn, label, short in sets:
             fw = [w for w in e['new'] if not is_marker(w[0])]
             if len(fw) == len(ws):
                 fin = fw
-        lo = min([w['start'] for w in ws] + [w['v4'][0] for w in ws]) - 0.6
-        hi = max([w['end'] for w in ws] + [w['v4'][1] for w in ws]) + 0.8
+        own = stem == f'ang{a}'
+        lo = min([w['start'] for w in ws] + ([w['v4'][0] for w in ws] if own else [])) - 0.6
+        hi = max([w['end'] for w in ws] + ([w['v4'][1] for w in ws] if own else [])) + 0.8
         lo = max(0, lo)
-        if a not in audio:
-            audio[a] = librosa.load(f'{WK}/audio/ang{a}.mp3', sr=16000, mono=True)[0]
-        y = audio[a]; sr = 16000
+        if stem not in audio:
+            audio[stem] = librosa.load(f'{WK}/audio/{stem}.mp3', sr=16000, mono=True)[0]
+        y = audio[stem]; sr = 16000
         seg = y[int(lo * sr):int(hi * sr)]
         hi = lo + len(seg) / sr
         i = len(EX)
         clip = f'clips/{i}.mp3'
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{lo:.3f}', '-t', f'{hi - lo:.3f}', '-i', f'{WK}/audio/ang{a}.mp3',
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{lo:.3f}', '-t', f'{hi - lo:.3f}', '-i', f'{WK}/audio/{stem}.mp3',
                         '-ac', '1', '-b:a', '64k', f'{OUT}/{clip}'], check=True)
         db = env_of(seg, sr)
         top = np.percentile(db, 98)
@@ -73,7 +75,7 @@ for fn, label, short in sets:
             if ls_: flags.append('start: low confidence')
             if le_: flags.append('end: low confidence')
             nlow += ls_ + le_
-            qf = qfrac(w['start'], w['end']); qv = qfrac(*w['v4'])
+            qf = qfrac(w['start'], w['end']); qv = qfrac(*w['v4']) if own else 0
             if qf > 0.5: flags.append('mostly near-silent'); stats['breath_v5'] += 1
             if qv > 0.5: stats['breath_v4'] += 1
             why.append(f"V4 {w['v4'][0]:.2f}–{w['v4'][1]:.2f}")
@@ -95,11 +97,13 @@ for fn, label, short in sets:
             ref.append([w['word'], w['start'], w['end'], 0, flags, sung, 0, '; '.join(why)])
             v4.append([w['word'], w['v4'][0], w['v4'][1], 0, [], sung, 0])
         stats['words'] += len(ws); stats['low'] += nlow; stats['bounds'] += 2 * len(ws)
-        v = {'ref': ref, 'v4': v4}
+        v = {'ref': ref, 'v4': v4} if own else {'ref': ref}
         if finr: v['fin'] = finr
         txt = ' '.join(x['word'] for x in v4L if not is_marker(x['word']))
         title = e.get('title') or txt[:30]
         hard = f"{label}" + (f": {e['hard']}" if e.get('hard') else '')
+        if not own:
+            hard = f'{label}: sung at the end of the {stem.replace("ang", "Ang ")} recording, and v5 found it there; V4 had squeezed it into the first 2 s of its own Ang, so Old (V4) is left out here'
         EX.append(dict(title=title, hard=hard, set=short, ang=a, line=ln, text=txt, clip=clip, t0=round(lo, 3), t1=round(hi, 3),
                        env=envn.tolist(), v=v, nlow=nlow))
 FL = json.load(open(os.environ['FLAGGED'])) if os.environ.get('FLAGGED') else []

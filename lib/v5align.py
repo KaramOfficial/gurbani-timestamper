@@ -265,12 +265,15 @@ def ctc_table(lp, ids, dmax, lead_pen=0.0, lead_free=2):
 
 W = dict(
     letter=1.0,     # CTC log-likelihood (per 40 ms frame, natural units)
-    dur=6.0,        # log-normal length prior
-    sig_short=0.40, sig_long=0.60, sig_pause=1.10,
-    cut=4.0,        # cut quality
+    # dur, sig_short, cut and gap_voiced were fitted to the owner's final
+    # timings on half the test Angs (210 -> 219 of 242) and checked on the
+    # other half (86 -> 88 of 98); hand-set values were 6, 0.40, 4, 0.8.
+    dur=3.0,        # log-normal length prior
+    sig_short=0.20, sig_long=0.60, sig_pause=1.10,
+    cut=8.0,        # cut quality
     burst=1.0, fric=0.8, von=0.6, voff=0.8, quiet=0.8, mid=1.2,
     v4=1.0, v4_s=0.12,
-    gap_voiced=0.8, gap_hiss=0.25,  # per 10 ms frame of voice/hiss in a gap
+    gap_voiced=0.4, gap_hiss=0.25,  # per 10 ms frame of voice/hiss in a gap
     min_len=0.08, max_len=4.5,
     core=0.04,      # voiced core (s)
     anchor=0.25,    # breath/silence run that splits a line (s); 0.15 read stop closures (ਜ in ਪੰਕਜੁ, ਦ in ਦੁਖੁ) as breaths
@@ -923,3 +926,57 @@ def load_pins(path, data):
                 pins[(ln - 1, k)] = float(ns)
                 break
     return pins
+
+
+def misplaced_first_line(data, rules, ratio=0.5):
+    """True when the job's first spoken line does not fit its own recording:
+    V4 squeezed it into the opening second or two (the reciter sang it at the
+    end of the previous page's recording). Its span is under `ratio` of what
+    its syllables need at the job's pace."""
+    lines = data["lines"]
+    rates, first = [], None
+    for li, L in enumerate(lines):
+        sp = [x for x in L["words"] if not is_marker(x["word"]) and x.get("start") is not None]
+        if not sp:
+            continue
+        sg = [s for s in sung_forms(sp, rules)]
+        wts = [syllable_weight(s) if s else 0 for s in sg]
+        if first is None:
+            first = (li, sp, sum(wts))
+            continue
+        for x, wt in zip(sp, wts):
+            if wt > 0 and x["end"] - x["start"] > 0.1:
+                rates.append((x["end"] - x["start"]) / wt)
+    if first is None or not rates:
+        return None
+    pace = float(np.median(rates))
+    li, sp, wsum = first
+    span = sp[-1]["end"] - sp[0]["start"]
+    return li if span < ratio * wsum * pace else None
+
+
+def align_in_previous(data, li, prev_data, prev_wav, sess, rules, w=None, F=None):
+    """Align line li of this job in the previous job's recording, after that
+    job's last line. Returns the report line (times in the previous
+    recording) or None."""
+    plines = prev_data["lines"]
+    last = max((i for i, L in enumerate(plines)
+                if any(not is_marker(x["word"]) for x in L["words"])), default=None)
+    if last is None:
+        return None
+    L = json.loads(json.dumps(data["lines"][li]))
+    dur = len(prev_wav) / SR
+    pl = plines[last]
+    t_last = max(x["start"] for x in pl["words"] if not is_marker(x["word"]))
+    sp = [x for x in L["words"] if not is_marker(x["word"])]
+    # spread the line over the previous recording's tail as its rough V4
+    t0 = t_last + 0.6
+    step = max(0.2, (dur - t0) / max(1, len(sp)))
+    for j, x in enumerate(sp):
+        x["start"], x["end"] = round(t0 + j * step, 2), round(t0 + (j + 1) * step, 2)
+    sub = {"lines": [dict(pl), L]}
+    out, rep = align_job(sub, prev_wav, sess, rules, w=w, F=F)
+    r = rep["lines"][1]
+    if r is not None:
+        r["line"] = li + 1
+    return r

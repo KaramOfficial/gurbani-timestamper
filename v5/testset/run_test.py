@@ -41,6 +41,22 @@ for spec in sys.argv[2:]:
         sub = dict(d); sub['lines'] = [L if i + 1 in ((l - 1, l, l + 1) if os.environ.get('PREV', '1') == '1' else (l, l + 1)) else dict(L, words=[]) for i, L in enumerate(d['lines'])]
         o, r = V.align_job(sub, wav, sess, get_rules('sggs'), w=wj, pins=pins, F=F, refrains=refr)
         rep['lines'][l - 1] = r['lines'][l - 1]; rep['weights'] = r['weights']
+    mis = V.misplaced_first_line(d, get_rules('sggs'))
+    if mis is not None and (mis + 1) in lines and os.path.exists(f'{WK}/audio/ang{a - 1}.mp3'):
+        pd = json.load(open(f'{V4D}/ang{a - 1}.v4.json'))
+        pw = V.load_audio(f'{WK}/audio/ang{a - 1}.mp3')
+        pfp = f'{WK}/cache/ang{a - 1}.feat.pkl'
+        if os.path.exists(pfp):
+            PF = pickle.load(open(pfp, 'rb'))
+        else:
+            PF = V.Features(pw); pickle.dump(PF, open(pfp, 'wb'))
+        CUR['ang'] = a - 1
+        r = V.align_in_previous(d, mis, pd, pw, sess, get_rules('sggs'), w=wj, F=PF)
+        CUR['ang'] = a
+        if r is not None:
+            r['audio'] = f'ang{a - 1}'
+            rep['lines'][mis] = r
+            print('line', mis + 1, 'found in', r['audio'], flush=True)
     os.makedirs(f'{WK}/out/{suffix}', exist_ok=True)
     json.dump({'lines': lines, 'rep': rep}, open(f'{WK}/out/{suffix}/ang{a}.json', 'w'), ensure_ascii=False)
     print(a, round(time.time() - t, 1), flush=True)
