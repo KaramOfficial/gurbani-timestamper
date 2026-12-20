@@ -36,6 +36,9 @@ for spec in sys.argv[2:]:
     pins = V.load_pins(f'{REPO}/overrides/ang{a}.json', d)
     prev = [json.load(open(f'{V4D}/ang{b}.v4.json')) for b in range(a - 1, max(0, a - 15), -1)]
     refr = V.find_refrains(d, prev)
+    d, reps = V.plan_repeats(d, get_rules('sggs'))
+    refr.update(reps)
+    if reps: print('repeats', {k + 1: v['span'] for k, v in reps.items()}, flush=True)
     t = time.time(); out = None; rep = {'lines': [None] * len(d['lines'])}
     for l in lines:
         sub = dict(d); sub['lines'] = [L if i + 1 in ((l - 1, l, l + 1) if os.environ.get('PREV', '1') == '1' else (l, l + 1)) else dict(L, words=[]) for i, L in enumerate(d['lines'])]

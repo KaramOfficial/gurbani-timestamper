@@ -14,3 +14,9 @@ Tail rule (`trim.py`, applied in `build_page.py`): a word ends where its sound d
 - Lines sung in the previous Ang's recording: `misplaced_first_line` / `align_in_previous` (Ang 8 line 1 found at Ang 7 389.48-394.60).
 - Original lines: 307/340 within 50 ms of the finals (V4 142). Low-confidence cuts 40/906.
 - Open: ਤੇਰੇ ਵਾਵਣਹਾਰੇ (Ang 8 line 42), ਵਾਵਣਹਾਰੇ starts at the model's ਵ, maybe 30 ms early; the previous Ang's last word (e.g. Ang 7 ਅਨੰਦੁ) still needs trimming when the next Ang's first line sits in its recording.
+
+## Round 5 (20 Dec): ear checks as a regression set
+- The owner's ear verdicts are now checked alongside his final timings. The full learned set broke ਓਟ ਗਹੀ (cut 8), so only dur 3 is kept; cut, sig_short and gap_voiced are hand-set again. 300/340 within 50 ms of the finals, all ear checks pass.
+- Line breaks: the breath that ends a line is picked by the next line's first letter right after it (V4's boundary can be a word off: Ang 1356 line 24).
+- anchor 0.30 s (a 0.25 s pause inside ਚ in ਖਰਚੁ split the word).
+- plan_repeats: when a line's last word is stretched over the following lines' first singing (end of SGGS, Ang 1430 lines 56-57 sung twice), those lines move onto it and the V4 span becomes a repeat for the last line's verse marker.

@@ -1,5 +1,29 @@
 [
 [
+1356,
+24,
+"ਬਿਚਰਤੇ took ਨਿਰ from ਨਿਰਭਯੰ",
+"fixed: V4's line break was one word late, so the line before swallowed ਬਿਚਰਤੇ. v5 now finds the breath before ਬ: ਬਿਚਰਤੇ 271.90 to 273.24, ਨਿਰਭਯੰ from 273.58"
+],
+[
+1389,
+4,
+"ਓਟ ਗਹੀ sounded like ਓ ਟਗਹੀ",
+"fixed: one learned weight caused it and is dropped; ਗਹੀ starts at 45.33 again"
+],
+[
+726,
+20,
+"ਖਰਚੁ ended at ਖਰ",
+"fixed: the short pause inside ਚ had counted as a breath; ਖਰਚੁ now 211.80 to 213.23, ਲੈ unchanged at 213.26"
+],
+[
+1430,
+56,
+"ਖਸਟ ਰਾਗ ਉਨਿ ਗਾਏ was squeezed into the line before",
+"fixed: lines 56 and 57 are sung first at 434 to 459; their second singing (460 to 485) goes to the verse marker of line 57"
+],
+[
 77,
 11,
 "ਮਿਤ੍ਰਾ started early, taking the ਆ of ਵਣਜਾਰਿਆ",
@@ -52,11 +76,5 @@
 42,
 "the ੇ of ਤੇਰੇ goes into ਵਾਵਣਹਾਰੇ",
 "not fixed: ਵਾਵਣਹਾਰੇ starts at 288.59, where the model hears its ਵ; that may still be about 30 ms early"
-],
-[
-1356,
-24,
-"ਬਿਚਰਤੇ only sounds like ਤੇ",
-"changed: ਬਿਚਰਤੇ now 273.58 to 274.47 (was 272.81 to 273.24); please listen"
 ]
 ]

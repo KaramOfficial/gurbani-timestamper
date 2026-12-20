@@ -265,18 +265,19 @@ def ctc_table(lp, ids, dmax, lead_pen=0.0, lead_free=2):
 
 W = dict(
     letter=1.0,     # CTC log-likelihood (per 40 ms frame, natural units)
-    # dur, sig_short, cut and gap_voiced were fitted to the owner's final
-    # timings on half the test Angs (210 -> 219 of 242) and checked on the
-    # other half (86 -> 88 of 98); hand-set values were 6, 0.40, 4, 0.8.
-    dur=3.0,        # log-normal length prior
-    sig_short=0.20, sig_long=0.60, sig_pause=1.10,
-    cut=8.0,        # cut quality
+    # dur was fitted to the owner's final timings (half the Angs fitted, the
+    # other half checked) and kept because it breaks none of his ear checks.
+    # The fit also wanted cut 8, sig_short 0.2 and gap_voiced 0.4; cut 8 broke
+    # ਓਟ ਗਹੀ (heard as "o tagahi"), so those stay hand-set.
+    dur=3.0,        # log-normal length prior (hand-set 6)
+    sig_short=0.40, sig_long=0.60, sig_pause=1.10,
+    cut=4.0,        # cut quality
     burst=1.0, fric=0.8, von=0.6, voff=0.8, quiet=0.8, mid=1.2,
     v4=1.0, v4_s=0.12,
-    gap_voiced=0.4, gap_hiss=0.25,  # per 10 ms frame of voice/hiss in a gap
+    gap_voiced=0.8, gap_hiss=0.25,  # per 10 ms frame of voice/hiss in a gap
     min_len=0.08, max_len=4.5,
     core=0.04,      # voiced core (s)
-    anchor=0.25,    # breath/silence run that splits a line (s); 0.15 read stop closures (ਜ in ਪੰਕਜੁ, ਦ in ਦੁਖੁ) as breaths
+    anchor=0.30,    # breath/silence run that splits a line (s); shorter runs read stop closures (ਜ in ਪੰਕਜੁ, ਦ in ਦੁਖੁ, ਚ in ਖਰਚੁ) as breaths
     lead=1.0,       # per 40 ms frame of blank before a word's first letter
     lead_nas=4.0,   # the same for a word that starts with a nasal or liquid
     inner=0.0,      # per unit of another word's start spike inside a span (off: hurt the finals)
@@ -285,7 +286,11 @@ W = dict(
     nas_rise=0,     # 1: nasal/liquid starts move to the rise into the vowel after the spike
     repeat=1,       # 1: a line sung twice gives the repeat to its verse marker
     repeat_min=6.0,  # s: last word's V4 length that suggests a repeat (and > 4x expected)
-    line_break=0.2,  # s: quiet run between lines that closes a line's region (0: off)
+    gap_sound=0.0,  # per 10 ms frame of any non-quiet sound left between words (ਖਰਚੁ's ਚੁ)
+    lead_room=0.8,  # s: how far before V4's first word a line's search may start
+    line_break=0.2,
+    break_back=3.0,  # s: how far before the next line's V4 start to look for the breath
+    break_letter=2.0,  # weight of the next line's first letter right after a candidate breath  # s: quiet run between lines that closes a line's region (0: off)
     letter_cues=1,  # 1: start cues follow the word's first letter (first_class)
     dip=1.0,        # level dip inside voicing (nasal / liquid onset: ਮ ਨ ਲ ਵ ...)
     closure=0,      # 1: a stop-initial word takes its closure (see closure_start)
@@ -452,7 +457,8 @@ class Line:
         self.gap_letter = self.lp[mfr, blank] / self.ratio
         sl = slice(a0, a1)
         self.gapf = (w["letter"] * self.gap_letter
-                     - w["gap_voiced"] * F.voiced[sl] - w["gap_hiss"] * F.hiss[sl])
+                     - w["gap_voiced"] * F.voiced[sl] - w["gap_hiss"] * F.hiss[sl]
+                     - w["gap_sound"] * (~F.quiet[sl]).astype(float))
         self.anch = anchors_mask(F, a0, a1, w["anchor"])
         c = lambda x: np.r_[0, np.cumsum(x[sl].astype(float))]
         self.cv = c(F.voiced)
@@ -674,6 +680,69 @@ def find_refrains(data, prev_angs=()):
     return out
 
 
+def plan_repeats(data, rules):
+    """Repeats that V4 hid by stretching a word. Returns (data, {line index:
+    {"words": [...], "span": (t0, t1)}}).
+
+    When a line's last word runs far past its length, the extra sound is
+    either the following lines sung earlier than V4 placed them (their V4
+    spans then hold the second singing), as at the end of SGGS where the
+    last two lines are sung twice, or this line sung again. If the
+    stretch matches the following lines up to the next numbered verse
+    marker, those lines are moved onto the stretch and their V4 spans become
+    a repeat for that marker. The line's own repeat is left to align_job."""
+    d = json.loads(json.dumps(data))
+    lines = d["lines"]
+    rates = []
+    sp_all = []
+    for L in lines:
+        sp = [x for x in L["words"] if not is_marker(x["word"]) and x.get("start") is not None]
+        sp_all.append(sp)
+        sg = sung_forms(sp, rules) if sp else []
+        for x, s_ in zip(sp, sg):
+            wt = syllable_weight(s_) if s_ else 0
+            if wt > 0 and 0.1 < x["end"] - x["start"] < 3:
+                rates.append((x["end"] - x["start"]) / wt)
+    pace = float(np.median(rates)) if rates else 0.25
+    out = {}
+    for li, sp in enumerate(sp_all):
+        if not sp:
+            continue
+        last = sp[-1]
+        sg = sung_forms(sp, rules)
+        e_last = max(0.3, syllable_weight(sg[-1]) * pace) if sg[-1] else 0.5
+        own_end = last["start"] + 1.5 * e_last
+        stretch = last["end"] - own_end
+        if stretch < max(6.0, 3 * e_last):
+            continue
+        grp = []
+        for lj in range(li + 1, len(lines)):
+            if sp_all[lj]:
+                grp.append(lj)
+            t = [x["word"] for x in lines[lj]["words"]]
+            if t and is_marker(t[-1]) and any(c in "੦੧੨੩੪੫੬੭੮੯" for c in t[-1]):
+                break
+        if not grp:
+            continue
+        g0 = sp_all[grp[0]][0]["start"]
+        g1 = sp_all[grp[-1]][-1]["end"]
+        G = g1 - g0
+        if not (0.6 < (stretch + (g0 - last["end"])) / max(G, 1e-6) < 1.5):
+            continue
+        delta = own_end + 0.3 - g0
+        for lj in grp:
+            for x in lines[lj]["words"]:
+                if x.get("start") is not None:
+                    x["start"] = round(x["start"] + delta, 2)
+                    x["end"] = round(x["end"] + delta, 2)
+        last["end"] = round(own_end, 2)
+        words = []
+        for lj in grp:
+            words += [s_ for s_ in sung_forms(sp_all[lj], rules) if s_]
+        out[grp[-1]] = {"words": words, "span": (round(g0, 2), round(g1, 2))}
+    return d, out
+
+
 def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_curves=True, pins=None, F=None, refrains=None):
     """Align every line of one job. data: the V4 final (app_data shape).
     pins: {(line index, word index): start} from a person (overrides);
@@ -701,6 +770,7 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
     ang_pace = float(np.median(rates)) if rates else 0.25
     report = {"lines": [], "weights": w, "ang_pace": ang_pace}
     prev_end = 0.0
+    prev_brk = None
     total_T = len(wav) / SR
     for li, (L, sp) in enumerate(zip(lines, spoken)):
         if not sp:
@@ -722,6 +792,9 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
                 rep_end = lastw["end"]
                 lastw["end"] = round(lastw["start"] + 1.5 * e_last, 2)
         refr_li = (refrains or {}).get(li) or rep
+        rspan = None
+        if isinstance(refr_li, dict):
+            rspan, refr_li = refr_li["span"], refr_li["words"]
         if refr_li:
             # the refrain sung after this pauri belongs to its closing marker:
             # each refrain word rides as an extra word between the last
@@ -735,6 +808,8 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
                     t_next = lines[lj]["words"][spoken[lj][0]]["start"]
                     break
             t_next = t_next if t_next is not None else t_end + 1.5 * len(refr_li)
+            if rspan is not None:
+                t_end, t_next = max(t_end, rspan[0]), rspan[1]
             step = max(0.2, (t_next - t_end) / len(refr_li))
             for j, rw in enumerate(refr_li):
                 ws.append({"word": rw, "start": round(t_end + j * step, 2), "end": round(t_end + (j + 1) * step, 2),
@@ -752,28 +827,57 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
             if spoken[lj]:
                 nxt = (lj, spoken[lj])
                 break
-        t0 = max(prev_end, ws[0]["start"] - 0.8)
+        t0 = max(prev_end, ws[0]["start"] - w["lead_room"])
+        if prev_brk is not None and prev_brk[1] < ws[0]["start"]:
+            t0 = max(prev_end, min(t0, prev_brk[1] - 0.05))
         # line break: reciters breathe between lines. The longest quiet run
         # near V4's line boundary closes this line's region, so the last word
         # cannot reach over the breath into the next line (and the next
         # line's first word cannot take this line's tail).
         brk = None
-        if nxt:
+        if nxt and w["line_break"]:
             nstart = lines[nxt[0]]["words"][nxt[1][0]]["start"]
-            lo_, hi_ = F.i(ws[-1]["end"] - 1.2), F.i(nstart + 0.3)
+            b_v4 = 0.5 * (ws[-1]["end"] + nstart)
+            lo_, hi_ = F.i(min(ws[-1]["end"] - 1.2, nstart - w["break_back"])), F.i(nstart + 0.5)
+            lo_ = max(lo_, F.i(ws[-1]["start"] + 0.3))
             q = F.quiet[lo_:hi_]
-            best, i = None, 0
+            runs, i = [], 0
             while i < len(q):
                 if q[i]:
                     j = i
                     while j < len(q) and q[j]:
                         j += 1
-                    if (j - i) * HOP >= w["line_break"] and (best is None or j - i > best[1] - best[0]):
-                        best = (i, j)
+                    if (j - i) * HOP >= w["line_break"]:
+                        runs.append((i, j))
                     i = j
                 else:
                     i += 1
-            if best is not None:
+            if runs:
+                # the next line starts after its breath with its own first
+                # letter: prefer the run that the model's start of that
+                # letter follows; V4's boundary is only a weak guide (it can
+                # be off by a whole word, as at Ang 1356 line 24)
+                nfirst = sungs[nxt[0]][nxt[1][0]] or ""
+                ids = set()
+                for sp_ in (spellings(nfirst, 6) if nfirst else []):
+                    ids.add(sp_[0])
+                toks_, tid_ = _tokens()
+                for t_ in list(ids):
+                    nm = toks_[t_]
+                    alt = nm[1:] if nm.startswith("▁") else "▁" + nm
+                    if alt in tid_:
+                        ids.add(tid_[alt])
+                plp, psh = posteriors(sess, F.wav, lo_ * HOP, hi_ * HOP + 0.6)
+                pfirst = np.exp(plp[:, sorted(ids)]).sum(1) if ids else np.zeros(len(plp))
+
+                def score(r):
+                    t_end = (lo_ + r[1]) * HOP
+                    m0 = int((t_end - lo_ * HOP) / psh)
+                    m1 = int((t_end + 0.45 - lo_ * HOP) / psh) + 1
+                    pf = float(pfirst[max(0, m0):max(m0 + 1, m1)].max()) if m1 > m0 else 0.0
+                    centre = (lo_ + 0.5 * (r[0] + r[1])) * HOP
+                    return (r[1] - r[0]) * HOP + w["break_letter"] * pf - 0.3 * abs(centre - b_v4)
+                best = max(runs, key=score)
                 brk = ((lo_ + best[0]) * HOP, (lo_ + best[1]) * HOP)
         if nxt and sentinel and brk is None:
             nw = lines[nxt[0]]["words"]
@@ -889,6 +993,7 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
             mx["start"], mx["end"] = rs[0]["start"], rs[-1]["end"]
             mx["sung"] = " ".join(refr_li)
         prev_end = out[-1]["end"]
+        prev_brk = brk
         report["lines"].append(dict(line=li + 1, words=out, total=round(total, 2), pace=round(pace, 3),
                                     region=[round(t0, 2), round(t1, 2)]))
     _park(lines)
