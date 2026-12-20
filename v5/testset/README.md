@@ -6,3 +6,5 @@
 - `make_html.py OUTDIR`: wraps the data in the earlier checker page's player (Old V4 / New v5 / Your final).
 
 First run (20 Dec, hand-set weights `W`): original lines 240/312 boundaries within 50 ms of the finals (V4 134/312); no v5 word mostly near-silent (V4: 5); 78/872 cuts below margin 1.0.
+
+Tail rule (`trim.py`, applied in `build_page.py`): a word ends where its sound drops 20 dB below its loud part and stays down 50 ms. Most misses were ends running into the quiet tail. With it: 271/312 within 50 ms of the finals; 45/872 cuts below margin 1.0. It shortens line ends compared with stage 8, so the owner's ear on the hard lines decides the ending rule. Not yet moved into `lib/v5align.py`.

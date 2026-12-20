@@ -3,6 +3,9 @@ import json, sys, os, subprocess, re
 import numpy as np, librosa
 sys.path.insert(0, '/home/claude/gurbani-timestamper/lib')
 from markers import is_marker
+sys.path.insert(0, '/home/claude/work/scripts')
+from trim import level, trim_word
+TDB = float(os.environ.get('TDB', '20')); TMR = float(os.environ.get('TMR', '0.05'))
 WK = '/home/claude/work'; TS = '/home/claude/testset'
 V4D = '/home/claude/karamofficial/gurbani-checker/data/backup/v4-files'
 SUF, OUT = sys.argv[1], sys.argv[2]
@@ -30,6 +33,11 @@ for fn, label, short in sets:
             stats['skipped'].append(f'Ang {a} line {ln} (no result)'); continue
         v4L = json.load(open(f'{V4D}/ang{a}.v4.json'))['lines'][ln - 1]['words']
         ws = rl['words']
+        lvA = level(f'{WK}/audio/ang{a}.mp3')
+        for w in ws:
+            w['dp_end'] = w['end']
+            if TDB > 0:
+                w['end'] = trim_word(lvA, w['start'], w['end'], TDB, TMR, lead=False)[1]
         fin = None
         if fn == 'original':
             fw = [w for w in e['new'] if not is_marker(w[0])]
@@ -60,7 +68,8 @@ for fn, label, short in sets:
         for k, w in enumerate(ws):
             sung = w['sung'] if w['sung'] != re.sub(r'[.;,]', '', w['word']) else ''
             flags, why = [], []
-            ls_, le_ = w['margin_start'] < LOWC, w['margin_end'] < LOWC
+            trimmed = w['end'] < w['dp_end']
+            ls_, le_ = w['margin_start'] < LOWC, (w['margin_end'] < LOWC and not trimmed)
             if ls_: flags.append('start: low confidence')
             if le_: flags.append('end: low confidence')
             nlow += ls_ + le_
@@ -68,12 +77,13 @@ for fn, label, short in sets:
             if qf > 0.5: flags.append('mostly near-silent'); stats['breath_v5'] += 1
             if qv > 0.5: stats['breath_v4'] += 1
             why.append(f"V4 {w['v4'][0]:.2f}–{w['v4'][1]:.2f}")
+            if trimmed: why.append(f"end moved in from {w['dp_end']:.2f} to where the word's sound drops off")
             if ls_ or le_:
                 cs = [c[0] for c in (w['cand_start'] if ls_ else w['cand_end'])[1:3]]
                 why.append(('other ' + ('start' if ls_ else 'end') + ' candidates ' + ', '.join(f'{c:.2f}' for c in cs)) if cs else 'close call')
             if fin:
                 f = fin[k]; ds, de = w['start'] - f[1], w['end'] - f[2]
-                okb = (abs(ds) <= 0.05) + (abs(de) <= 0.05)
+                okb = int(abs(ds) <= 0.05) + int(abs(de) <= 0.05)
                 okv4 = (abs(w['v4'][0] - f[1]) <= 0.05) + (abs(w['v4'][1] - f[2]) <= 0.05)
                 stats['orig_b'] += 2; stats['orig_v5'] += okb; stats['orig_v4'] += okv4
                 why.append(f"your final {f[1]:.2f}–{f[2]:.2f} (start {ds:+.2f}, end {de:+.2f})")
