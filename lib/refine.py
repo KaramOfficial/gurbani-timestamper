@@ -218,6 +218,17 @@ def sung_forms(words, rules=None):
                 nxt = words[j + 1]["word"] if j + 1 < len(words) else None
                 sung = rules.spoken_form(b, prev=prev, prev2=prev2, nxt=nxt)
             out.append(sung or "ਪੰਜਵਾ")  # unknown digit: a typical ordinal's weight
+        elif b and b[-1] in "੦੧੨੩੪੫੬੭੮੯" and b.rstrip("੦੧੨੩੪੫੬੭੮੯"):
+            # digits written onto a word (ਦੇਵਗੰਧਾਰੀ੫): the word, then the digit
+            # sung as its own ordinal (ਦੇਵਗੰਧਾਰੀ ਪੰਜਵਾ)
+            head = b.rstrip("੦੧੨੩੪੫੬੭੮੯")
+            dig = b[len(head):]
+            sung = None
+            if rules is not None:
+                prev2 = words[j - 1]["word"] if j >= 1 else None
+                nxt = words[j + 1]["word"] if j + 1 < len(words) else None
+                sung = rules.spoken_form(dig, prev=head, prev2=prev2, nxt=nxt)
+            out.append(head + " " + (sung or "ਪੰਜਵਾ"))
         elif b == "ਮਃ":
             out.append("ਮਹਲਾ")
         elif b == "ੴ":

@@ -48,6 +48,8 @@ def _cues(F, a0, a1, w):
     return by, qe[sl]
 
 
+_VSTOP = set("ਗਘਜਝਡਢਦਧਬਭ")
+_VLESS = set("ਕਖਚਛਟਠਤਥਪਫ")
 _HISS = set("ਸਸ਼ਖ਼ਫ਼ਜ਼ਛ")
 _STOPS = set("ਕਖਗਘਚਛਜਝਟਠਡਢਤਥਦਧਪਫਬਭ")
 
@@ -116,7 +118,93 @@ def _voiced_runs(vv, lo, hi, blip):
     return runs
 
 
-def _onset_fix(F, a0, T, cls, st, prev_st, s1, first=''):
+def _deep_dip(lv, lo, hi, T, min_d=3.0):
+    """The deepest local level minimum in (lo, hi): (frame, depth) or None."""
+    best, bd = None, min_d
+    for j in range(lo + 1, hi):
+        if lv[j] > lv[max(0, j - 3):j + 4].min():
+            continue
+        left = lv[max(0, j - 15):j].max()
+        right = lv[j + 1:j + 16].max() if j + 1 < T else lv[j]
+        d = min(left, right) - lv[j]
+        if d > bd:
+            best, bd = j, d
+    return (best, bd) if best is not None else None
+
+
+def _vstop_onset(F, a0, T, st, prev_st, back=0.1):
+    """A voiced stop (ਦ ਗ ਬ ...) sung straight on holds the voice through a
+    deep dip: the word starts at the bottom of the deepest dip near the
+    mark, not at a shallower one before it (the ਮ of ਹਮ before ਦੇਖਾ)."""
+    vo = F.voiced[a0:a0 + T]
+    lv = F.v[a0:a0 + T]
+    st = min(st, T - 1)
+    lo = max(prev_st + int(round(0.15 / V.HOP)), st - int(round(back / V.HOP)))
+    hi = min(T - 1, st + int(round(0.25 / V.HOP)))
+    if hi - lo <= 4 or not vo[max(0, lo - 3):hi + 1].all():
+        return st
+    r = _deep_dip(lv, lo, hi, T, 6.0)
+    if r is None:
+        return st
+    j = r[0]
+    while j + 1 < hi and lv[j + 1] <= lv[r[0]] + 0.5:
+        j += 1
+    return j
+
+
+def _h_onset(F, a0, T, st, prev_st):
+    """ਹ is a breath, not a pop. Sung straight on inside the voice it is a
+    dip in level: the word starts half way down into the deepest dip near
+    the mark (ਸਦ ਹੀ, ਘਰ ਹੀ; a shallower dip before it is the ਰ). Sung
+    from a breath, its breath noise before the voice is the ਹ (ਵਿਛੁੜੈ ਹਰਿ)."""
+    vo = F.voiced[a0:a0 + T]
+    lv = F.v[a0:a0 + T]
+    st = min(st, T - 1)
+    lo = max(prev_st + int(round(0.15 / V.HOP)), st - int(round(0.1 / V.HOP)))
+    hi = min(T - 1, st + int(round(0.25 / V.HOP)))
+    if hi - lo > 4 and vo[max(0, lo - 10):hi + 1].all():
+        best, bd = None, 3.0
+        for j in range(lo + 1, hi):
+            if lv[j] > lv[max(0, j - 3):j + 4].min():
+                continue
+            left = lv[max(0, j - 15):j].max()
+            right = lv[j + 1:j + 16].max() if j + 1 < T else lv[j]
+            d = min(left, right) - lv[j]
+            if d > bd:
+                best, bd = j, d
+        if best is None:
+            return st
+        thr = lv[best] + 0.5 * bd
+        j = best
+        while j - 1 > lo and lv[j - 1] < thr:
+            j -= 1
+        return j
+    # from a breath: the voice comes on near the mark
+    on = st
+    if not vo[on]:
+        while on < min(T - 1, st + int(round(0.25 / V.HOP))) and not vo[on]:
+            on += 1
+        if not vo[on]:
+            return st
+    while on - 1 > lo - int(round(0.05 / V.HOP)) and vo[on - 1]:
+        on -= 1
+    if on < st - int(round(0.2 / V.HOP)) or vo[max(0, on - 1)]:
+        return st
+    # the ਹ's breath rises out of the silence before the voice: it starts
+    # where the level climbs to within 25 dB of the sung level, after the
+    # quietest point before the voice
+    vl = float(np.median(lv[on:min(T, on + int(round(0.15 / V.HOP)))]))
+    lim = max(prev_st + int(round(0.15 / V.HOP)), on - int(round(0.4 / V.HOP)))
+    if on - lim < 3:
+        return st
+    m = lim + int(np.argmin(lv[lim:on]))
+    j = m
+    while j < on and lv[j] < vl - 25.0:
+        j += 1
+    return min(j, st)
+
+
+def _onset_fix(F, a0, T, cls, st, prev_st, s1, first='', prev_word=''):
     """A word's first sound, where the model's mark sits off it.
     - opens on a stop (ਪ of ਪਹਿਲਾ): if the voice before the mark runs on
       into a short hold that ends in a pop within 0.4 s, that voice is the
@@ -128,7 +216,32 @@ def _onset_fix(F, a0, T, cls, st, prev_st, s1, first=''):
     qu = F.quiet[a0:a0 + T]
     hs = F.hiss[a0:a0 + T]
     pop = np.maximum(F.burst[a0:a0 + T], F.fric_on[a0:a0 + T])
-    if cls == "stop" and 0 < st < T and vo[st] and vo[st - 1]:
+    if first == "ਹ":
+        return _h_onset(F, a0, T, st, prev_st)
+    if first in "ਅਆਇਈਉਊਏਐਓਔ" and _last_cons(prev_word) in _STOPS and st < T:
+        # a word opening on a vowel after a word ending in a stop (ਨਾਦ ਅਨੇਕ):
+        # the stop's hold and release go with the new word, so it starts
+        # where the hold begins, not in the word before's vowel
+        qu = F.quiet[a0:a0 + T]
+        j = st
+        lim = min(T - 1, st + int(round(0.15 / V.HOP)))
+        while j < lim and not qu[j]:
+            j += 1
+        r = j
+        while r < T and qu[r]:
+            r += 1
+        if qu[j] and (r - j) * V.HOP >= 0.05:
+            return j
+        return st
+    if first == "ਰ":
+        st2 = _vstop_onset(F, a0, T, st, prev_st, back=0.2)
+        if st2 != st:
+            return st2
+    if first in _VSTOP:
+        st2 = _vstop_onset(F, a0, T, st, prev_st)
+        if st2 != st:
+            return st2
+    if cls == "stop" and first in _VLESS and 0 < st < T and vo[st] and vo[st - 1]:
         lim = min(T - 1, st + int(round(0.6 / V.HOP)))
         j = st
         while j < lim and vo[j]:
@@ -140,6 +253,14 @@ def _onset_fix(F, a0, T, cls, st, prev_st, s1, first=''):
         if j < lim and 0.05 <= hold * V.HOP <= 0.25:
             p = [c for c in range(q0, min(T, j + 3)) if pop[c] > 0.3]
             return p[-1] if p else j
+    if cls == "sib" and first in _HISS and st < T and not hs[st]:
+        # the start sits in the voice just before the hiss: the ਸ starts
+        # where its hiss does, not in the word before's vowel (ਚਰਨ ਸਰਨ)
+        j = st
+        while j < min(T - 1, st + int(round(0.1 / V.HOP))) and not hs[j]:
+            j += 1
+        if hs[j] and vo[st:j].all():
+            return j
     if cls == "sib" and first in _HISS and st < T:
         # only a hiss sung straight on from the word before's voice; a hiss
         # after a pause is breath. The start may sit in the hiss or just after
@@ -158,7 +279,12 @@ def _onset_fix(F, a0, T, cls, st, prev_st, s1, first=''):
     return st
 
 
-def _own_orphans(F, a0, T, idx, starts, ends, w):
+def _last_cons(word):
+    c = [ch for ch in (word or "") if "\u0A15" <= ch <= "\u0A39"]
+    return c[-1] if c else ""
+
+
+def _own_orphans(F, a0, T, idx, starts, ends, w, sung=None):
     """Sound left between two words belongs to a word. A voiced island in
     the gap goes to the word it sits closer to, across the shorter silence,
     when that silence is short enough to be a stop's closure (the ਟੁ of
@@ -178,7 +304,16 @@ def _own_orphans(F, a0, T, idx, starts, ends, w):
             popped = F.burst[a0 + max(0, i0 - 3):a0 + i0 + 3].max(initial=0) > 0.3 or \
                 F.fric_on[a0 + max(0, i0 - 3):a0 + i0 + 3].max(initial=0) > 0.3
             cm = cmax2 if popped else cmax
-            if n and before <= cm and before < after:
+            # a pop after a hold is a stop's release: it belongs to the word
+            # whose last letter is that stop (ਵੇਦੁ before ਹਥੀਆਰੁ), unless
+            # the next word opens on a stop of its own
+            tail_stop = n and sung is not None and _last_cons(sung[idx[n - 1]]) in _STOPS \
+                and sung[k][:1] not in _STOPS
+            soft_next = sung is not None and sung[k][:1] in "ਹਅਆਇਈਉਊਏਐਓਔ"
+            if n and tail_stop and (popped or soft_next) and before <= cmax2:
+                ends[idx[n - 1]] = i1
+                lo = i1
+            elif n and before <= cm and before < after:
                 ends[idx[n - 1]] = i1
                 lo = i1
             elif after <= cmax and 2 * after <= before:
@@ -376,7 +511,7 @@ def fast_line(F, sess, sung, a0, a1, pace, w):
                 if j > starts[k] and F.quiet[a0 + starts[k]]:
                     starts[k] = j
         if w["fast_onset"] and n_:
-            starts[k] = _onset_fix(F, a0, T, cls, starts[k], starts[idx[n_ - 1]], s1, sung[k][:1])
+            starts[k] = _onset_fix(F, a0, T, cls, starts[k], starts[idx[n_ - 1]], s1, sung[k][:1], sung[idx[n_ - 1]])
         prev_tok_end = s1
     # ends: where the word's own sound drops away (a held vowel runs on past
     # its last letter), never past the next word's start
@@ -424,7 +559,7 @@ def fast_line(F, sess, sung, a0, a1, pace, w):
                 en = near[0]
         ends[k] = min(max(en, st + 1), e_hi, T)
     if w["fast_orphan"]:
-        _own_orphans(F, a0, T, idx, starts, ends, w)
+        _own_orphans(F, a0, T, idx, starts, ends, w, sung)
     # confidence
     ok = True
     for k in idx:
