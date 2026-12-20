@@ -48,6 +48,9 @@ def _cues(F, a0, a1, w):
     return by, qe[sl]
 
 
+_STOPS = set("ਕਖਗਘਚਛਜਝਟਠਡਢਤਥਦਧਪਫਬਭ")
+
+
 def inhale_mask(F, a0, a1, min_s):
     """Frames inside an inhale: an unvoiced stretch (voicing blips of 50 ms
     or less ignored) whose quiet or breath frames span at least min_s and
@@ -87,6 +90,61 @@ def inhale_mask(F, a0, a1, min_s):
 def _letters(tok):
     import unicodedata
     return sum(1 for c in tok.lstrip("▁") if unicodedata.category(c)[0] in "LM")
+
+
+def _voiced_runs(vv, lo, hi, blip):
+    """[i0, i1) voiced runs in vv[lo:hi], gaps of `blip` frames or less closed."""
+    runs = []
+    i = lo
+    while i < hi:
+        if vv[i]:
+            j = i
+            while j < hi and vv[j]:
+                j += 1
+            if runs and i - runs[-1][1] <= blip:
+                runs[-1][1] = j
+            else:
+                runs.append([i, j])
+            i = j
+        else:
+            i += 1
+    return runs
+
+
+def _own_orphans(F, a0, T, idx, starts, ends, w):
+    """Sound left between two words belongs to a word. A voiced island in
+    the gap goes to the word it sits closer to, across the shorter silence,
+    when that silence is short enough to be a stop's closure (the ਟੁ of
+    ਪਰਗਟੁ after its ਟ hold; the ਇ of ੴ before the ਕ hold)."""
+    vv = F.voiced[a0:a0 + T]
+    cmax = int(round(w["fast_closure_max"] / V.HOP))
+    imin = int(round(0.08 / V.HOP))
+    imax = int(round(0.6 / V.HOP))
+    for n, k in enumerate(idx):
+        lo = ends[idx[n - 1]] if n else 0
+        hi = starts[k]
+        for i0, i1 in _voiced_runs(vv, lo, hi, 3):
+            if i1 - i0 < imin or i1 - i0 > imax:
+                continue
+            before, after = i0 - lo, hi - i1
+            if n and before <= cmax and before < after:
+                ends[idx[n - 1]] = i1
+                lo = i1
+            elif after <= cmax and 2 * after <= before:
+                starts[k] = i0
+                break
+    # the gap after the last word: the island before a longer silence
+    k = idx[-1]
+    lo = ends[k]
+    for i0, i1 in _voiced_runs(vv, lo, T, 3):
+        if i1 - i0 < imin or i1 - i0 > imax or i0 - lo > cmax:
+            break
+        rest = vv[i1:i1 + int(round(0.3 / V.HOP))]
+        if i1 < T and not rest.any():
+            ends[k] = i1
+            lo = i1
+        else:
+            break
 
 
 def fast_line(F, sess, sung, a0, a1, pace, w):
@@ -141,7 +199,14 @@ def fast_line(F, sess, sung, a0, a1, pace, w):
         fr = anch[mf == m]
         wall[m] = len(fr) > 0 and fr.mean() > 0.5
     E = lp[:, st_tok]  # [M, S]
-    E = np.where(wall[:, None] & ~st_gap[None, :], NEG, E)
+    # a long joined word (ਕਰਤਾਪੁਰਖੁ) may hold a breath between its letters
+    nlet = {k: sum(1 for c in sung[k] if "\u0A05" <= c <= "\u0A39") for k in idx}
+    ok_wall = st_gap.copy()
+    for s_ in range(S):
+        k_ = st_word[s_]
+        if k_ >= 0 and not is_tok[s_] and nlet[k_] >= w["fast_breath_word"]:
+            ok_wall[s_] = True
+    E = np.where(wall[:, None] & ~ok_wall[None, :], NEG, E)
     dp = np.full(S, NEG)
     dp[0] = E[0, 0]
     dp[1] = E[0, 1]
@@ -296,6 +361,8 @@ def fast_line(F, sess, sung, a0, a1, pace, w):
             if near:
                 en = near[0]
         ends[k] = min(max(en, st + 1), e_hi, T)
+    if w["fast_orphan"]:
+        _own_orphans(F, a0, T, idx, starts, ends, w)
     # confidence
     ok = True
     for k in idx:
