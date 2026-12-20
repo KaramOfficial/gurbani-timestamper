@@ -1,0 +1,633 @@
+"""Word boundaries v5: one search per line over all the evidence at once.
+
+Replaces the stage-8 patch (lib/refine.py). V4 timings are one input
+among several, not the base.
+
+1. Sung text. Each written word gets the form that is sung (ਮਹਲਾ ੩ ->
+   ਮਹਲਾ ਤੀਜਾ, ਮਃ -> ਮਹਲਾ, ੴ -> ਇਕ ਓਅੰਕਾਰ) through the granth rules; the
+   word list stays 1:1 with the written spoken words, so every result
+   maps straight back to the written text.
+2. Features every 10 ms (Features): voicing and pitch (autocorrelation),
+   silence / breath / hiss classes, consonant bursts (broadband
+   spectral flux out of a closure), hiss onsets (4-8 kHz rise),
+   spectral flux, and IndicConformer token log-probabilities (40 ms
+   frames) for the line.
+3. Anchors: a run of breath or silence of 150 ms or more. No word may
+   contain one; breath and silence belong to no word.
+4. A semi-Markov search per line (align_line): every split of the
+   line's region into [gap] word [gap] word ... [gap] is scored on
+     letters   CTC log-likelihood of the word's tokens over its span
+               (blank frames inside the span count for the word),
+     length    log-normal prior around syllable weight x pace, wider
+               on the long side and wider still before a written pause
+               or at the line end (reciters stretch there),
+     cuts      starts are good at a burst, a hiss onset, voice coming on
+               or out of quiet; ends at voice going off or into quiet;
+               both are bad inside a steady vowel,
+     V4        a small pull towards the V4 cut (one input among many),
+   plus hard rules: a voiced core, a minimum length, no anchor inside,
+   not mostly breath. Gap frames cost nothing when quiet and a lot when
+   voiced, so held sound has to belong to a word (no clipped endings).
+   The next line's first word rides along as a sentinel so it can claim
+   its own sound.
+5. Forward and backward passes give, for every word start and end, the
+   best total score with the cut there; the margin between the best
+   position and the best one at least 50 ms away is the cut's
+   confidence. The top three separated positions are the review
+   candidates.
+"""
+import json, math, os, unicodedata
+import numpy as np
+
+from refine import load_audio, sung_forms, syllable_weight, SR
+from markers import is_marker
+
+HOP = 0.01
+NEG = -1e9
+
+# ------------------------------------------------------------- tokens
+
+_TOK = None
+
+
+def _tokens():
+    global _TOK
+    if _TOK is None:
+        from detect_ic import load_tokens
+        toks = load_tokens()
+        _TOK = (toks, {t: i for i, t in enumerate(toks)})
+    return _TOK
+
+
+def tokenize(sung):
+    """Greedy longest-piece tokenization of a sung form (same pieces and
+    rule as stage 5). A space starts a new word piece (ੴ -> two words)."""
+    toks, tid = _tokens()
+    ids = []
+    for part in unicodedata.normalize("NFC", sung).split():
+        w = "".join(c for c in part if unicodedata.category(c)[0] in "LM")
+        pos, first = 0, True
+        while pos < len(w):
+            best, bl = None, 0
+            for L in range(min(6, len(w) - pos), 0, -1):
+                cand = ("▁" + w[pos:pos + L]) if first else w[pos:pos + L]
+                if cand in tid:
+                    best, bl = tid[cand], L
+                    break
+            if best is None:
+                if first:
+                    ids.append(tid["▁"]); first = False
+                else:
+                    pos += 1
+                continue
+            ids.append(best); pos += bl; first = False
+    return ids
+
+
+# ------------------------------------------------------------ features
+
+class Features:
+    """10 ms feature lanes for one recording."""
+
+    def __init__(self, wav, sr=SR):
+        self.wav, self.sr = wav, sr
+        hop, win = int(HOP * sr), int(0.04 * sr)
+        n = max(1, (len(wav) - win) // hop)
+        idx = np.arange(win)[None, :] + hop * np.arange(n)[:, None]
+        fr = wav[idx] * np.hanning(win)[None, :]
+        spec = np.abs(np.fft.rfft(fr, n=1024, axis=1)) ** 2
+        f = np.fft.rfftfreq(1024, 1 / sr)
+        k3 = np.ones(3) / 3
+        sm = lambda x: np.convolve(x, k3, mode="same")
+        self.n = n
+        self.v = sm(10 * np.log10(spec[:, (f >= 250) & (f <= 3500)].mean(1) + 1e-10))
+        self.hf = sm(10 * np.log10(spec[:, (f >= 4000) & (f <= 7800)].mean(1) + 1e-10))
+        self.lo = sm(10 * np.log10(spec[:, (f >= 60) & (f <= 400)].mean(1) + 1e-10))
+        floor, loud = np.percentile(self.v, 5), np.percentile(self.v, 95)
+        rng = loud - floor
+        self.floor, self.loud = float(floor), float(loud)
+        # periodicity: normalised autocorrelation peak, 80-400 Hz
+        x = fr - fr.mean(1, keepdims=True)
+        ac = np.fft.irfft(np.abs(np.fft.rfft(x, n=2048, axis=1)) ** 2, axis=1)[:, :sr // 70]
+        ac = ac / (ac[:, :1] + 1e-9)
+        lo_l, hi_l = sr // 400, sr // 80
+        seg = ac[:, lo_l:hi_l]
+        self.per = seg.max(1)
+        self.f0 = sr / (lo_l + seg.argmax(1))
+        lvl = (self.v - floor) / max(rng, 1e-6)
+        self.lvl = np.clip(lvl, 0, 1.5)
+        med = lambda b: np.r_[b[:2], np.median(np.stack([b[i:len(b) - 4 + i] for i in range(5)]), 0), b[-2:]] > 0.5
+        self.voiced = med(((self.per > 0.45) & (lvl > 0.30)).astype(float))
+        hf_floor, hf_loud = np.percentile(self.hf, 5), np.percentile(self.hf, 95)
+        hlv = (self.hf - hf_floor) / max(hf_loud - hf_floor, 1e-6)
+        self.hiss = med(((~self.voiced) & (hlv > 0.45) & (self.hf > self.v - 22)).astype(float))
+        self.sil = med((lvl < 0.18).astype(float))
+        self.breath = (~self.voiced) & (~self.hiss) & (~self.sil) & (lvl < 0.55)
+        self.quiet = med((self.sil | self.breath).astype(float)) & ~self.voiced
+        # spectral flux (positive log-spectral change), broadband 2-8 kHz
+        ls = np.log(spec + 1e-10)
+        d = np.diff(ls, axis=0, prepend=ls[:1])
+        dp = np.maximum(d, 0)
+        z = lambda a: (a - np.median(a)) / (np.percentile(a, 90) - np.median(a) + 1e-9)
+        self.flux = z(dp.mean(1))
+        hb = (f >= 2000) & (f <= 8000)
+        fh = z(dp[:, hb].mean(1))
+        # a burst: broadband jump right after a closure (low level before)
+        closure = np.zeros(n)
+        for s in (2, 3, 4):
+            closure = np.maximum(closure, np.r_[np.ones(s), (lvl[:-s] < 0.35).astype(float)][:n])
+        self.burst = np.clip(fh, 0, 4) / 4 * closure
+        # hiss onset: 4-8 kHz rising over 30 ms
+        rise = self.hf - np.r_[np.full(3, self.hf[0]), self.hf[:-3]]
+        hs = self.hiss.astype(float)
+        soon = np.maximum.reduce([np.r_[hs[s:], np.zeros(s)] for s in range(0, 4)])
+        self.fric_on = np.clip(rise / 15.0, 0, 1) * (hlv > 0.35) * soon
+        vf = self.voiced.astype(float)
+        self.v_on = np.clip(np.r_[0, np.diff(sm(vf))] * 3, 0, 1)
+        self.v_off = np.clip(-np.r_[0, np.diff(sm(vf))] * 3, 0, 1)
+        # mid-vowel: voiced all around, little spectral change, steady pitch
+        steady = np.ones(n, bool)
+        for s in (-3, -2, -1, 1, 2, 3):
+            steady &= np.roll(self.voiced, s)
+        df0 = np.abs(np.log(self.f0 / np.roll(self.f0, 2)))
+        self.mid = (steady & (self.flux < 0.3) & (df0 < 0.06)).astype(float)
+        # quiet edges
+        # quiet edges: sound starting out of quiet, sound going into quiet
+        q = self.quiet.astype(float)
+        qb = np.r_[0, q[:-1]]
+        self.q_before = qb * (1 - q)          # start here: quiet before, sound now
+        self.q_at = q * (1 - qb)              # end here: sound before, quiet now
+
+    def t(self, i):
+        return i * HOP
+
+    def i(self, t):
+        return int(min(self.n - 1, max(0, round(t / HOP))))
+
+
+CACHE = None  # set to a dict to reuse posteriors and letter tables (tuning)
+
+
+def posteriors(sess, wav, t0, t1):
+    """IndicConformer token log-probs for [t0, t1): (logp [M, V], shift s)."""
+    if CACHE is not None:
+        key = ("lp", id(wav), round(t0, 2), round(t1, 2))
+        if key not in CACHE:
+            CACHE[key] = _posteriors(sess, wav, t0, t1)
+        return CACHE[key]
+    return _posteriors(sess, wav, t0, t1)
+
+
+def _posteriors(sess, wav, t0, t1):
+    from detect_ic import featurize
+    seg = wav[int(t0 * SR):int(t1 * SR)]
+    feats = featurize(seg)
+    T = feats.shape[1]
+    lp = sess.run(None, {"audio_signal": feats[None], "length": np.array([T], dtype=np.int64)})[0][0]
+    return lp.astype(np.float64), (T * 0.01) / lp.shape[0]
+
+
+def ctc_table(lp, ids, dmax, lead_pen=0.0, lead_free=2):
+    """CTC log-likelihood of token sequence ids over model frames
+    [A, A+d) for every start A and length d (1..dmax): array [M, dmax+1]."""
+    M, V = lp.shape
+    blank = V - 1
+    L = len(ids)
+    out = np.full((M, dmax + 1), NEG)
+    if L == 0:
+        cum = np.r_[0, np.cumsum(lp[:, blank])]
+        for d in range(1, dmax + 1):
+            A = np.arange(M - d + 1)
+            out[A, d] = cum[A + d] - cum[A]
+        return out
+    ext = [blank]
+    for t in ids:
+        ext += [t, blank]
+    S = len(ext)
+    ext = np.array(ext)
+    allow2 = np.zeros(S, bool)
+    for s in range(2, S):
+        allow2[s] = ext[s] != blank and ext[s] != ext[s - 2]
+    alpha = np.full((M, S), NEG)
+    A = np.arange(M)
+    alpha[:, 0] = lp[A, blank]
+    alpha[:, 1] = lp[A, ext[1]]
+    out[:, 1] = np.logaddexp(alpha[:, S - 1], alpha[:, S - 2]) if S > 2 else alpha[:, S - 1]
+    for d in range(2, dmax + 1):
+        rows = A + d - 1
+        ok = rows < M
+        rows = np.minimum(rows, M - 1)
+        e = lp[rows][:, ext]  # [M, S]
+        a1 = np.r_['1', np.full((M, 1), NEG), alpha[:, :-1]]
+        a2 = np.r_['1', np.full((M, 2), NEG), alpha[:, :-2]]
+        a2[:, ~allow2] = NEG
+        alpha = np.logaddexp(np.logaddexp(alpha, a1), a2) + e
+        if lead_pen and d > lead_free:
+            # blank before the first letter: a held sound before a word
+            # belongs to the word before it
+            alpha[:, 0] -= lead_pen
+        val = np.logaddexp(alpha[:, S - 1], alpha[:, S - 2])
+        out[:, d] = np.where(ok, val, NEG)
+    return out
+
+
+# --------------------------------------------------------------- search
+
+W = dict(
+    letter=1.0,     # CTC log-likelihood (per 40 ms frame, natural units)
+    dur=6.0,        # log-normal length prior
+    sig_short=0.40, sig_long=0.60, sig_pause=1.10,
+    cut=4.0,        # cut quality
+    burst=1.0, fric=0.8, von=0.6, voff=0.8, quiet=0.8, mid=1.2,
+    v4=1.0, v4_s=0.12,
+    gap_voiced=0.8, gap_hiss=0.25,  # per 10 ms frame of voice/hiss in a gap
+    min_len=0.08, max_len=4.5,
+    core=0.04,      # voiced core (s)
+    anchor=0.15,    # breath/silence run that splits a line (s)
+    lead=1.0,       # per 40 ms frame of blank before a word's first letter
+    closure=0,      # 1: a stop-initial word takes its closure (see closure_start)
+)
+
+
+CLOSURE_MAX = 0.25  # s: longest silent stop closure kept inside a word
+
+# What a written word may be sung as, beyond its sung form: the letter
+# score is the best of these (the model also knows the glyph ੴ).
+VARIANTS = {
+    "ਇਕ ਓਅੰਕਾਰ": ["ਇਕ ਓਅੰਕਾਰ", "ਏਕ ਓਅੰਕਾਰ", "ਇਕ ੴਕਾਰ", "ਏਕ ੴਕਾਰ", "ੴ", "ੴਕਾਰ"],
+}
+
+
+STOPS = set("ਕਖਗਘਚਛਜਝਟਠਡਢਤਥਦਧਪਫਬਭ")
+
+
+def closure_start(F, i, back=0.18, fwd=0.10):
+    """For a word that starts with a stop: the stop's closure belongs to
+    it, so its start is where the level has fallen halfway from the vowel
+    before into the closure. i: the search's start frame. Returns a new
+    frame, or None when there is no closure close by."""
+    lo, hi = max(1, i - int(back / HOP)), min(len(F.lvl) - 2, i + int(fwd / HOP))
+    if hi <= lo:
+        return None
+    seg = F.lvl[lo:hi + 1]
+    m = lo + int(np.argmin(seg))
+    lmin = F.lvl[m]
+    if lmin > 0.5:
+        return None
+    # the closure must be released: level comes back up within 120 ms
+    if F.lvl[m:m + 13].max() < lmin + 0.25:
+        return None
+    p0 = max(0, m - int(0.25 / HOP))
+    plateau = F.lvl[p0:m].max() if m > p0 else lmin
+    if plateau < lmin + 0.25:
+        return None
+    half = (plateau + lmin) / 2
+    j = m
+    while j > p0 and F.lvl[j - 1] < half:
+        j -= 1
+    return j
+
+
+def anchors_mask(F, a, b, run_s):
+    """Frames in [a, b) inside a quiet run of run_s or more."""
+    q = F.quiet[a:b]
+    m = np.zeros(b - a, bool)
+    i = 0
+    need = int(round(run_s / HOP))
+    while i < len(q):
+        if q[i]:
+            j = i
+            while j < len(q) and q[j]:
+                j += 1
+            # a silent hold that ends in a stop release is a closure inside
+            # a word (ਕ ਪ ਤ ...), not a breath, unless it is long
+            rel = F.burst[a + j - 1:a + j + 3].max() if a + j < len(F.burst) else 0.0
+            closure = rel > 0.3 and (j - i) * HOP < CLOSURE_MAX
+            if j - i >= need and not closure:
+                m[i:j] = True
+            i = j
+        else:
+            i += 1
+    return m
+
+
+class Line:
+    """What the search needs for one line's region [a0, a1) (10 ms frames)."""
+
+    def __init__(self, F, sess, words, sung, a0, a1, v4_starts, v4_ends, pause_after, pace, w):
+        self.F, self.words, self.sung, self.w = F, words, sung, w
+        self.pins = {}
+        self.a0, self.a1 = a0, a1
+        T = self.T = a1 - a0
+        self.lp, shift = posteriors(sess, F.wav, a0 * HOP, a1 * HOP)
+        self.ratio = shift / HOP  # 10 ms frames per model frame (~4)
+        M = self.lp.shape[0]
+        self.minlen = max(2, int(round(w["min_len"] / HOP)))
+        self.maxlen = int(round(w["max_len"] / HOP))
+        dmax_m = int(math.ceil(self.maxlen / self.ratio)) + 2
+        self.ids = [tokenize(s) if s else [] for s in sung]
+        self.ctc = []
+        for s_ in sung:
+            key = ("ctc", id(self.lp), s_, dmax_m, w["lead"])
+            if CACHE is not None and key in CACHE:
+                self.ctc.append(CACHE[key]); continue
+            tabs = [ctc_table(self.lp, tokenize(v), dmax_m, w["lead"]) for v in (VARIANTS.get(s_, [s_]) if s_ else [""])]
+            self.ctc.append(np.maximum.reduce(tabs))
+            if CACHE is not None:
+                CACHE[key] = self.ctc[-1]
+        blank = self.lp.shape[1] - 1
+        # per-10ms blank score (gaps), spread over the 40 ms frame
+        mfr = np.minimum((np.arange(T) / self.ratio).astype(int), M - 1)
+        self.gap_letter = self.lp[mfr, blank] / self.ratio
+        sl = slice(a0, a1)
+        self.gapf = (w["letter"] * self.gap_letter
+                     - w["gap_voiced"] * F.voiced[sl] - w["gap_hiss"] * F.hiss[sl])
+        self.anch = anchors_mask(F, a0, a1, w["anchor"])
+        c = lambda x: np.r_[0, np.cumsum(x[sl].astype(float))]
+        self.cv = c(F.voiced)
+        self.cq = c(F.quiet)
+        self.ca = np.r_[0, np.cumsum(self.anch.astype(float))]
+        # cut quality, pooled over +-10 ms
+        pool = lambda x: np.maximum(np.maximum(x, np.roll(x, 1)), np.roll(x, -1))
+        qs = (w["burst"] * pool(F.burst) + w["fric"] * pool(F.fric_on) + w["von"] * pool(F.v_on)
+              + w["quiet"] * F.q_before - w["mid"] * F.mid)
+        qe = (w["voff"] * pool(F.v_off) + w["quiet"] * F.q_at + w["burst"] * pool(np.roll(F.burst, -1))
+              - w["mid"] * F.mid)
+        self.qs, self.qe = w["cut"] * qs[sl], w["cut"] * qe[sl]
+        self.exp = np.array([max(0.12, syllable_weight(s) * pace) if s else 0.0 for s in sung])
+        self.sig_long = np.array([w["sig_pause"] if p else w["sig_long"] for p in pause_after])
+        self.v4s = [None if v is None else (v / HOP - a0) for v in v4_starts]
+        self.v4e = [None if v is None else (v / HOP - a0) for v in v4_ends]
+
+    def span(self, k, a, d):
+        """Score of word k over [a, a+d) for arrays a (local 10 ms frames)."""
+        w = self.w
+        b = a + d
+        ok = (a >= 0) & (b <= self.T)
+        a_ = np.clip(a, 0, self.T)
+        b_ = np.clip(b, 0, self.T)
+        if not self.sung[k]:
+            # unsung (e.g. a set number that is not recited): zero length only
+            return np.full(a.shape, NEG)
+        A = (a_ / self.ratio).astype(int)
+        B = np.ceil(b_ / self.ratio).astype(int)
+        dm = np.clip(B - A, 1, self.ctc[k].shape[1] - 1)
+        A = np.minimum(A, self.ctc[k].shape[0] - 1)
+        letter = self.ctc[k][A, dm]
+        sec = d * HOP
+        r = math.log(sec / self.exp[k]) if self.exp[k] > 0 else 0.0
+        sg = self.sig_long[k] if r > 0 else w["sig_short"]
+        dur = -w["dur"] * r * r / (2 * sg * sg)
+        cut = self.qs[np.minimum(a_, self.T - 1)] + self.qe[np.minimum(b_, self.T - 1)]
+        sc = w["letter"] * letter + dur + cut
+        if self.v4s[k] is not None:
+            sc = sc + w["v4"] * np.exp(-((a_ - self.v4s[k]) * HOP / w["v4_s"]) ** 2)
+        if self.v4e[k] is not None:
+            sc = sc + w["v4"] * np.exp(-((b_ - self.v4e[k]) * HOP / w["v4_s"]) ** 2)
+        # hard rules
+        core = self.cv[b_] - self.cv[a_]
+        quiet = self.cq[b_] - self.cq[a_]
+        anch = self.ca[np.maximum(b_ - 1, a_)] - self.ca[np.minimum(a_ + 1, b_)]
+        bad = (~ok) | (core * HOP < w["core"]) | (quiet > 0.5 * d) | (anch > 0)
+        if k in self.pins:
+            bad = bad | (np.abs(a - self.pins[k]) > 1)
+        return np.where(bad, NEG, sc)
+
+    def search(self):
+        """Forward/backward semi-Markov DP. Returns starts, ends (local
+        frames), total score, and per-word start/end score curves."""
+        n, T = len(self.words), self.T
+        # per word: search lengths up to ~4x expected (and the cap)
+        lmax = [min(self.maxlen, max(int(1.2 / HOP), int(4.0 * e / HOP))) for e in self.exp]
+        gapf = self.gapf
+        G = np.full((n + 1, T + 1), NEG)   # words <k placed, free from a
+        E = np.full((n, T + 1), NEG)       # word k ends at b
+        argA = np.zeros((n, T + 1), int)
+        G[0, 0] = 0.0
+        for a in range(1, T + 1):
+            G[0, a] = G[0, a - 1] + gapf[a - 1]
+        for k in range(n):
+            b = np.arange(T + 1)
+            for d in range(self.minlen, lmax[k] + 1):
+                a = b - d
+                valid = a >= 0
+                sc = np.where(valid, G[k, np.maximum(a, 0)] + self.span(k, a, d), NEG)
+                better = sc > E[k]
+                E[k] = np.where(better, sc, E[k])
+                argA[k] = np.where(better, a, argA[k])
+            g = G[k + 1]
+            g[0] = E[k, 0]
+            for a in range(1, T + 1):
+                g[a] = max(E[k, a], g[a - 1] + gapf[a - 1])
+        # backward
+        Hg = np.full((n + 1, T + 1), NEG)  # words >=k, previous ended at b
+        Hs = np.full((n, T + 1), NEG)      # word k starts at a
+        tail = np.r_[np.cumsum(gapf[::-1])[::-1], 0.0]
+        Hg[n] = tail
+        for k in range(n - 1, -1, -1):
+            a = np.arange(T + 1)
+            for d in range(self.minlen, lmax[k] + 1):
+                b = a + d
+                valid = b <= T
+                sc = np.where(valid, self.span(k, a, d) + Hg[k + 1, np.minimum(b, T)], NEG)
+                Hs[k] = np.maximum(Hs[k], sc)
+            h = Hg[k]
+            h[T] = Hs[k, T]
+            for x in range(T - 1, -1, -1):
+                h[x] = max(Hs[k, x], gapf[x] + h[x + 1])
+        total = float(Hg[0, 0])
+        # traceback
+        ends, starts = [0] * n, [0] * n
+        b = int(np.argmax(E[n - 1] + tail))
+        for k in range(n - 1, -1, -1):
+            ends[k] = b
+            a = int(argA[k, b])
+            starts[k] = a
+            if k:
+                # previous word ends at the best b' <= a with gap up to a
+                cand = np.arange(a + 1)
+                gs = E[k - 1, :a + 1] + np.r_[np.cumsum(gapf[:a][::-1])[::-1], 0.0]
+                b = int(cand[np.argmax(gs)])
+        Sstart = G[:n] + Hs                 # [n, T+1]
+        Send = E + Hg[1:]
+        return starts, ends, total, Sstart, Send
+
+
+def curve_candidates(curve, best_i, total, sep=5, k=3):
+    """Top-k separated maxima of a score curve and the margin of the best
+    over the best position at least sep frames away."""
+    c = curve.copy()
+    far = c.copy()
+    far[max(0, best_i - sep):best_i + sep + 1] = NEG
+    margin = float(total - far.max()) if far.max() > NEG / 2 else 99.0
+    out = []
+    for _ in range(k):
+        i = int(np.argmax(c))
+        if c[i] <= NEG / 2:
+            break
+        out.append((i, float(total - c[i])))
+        c[max(0, i - sep):i + sep + 1] = NEG
+    return margin, out
+
+
+# ------------------------------------------------------------------ job
+
+def _pause_after(word):
+    return word.rstrip().endswith((";", ",", ".", "।"))
+
+
+def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_curves=True, pins=None, F=None):
+    """Align every line of one job. data: the V4 final (app_data shape).
+    pins: {(line index, word index): start} from a person (overrides);
+    those starts are kept. Returns (new_data, report)."""
+    w = dict(W, **(w or {}))
+    pins = pins or {}
+    F = F if F is not None else Features(wav)
+    d = json.loads(json.dumps(data))
+    lines = d["lines"]
+    spoken = []
+    for L in lines:
+        sp = [k for k, x in enumerate(L["words"]) if not is_marker(x["word"]) and x.get("start") is not None]
+        spoken.append(sp)
+    # Ang pace from V4 (seconds per weight unit), robust median per line
+    rates = []
+    sungs = []
+    for L, sp in zip(lines, spoken):
+        sg = sung_forms(L["words"], rules)
+        sungs.append(sg)
+        for k in sp:
+            x = L["words"][k]
+            wt = syllable_weight(sg[k]) if sg[k] else 0
+            if wt > 0 and x["end"] - x["start"] > 0.1:
+                rates.append((x["end"] - x["start"]) / wt)
+    ang_pace = float(np.median(rates)) if rates else 0.25
+    report = {"lines": [], "weights": w, "ang_pace": ang_pace}
+    prev_end = 0.0
+    total_T = len(wav) / SR
+    for li, (L, sp) in enumerate(zip(lines, spoken)):
+        if not sp:
+            report["lines"].append(None)
+            continue
+        ws = [L["words"][k] for k in sp]
+        sung = [sungs[li][k] for k in sp]
+        v4s = [x["start"] for x in ws]
+        v4e = [x["end"] for x in ws]
+        pa = [_pause_after(x["word"]) for x in ws]
+        pa[-1] = True
+        # sentinel: next line's first spoken word, so it can claim its sound
+        nxt = None
+        for lj in range(li + 1, len(lines)):
+            if spoken[lj]:
+                nxt = (lj, spoken[lj])
+                break
+        t0 = max(prev_end, ws[0]["start"] - 0.8)
+        if nxt and sentinel:
+            nw = lines[nxt[0]]["words"]
+            sk = nxt[1][0]
+            ws_s = ws + [nw[sk]]
+            sung_s = sung + [sungs[nxt[0]][sk]]
+            v4s_s, v4e_s = v4s + [nw[sk]["start"]], v4e + [nw[sk]["end"]]
+            pa_s = pa + [True]
+            t1 = min(total_T, max(nw[sk]["end"], ws[-1]["end"] + 1.0) + 0.5)
+            if len(nxt[1]) > 1:
+                t1 = min(t1, max(nw[nxt[1][1]]["start"], nw[sk]["end"]) + 0.3)
+        else:
+            ws_s, sung_s, v4s_s, v4e_s, pa_s = ws, sung, v4s, v4e, pa
+            t1 = min(total_T, ws[-1]["end"] + 2.0)
+        a0, a1 = F.i(t0), F.i(t1)
+        # pass 1 with the line's V4 pace, pass 2 with the phrase pace
+        wt = [syllable_weight(s) if s else 0 for s in sung]
+        v4dur = sum(max(0.0, x["end"] - x["start"]) for x in ws)
+        pace = min(max(v4dur / max(sum(wt), 1e-6), 0.6 * ang_pace), 1.8 * ang_pace)
+        Lx = Line(F, sess, ws_s, sung_s, a0, a1, v4s_s, v4e_s, pa_s, pace, w)
+        Lx.pins = {k: int(round(pins[(li, x)] / HOP)) - a0 for k, x in enumerate(sp) if (li, x) in pins}
+        starts, ends, total, Ss, Se = Lx.search()
+        # phrase pace: split the chosen spans at anchors
+        n = len(ws)
+        groups, cur = [], [0]
+        for k in range(1, n):
+            gap = Lx.anch[ends[k - 1]:starts[k]].any() if starts[k] > ends[k - 1] else False
+            if gap:
+                groups.append(cur); cur = [k]
+            else:
+                cur.append(k)
+        groups.append(cur)
+        exp2 = Lx.exp.copy()
+        for g in groups:
+            dur = sum((ends[k] - starts[k]) * HOP for k in g)
+            wsum = sum(wt[k] for k in g)
+            if wsum > 0 and len(g) >= 2:
+                p2 = min(max(dur / wsum, 0.6 * pace), 1.6 * pace)
+                for k in g:
+                    exp2[k] = max(0.12, wt[k] * p2)
+        Lx.exp[:n] = exp2[:n]
+        starts, ends, total, Ss, Se = Lx.search()
+        dp_starts, dp_ends = list(starts), list(ends)
+        # stop-initial words take their closure (and the cut moves with it
+        # when the word before ends there)
+        for k in range(n if w["closure"] else 0):
+            if pins.get((li, sp[k])) is not None:
+                continue
+            first = next((c for c in sung[k] if unicodedata.category(c)[0] == "L"), "") if sung[k] else ""
+            if first not in STOPS:
+                continue
+            j = closure_start(F, a0 + starts[k])
+            if j is None:
+                continue
+            j -= a0
+            lo = (starts[k - 1] + Lx.minlen) if k else 0
+            if j == starts[k] or j < lo or ends[k] - j < Lx.minlen:
+                continue
+            if k and j < ends[k - 1]:
+                ends[k - 1] = j
+            starts[k] = j
+        out = []
+        for k in range(n):
+            ms, cs = curve_candidates(Ss[k], dp_starts[k], total)
+            me, ce = curve_candidates(Se[k], dp_ends[k], total)
+            out.append(dict(k=sp[k], word=ws[k]["word"], sung=sung[k],
+                            start=round((a0 + starts[k]) * HOP, 2), end=round((a0 + ends[k]) * HOP, 2),
+                            v4=[ws[k]["start"], ws[k]["end"]], exp=round(float(Lx.exp[k]), 2),
+                            margin_start=round(ms, 2), margin_end=round(me, 2),
+                            closure=round((starts[k] - dp_starts[k]) * HOP, 2),
+                            cand_start=[(round((a0 + i) * HOP, 2), round(c, 2)) for i, c in cs],
+                            cand_end=[(round((a0 + i) * HOP, 2), round(c, 2)) for i, c in ce],
+                            quiet_frac=round(float((Lx.cq[ends[k]] - Lx.cq[starts[k]]) / max(1, ends[k] - starts[k])), 2),
+                            voiced_frac=round(float((Lx.cv[ends[k]] - Lx.cv[starts[k]]) / max(1, ends[k] - starts[k])), 2)))
+        for o, x in zip(out, ws):
+            x["start"], x["end"] = o["start"], o["end"]
+        prev_end = out[-1]["end"]
+        report["lines"].append(dict(line=li + 1, words=out, total=round(total, 2), pace=round(pace, 3),
+                                    region=[round(t0, 2), round(t1, 2)]))
+    _park(lines)
+    return d, report
+
+
+def _park(lines):
+    for L in lines:
+        last = None
+        for x in L["words"]:
+            if is_marker(x["word"]):
+                if last is not None:
+                    x["start"] = x["end"] = last
+            elif x.get("start") is not None:
+                last = x["end"]
+        if L["words"]:
+            st = [x["start"] for x in L["words"] if x.get("start") is not None]
+            en = [x["end"] for x in L["words"] if x.get("end") is not None]
+            if st:
+                L["start"], L["end"] = min(st), max(en)
+
+
+def load_pins(path, data):
+    """overrides/<stem>.json ([[line, word_prefix, start], ...], as stage 7
+    reads it) -> {(line index, word index): start}."""
+    if not path or not os.path.exists(path):
+        return {}
+    pins = {}
+    for ln, wp, ns in json.load(open(path)):
+        for k, x in enumerate(data["lines"][ln - 1]["words"]):
+            if x["word"].startswith(wp) and x.get("start") is not None:
+                pins[(ln - 1, k)] = float(ns)
+                break
+    return pins
