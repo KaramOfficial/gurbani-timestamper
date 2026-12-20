@@ -1,0 +1,44 @@
+"""Run the v5 aligner on test lines only. usage: run_test.py SUFFIX ang:l1,l2 [ang:l...]
+Env WJ: JSON weight overrides."""
+import sys, json, time, os, pickle, hashlib
+REPO = '/home/claude/gurbani-timestamper'
+sys.path.insert(0, REPO + '/lib'); sys.path.insert(0, REPO)
+import numpy as np
+import v5align as V, detect_ic
+from rules import get_rules
+WK = '/home/claude/work'
+V4D = '/home/claude/karamofficial/gurbani-checker/data/backup/v4-files'
+_orig = V._posteriors
+CUR = {'ang': None}
+def cached(sess, wav, t0, t1):
+    p = f"{WK}/cache/ang{CUR['ang']}_{t0:.2f}_{t1:.2f}.pkl"
+    if os.path.exists(p):
+        return pickle.load(open(p, 'rb'))
+    r = _orig(sess, wav, t0, t1)
+    pickle.dump(r, open(p, 'wb'))
+    return r
+V._posteriors = cached
+suffix = sys.argv[1]
+wj = json.loads(os.environ.get('WJ', '{}'))
+sess = None
+for spec in sys.argv[2:]:
+    a, ls = spec.split(':'); a = int(a); lines = [int(x) for x in ls.split(',')]
+    CUR['ang'] = a
+    if sess is None:
+        sess = detect_ic.make_session(WK + '/model/indicconformer-pa-ctc-fp32.onnx')
+    d = json.load(open(f'{V4D}/ang{a}.v4.json'))
+    wav = V.load_audio(f'{WK}/audio/ang{a}.mp3')
+    fp = f'{WK}/cache/ang{a}.feat.pkl'
+    if os.path.exists(fp):
+        F = pickle.load(open(fp, 'rb'))
+    else:
+        F = V.Features(wav); pickle.dump(F, open(fp, 'wb'))
+    pins = V.load_pins(f'{REPO}/overrides/ang{a}.json', d)
+    t = time.time(); out = None; rep = {'lines': [None] * len(d['lines'])}
+    for l in lines:
+        sub = dict(d); sub['lines'] = [L if i + 1 in (l, l + 1) else dict(L, words=[]) for i, L in enumerate(d['lines'])]
+        o, r = V.align_job(sub, wav, sess, get_rules('sggs'), w=wj, pins=pins, F=F)
+        rep['lines'][l - 1] = r['lines'][l - 1]; rep['weights'] = r['weights']
+    os.makedirs(f'{WK}/out/{suffix}', exist_ok=True)
+    json.dump({'lines': lines, 'rep': rep}, open(f'{WK}/out/{suffix}/ang{a}.json', 'w'), ensure_ascii=False)
+    print(a, round(time.time() - t, 1), flush=True)
