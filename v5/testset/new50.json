@@ -1,0 +1,308 @@
+[
+{
+"ang": 13,
+"line": 1,
+"hard": "first line of the Ang (may start in the previous recording)",
+"title": "ਨਾਨਕ; ਕਰਤੇ ਕੇ ਕੇਤੇ ਵੇਸ"
+},
+{
+"ang": 13,
+"line": 2,
+"hard": "title line with sung digits or ਮਃ",
+"title": "ਰਾਗੁ ਧਨਾਸਰੀ ਮਹਲਾ ੧"
+},
+{
+"ang": 13,
+"line": 5,
+"hard": "long held last word",
+"title": "ਕੈਸੀ; ਆਰਤੀ ਹੋਇ"
+},
+{
+"ang": 13,
+"line": 24,
+"hard": "no breath at the line break",
+"title": "ਅਬਿਨਾਸੀ ਪੁਰਖੁ ਪਾਇਆ ਪਰਮੇਸਰੁ; ਬਹੁ ਸੋਭ ਖੰਡ "
+},
+{
+"ang": 262,
+"line": 1,
+"hard": "first line of the Ang (may start in the previous recording)",
+"title": "ਨਾਨਕ ਦੀਜੈ ਨਾਮ ਦਾਨੁ; ਰਾਖਉ ਹੀਐ ਪਰੋਇ"
+},
+{
+"ang": 262,
+"line": 13,
+"hard": "title line with sung digits or ਮਃ",
+"title": "ਗਉੜੀ ਸੁਖਮਨੀ ਮਃ ੫"
+},
+{
+"ang": 262,
+"line": 22,
+"hard": "no breath at the line break",
+"title": "ਕਲਿ ਕਲੇਸ; ਤਨ ਮਾਹਿ ਮਿਟਾਵਉ"
+},
+{
+"ang": 262,
+"line": 31,
+"hard": "no breath at the line break",
+"title": "ਸੁਖਮਨੀ ਸੁਖ; ਅੰਮ੍ਰਿਤ ਪ੍ਰਭ ਨਾਮੁ"
+},
+{
+"ang": 263,
+"line": 1,
+"hard": "first line of the Ang (may start in the previous recording)",
+"title": "ਨਾਨਕ. ਤਾ ਕੈ; ਲਾਗਉ ਪਾਏ"
+},
+{
+"ang": 263,
+"line": 19,
+"hard": "no breath at the line break",
+"title": "ਪ੍ਰਭ ਕਉ ਸਿਮਰਹਿ; ਸਦਾ ਅਬਿਨਾਸੀ"
+},
+{
+"ang": 263,
+"line": 29,
+"hard": "no breath at the line break",
+"title": "ਪ੍ਰਭ ਕਉ ਸਿਮਰਹਿ; ਬਸਹਿ ਹਰਿ ਨੇਰੇ"
+},
+{
+"ang": 263,
+"line": 43,
+"hard": "no breath at the line break",
+"title": "ਹਰਿ ਸਿਮਰਨਿ ਲਗਿ; ਬੇਦ ਉਪਾਏ"
+},
+{
+"ang": 316,
+"line": 1,
+"hard": "first line of the Ang (may start in the previous recording)",
+"title": "ਹਰਿ ਅੰਦਰਲਾ ਪਾਪੁ; ਪੰਚਾ ਨੋ ਉਘਾ ਕਰਿ ਵੇਖਾਲਿਆ"
+},
+{
+"ang": 316,
+"line": 4,
+"hard": "no breath at the line break",
+"title": "ਹਰਿ ਕੈ ਦਰਿ ਵਰਤਿਆ; ਸੁ ਨਾਨਕਿ ਆਖਿ ਸੁਣਾਇਆ"
+},
+{
+"ang": 316,
+"line": 15,
+"hard": "title line with sung digits or ਮਃ; long held last word",
+"title": "ਪਉੜੀ ਮਃ ੫"
+},
+{
+"ang": 316,
+"line": 27,
+"hard": "title line with sung digits or ਮਃ; no breath at the line break",
+"title": "ਮਃ ੪"
+},
+{
+"ang": 465,
+"line": 1,
+"hard": "first line of the Ang (may start in the previous recording)",
+"title": "ਗਿਆਨੁ. ਨ ਗਲੀਈ ਢੂਢੀਐ; ਕਥਨਾ ਕਰੜਾ ਸਾਰੁ"
+},
+{
+"ang": 465,
+"line": 13,
+"hard": "no breath at the line break; long held last word",
+"title": "ਨਾਨਕ. ਮੁਸੈ ਗਿਆਨ ਵਿਹੂਣੀ; ਖਾਇ ਗਇਆ ਜਮਕਾਲੁ"
+},
+{
+"ang": 465,
+"line": 16,
+"hard": "long held last word",
+"title": "ਪੈਰ ਹਲਾਇਨਿ; ਫੇਰਨਿੑ ਸਿਰ"
+},
+{
+"ang": 465,
+"line": 47,
+"hard": "title line with sung digits or ਮਃ; no breath at the line break",
+"title": "ਸਲੋਕ ਮਃ ੧"
+},
+{
+"ang": 466,
+"line": 1,
+"hard": "first line of the Ang (may start in the previous recording)",
+"title": "ਸੂਖਮ ਮੂਰਤਿ. ਨਾਮੁ ਨਿਰੰਜਨ; ਕਾਇਆ ਕਾ ਆਕਾਰੁ"
+},
+{
+"ang": 466,
+"line": 5,
+"hard": "long held last word",
+"title": "ਇਕਿ. ਹੋਦਾ ਖਾਇ ਚਲਹਿ ਐਥਾਊ; ਤਿਨਾ ਭਿ ਕਾਈ ਕਾਰ"
+},
+{
+"ang": 466,
+"line": 17,
+"hard": "no breath at the line break",
+"title": "ਸਤਿਗੁਰ ਵਿਚਿ. ਆਪੁ ਰਖਿਓਨੁ; ਕਰਿ ਪਰਗਟੁ. ਆਖਿ "
+},
+{
+"ang": 466,
+"line": 21,
+"hard": "title line with sung digits or ਮਃ; no breath at the line break",
+"title": "ਸਲੋਕ ਮਃ ੧"
+},
+{
+"ang": 548,
+"line": 1,
+"hard": "first line of the Ang (may start in the previous recording)",
+"title": "ਰਾਜਨ. ਕਿਉ ਸੋਇਆ ਤੂ ਨੀਦ ਭਰੇ; ਜਾਗਤ ਕਤ ਨਾਹੀ "
+},
+{
+"ang": 548,
+"line": 13,
+"hard": "long held last word",
+"title": "ਧਾਰਿ ਅਨੁਗ੍ਰਹੋ; ਅਪਨਾ ਕਰਿ ਲੀਨਾ ਰਾਮ"
+},
+{
+"ang": 548,
+"line": 19,
+"hard": "title line with sung digits or ਮਃ",
+"title": "ਬਿਹਾਗੜੇ ਕੀ ਵਾਰ ਮਹਲਾ ੪"
+},
+{
+"ang": 548,
+"line": 24,
+"hard": "no breath at the line break; long held last word",
+"title": "ਨਾਨਕ. ਨਾਮੁ ਤਿਨਾ ਕਉ ਮਿਲੈ; ਜਿਨ ਹਰਿ ਵੇਖੈ ਨਦ"
+},
+{
+"ang": 610,
+"line": 1,
+"hard": "first line of the Ang (may start in the previous recording)",
+"title": "ਨਾਨਕ ਕਉ. ਗੁਰੁ ਪੂਰਾ ਭੇਟਿਓ; ਸਗਲੇ ਦੂਖ ਬਿਨਾਸ"
+},
+{
+"ang": 610,
+"line": 2,
+"hard": "title line with sung digits or ਮਃ",
+"title": "ਸੋਰਠਿ ਮਹਲਾ ੫"
+},
+{
+"ang": 610,
+"line": 13,
+"hard": "title line with sung digits or ਮਃ",
+"title": "ਸੋਰਠਿ ਮਹਲਾ ੫"
+},
+{
+"ang": 610,
+"line": 24,
+"hard": "title line with sung digits or ਮਃ",
+"title": "ਸੋਰਠਿ ਮਹਲਾ ੫ ਘਰੁ ੧"
+},
+{
+"ang": 640,
+"line": 1,
+"hard": "first line of the Ang (may start in the previous recording)",
+"title": "ਮੇਰਾ ਤੇਰਾ ਛੋਡੀਐ ਭਾਈ; ਹੋਈਐ ਸਭ ਕੀ ਧੂਰਿ"
+},
+{
+"ang": 640,
+"line": 18,
+"hard": "no breath at the line break",
+"title": "ਸਾਸਿ ਗਿਰਾਸਿ. ਨ ਵਿਸਰੈ ਭਾਈ; ਪੇਖਉ ਸਦਾ ਹਜੂਰਿ"
+},
+{
+"ang": 640,
+"line": 25,
+"hard": "title line with sung digits or ਮਃ",
+"title": "ਸੋਰਠਿ ਮਹਲਾ ੫"
+},
+{
+"ang": 773,
+"line": 1,
+"hard": "title line with sung digits or ਮਃ; first line of the Ang (may start in the previous recording)",
+"title": "ਰਾਗੁ ਸੂਹੀ ਮਹਲਾ ੪ ਛੰਤ ਘਰੁ ੧"
+},
+{
+"ang": 773,
+"line": 27,
+"hard": "title line with sung digits or ਮਃ",
+"title": "ਸੂਹੀ ਮਹਲਾ ੪"
+},
+{
+"ang": 924,
+"line": 1,
+"hard": "first line of the Ang (may start in the previous recording)",
+"title": "ਸਤਿਗੁਰੁ ਪੁਰਖੁ ਜਿ ਬੋਲਿਆ; ਗੁਰਸਿਖਾ ਮੰਨਿ ਲਈ "
+},
+{
+"ang": 924,
+"line": 7,
+"hard": "title line with sung digits or ਮਃ; long held last word",
+"title": "ਰਾਮਕਲੀ ਮਹਲਾ ੫ ਛੰਤ"
+},
+{
+"ang": 924,
+"line": 27,
+"hard": "no breath at the line break",
+"title": "ਮੰਗਲਾ ਹਰਿ ਮੰਗਲਾ; ਮੇਰੇ ਪ੍ਰਭ ਕੈ ਸੁਣੀਐ ਮੰਗਲ"
+},
+{
+"ang": 1091,
+"line": 1,
+"hard": "first line of the Ang (may start in the previous recording)",
+"title": "ਭੋਲਤਣਿ ਭੈ ਮਨਿ ਵਸੈ; ਹੇਕੈ ਪਾਧਰ ਹੀਡੁ"
+},
+{
+"ang": 1091,
+"line": 3,
+"hard": "title line with sung digits or ਮਃ",
+"title": "ਮਃ ੧"
+},
+{
+"ang": 1091,
+"line": 15,
+"hard": "no breath at the line break",
+"title": "ਧਰਮਰਾਇ ਤਿਨ ਕਾ ਮਿਤੁ ਹੈ; ਜਮ ਮਗਿ. ਨ ਪਾਵੈ"
+},
+{
+"ang": 1091,
+"line": 17,
+"hard": "title line with sung digits or ਮਃ; no breath at the line break",
+"title": "ਸਲੋਕੁ ਮਃ ੧"
+},
+{
+"ang": 1135,
+"line": 1,
+"hard": "first line of the Ang (may start in the previous recording)",
+"title": "ਮਧੁਸੂਦਨੁ ਜਪੀਐ; ਉਰ ਧਾਰਿ"
+},
+{
+"ang": 1135,
+"line": 9,
+"hard": "title line with sung digits or ਮਃ",
+"title": "ਭੈਰਉ ਮਹਲਾ ੪"
+},
+{
+"ang": 1135,
+"line": 20,
+"hard": "title line with sung digits or ਮਃ",
+"title": "ਭੈਰਉ ਮਹਲਾ ੪"
+},
+{
+"ang": 1299,
+"line": 1,
+"hard": "first line of the Ang (may start in the previous recording)",
+"title": "ਜਾ ਕਉ; ਸਤਿਗੁਰੁ ਮਇਆ ਕਰੇਹੀ"
+},
+{
+"ang": 1299,
+"line": 3,
+"hard": "no breath at the line break",
+"title": "ਜਾ ਕੈ ਹ੍ਰਿਦੈ; ਬਸਹਿ ਗੁਰ ਪੈਰਾ"
+},
+{
+"ang": 1299,
+"line": 9,
+"hard": "long held last word",
+"title": "ਗਾਵਨਹਾਰੀ; ਗਾਵੈ ਗੀਤ"
+},
+{
+"ang": 1299,
+"line": 35,
+"hard": "title line with sung digits or ਮਃ; no breath at the line break",
+"title": "ਕਾਨੜਾ ਮਹਲਾ ੫"
+}
+]

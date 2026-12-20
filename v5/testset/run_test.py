@@ -39,6 +39,9 @@ for spec in sys.argv[2:]:
     d, reps = V.plan_repeats(d, get_rules('sggs'))
     refr.update(reps)
     if reps: print('repeats', {k + 1: v['span'] for k, v in reps.items()}, flush=True)
+    if V.W.get('fix') and wj.get('fix', 1):
+        mv = V.fix_line_cuts(d, sess, get_rules('sggs'), F, w=wj, only={x for l in lines for x in (l - 3, l - 2, l - 1)}, skip=set(refr))
+        if mv: print('line cuts moved', {k + 1: v for k, v in mv.items()}, flush=True)
     t = time.time(); out = None; rep = {'lines': [None] * len(d['lines'])}
     for l in lines:
         sub = dict(d); sub['lines'] = [L if i + 1 in ((l - 1, l, l + 1) if os.environ.get('PREV', '1') == '1' else (l, l + 1)) else dict(L, words=[]) for i, L in enumerate(d['lines'])]

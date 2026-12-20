@@ -289,6 +289,8 @@ W = dict(
     gap_sound=0.0,  # per 10 ms frame of any non-quiet sound left between words (ਖਰਚੁ's ਚੁ)
     lead_room=0.8,  # s: how far before V4's first word a line's search may start
     line_break=0.2,
+    sent_open=1,
+    fix=0, fix_pad=1.0, fix_grow=1.5, fix_min=0.25, fix_n=2, fix_v4=0.0, fix_v4s=0.8, fix_gain=0.0,
     break_back=3.0,  # s: how far before the next line's V4 start to look for the breath
     break_letter=2.0,  # weight of the next line's first letter right after a candidate breath  # s: quiet run between lines that closes a line's region (0: off)
     letter_cues=1,  # 1: start cues follow the word's first letter (first_class)
@@ -771,6 +773,7 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
     report = {"lines": [], "weights": w, "ang_pace": ang_pace}
     prev_end = 0.0
     prev_brk = None
+    prev_sent = None
     total_T = len(wav) / SR
     for li, (L, sp) in enumerate(zip(lines, spoken)):
         if not sp:
@@ -830,6 +833,10 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
         t0 = max(prev_end, ws[0]["start"] - w["lead_room"])
         if prev_brk is not None and prev_brk[1] < ws[0]["start"]:
             t0 = max(prev_end, min(t0, prev_brk[1] - 0.05))
+        # the line before already found this line's first word (its sentinel):
+        # V4's start can be late by a whole word, so the search opens there
+        if w["sent_open"] and prev_sent is not None and prev_sent < t0 + w["lead_room"]:
+            t0 = max(prev_end, min(t0, prev_sent - 0.1))
         # line break: reciters breathe between lines. The longest quiet run
         # near V4's line boundary closes this line's region, so the last word
         # cannot reach over the breath into the next line (and the next
@@ -994,11 +1001,99 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
             mx["sung"] = " ".join(refr_li)
         prev_end = out[-1]["end"]
         prev_brk = brk
+        prev_sent = (a0 + starts[n]) * HOP if len(starts) > n else None
         report["lines"].append(dict(line=li + 1, words=out, total=round(total, 2), pace=round(pace, 3),
                                     region=[round(t0, 2), round(t1, 2)]))
     _park(lines)
     return d, report
 
+
+
+def fix_line_cuts(data, sess, rules, F, w=None, only=None, skip=(), log=None):
+    """Line-break fix-up. V4's line cuts come from one letter-only pass and
+    can slide a whole word. For each line break, the last two words of the
+    line and the first two of the next are placed by the same search as
+    words (letters, lengths, breaths, cut cues) in a few seconds around V4's
+    guess, with no pull toward V4; if a word reaches the window's edge the
+    window grows once. Where the cut moved, those four words' times become
+    the seeds for the word search. data is changed in place.
+    only: line indices li whose break (li, next) to fix; skip: line indices
+    to leave alone (refrains, repeats)."""
+    w = dict(W, **(w or {}))
+    lines = data["lines"]
+    spoken = [[k for k, x in enumerate(L["words"]) if not is_marker(x["word"]) and x.get("start") is not None]
+              for L in lines]
+    sungs = [sung_forms(L["words"], rules) for L in lines]
+    rates = []
+    for L, sp, sg in zip(lines, spoken, sungs):
+        for k in sp:
+            x = L["words"][k]
+            wt = syllable_weight(sg[k]) if sg[k] else 0
+            if wt > 0 and x["end"] - x["start"] > 0.1:
+                rates.append((x["end"] - x["start"]) / wt)
+    pace = float(np.median(rates)) if rates else 0.25
+    total_T = len(F.wav) / SR
+    moved = {}
+    for li in range(len(lines)):
+        if only is not None and li not in only:
+            continue
+        if not spoken[li] or li in skip:
+            continue
+        lj = next((j for j in range(li + 1, len(lines)) if spoken[j]), None)
+        if lj is None:
+            continue
+        nfx = int(w["fix_n"])
+        A = [(li, k) for k in spoken[li][-nfx:]]
+        B = [(lj, k) for k in spoken[lj][:nfx]]
+        quad = A + B
+        wd = [lines[a]["words"][k] for a, k in quad]
+        sg = [sungs[a][k] for a, k in quad]
+        if not all(sg):
+            continue
+        lo = wd[0]["start"] - w["fix_pad"]
+        hi = wd[-1]["end"] + w["fix_pad"]
+        best = None
+        for it in range(2):
+            a0, a1 = F.i(max(0.0, lo)), F.i(min(total_T, hi))
+            pa = [False] * len(quad)
+            pa[len(A) - 1] = True
+            wv = dict(w, v4_s=w["fix_v4s"], v4=w["fix_v4"])
+            v4s_ = [x["start"] for x in wd] if w["fix_v4"] else [None] * len(quad)
+            v4e_ = [x["end"] for x in wd] if w["fix_v4"] else [None] * len(quad)
+            Lx = Line(F, sess, wd, sg, a0, a1, v4s_, v4e_, pa, pace, wv)
+            st, en, tot, _, _ = Lx.search()
+            best = (a0, st, en)
+            edge = int(round(0.1 / HOP))
+            grow_l = st[0] <= edge and lo > 0
+            grow_r = en[-1] >= Lx.T - edge and hi < total_T
+            if not (grow_l or grow_r) or it:
+                break
+            lo -= w["fix_grow"] if grow_l else 0
+            hi += w["fix_grow"] if grow_r else 0
+        a0, st, en = best
+        cut_old = wd[len(A)]["start"]
+        cut_new = (a0 + st[len(A)]) * HOP
+        if abs(cut_new - cut_old) < w["fix_min"]:
+            continue
+        # only move when the cues clearly prefer the new cut: the same search
+        # with the cut held at V4's guess must score clearly worse
+        Lx.pins = {len(A): int(round(cut_old / HOP)) - a0}
+        if 0 <= Lx.pins[len(A)] < Lx.T:
+            tot_v4 = Lx.search()[2]
+        else:
+            tot_v4 = -1e9
+        gain = tot - tot_v4
+        if log is not None:
+            log.setdefault("_gain", {})[li] = round(gain, 2)
+        if gain < w["fix_gain"]:
+            continue
+        for (a, k), s_, e_ in zip(quad, st, en):
+            x = lines[a]["words"][k]
+            x["start"], x["end"] = round((a0 + s_) * HOP, 2), round((a0 + e_) * HOP, 2)
+        moved[li] = (round(cut_old, 2), round(cut_new, 2))
+    if log is not None:
+        log.update(moved)
+    return moved
 
 def _park(lines):
     for L in lines:

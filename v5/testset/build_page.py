@@ -11,7 +11,9 @@ V4D = '/home/claude/karamofficial/gurbani-checker/data/backup/v4-files'
 SUF, OUT = sys.argv[1], sys.argv[2]
 LOWC = float(os.environ.get('LOWC', '2.0'))
 os.makedirs(OUT + '/clips', exist_ok=True)
-sets = [('original', 'Your original test lines', 'Original'), ('hard22', 'Stage 8 hard lines', 'Hard'), ('harder23', 'Harder lines', 'Harder')]
+sets = [('original', 'Your original test lines', 'Original'), ('hard22', 'Stage 8 hard lines', 'Hard'), ('harder23', 'Harder lines', 'Harder'), ('new50', 'New hard lines', 'New')]
+if os.environ.get('SETS'): sets = [x for x in sets if x[0] in os.environ['SETS'].split(',')]
+ONLY = {tuple(x) for x in json.load(open(os.environ['ONLY']))} if os.environ.get('ONLY') else None
 EX, stats = [], dict(orig_b=0, orig_v5=0, orig_v4=0, words=0, low=0, bounds=0, breath_v5=0, breath_v4=0, skipped=[])
 audio = {}
 def env_of(y, sr):
@@ -22,6 +24,8 @@ def env_of(y, sr):
 for fn, label, short in sets:
     for e in json.load(open(f'{TS}/{fn}.json')):
         a, ln = e['ang'], e['line']
+        if ONLY is not None and fn != 'new50' and (a, ln) not in ONLY:
+            continue
         if not isinstance(a, int):
             stats['skipped'].append(f'{a} line {ln}'); continue
         p = f'{WK}/out/{SUF}/ang{a}.json'

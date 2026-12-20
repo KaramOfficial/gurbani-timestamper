@@ -20,3 +20,10 @@ Tail rule (`trim.py`, applied in `build_page.py`): a word ends where its sound d
 - Line breaks: the breath that ends a line is picked by the next line's first letter right after it (V4's boundary can be a word off: Ang 1356 line 24).
 - anchor 0.30 s (a 0.25 s pause inside ਚ in ਖਰਚੁ split the word).
 - plan_repeats: when a line's last word is stretched over the following lines' first singing (end of SGGS, Ang 1430 lines 56-57 sung twice), those lines move onto it and the V4 span becomes a repeat for the last line's verse marker.
+
+## Round 6
+- ਸਭੈ (Ang 1430 line 57) started late because V4's line cut was a whole word late and the search opened at V4's start − 0.8 s. Now each line's search opens where the line before found it (the next line's first word rides along in each line's search). Weight `sent_open`. Only that line moved; finals 300/340 unchanged.
+- Tried a small-window line-break fix-up (`fix_line_cuts`, weight `fix`, off): with 1+1 or 2+2 words it found ਸਭੈ and ਬਿਚਰਤੇ but slid a whole word on 8 of 28 breaks (title lines: ਪੰਜਵਾ and ਪਹਿਲੈ both open on ਪ). The rest of the line is what holds a break in place.
+- V4's first pass (lib/chunk_align.py) drops digits; v5 reads the typed-out forms everywhere (sung_forms / rules.sggs).
+- New set new50.json: 51 lines from 14 untuned Angs (pick_new.py). Run time 2 min 45 s for all 51 here.
+- Page: grey sung-only words and a ॥ verse marker that plays the whole line.
