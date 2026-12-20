@@ -48,6 +48,7 @@ def _cues(F, a0, a1, w):
     return by, qe[sl]
 
 
+_HISS = set("ਸਸ਼ਖ਼ਫ਼ਜ਼ਛ")
 _STOPS = set("ਕਖਗਘਚਛਜਝਟਠਡਢਤਥਦਧਪਫਬਭ")
 
 
@@ -92,6 +93,10 @@ def _letters(tok):
     return sum(1 for c in tok.lstrip("▁") if unicodedata.category(c)[0] in "LM")
 
 
+import os
+_DBG = bool(os.environ.get('FDBG'))
+
+
 def _voiced_runs(vv, lo, hi, blip):
     """[i0, i1) voiced runs in vv[lo:hi], gaps of `blip` frames or less closed."""
     runs = []
@@ -111,6 +116,48 @@ def _voiced_runs(vv, lo, hi, blip):
     return runs
 
 
+def _onset_fix(F, a0, T, cls, st, prev_st, s1, first=''):
+    """A word's first sound, where the model's mark sits off it.
+    - opens on a stop (ਪ of ਪਹਿਲਾ): if the voice before the mark runs on
+      into a short hold that ends in a pop within 0.4 s, that voice is the
+      word before (its ੁ), and this word starts at the pop
+    - opens on a hiss (ਸ of ਸੈਨਾ): the whole hiss is this word's, so the
+      start moves back to where the hiss begins, even past the model's
+      last letter of the word before (a vowel never hisses)"""
+    vo = F.voiced[a0:a0 + T]
+    qu = F.quiet[a0:a0 + T]
+    hs = F.hiss[a0:a0 + T]
+    pop = np.maximum(F.burst[a0:a0 + T], F.fric_on[a0:a0 + T])
+    if cls == "stop" and 0 < st < T and vo[st] and vo[st - 1]:
+        lim = min(T - 1, st + int(round(0.6 / V.HOP)))
+        j = st
+        while j < lim and vo[j]:
+            j += 1
+        q0 = j
+        while j < lim and not vo[j]:
+            j += 1
+        hold = int(qu[q0:j].sum())
+        if j < lim and 0.05 <= hold * V.HOP <= 0.25:
+            p = [c for c in range(q0, min(T, j + 3)) if pop[c] > 0.3]
+            return p[-1] if p else j
+    if cls == "sib" and first in _HISS and st < T:
+        # only a hiss sung straight on from the word before's voice; a hiss
+        # after a pause is breath. The start may sit in the hiss or just after
+        # it (the vowel's onset)
+        j = st
+        back = st - int(round(0.1 / V.HOP))
+        while j > max(back, 0) and not hs[j]:
+            j -= 1
+        if not hs[j]:
+            return st
+        lo = max(prev_st + 1, st - int(round(0.3 / V.HOP)))
+        while j - 1 > lo and hs[j - 1]:
+            j -= 1
+        if j > 2 and vo[j - 3:j].any():
+            return j
+    return st
+
+
 def _own_orphans(F, a0, T, idx, starts, ends, w):
     """Sound left between two words belongs to a word. A voiced island in
     the gap goes to the word it sits closer to, across the shorter silence,
@@ -118,6 +165,7 @@ def _own_orphans(F, a0, T, idx, starts, ends, w):
     ਪਰਗਟੁ after its ਟ hold; the ਇ of ੴ before the ਕ hold)."""
     vv = F.voiced[a0:a0 + T]
     cmax = int(round(w["fast_closure_max"] / V.HOP))
+    cmax2 = int(round(w["fast_hold_max"] / V.HOP))  # a hold ending in a pop
     imin = int(round(0.08 / V.HOP))
     imax = int(round(0.6 / V.HOP))
     for n, k in enumerate(idx):
@@ -127,7 +175,10 @@ def _own_orphans(F, a0, T, idx, starts, ends, w):
             if i1 - i0 < imin or i1 - i0 > imax:
                 continue
             before, after = i0 - lo, hi - i1
-            if n and before <= cmax and before < after:
+            popped = F.burst[a0 + max(0, i0 - 3):a0 + i0 + 3].max(initial=0) > 0.3 or \
+                F.fric_on[a0 + max(0, i0 - 3):a0 + i0 + 3].max(initial=0) > 0.3
+            cm = cmax2 if popped else cmax
+            if n and before <= cm and before < after:
                 ends[idx[n - 1]] = i1
                 lo = i1
             elif after <= cmax and 2 * after <= before:
@@ -137,7 +188,8 @@ def _own_orphans(F, a0, T, idx, starts, ends, w):
     k = idx[-1]
     lo = ends[k]
     for i0, i1 in _voiced_runs(vv, lo, T, 3):
-        if i1 - i0 < imin or i1 - i0 > imax or i0 - lo > cmax:
+        popped = F.burst[a0 + max(0, i0 - 3):a0 + i0 + 3].max(initial=0) > 0.3
+        if i1 - i0 < imin or i1 - i0 > imax or i0 - lo > (cmax2 if popped else cmax):
             break
         rest = vv[i1:i1 + int(round(0.3 / V.HOP))]
         if i1 < T and not rest.any():
@@ -245,10 +297,13 @@ def fast_line(F, sess, sung, a0, a1, pace, w):
         C = CD.candidates(F, a0, a1, w["fast_cand_flux"])
         cmask = np.zeros(T + 1, bool)
         cmask_end = np.zeros(T + 1, bool)
+        cmask_dip = np.zeros(T + 1, bool)
         for i, ty in C.items():
             for d_ in (-1, 0, 1):
                 if 0 <= i - a0 + d_ <= T:
                     cmask[i - a0 + d_] = True
+                    if "dip" in ty or "silence_out" in ty or "voice_on" in ty:
+                        cmask_dip[i - a0 + d_] = True
                     if set(ty) & {"silence_in", "voice_off", "dip", "spectral", "pop", "hiss"}:
                         cmask_end[i - a0 + d_] = True
     tspan = {}
@@ -278,8 +333,13 @@ def fast_line(F, sess, sung, a0, a1, pace, w):
             pen = (w["fast_lead_nas"] if cls == "nas" else w["lead"]) * np.maximum(0, s0 - j - free) / ratio
             sc = w["cut"] * by[cls][lo:hi + 1] - pen
             if cmask is not None and cmask[lo:hi + 1].any():
-                # a word starts only where the sound changes
-                sc = np.where(cmask[lo:hi + 1], sc + w["fast_cand_bonus"], NEG)
+                # a word starts only where the sound changes; a glide or nasal
+                # (ਵ ਮ ਨ ...) sung straight on changes the level (a dip), not
+                # the timbre, so the flash of a ਰ flap before it doesn't count
+                cm_ = cmask
+                if sung[k][:1] in w["dip_letters"] and cmask_dip[lo:hi + 1].any():
+                    cm_ = cmask_dip
+                sc = np.where(cm_[lo:hi + 1], sc + w["fast_cand_bonus"], NEG)
             starts[k] = lo + int(np.argmax(sc))
         else:
             starts[k] = s0
@@ -315,6 +375,8 @@ def fast_line(F, sess, sung, a0, a1, pace, w):
                     j += 1
                 if j > starts[k] and F.quiet[a0 + starts[k]]:
                     starts[k] = j
+        if w["fast_onset"] and n_:
+            starts[k] = _onset_fix(F, a0, T, cls, starts[k], starts[idx[n_ - 1]], s1, sung[k][:1])
         prev_tok_end = s1
     # ends: where the word's own sound drops away (a held vowel runs on past
     # its last letter), never past the next word's start
