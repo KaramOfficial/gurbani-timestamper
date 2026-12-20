@@ -33,3 +33,9 @@ Tail rule (`trim.py`, applied in `build_page.py`): a word ends where its sound d
 - `piece_lead`: a merged first piece (▁ਵਿਚ) spikes at its end, so the lead penalty starts 4 model frames (160 ms) later per extra letter in it. (ਵਿਚਿ from 144.14.)
 - `glide_cut`: a ਵ/ਯ word sung straight on (no gap, voiced throughout) starts at the end of the level trough before the model's spike, if the trough is ≥2 dB deep. Matches Karam's final for ਵਾਵਣਹਾਰੇ (288.57 vs 288.59) and fixes ਕੀ ਵਾਰ.
 - Finals 306/340 (was 300); 17 boundaries closer to finals, 6 further; earcheck.py all OK. 114 lines in 2 min 42 s.
+
+## Round 8 (Karam: ਕਾਨੜਾ's ਕ slightly cut)
+- Cause: the ਕ's pop and release noise (read as breath) sat inside the breath chosen before the line, and `after_break` opened the line after it.
+- `break_burst=0.6`: the breath ends 20 ms before the onset of the last strong pop in its final 0.3 s. ਕਾਨੜਾ 319.81 (was 319.88).
+- Side effect: ਵਾਰ|ਮਹਲਾ (548/19) was a near-tie that flipped. Extended the dip rule to nasals (`dip_letters="ਵਯਮਨਣ"`): a word sung straight on starts at the bottom of the level dip nearest the model's cut (local minima ≥2 dB within ±100 ms, window −0.2/+0.2 s). Karam's finals for adjacent nasals sit at the dip bottom.
+- Finals 306/340; earcheck all OK; changed lines on the page with Listen marks.

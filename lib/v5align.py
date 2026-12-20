@@ -292,8 +292,10 @@ W = dict(
     sent_open=1,
     break_unvoiced=1,
     after_break=1,
+    break_burst=0.6,
     piece_lead=4,
     glide_cut=1,
+    dip_letters="ਵਯਮਨਣ",
     fix=0, fix_pad=1.0, fix_grow=1.5, fix_min=0.25, fix_n=2, fix_v4=0.0, fix_v4s=0.8, fix_gain=0.0,
     break_back=3.0,  # s: how far before the next line's V4 start to look for the breath
     break_letter=2.0,  # weight of the next line's first letter right after a candidate breath  # s: quiet run between lines that closes a line's region (0: off)
@@ -933,7 +935,22 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
                     centre = (lo_ + 0.5 * (r[0] + r[1])) * HOP
                     return (r[1] - r[0]) * HOP + w["break_letter"] * pf - 0.3 * abs(centre - b_v4)
                 best = max(runs, key=score)
-                brk = ((lo_ + best[0]) * HOP, (lo_ + best[1]) * HOP)
+                b0, b1 = lo_ + best[0], lo_ + best[1]
+                # a stop that opens the next line (ਕ ਪ ਤ ...) is a silent
+                # closure and a pop, and its release can read as breath: the
+                # breath ends just before the first strong pop late in it,
+                # so the word keeps its pop
+                if w["break_burst"]:
+                    need_ = int(round(w["line_break"] / HOP))
+                    lo_j = max(b0 + need_, b1 - int(round(0.3 / HOP)))
+                    j_ = min(b1 + 2, len(F.burst) - 1)
+                    while j_ >= lo_j and F.burst[j_] < w["break_burst"]:
+                        j_ -= 1
+                    if j_ >= lo_j:
+                        while j_ - 1 >= lo_j and F.burst[j_ - 1] >= w["break_burst"]:
+                            j_ -= 1
+                        b1 = min(b1, j_ - 2)
+                brk = (b0 * HOP, b1 * HOP)
         if nxt and sentinel and brk is None:
             nw = lines[nxt[0]]["words"]
             sk = nxt[1][0]
@@ -1024,32 +1041,41 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
             if k and j < ends[k - 1]:
                 ends[k - 1] = j
             starts[k] = j
-        # a glide (ਵ ਯ) sung straight on from the word before has no pop or
-        # silence: the model marks it where it opens into its vowel, but the
-        # glide is heard from the bottom of its dip in level. Without
-        # this the word before ends with the glide ("ਕੀ ਵਾਰ" heard as "ਕੀਵ ਵਾਰ").
+        # a glide or nasal (ਵ ਯ ਮ ਨ ਣ) sung straight on from the word before
+        # has no pop or silence: its consonant is a dip in level inside
+        # continuous voicing, and the word is heard from the bottom of that
+        # dip (your timings of ਵਾਵਣਹਾਰੇ, ਮਿਤ੍ਰਾ, ਮਹਲਾ, ਮੇਰੇ sit there). The
+        # model marks the letter where it opens into its vowel, a little
+        # later. Without this the word before ends with the consonant ("ਕੀ
+        # ਵਾਰ" heard as "ਕੀਵ ਵਾਰ").
         for k in range(1, n if w["glide_cut"] else 0):
-            if not sung[k] or sung[k][0] not in "ਵਯ" or pins.get((li, sp[k])) is not None:
+            if not sung[k] or sung[k][0] not in w["dip_letters"] or pins.get((li, sp[k])) is not None:
                 continue
             if ends[k - 1] != starts[k]:
                 continue
             g1 = a0 + starts[k]
-            g0 = g1 - int(round(0.15 / HOP))
-            seg = F.v[g0:g1 + 1]
-            if len(seg) < 5 or not F.voiced[g0:g1 + 1].all():
+            g0 = g1 - int(round(0.2 / HOP))
+            g2 = g1 + int(round(0.2 / HOP))
+            seg = F.v[g0:g2 + 1]
+            if len(seg) < 10 or not F.voiced[g0:g2 + 1].all():
                 continue
-            jm = int(np.argmin(seg))
-            top = float(seg[:jm + 1].max())
-            depth = top - float(seg[jm])
-            if depth < 2.0:
+            # the dip nearest the cut: local minima at least 2 dB below the
+            # level on both sides within 100 ms
+            here = g1 - g0
+            mins = []
+            for j in range(1, len(seg) - 1):
+                l_ = seg[max(0, j - 10):j]
+                r_ = seg[j + 1:j + 11]
+                if seg[j] <= seg[max(0, j - 5):j + 6].min() and min(l_.max(), r_.max()) - seg[j] >= 2.0:
+                    mins.append(j)
+            if not mins:
                 continue
-            # the cut goes where the level stops falling and turns back up:
-            # the end of the glide's trough (as in your timing of ਵਾਵਣਹਾਰੇ)
+            jm = min(mins, key=lambda j: abs(j - here))
             jc = jm
             while jc + 1 < len(seg) and seg[jc + 1] <= seg[jm] + 0.5:
                 jc += 1
             new_s = g0 + jc - a0
-            if new_s - starts[k - 1] < Lx.minlen or new_s >= starts[k]:
+            if new_s - starts[k - 1] < Lx.minlen or ends[k] - new_s < Lx.minlen or new_s == starts[k]:
                 continue
             ends[k - 1] = new_s
             starts[k] = new_s

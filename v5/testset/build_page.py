@@ -24,7 +24,7 @@ def env_of(y, sr):
 for fn, label, short in sets:
     for e in json.load(open(f'{TS}/{fn}.json')):
         a, ln = e['ang'], e['line']
-        if ONLY is not None and fn != 'new50' and (a, ln) not in ONLY:
+        if ONLY is not None and (fn != 'new50' or os.environ.get('ONLYALL')) and (a, ln) not in ONLY:
             continue
         if not isinstance(a, int):
             stats['skipped'].append(f'{a} line {ln}'); continue
