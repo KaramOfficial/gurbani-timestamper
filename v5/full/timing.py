@@ -76,7 +76,10 @@ def main():
         json.dump(rep, open(f'{out}/ang{a}.v5.rep.json', 'w'), ensure_ascii=False)
         dt = time.time() - t
         prog['done'].append(a); prog['secs'][str(a)] = round(dt, 1)
-        json.dump(prog, open(pf + '.tmp', 'w')); os.replace(pf + '.tmp', pf)
+        try:  # several workers share this file: own temp name, and never fail an Ang over it
+            tmp = f'{pf}.{os.getpid()}.tmp'; json.dump(prog, open(tmp, 'w')); os.replace(tmp, pf)
+        except OSError as e:
+            print('progress.json not updated:', e, flush=True)
         el = time.time() - t_all
         print(f"Ang {a:>5} | {dt:5.1f} s | {len(prog['done'])} timed in all | this run {i}/{len(todo)},"
               f" avg {el/i:4.1f} s/Ang, left ~{el/i*(len(todo)-i)/60:.0f} min", flush=True)
