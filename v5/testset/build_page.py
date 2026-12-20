@@ -95,10 +95,20 @@ for fn, label, short in sets:
                 why.append(f"your final {f[1]:.2f}–{f[2]:.2f} (start {ds:+.2f}, end {de:+.2f})")
                 if okb < 2: flags.append('off your final by over 50 ms')
                 finr.append([w['word'], f[1], f[2], 0, [], sung, 0])
+            # playback cap: the slice may run on past the word's end only
+            # through quiet, never into the next sound (the next line's
+            # first word is not in this line to stop it)
+            i0, i1 = int(round(w['start'] / 0.01)), int(round(w['end'] / 0.01))
+            top = float(np.percentile(lvA[i0:max(i0 + 1, i1)], 80))
+            cap = w['end'] + 0.22
+            for j in range(i1, int(round(cap / 0.01))):
+                if j < len(lvA) and lvA[j] >= top - 25 and j > i1 + 1:
+                    cap = max(w['end'], j * 0.01 - 0.03); break
+            cap = round(cap, 2)
             if w.get('refrain'):
-                ref.append([w['word'], w['start'], w['end'], 0, flags, 'refrain, in the verse marker', 1, 'sung after the pauri, not written here; timed and given to the verse marker'])
+                ref.append([w['word'], w['start'], w['end'], 0, flags, 'refrain, in the verse marker', 1, 'sung after the pauri, not written here; timed and given to the verse marker', cap])
                 continue
-            ref.append([w['word'], w['start'], w['end'], 0, flags, sung, 0, '; '.join(why)])
+            ref.append([w['word'], w['start'], w['end'], 0, flags, sung, 0, '; '.join(why), cap])
             v4.append([w['word'], w['v4'][0], w['v4'][1], 0, [], sung, 0])
         stats['words'] += len(ws); stats['low'] += nlow; stats['bounds'] += 2 * len(ws)
         v = {'ref': ref, 'v4': v4} if own else {'ref': ref}

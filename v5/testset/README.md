@@ -39,3 +39,5 @@ Tail rule (`trim.py`, applied in `build_page.py`): a word ends where its sound d
 - `break_burst=0.6`: the breath ends 20 ms before the onset of the last strong pop in its final 0.3 s. ਕਾਨੜਾ 319.81 (was 319.88).
 - Side effect: ਵਾਰ|ਮਹਲਾ (548/19) was a near-tie that flipped. Extended the dip rule to nasals (`dip_letters="ਵਯਮਨਣ"`): a word sung straight on starts at the bottom of the level dip nearest the model's cut (local minima ≥2 dB within ±100 ms, window −0.2/+0.2 s). Karam's finals for adjacent nasals sit at the dip bottom.
 - Finals 306/340; earcheck all OK; changed lines on the page with Listen marks.
+
+- Page: a word slice now plays past its end only through quiet, never into the next sound (w[8] cap). The last word of a line had nothing to stop it and played 0.22 s on into the next line (ਪੰਜਵਾ into ਭਈ, Ang 12).

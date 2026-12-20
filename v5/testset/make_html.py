@@ -14,6 +14,8 @@ data = json.dumps(json.load(open(OUT + '/data.json')), ensure_ascii=False).repla
 s = s[:a] + data + s[b:]
 rep = [
  ("const VERS=[['ref','New','--grn'],['v4','Old (V4)','--mut']];", "const VERS=[['ref','New (v5)','--grn'],['v4','Old (V4)','--mut'],['fin','Your final','--pru']];"),
+ ("let a=w[1]-0.05,b=w[2]+0.22;", "let a=w[1]-0.05,b=w[8]?Math.min(w[2]+0.22,w[8]):w[2]+0.22;"),
+ ("b=Math.max(...L.map(w=>w[2]))+0.4;", "b=Math.max(...L.map(w=>w[8]?Math.min(w[2]+0.4,Math.max(w[2],w[8])):w[2]+0.4));"),
  ("${VERS.map(v=>`<button data-i=\"${i}\"", "${VERS.filter(v=>e.v[v[0]]).map(v=>`<button data-i=\"${i}\""),
  ("ts-marks-v3", "ts-marks-v5"),
  ("[${m.ver==='ref'?'New':'Old V4'}", "[${m.ver==='ref'?'New v5':m.ver==='fin'?'Your final':'Old V4'}"),
