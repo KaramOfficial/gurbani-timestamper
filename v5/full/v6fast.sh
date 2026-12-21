@@ -16,7 +16,7 @@ fi
 python -c "import onnxruntime" 2>/dev/null || pip install -q onnxruntime
 W=/content/drive/MyDrive/gts_v5
 export V4D=/content/gurbani-checker/data/backup/v4-files GTS_W='{"fast": 1}' GTS_CLAMP=1 \
-       TIMING_DIR=$W/v6fast LOGP=v6fast GTS_GRANTH=sggs BANIS_OUT=$W/v6fast_banis FEAT_DIR=$W/feat
+       TIMING_DIR=$W/v6fast LOGP=v6fast GTS_GRANTH=sggs BANIS_OUT=$W/v6fast_banis FEAT_DIR=$W/audio_features
 mkdir -p $W/v6fast $W/v6fast_banis
 cd gts_fast
 N=$(( $(nproc) - 4 ))

@@ -2,7 +2,7 @@
 # Local v6 fast run on this Mac: Ang shards + Bani jobs, from saved model output in $W/lp.
 W=/Users/karam/Dev/Timestamper/v6fast_run; cd $W/gts_fast
 export V4D=/Users/karam/Dev/Timestamper/gurbani-checker/data/backup/v4-files GTS_W='{"fast": 1}' GTS_CLAMP=1 \
-  TIMING_DIR=$W/v6fast GTS_GRANTH=sggs BANIS_OUT=$W/v6fast_banis AUDIO=$W/audio FEAT_DIR=$W/feat PUSH=1000
+  TIMING_DIR=$W/v6fast GTS_GRANTH=sggs BANIS_OUT=$W/v6fast_banis AUDIO=$W/audio FEAT_DIR=$W/audio_features PUSH=1000
 mkdir -p $W/v6fast $W/v6fast_banis
 N=${N:-6}
 for k in $(seq 0 $((N-1))); do
