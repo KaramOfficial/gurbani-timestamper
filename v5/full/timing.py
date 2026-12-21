@@ -45,6 +45,31 @@ def make_posteriors(S):
 wav_ang = {}
 
 
+def features(adir, a):
+    """(wav, Features) for Ang a. The lanes depend only on the audio, so they are saved once
+    to FEAT_DIR/ang<a>.feat.npz; a later run (new rules) loads them and skips the mp3 decode:
+    wav is then a zero-memory stand-in of the right length (only its length and id are used)."""
+    fd = os.environ.get('FEAT_DIR')
+    fp = fd and os.path.join(fd, f'ang{a}.feat.npz')
+    if fp and os.path.exists(fp):
+        z = np.load(fp)
+        wav = np.broadcast_to(np.float32(0), (int(z['_len']),))
+        F = V.Features.__new__(V.Features)
+        for k in z.files:
+            if k != '_len':
+                setattr(F, k, z[k] if z[k].ndim else z[k].item())
+        F.wav = wav
+        return wav, F
+    wav = V.load_audio(f'{adir}/ang{a}.mp3')
+    F = V.Features(wav)
+    if fp:
+        os.makedirs(fd, exist_ok=True)
+        lanes = {k: v for k, v in vars(F).items() if k != 'wav'}
+        tmp = fp + f'.{os.getpid()}.npz'
+        np.savez_compressed(tmp, _len=len(wav), **lanes); os.replace(tmp, fp)
+    return wav, F
+
+
 W = json.loads(os.environ.get('GTS_W', '{}'))  # rule weights over the branch defaults, e.g. {"fast": 1}
 
 
@@ -116,8 +141,7 @@ def main():
     for i, a in enumerate(todo, 1):
         t = time.time()
         d = json.load(open(f'{v4d}/ang{a}.v4.json'))
-        wav = V.load_audio(f'{adir}/ang{a}.mp3'); wav_ang[id(wav)] = a
-        F = V.Features(wav)
+        wav, F = features(adir, a); wav_ang[id(wav)] = a
         pins = V.load_pins(os.path.join(REPO, 'overrides', f'ang{a}.json'), d)
         prev = [json.load(open(f'{v4d}/ang{b}.v4.json')) for b in range(a - 1, max(0, a - 15), -1)
                 if os.path.exists(f'{v4d}/ang{b}.v4.json')]
@@ -129,8 +153,8 @@ def main():
         if mis is not None and a > 1 and os.path.exists(f'{adir}/ang{a-1}.mp3') \
                 and os.path.exists(os.path.join(lpdir, f'ang{a-1}.lp.npz')):
             pd = json.load(open(f'{v4d}/ang{a-1}.v4.json'))
-            pw = V.load_audio(f'{adir}/ang{a-1}.mp3'); wav_ang[id(pw)] = a - 1
-            r = V.align_in_previous(d, mis, pd, pw, S, rules, w=W, F=V.Features(pw))
+            pw, pF = features(adir, a - 1); wav_ang[id(pw)] = a - 1
+            r = V.align_in_previous(d, mis, pd, pw, S, rules, w=W, F=pF)
             if r is not None:
                 r['audio'] = f'ang{a-1}'; rep['lines'][mis] = r
         json.dump(o, open(f'{out}/ang{a}.v5.json', 'w'), ensure_ascii=False)
