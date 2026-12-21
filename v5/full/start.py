@@ -32,4 +32,4 @@ if mode == 'gpu':
 else:
     n = int(sys.argv[4]) if len(sys.argv) > 4 else max(1, (os.cpu_count() or 2) - 1)
     for k in range(n):
-        launch(f'timing{k}', {'SHARD': f'{k}/{n}'})
+        launch(f"{os.environ.get('LOGP', 'timing')}{k}", {'SHARD': f'{k}/{n}'})
