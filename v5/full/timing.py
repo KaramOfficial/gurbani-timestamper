@@ -48,7 +48,34 @@ wav_ang = {}
 W = json.loads(os.environ.get('GTS_W', '{}'))  # rule weights over the branch defaults, e.g. {"fast": 1}
 
 
+EMPTY = []  # line windows the fast pass got with no frames (reversed or past the audio's end)
+
+
+def _guard_fast():
+    """fast_line on an empty window (a1 <= a0, or no model frames) has no path: return None,
+    as fast_line itself does when no path fits, so the line goes to the v5 search."""
+    import fastalign
+    if getattr(fastalign.fast_line, 'guarded', False):
+        return
+    orig = fastalign.fast_line
+    def fl(F, sess, sung, a0, a1, pace, w):
+        if a1 - a0 < 2 or V.posteriors(sess, F.wav, a0 * V.HOP, a1 * V.HOP)[0].shape[0] == 0:
+            EMPTY.append([round(a0 * V.HOP, 2), round(a1 * V.HOP, 2)])
+            return None
+        return orig(F, sess, sung, a0, a1, pace, w)
+    fl.guarded = True
+    fastalign.fast_line = fl
+
+
 def align_safe(d, wav, S, rules, **kw):
+    _guard_fast(); EMPTY.clear()
+    o, rep = _align_safe(d, wav, S, rules, **kw)
+    if EMPTY:
+        rep['fast_empty_windows'] = list(EMPTY)
+    return o, rep
+
+
+def _align_safe(d, wav, S, rules, **kw):
     """align_job with W. If a line's break search ends its window before it starts
     (anchors_mask: negative dimensions), retry once with that window clamped to
     one frame, and record it in the report as clamped."""
@@ -57,12 +84,20 @@ def align_safe(d, wav, S, rules, **kw):
     except ValueError as e:
         if 'negative dimensions' not in str(e) or not os.environ.get('GTS_CLAMP'):
             raise
-    orig = V.anchors_mask
+    # retry: a reversed line window (its end before its start) is widened to 0.5 s per word,
+    # within the audio, and anchors_mask gets at least one frame
+    orig, oinit = V.anchors_mask, V.Line.__init__
     V.anchors_mask = lambda F, a, b, run_s: orig(F, a, max(b, a + 1), run_s)
+    def init(self, F, sess, words, sung, a0, a1, *r):
+        if a1 - a0 < 2:
+            a1 = max(a1, min(F.i(len(F.wav) / V.SR), a0 + int(0.5 / V.HOP) * max(1, len(words))))
+            a0 = min(a0, a1 - 2)
+        oinit(self, F, sess, words, sung, a0, a1, *r)
+    V.Line.__init__ = init
     try:
         o, rep = V.align_job(d, wav, S, rules, w=W, **kw)
     finally:
-        V.anchors_mask = orig
+        V.anchors_mask, V.Line.__init__ = orig, oinit
     rep['clamped'] = True
     return o, rep
 
