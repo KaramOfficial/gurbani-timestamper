@@ -824,6 +824,11 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
     for L, sp in zip(lines, spoken):
         sg = sung_forms(L["words"], rules)
         sungs.append(sg)
+        # the sung form rides on a word whose written form is not what is sung
+        # (੫ → ਪੰਜਵਾ, ਮਃ → ਮਹਲਾ, ੴ → ਇਕ ਓਅੰਕਾਰ), for readers that follow a voice
+        for x, f in zip(L["words"], sg):
+            if f and f != x["word"].rstrip(".;,"):
+                x["sung"] = f
         for k in sp:
             x = L["words"][k]
             wt = syllable_weight(sg[k]) if sg[k] else 0
