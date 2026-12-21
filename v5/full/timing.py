@@ -45,6 +45,28 @@ def make_posteriors(S):
 wav_ang = {}
 
 
+W = json.loads(os.environ.get('GTS_W', '{}'))  # rule weights over the branch defaults, e.g. {"fast": 1}
+
+
+def align_safe(d, wav, S, rules, **kw):
+    """align_job with W. If a line's break search ends its window before it starts
+    (anchors_mask: negative dimensions), retry once with that window clamped to
+    one frame, and record it in the report as clamped."""
+    try:
+        return V.align_job(d, wav, S, rules, w=W, **kw)
+    except ValueError as e:
+        if 'negative dimensions' not in str(e) or not os.environ.get('GTS_CLAMP'):
+            raise
+    orig = V.anchors_mask
+    V.anchors_mask = lambda F, a, b, run_s: orig(F, a, max(b, a + 1), run_s)
+    try:
+        o, rep = V.align_job(d, wav, S, rules, w=W, **kw)
+    finally:
+        V.anchors_mask = orig
+    rep['clamped'] = True
+    return o, rep
+
+
 def main():
     lpdir, v4d, adir, out = sys.argv[1:5]
     angs = [int(x) for x in sys.argv[5:]]
@@ -67,13 +89,13 @@ def main():
         refr = V.find_refrains(d, prev)
         d, reps = V.plan_repeats(d, rules)
         refr.update(reps)
-        o, rep = V.align_job(d, wav, S, rules, pins=pins, F=F, refrains=refr)
+        o, rep = align_safe(d, wav, S, rules, pins=pins, F=F, refrains=refr)
         mis = V.misplaced_first_line(d, rules)
         if mis is not None and a > 1 and os.path.exists(f'{adir}/ang{a-1}.mp3') \
                 and os.path.exists(os.path.join(lpdir, f'ang{a-1}.lp.npz')):
             pd = json.load(open(f'{v4d}/ang{a-1}.v4.json'))
             pw = V.load_audio(f'{adir}/ang{a-1}.mp3'); wav_ang[id(pw)] = a - 1
-            r = V.align_in_previous(d, mis, pd, pw, S, rules, F=V.Features(pw))
+            r = V.align_in_previous(d, mis, pd, pw, S, rules, w=W, F=V.Features(pw))
             if r is not None:
                 r['audio'] = f'ang{a-1}'; rep['lines'][mis] = r
         json.dump(o, open(f'{out}/ang{a}.v5.json', 'w'), ensure_ascii=False)

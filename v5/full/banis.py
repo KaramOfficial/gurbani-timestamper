@@ -62,12 +62,12 @@ def main():
         from rules import get_rules
         S = T.Saved(f'{work}/lp'); V._posteriors = T.make_posteriors(S)
         for folder, stem, granth in jobs:
-            out = f'{work}/banis/{stem}.v5.json'
+            OUTD = os.environ.get('BANIS_OUT', f'{work}/banis'); os.makedirs(OUTD, exist_ok=True); out = f'{OUTD}/{stem}.v5.json'
             if os.path.exists(out) and not os.environ.get('FORCE'): print(stem, 'timed already'); continue
             mp3, js = fetch(work, folder, stem); t = time.time()
             bani = json.load(open(js)); refs = flat_refs(bani)
             lines = [copy.deepcopy(L[i]) for L, i in refs]
-            full = V.load_audio(mp3); rules = get_rules(granth)
+            full = V.load_audio(mp3); rules = get_rules(os.environ.get('GTS_GRANTH') or granth)
             # long Banis run in pieces of ~20 min, cut at line starts (one 4-hour run does not fit in memory)
             pieces, cur = [], []
             for ln in lines:
@@ -85,7 +85,7 @@ def main():
                 d = {'lines': [dict(sh(x), words=[sh(w) for w in x['words']]) for x in pc], 'duration': end - off}
                 refr = V.find_refrains(d, [])
                 d2, reps = V.plan_repeats(d, rules); refr.update(reps)
-                po, pr = V.align_job(d2, wav, S, rules, F=V.Features(wav), refrains=refr)
+                po, pr = T.align_safe(d2, wav, S, rules, F=V.Features(wav), refrains=refr)
                 for x in po['lines']:
                     x['start'] = x.get('start', 0) + off; x['end'] = x.get('end', 0) + off
                     for w in x['words']:
@@ -97,7 +97,7 @@ def main():
                 L[i]['words'] = nl['words']; L[i]['start'] = nl.get('start', L[i]['start']); L[i]['end'] = nl.get('end', L[i]['end'])
             res['method'] = 'v5 (timestamper v5, letter probabilities + sound measures)'
             json.dump(res, open(out, 'w'), ensure_ascii=False)
-            json.dump(rep, open(f'{work}/banis/{stem}.v5.rep.json', 'w'), ensure_ascii=False)
+            json.dump(rep, open(f'{OUTD}/{stem}.v5.rep.json', 'w'), ensure_ascii=False)
             print(f'{stem} | {time.time()-t:.0f} s | {len(o["lines"])} lines', flush=True)
 
 
