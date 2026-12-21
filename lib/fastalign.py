@@ -494,8 +494,19 @@ def fast_line(F, sess, sung, a0, a1, pace, w):
             j = min(s0, T - 1)
             if snd[j]:
                 r = j
-                while r - 1 >= prev_tok_end and snd[r - 1]:
-                    r -= 1
+                gap_ok = int(round(w["fast_pause_gap"] / V.HOP))
+                while True:
+                    while r - 1 >= prev_tok_end and snd[r - 1]:
+                        r -= 1
+                    # a gap shorter than a pause is a break inside the word
+                    # (a stop's hold): keep walking back through it
+                    g = 0
+                    while r - 1 - g >= prev_tok_end and not snd[r - 1 - g] and g <= gap_ok:
+                        g += 1
+                    if 0 < g <= gap_ok and r - 1 - g >= prev_tok_end and snd[r - 1 - g]:
+                        r -= g
+                        continue
+                    break
                 pause = 0
                 while r - 1 - pause >= 0 and not snd[r - 1 - pause]:
                     pause += 1
