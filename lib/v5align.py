@@ -284,7 +284,7 @@ W = dict(
     spell=1,        # >1: letter score takes the best of this many spellings (spellings)
     merge_ws=0,     # 1: letter score ignores the model's word-start mark (merge_word_start)
     nas_rise=0,     # 1: nasal/liquid starts move to the rise into the vowel after the spike
-    repeat=1,       # 1: a line sung twice gives the repeat to its verse marker
+    repeat=0,       # 1: guess a line sung twice from a long last word (off: the only repeats are the ਵਾਹੁ ਵਾਹੁ refrain and SGGS's last line, both known)
     repeat_min=6.0,  # s: last word's V4 length that suggests a repeat (and > 4x expected)
     gap_sound=0.0,  # per 10 ms frame of any non-quiet sound left between words (ਖਰਚੁ's ਚੁ)
     lead_room=0.8,  # s: how far before V4's first word a line's search may start
@@ -669,9 +669,16 @@ def _toks(L):
     return [x["word"] for x in L["words"]]
 
 
+# The only unwritten refrain in SGGS: written once after the first pauri of
+# the Vaar on Angs 947-956, sung after every pauri. (The other repeat, SGGS's
+# last line sung again on Ang 1430, is plan_repeats.)
+WAAHO = "ਵਾਹੁ ਵਾਹੁ ਸਚੇ ਪਾਤਿਸਾਹ"
+
+
 def find_refrains(data, prev_angs=()):
     """Lines after which the reciter sings a Vaar's refrain that is not
-    written there: {line index: [refrain words]}.
+    written there: {line index: [refrain words]}. Only the ਵਾਹੁ ਵਾਹੁ ਸਚੇ
+    ਪਾਤਿਸਾਹ refrain counts; any other ਰਹਾਉ line is never inserted.
 
     A Vaar may write its refrain once (ਵਾਹੁ ਵਾਹੁ ਸਚੇ ਪਾਤਿਸਾਹ ਤੂ ਸਚੀ ਨਾਈ
     ॥੧॥ ਰਹਾਉ); it is then sung after every pauri. A pauri ends at the line
@@ -700,12 +707,13 @@ def find_refrains(data, prev_angs=()):
             if section is None:
                 if t[0].startswith("ਪਉੜੀ"):
                     section = "pauri"
-                elif t[0].startswith(("ਸਲੋਕ", "ਸਲੋਕੁ")) or "ਵਾਰ" in j:
+                elif t[0].startswith(("ਸਲੋਕ", "ਸਲੋਕੁ")) or "ਵਾਰ" in t:
                     section = "other"
             if "ਰਹਾਉ" in t and refrain is None:
                 k = next((i for i, x in enumerate(t) if is_marker(x)), None)
                 refrain = [x for x in t[:k] if not is_marker(x)] if k else None
-            if "ਵਾਰ" in j and len(t) <= 8:
+            # the Vaar's title (the word ਵਾਰ itself, not ਅਸਵਾਰੁ) ends it
+            if "ਵਾਰ" in t and len(t) <= 8:
                 break
             if refrain and section:
                 break
@@ -713,15 +721,23 @@ def find_refrains(data, prev_angs=()):
 
     out = {}
     lines = data["lines"]
+    # cheap gate: the refrain must be written on this Ang or the ones before
+    WAAHO_SEEN = any(WAAHO in " ".join(_toks(L)).replace(";", "")
+                     for L in list(lines) + pool)
     for li, L in enumerate(lines):
         t = _toks(L)
+        while t and t[-1] in ("ਸੁਧੁ", "ਸੁਧ"):  # editorial note after the last pauri
+            t = t[:-1]
         if not t or not is_marker(t[-1]) or not any(c in "੦੧੨੩੪੫੬੭੮੯" for c in t[-1]):
             continue
         if "ਰਹਾਉ" in t:
             continue
+        if not WAAHO_SEEN:
+            break
         before = list(reversed(lines[:li])) + pool
         refrain, section = back(before)
-        if refrain and section == "pauri":
+        if refrain and section == "pauri" and \
+                " ".join(refrain).replace(";", "").startswith(WAAHO):
             out[li] = refrain
     return out
 
