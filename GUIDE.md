@@ -32,7 +32,7 @@ pip install -r v5/run/requirements.txt          # numpy, onnxruntime, librosa, s
 export W=$HOME/gts_work                          # work folder: lp/, audio/, runs; outside the repo
 # the Checker, sparse: only what the timer reads and writes
 git clone --filter=blob:none --sparse https://github.com/KaramOfficial/gurbani-checker $W/gurbani-checker
-git -C $W/gurbani-checker sparse-checkout set --no-cone /data/backup/v4-files /data/backup/v6fast /reader-v6fast /reader/ /pipeline/
+git -C $W/gurbani-checker sparse-checkout set data/backup/v4-files data/backup/v6fast reader-v6fast reader pipeline
 export GC=$W/gurbani-checker V4D=$W/gurbani-checker/data/backup/v4-files
 # the model output: all of it, or only the tars a round needs (ONLY='lp-ang0001-0187.tar ...')
 W=$W v5/run/fetch_lp.sh

@@ -19,6 +19,8 @@ echo "round $ROUND: code $VERSION ($SHA), checker $(git -C "$GC" log --oneline -
 T0=$(date +%s)
 W=$W OUT=$ROUND V4D=$GC/data/backup/v4-files N=$N PY=$PY "$CODE/v5/run/run_v6fast.sh"
 T1=$(date +%s)
+ERR=$(ls "$W/$ROUND" | grep -c 'error.json$' || true)
+if [ "$ERR" != 0 ]; then echo "STOP: $ERR Angs failed (see $W/$ROUND/ang*.error.json)"; exit 1; fi
 W=$W GC=$GC "$CODE/v5/run/live_dir.sh"
 [ -z "$ANGS" ] || W=$W OUT=$ROUND "$CODE/v5/run/fill_run.sh"
 R=$W/$ROUND/REPORT.md

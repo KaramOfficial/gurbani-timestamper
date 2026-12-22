@@ -155,4 +155,7 @@ fixed = sorted({x[0] for x in mk['old']} - {x[0] for x in mk['new']})
 new_ = sorted({x[0] for x in mk['new']} - {x[0] for x in mk['old']})
 print(f'  Angs whose long markers all went away: {fixed}')
 print(f'  Angs with long markers only in the new run: {new_ or "none"}')
+errs = sorted(glob.glob(f'{NEW}/*error.json'))
+if errs:
+    print(f'\n{len(errs)} failed Angs in the new run: {[os.path.basename(e) for e in errs][:20]}'); worse.append(('failed', len(errs)))
 print(f'\nRESULT: {"OK" if not worse else "WORSE on " + str(sorted(set(worse)))}')
