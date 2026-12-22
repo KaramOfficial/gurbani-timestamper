@@ -129,7 +129,7 @@ Only after `RESULT: OK`.
 git -C $GC log --oneline -1                 # note this commit: the one to go back to
 W=$W OUT=v6fast_new GC=$GC v5/run/to_checker.sh
 cd $GC && git add --sparse data/backup/v6fast reader-v6fast && \
-  git -c user.name=KaramOfficial -c user.email=karam421996@gmail.com commit -m "v6 fast rerun ..." && \
+  git commit -m "v6 fast rerun ..." && \   # as the repo's usual author (section 7)
   git -c http.postBuffer=524288000 push
 ```
 
@@ -150,24 +150,30 @@ Boot check: serve the reader with a link to the Checker (`ln -s ../gurbani-check
 committed), open `http://localhost:8765/?selftest` in a browser and read the self-check list.
 Without a browser (cloud sessions): `node --check` every `js/*.js` file, check the module
 imports resolve, and say plainly that the self-check didn't run. Commit `SPEC.md index.html js`
-as Karam and push `main`. Then confirm the push reached GitHub (the commit on `main`, the new
+as the Reader's usual author (section 7) and push `main`. Then confirm the push reached GitHub (the commit on `main`, the new
 `reader-build` token in `index.html`) and report the build number.
 
-## 7. Names
+## 7. Commit authors
+
+Commits match each repo's own history: the author most of its recent commits carry
+(`round.sh` and `publish.sh` pick it the same way). Today that is `Karam <karam421996+@gmail.com>`
+in the Reader and `KaramOfficial <karam421996@gmail.com>` in the Checker and this repo.
+
+## 8. Names
 
 The dataset is `v6fast` (Checker `data/backup/v6fast/`, `reader-v6fast/`). Reruns of the same
 method keep the name: the Checker's history holds every version. A new name only for a new
 method; then publish it beside the old one, switch the Reader's `js/config.js`, and keep the old
 folder serving, because devices with an older cached Reader still ask for it.
 
-## 8. New model output (GPU, rare)
+## 9. New model output (GPU, rare)
 
 Only when the model or audio changes. `colab/timestamper_v5_full.ipynb` runs
 `v5/full/gpu_pass.py` on a Colab GPU (the cloud browser can't hold a Colab runtime; run it from
 Karam's Mac). Upload the result as a new release (`model-output-v7`) with a manifest, as
 `model-output-v6` was, and point `fetch_lp.sh` at it.
 
-## 9. Every round
+## 10. Every round
 
 1. Fix in code (general rules, not word patches); quick checks with `run_test.py`.
 2. Whole run (all Angs, or the Angs the change can touch plus `fill_run.sh`), `compare_runs.py`.

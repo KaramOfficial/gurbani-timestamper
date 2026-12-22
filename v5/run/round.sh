@@ -8,6 +8,9 @@
 # A trial on a few Angs: ANGS="92 956" BANIS=0 (the rest of the run is filled from the live data);
 # NOPUSH=1 keeps the report out of the repo.
 set -e
+# commits take the author most of each repo's recent commits carry, so they match its history
+who() { git -C "$1" log -60 --format='%an|%ae' | sort | uniq -c | sort -rn | head -1 | sed 's/^ *[0-9]* //'; }
+gitas() { local a; a=$(who "$1"); git -C "$1" -c user.name="${a%%|*}" -c user.email="${a#*|}" "${@:2}"; }
 : "${W:?set W}" "${GC:?set GC}" "${VERSION:?set VERSION (a branch or commit)}" "${ROUND:?set ROUND (a short name)}"
 REPO=$(cd "$(dirname "$0")/../.." && pwd); PY=${PY:-python3}; N=${N:-6}
 git -C "$REPO" fetch -q origin
@@ -42,8 +45,7 @@ R=$W/$ROUND/REPORT.md
 grep '^RESULT' "$R"
 # the report into the repo, beside LOG.md
 [ -z "$NOPUSH" ] || exit 0
-D=$W/report_clone; rm -rf "$D"; git clone -q --depth 5 https://github.com/KaramOfficial/gurbani-timestamper "$D"
+D=$W/report_clone; rm -rf "$D"; git clone -q --depth 60 https://github.com/KaramOfficial/gurbani-timestamper "$D"
 mkdir -p "$D/rounds"; cp "$R" "$D/rounds/$(date -u +%Y-%m-%d)_$ROUND.md"
-git -C "$D" add rounds && git -C "$D" -c user.name=KaramOfficial -c user.email=karam421996@gmail.com \
-  commit -qm "Round $ROUND report ($VERSION $SHA): $(grep '^RESULT' "$R")" && git -C "$D" push -q origin HEAD:main
+git -C "$D" add rounds && gitas "$D" commit -qm "Round $ROUND report ($VERSION $SHA): $(grep '^RESULT' "$R")" && git -C "$D" push -q origin HEAD:main
 echo "report: rounds/$(date -u +%Y-%m-%d)_$ROUND.md on main"
