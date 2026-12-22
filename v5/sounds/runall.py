@@ -1,13 +1,14 @@
 import json,sys,os,pickle,numpy as np
-sys.path[:0]=['/home/claude/ph','/home/claude/gurbani-timestamper/lib','/home/claude/gurbani-timestamper']
+sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
+import cfg
 import v5align as V
 from rules import get_rules
 from hmm import *
 from markers import is_marker
-RU=get_rules('sggs'); M=pickle.load(open('/home/claude/ph/model.pkl','rb'))
-OUT='/home/claude/ph/out'; os.makedirs(OUT,exist_ok=True)
+RU=get_rules('sggs'); M=pickle.load(open(cfg.MODEL,'rb'))
+OUT=cfg.PHD; os.makedirs(OUT,exist_ok=True)
 for a in map(int,sys.argv[1:]):
-    X=angfeat(a); d=json.load(open(f'/home/claude/gts_work/live/ang{a}.v5.json')); res=[]; pend=0.0
+    X=angfeat(a); d=json.load(open(f'{cfg.BASE}/ang{a}.v5.json')); res=[]; pend=0.0
     LS=[[w for w in L['words'] if not is_marker(w['word'])] for L in d['lines']]
     for i,L in enumerate(d['lines']):
         sg=V.sung_forms(L['words'],RU); idx=[j for j,s in enumerate(sg) if s is not None]

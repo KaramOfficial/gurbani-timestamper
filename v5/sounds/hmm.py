@@ -1,30 +1,37 @@
 import json,os,sys,numpy as np,librosa
-sys.path[:0]=['/home/claude/ph','/home/claude/gurbani-timestamper/lib']
+sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
+import cfg
 from phon import sounds,PH
-from data import audio
 from markers import is_marker
 SYM=PH+['sil']; SI={s:i for i,s in enumerate(SYM)}
-FD='/home/claude/ph/feat'; os.makedirs(FD,exist_ok=True)
+FD=cfg.MFCC; os.makedirs(FD,exist_ok=True)
 def angfeat(a):
-    p=f'{FD}/{a}.npy'
-    if os.path.exists(p): return np.load(p)
-    y,sr=librosa.load(audio(a),sr=16000)
-    m=librosa.feature.mfcc(y=y,sr=sr,n_mfcc=13,n_fft=400,hop_length=160,n_mels=40)
-    le=np.log(librosa.feature.rms(y=y,frame_length=400,hop_length=160)[0]+1e-5); m[0]=le[:m.shape[1]]
+    p=f'{FD}/ang{a}.mfcc.npz'
+    if os.path.exists(p): m=np.load(p)['m'].astype(np.float32)
+    else:
+        y,sr=librosa.load(cfg.audio(a),sr=16000)
+        m=librosa.feature.mfcc(y=y,sr=sr,n_mfcc=13,n_fft=400,hop_length=160,n_mels=40)
+        le=np.log(librosa.feature.rms(y=y,frame_length=400,hop_length=160)[0]+1e-5); m[0]=le[:m.shape[1]]
+        np.savez_compressed(p,m=m.astype(np.float16))
+    return _norm(m)
+def _norm(m):
     X=np.vstack([m,librosa.feature.delta(m),librosa.feature.delta(m,order=2)]).T.astype(np.float32)
-    X=(X-X.mean(0))/(X.std(0)+1e-6); np.save(p,X); return X
+    X=(X-X.mean(0))/(X.std(0)+1e-6); return X
 MIND={'sil':1}
 import os
 SKIP={'a':float(os.environ.get('MUKTA_PEN','0'))}
 def graph(words):
     """states: list of (sym, word index or -1, optional, mindur); between words an optional sil"""
-    st=[('sil',-1,True)]
+    st=[('sil',-1,True,False)]
+    VOWS={'a','aa','i','u','e','ai','o','au'}
     for k,w in enumerate(words):
-        for s,opt in sounds(w): st.append((s,k,opt))
-        st.append(('sil',-1,True))
+        sw=sounds(w); lastv=max([j for j,(s,o) in enumerate(sw) if s in VOWS and not o],default=-1)
+        for j,(s,opt) in enumerate(sw): st.append((s,k,opt,j==lastv))
+        st.append(('sil',-1,True,False))
     ex=[]  # expand min duration
-    for s,k,opt in st:
-        d=MIND.get(s,int(os.environ.get('CMIN','2')) if s in ('T','Th','D','Dh','h','r','l','v','y','n','s','z') else int(os.environ.get('VMIN','3')))
+    for s,k,opt,fin in st:
+        d=MIND.get(s,int(os.environ.get('CMIN','2')) if s in ('T','Th','D','Dh','h','r','l','v','y','n','s','z') else int(os.environ.get('VMIN','5')))
+        if fin: d=max(d,int(os.environ.get('FMIN','0')))
         for j in range(d): ex.append((s,k,opt,j==0,j==d-1))
     return ex
 def viterbi(LL,ex,pen=2.0):
