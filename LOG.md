@@ -103,3 +103,4 @@ Newest first. See [GUIDE.md](GUIDE.md) for how each step is run.
 - Approved cuts off by more than 0.2 s: live t65 52 of 674, Round 3b 33 of 176 (its 31 Angs), new 12 of 674. Held-back third: live 24, new 1 of 172.
 - All 6 lines Round 3b left off and all 6 faults it introduced are right. Still off: line starts on 1:1 (ੴ), 77:3, 96:24, 1046:27, small ones.
 - Moves vs live: 831 of 31,530 cuts (57 Angs) differ by more than 0.2 s; not yet heard.
+- 50 ms score (compare_runs, 57 Angs, live vs new): pure new design finals 292/340 (live 318), ticks 412/532 (live 485): it finds the right syllables but its cut point is coarse (±50–150 ms). Hybrid (v5/sounds/hybrid.py 0.3: keep live's cut unless the new one differs by more than 0.3 s): finals 316/340, ticks 508/532, 9 approved cuts off; regressions vs live only 1:1 (ੴ, ਅਕਾਲਮੂਰਤਿ start) and 77:3 (ਕਹੁ|ਨਾਨਕ). 548 cuts in 329 lines move. Sample page: https://claude.ai/artifact/VPj6GDUwKrV9d3CM7hFiAy
