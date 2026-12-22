@@ -379,6 +379,64 @@ def _own_orphans(F, a0, T, idx, starts, ends, w, sung=None):
             break
 
 
+def _own_by_length(F, a0, T, idx, starts, ends, w, sung, pace):
+    """One ownership decision for each pair of neighbouring words. The voice from the first
+    word's start to the second word's end is split into stretches at pauses (quiet or breath of
+    0.1 s or more); every stretch belongs to one of the two words, in order, so the cut sits in
+    one of those pauses. The cut kept is the one that makes both words' lengths most plausible
+    for their syllables at the line's pace, and it replaces today's cut only when it is clearly
+    better (a word left far too long beside one far too short, or a stretch left to neither:
+    ਗਊ ਆਪੇ, ਸਬਦੁ's ਦੁ after its hold, ਪੁਰਖੁ sung in two halves)."""
+    snd = F.voiced[a0:a0 + T] | F.hiss[a0:a0 + T]
+    qu = F.quiet[a0:a0 + T] & ~snd
+    need = int(round(0.1 / V.HOP))
+    ex = lambda q: max(0.12, V.syllable_weight(sung[q]) * pace) / V.HOP
+    cost = lambda d, e: abs(np.log(max(d, 1) / e))
+    for n, k in enumerate(idx[:-1]):
+        nk = idx[n + 1]
+        lo, hi = starts[k], ends[nk]
+        if hi - lo < 4:
+            continue
+        # stretches of sound in [lo, hi), split at pauses of 0.1 s or more
+        st, i = [], lo
+        while i < hi:
+            if not snd[i]:
+                i += 1
+                continue
+            j = i
+            while j < hi:
+                if snd[j]:
+                    j += 1
+                    continue
+                q = j
+                while q < hi and not snd[q]:
+                    q += 1
+                if q - j >= need and qu[j:q].mean() > 0.5 or q >= hi:
+                    break
+                j = q
+            st.append((i, j))
+            i = j
+        if len(st) < 2:
+            continue
+        cur = cost(ends[k] - starts[k], ex(k)) + cost(ends[nk] - starts[nk], ex(nk))
+        best = None
+        for c in range(1, len(st)):
+            e0, s1 = st[c - 1][1], st[c][0]
+            v = cost(e0 - starts[k], ex(k)) + cost(ends[nk] - s1, ex(nk))
+            if best is None or v < best[0]:
+                best = (v, e0, s1)
+        # a voiced stretch of 0.2 s or more left to neither word must go to one of them
+        vo = F.voiced[a0:a0 + T]
+        if any(a >= ends[k] and b <= starts[nk] and vo[a:b].sum() >= 20 for a, b in st):
+            cur = 9e9
+        if (best and cur < 9e9 and 0.25 < cur - best[0] <= w["fast_own_margin"]
+                and abs(best[1] - ends[k]) * V.HOP > 0.2 and os.environ.get("GTS_UNSURE")):
+            with open(os.environ["GTS_UNSURE"], "a") as fh:  # a close call: today's cut kept, word listed as unsure
+                fh.write(f"{sung[k]}\t{sung[nk]}\t{(a0 + ends[k]) * V.HOP:.2f}\t{(a0 + best[1]) * V.HOP:.2f}\n")
+        if best and cur - best[0] > w["fast_own_margin"] and (best[1], best[2]) != (ends[k], starts[nk]):
+            ends[k], starts[nk] = best[1], best[2]
+
+
 def _breath_split(F, a0, T, idx, starts, ends, w, nlet, sung=None, pace=0.25):
     """A short word never holds a breath (only a long joined word may, as the path
     allows). When one runs on across a breath and the sound after the breath runs
@@ -671,8 +729,12 @@ def fast_line(F, sess, sung, a0, a1, pace, w):
         ends[k] = min(max(en, st + 1), e_hi, T)
     if w["fast_orphan"]:
         _own_orphans(F, a0, T, idx, starts, ends, w, sung)
+    if w["fast_own_len"] and not w.get("fast_own_after"):
+        _own_by_length(F, a0, T, idx, starts, ends, w, sung, pace)
     if w["fast_breath_split"]:
         _breath_split(F, a0, T, idx, starts, ends, w, nlet, sung, pace)
+    if w["fast_own_len"] and w.get("fast_own_after"):
+        _own_by_length(F, a0, T, idx, starts, ends, w, sung, pace)
     # confidence
     ok = True
     for k in idx:

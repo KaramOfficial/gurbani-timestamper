@@ -90,3 +90,10 @@ Newest first. See [GUIDE.md](GUIDE.md) for how each step is run.
 ## 2026-12-19–20: v5 design and the test set
 - One search per line over model letter posteriors, syllable lengths and sound cues, weights
   from Karam's finals; 114 test lines with Listen marks and a tick per line.
+
+## 2026-12-22 Round 3b: one ownership decision per word pair
+- New `_own_by_length` (lib/fastalign.py, on by default, runs after the breath split): the sound from one word's start to the next word's end is split at pauses of 0.1 s or more; the cut goes in the pause that makes both words' lengths most plausible for their syllables, and replaces today's cut only when clearly better (margin 0.7), or when a voiced stretch of 0.2 s or more was left to neither word. Close calls are listed when GTS_UNSURE names a file.
+- 31 Angs (weak-spot Angs + test Angs), against Karam's cuts: approved lines failing 22 (no rule) -> 16 (flagged breath split) -> 6 (both, this order). Approved cuts newly broken: 0. Finals 318/340 unchanged, ticked cuts 485 -> 510 of 532, ear verdicts unchanged.
+- 114 test lines: identical to q16 except 1132:17 (ਦੁਖੁ keeps its last syllable, ends 186.80 not 186.06).
+- Still off: 180:4, 562:39, 569:26, 898:53, 926:21, 1290:10 (short pauses broken up by hiss, so no clean pause to cut in).
+- 43 neighbouring pairs moved over 0.3 s in the 31 Angs, mostly short words (ਆਪੇ, ਆਪਿ, ਵਿਚਿ) getting back their first syllable. Needs Karam's ear before a full run. Timing only; no new model pass.
