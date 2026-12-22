@@ -15,7 +15,7 @@ for a in map(int,sys.argv[1:]):
         if not ws: res.append(None); continue
         nxt=next((x[0]['start'] for x in LS[i+1:] if x),None)
         t0=max(0,pend,ws[0]['start']-.6); t1=ws[-1]['end']+.6
-        if nxt is not None: t1=min(t1,max(nxt+.3,ws[-1]['end']+.1))
+        if nxt is not None: t1=min(t1,max(nxt,ws[-1]['end']+.05))
         f0=int(t0*100)
         lab,cuts,p,ex=align(M,X[f0:min(len(X),int(t1*100))],[sg[j] for j in idx])
         r=[c for c in cuts if c]

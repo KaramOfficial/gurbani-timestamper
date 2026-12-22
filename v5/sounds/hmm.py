@@ -24,7 +24,7 @@ def graph(words):
         st.append(('sil',-1,True))
     ex=[]  # expand min duration
     for s,k,opt in st:
-        d=MIND.get(s,2 if s in ('T','Th','D','Dh','h','r','l','v','y','n','s','z') else 3)
+        d=MIND.get(s,int(os.environ.get('CMIN','2')) if s in ('T','Th','D','Dh','h','r','l','v','y','n','s','z') else int(os.environ.get('VMIN','3')))
         for j in range(d): ex.append((s,k,opt,j==0,j==d-1))
     return ex
 def viterbi(LL,ex,pen=2.0):
