@@ -108,8 +108,8 @@ always the new run against the live one. Its last line is `RESULT: OK` or `RESUL
 Any `WORSE` blocks the data update until it is fixed or Karam accepts it by ear (then record it
 in `ear_checks.json` or `ticks.json` and in LOG.md).
 
-Scores to expect (Dec 22, live t65): finals 318/340, ticks 467/476, ear checks 8 of 10 OK
-(726:20 ਖਰਚੁ end accepted by ear; 466:17 ਵਿਚਿ start is a known miss in whole runs).
+Scores to expect (Dec 22, round 2 code on claude/round2): finals 318/340, ticks 469/476,
+ear checks 9 of 10 OK (726:20 ਖਰਚੁ end accepted by ear). Live t65: ticks 467/476, ear 8 of 10.
 
 ### Line-by-line tests and whole runs
 
@@ -118,7 +118,13 @@ for each line's window. It scores 316/340 on the finals; a whole run over the sa
 output scores 318/340. The earlier "291" and "151" were scoring bugs: the refrain sung after
 Ang 951 line 8 (14 final words, 7 of them in the verse marker) zeroed that line, and the
 Mac's first check also scored verse markers. Small differences remain because the saved model
-output and a per-window model run are not bit-identical (466:17 ਵਿਚਿ). The data's word ends are
+output and a per-window model run are not bit-identical (466:17 ਵਿਚਿ was one, fixed in round 2).
+`run_test.py` times with `{"fast": 1}` unless WJ says otherwise; any WJ must keep `"fast": 1`.
+
+The feature cache (`FEAT_DIR`, `ang<N>.feat.npz`) holds every lane the timing pass reads,
+including `trim_db`, the level the word-end trim measures. A cache saved before Dec 22 lacks it:
+that Ang's mp3 is decoded once more and the cache saved again (the first round after that takes
+longer). A run with no audio for the trim stops with an error instead of skipping the trim. The data's word ends are
 trimmed as the test page trims them (`end_trim`), so what Karam ticks is what the Reader plays.
 
 ## 5. Update the Checker

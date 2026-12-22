@@ -138,13 +138,17 @@ for c in json.load(open(f'{HERE}/ear_checks.json'))['checks']:
     print(f"  {'OK ' if okd(vn) else 'BAD'} Ang {c['ang']} line {c['line']} {c['word']} {c['edge']}: new {vn}, old {vo}, heard {c['t']}{tag}")
 
 print('\n== All Angs')
-ch_text = []; mk = {'old': [], 'new': []}; changed = 0; chg = []
+ch_text = []; mk = {'old': [], 'new': []}; changed = 0; chg = []; nst = nend = 0
 for a in range(1, 1431):
     O, N = lines(OLD, a), lines(NEW, a)
     if len(O) != len(N) or any([w.get('word') for w in x['words']] != [w.get('word') for w in y['words']] for x, y in zip(O, N)):
         ch_text.append(a)
     if json.dumps(O) != json.dumps(N):
         changed += 1; chg.append(a)
+        for x, y in zip(O, N):
+            for u, v in zip(x['words'], y['words']):
+                if abs(v['start'] - u['start']) > 0.02: nst += 1
+                elif v['end'] < u['end'] - 0.02: nend += 1
     for d, LL in (('old', O), ('new', N)):
         for i, L in enumerate(LL):
             for w in L['words']:
@@ -152,11 +156,26 @@ for a in range(1, 1431):
                     mk[d].append((a, i + 1, round(w['end'] - w['start'], 1)))
 print(f'  Angs with any change: {changed}; text/line count changed: {ch_text or "none"}')
 print(f'  changed Angs: {chg}')
+print(f'  words whose start moved: {nst}; words that only ended earlier (word-end trim): {nend}')
 print(f'  verse markers held >= 2 s: old {len(mk["old"])}, new {len(mk["new"])}')
 fixed = sorted({x[0] for x in mk['old']} - {x[0] for x in mk['new']})
 new_ = sorted({x[0] for x in mk['new']} - {x[0] for x in mk['old']})
 print(f'  Angs whose long markers all went away: {fixed}')
 print(f'  Angs with long markers only in the new run: {new_ or "none"}')
+def bani_lines(d):
+    # every line (a dict holding a word list) in file order: sections/lines, or head_lines/paudis
+    out = []
+    def walk(x):
+        if isinstance(x, dict):
+            if isinstance(x.get('words'), list) and x['words'] and isinstance(x['words'][0], dict):
+                out.append(x); return
+            for v in x.values(): walk(v)
+        elif isinstance(x, list):
+            for v in x: walk(v)
+    walk(d)
+    return out
+
+
 print('\n== Banis (not scored: no finals for them; shows what changed for a listen)')
 BO = f'{OLD}/banis'
 BN = next((d for d in (f'{NEW}/banis', f'{NEW}_banis') if os.path.isdir(d)), None)
@@ -167,8 +186,7 @@ else:
         b = os.path.basename(f); g = f'{BN}/{b}'
         if not os.path.exists(g):
             print(f'  {b[:-8]}: missing in the new run  <-- WORSE'); worse.append((b[:-8], 'missing')); continue
-        LO = [L for S in json.load(open(f))['sections'] for L in S['lines']]
-        LN = [L for S in json.load(open(g))['sections'] for L in S['lines']]
+        LO, LN = bani_lines(json.load(open(f))), bani_lines(json.load(open(g)))
         if len(LO) != len(LN) or any([w['word'] for w in x['words']] != [w['word'] for w in y['words']] for x, y in zip(LO, LN)):
             print(f'  {b[:-8]}: text or line count changed  <-- WORSE'); worse.append((b[:-8], 'text')); continue
         mv = []; nl = 0; ends_in = st = 0

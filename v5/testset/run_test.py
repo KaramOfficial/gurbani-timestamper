@@ -1,5 +1,6 @@
 """Run the v5 aligner on test lines only. usage: run_test.py SUFFIX ang:l1,l2 [ang:l...]
-Env WJ: JSON weight overrides."""
+Env WJ: JSON weight overrides. Default {"fast": 1}, the pass that makes the live data; an
+override must keep "fast": 1, or the lines are timed by the old v5 search (306/340, not 316)."""
 import sys, json, time, os, pickle, hashlib
 REPO = '/home/claude/gurbani-timestamper'
 sys.path.insert(0, REPO + '/lib'); sys.path.insert(0, REPO)
@@ -19,7 +20,7 @@ def cached(sess, wav, t0, t1):
     return r
 V._posteriors = cached
 suffix = sys.argv[1]
-wj = json.loads(os.environ.get('WJ', '{}'))
+wj = json.loads(os.environ.get('WJ', '{"fast": 1}'))
 sess = None
 for spec in sys.argv[2:]:
     a, ls = spec.split(':'); a = int(a); lines = [int(x) for x in ls.split(',')]

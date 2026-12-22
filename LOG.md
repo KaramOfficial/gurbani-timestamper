@@ -4,6 +4,24 @@ One entry a round: date, what changed, scores, the Reader build that went live.
 Scores: whole run against Karam's finals (of 340 boundaries) and ticks, unless noted.
 Newest first. See [GUIDE.md](GUIDE.md) for how each step is run.
 
+## 2026-12-22: Round 1 report, round 2 fixes (branch claude/round2)
+- Round 1 (main 8717ab0, run on the Mac): RESULT OK, but the word-end trim never ran: with the
+  feature cache, timing.py gives the aligner a silent stand-in wav and the trim measured nothing.
+  Fixed: the cache keeps the trim's level lane (`trim_db`); old caches are decoded once; a
+  stand-in wav now stops the run. Checked on Ang 92: 4 ends shorter than live, as the Mac's
+  no-cache test found. Round 1 not published; round 2 carries its changes.
+- ਸਾਧਸੰਗੇਣ (Ang 1355 line 3): a long sung stretch the path left to no word goes to the nearer
+  word, from the hiss before it (starts 18.52).
+- ਵਿਚਿ (Ang 466 line 17): a sung island after a breath opens the next word (nobody sings a
+  word's end across a breath); not a stop's release after its hold (ਵੇਦੁ ਹਥੀਆਰੁ kept).
+  Whole run 144.14, heard 144.14.
+- ਸੁਧੁ (Ang 956) left at 413.93: a rule giving it the hiss inside the breath before it (413.66)
+  cost Karam's tick on ਸਤ੍ਰੁ (Ang 1356 line 24), where that hiss is breath. Dropped.
+- Round report: Bani changes listed per Bani (lines and words moved, biggest moves); count of
+  starts moved and ends trimmed over all Angs.
+- Line-by-line: 114 lines unchanged against round 1, 316/340, ticks 422/428, ear 9 of 10.
+  Cloud trial on Angs 92, 466, 956: finals 318/340, ticks 469/476 (466:17 better), RESULT OK.
+
 ## 2026-12-22: ਸੁਧੁ order, ਭਵ ਸਾਗਰੁ, repo tidy-up
 - Ang 956 pauri 21: the ਵਾਹੁ ਵਾਹੁ refrain goes in ॥੨੧॥੧॥ right after ਵਡਿਆਈ and is sung before
   the closing ਸੁਧੁ (Karam's note); it had been placed after ਸੁਧੁ.
