@@ -289,6 +289,7 @@ W = dict(
     gap_sound=0.0,  # per 10 ms frame of any non-quiet sound left between words (ਖਰਚੁ's ਚੁ)
     lead_room=0.8,  # s: how far before V4's first word a line's search may start
     line_break=0.2,
+    brk_room=0.3,   # s: a line break closer than this to the line's window start is ignored
     sent_open=1,
     break_unvoiced=1,
     after_break=1,
@@ -1001,6 +1002,12 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
                             j_ -= 1
                         b1 = min(b1, j_ - 2)
                 brk = (b0 * HOP, b1 * HOP)
+        # a breath that closes before the line's window has room to open
+        # (a short title line such as ਅਸਟਪਦੀ or ਪਉੜੀ whose audio the line
+        # before already reached into) is not this line's break: the next
+        # line's first word bounds it instead, so the window is never empty
+        if brk is not None and brk[0] - t0 < w["brk_room"]:
+            brk = None
         if nxt and sentinel and brk is None:
             nw = lines[nxt[0]]["words"]
             sk = nxt[1][0]
