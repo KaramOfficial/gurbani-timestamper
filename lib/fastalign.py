@@ -347,6 +347,15 @@ def _own_orphans(F, a0, T, idx, starts, ends, w, sung=None):
             if n and tail_stop and (popped or soft_next) and before <= cmax2:
                 ends[idx[n - 1]] = i1
                 lo = i1
+            elif n and w["fast_breath_island"] and after <= cmax2 and not popped \
+                    and inhale_mask(F, a0 + lo, a0 + i0, w["fast_pause_min"]).any() \
+                    and not inhale_mask(F, a0 + i1, a0 + hi, w["fast_pause_min"]).any():
+                # a breath between the word before and the island: nobody sings
+                # a word's end across a breath, so the island opens the next
+                # word (ਵਿ of ਵਿਚਿ after the breath, Ang 466 line 17). Not a
+                # stop's release after its hold (ਵੇਦੁ before ਹਥੀਆਰੁ)
+                starts[k] = i0
+                break
             elif n and before <= cm and before < after:
                 ends[idx[n - 1]] = i1
                 lo = i1

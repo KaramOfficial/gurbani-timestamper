@@ -51,8 +51,10 @@ def features(adir, a):
     wav is then a zero-memory stand-in of the right length (only its length and id are used)."""
     fd = os.environ.get('FEAT_DIR')
     fp = fd and os.path.join(fd, f'ang{a}.feat.npz')
-    if fp and os.path.exists(fp):
-        z = np.load(fp)
+    z = np.load(fp) if fp and os.path.exists(fp) else None
+    if z is not None and 'trim_db' not in z.files:
+        z = None  # saved before the word-end trim's level lane: decode once more and save it
+    if z is not None:
         wav = np.broadcast_to(np.float32(0), (int(z['_len']),))
         F = V.Features.__new__(V.Features)
         for k in z.files:

@@ -116,11 +116,23 @@ def spellings(sung, limit=6):
 
 # ------------------------------------------------------------ features
 
+def _trim_level(wav):
+    """Level in dB every 10 ms (rms over 30 ms) that the word-end trim reads. A stand-in wav
+    of zeros (features loaded from a cache, timing.py) has no sound to measure: fail, so a
+    run never goes on with the trim silently doing nothing."""
+    if len(wav) and getattr(wav, "strides", (1,))[0] == 0:
+        raise RuntimeError("end_trim: no audio to measure (stand-in wav); the feature cache must hold trim_db")
+    import librosa
+    r_ = librosa.feature.rms(y=np.ascontiguousarray(wav, dtype=np.float32), frame_length=480, hop_length=160, center=True)[0]
+    return (20 * np.log10(np.maximum(r_, 1e-6))).astype(np.float32)
+
+
 class Features:
     """10 ms feature lanes for one recording."""
 
     def __init__(self, wav, sr=SR):
         self.wav, self.sr = wav, sr
+        self.trim_db = _trim_level(wav)
         hop, win = int(HOP * sr), int(0.04 * sr)
         n = max(1, (len(wav) - win) // hop)
         idx = np.arange(win)[None, :] + hop * np.arange(n)[:, None]
@@ -298,7 +310,7 @@ W = dict(
     piece_lead=4,
     glide_cut=1,
     dip_letters="ਵਯਮਨਣਗਜਡਦਬ",
-    fast=0, fast_min_letter=0.06, fast_rmin=0.25, fast_rmax=5.0, fast_heard=0.0, fast_lead=0.2, fast_band=0.0, fast_lead_nas=1.0, fast_end_db=20.0, fast_resume=0.0, fast_cand=0, fast_cand_flux=1.5, fast_cand_bonus=0.0, fast_tail=0.0, fast_pause_start=1, fast_pause_min=0.12, fast_pause_reach=0.8, fast_closure_max=0.3, fast_no_silent_start=0, fast_pause_db=0.0, fast_breath_word=6, fast_orphan=1, fast_long_orphan=1, fast_onset=1, fast_hold_max=0.5, fast_pause_gap=0.0,
+    fast=0, fast_min_letter=0.06, fast_rmin=0.25, fast_rmax=5.0, fast_heard=0.0, fast_lead=0.2, fast_band=0.0, fast_lead_nas=1.0, fast_end_db=20.0, fast_resume=0.0, fast_cand=0, fast_cand_flux=1.5, fast_cand_bonus=0.0, fast_tail=0.0, fast_pause_start=1, fast_pause_min=0.12, fast_pause_reach=0.8, fast_closure_max=0.3, fast_no_silent_start=0, fast_pause_db=0.0, fast_breath_word=6, fast_orphan=1, fast_long_orphan=1, fast_breath_island=1, fast_onset=1, fast_hold_max=0.5, fast_pause_gap=0.0,
     fix=0, fix_pad=1.0, fix_grow=1.5, fix_min=0.25, fix_n=2, fix_v4=0.0, fix_v4s=0.8, fix_gain=0.0,
     break_back=3.0,  # s: how far before the next line's V4 start to look for the breath
     break_letter=2.0,  # weight of the next line's first letter right after a candidate breath  # s: quiet run between lines that closes a line's region (0: off)
@@ -1220,9 +1232,9 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
         # a word ends where its body sound ends: the level falls 20 dB below the word's loud
         # level and stays down 50 ms (the test page's trim, so the data plays what Karam
         # ticks). Done after every line is placed, so no window moves
-        import librosa
-        r_ = librosa.feature.rms(y=wav, frame_length=480, hop_length=160, center=True)[0]
-        lvl = 20 * np.log10(np.maximum(r_, 1e-6))
+        lvl = getattr(F, "trim_db", None)
+        if lvl is None:
+            lvl = _trim_level(wav)
         for L, rl in zip(lines, report["lines"]):
             for o in (rl or {}).get("words", []):
                 if o.get("refrain"):

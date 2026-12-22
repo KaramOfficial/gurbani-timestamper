@@ -12,6 +12,8 @@
    line, boundaries within 50 ms of any version he ticked for it. WORSE when a line loses one.
 4. Karam's ear verdicts (v5/testset/ear_checks.json): OK/BAD per checked boundary. WORSE on OK -> BAD.
 5. Whole SGGS: Angs whose text or line count changed, and verse markers (॥N॥) held 2 s or longer.
+6. Banis: per Bani, lines and words that moved, the biggest moves (for a listen); WORSE only on
+   changed text or a missing Bani.
 The last line reads RESULT: OK when nothing above is WORSE; anything else blocks a data update.
 This is the one scoring script: it scores whole runs, the timings that go live.
 usage: compare_runs.py OLD NEW
@@ -155,6 +157,33 @@ fixed = sorted({x[0] for x in mk['old']} - {x[0] for x in mk['new']})
 new_ = sorted({x[0] for x in mk['new']} - {x[0] for x in mk['old']})
 print(f'  Angs whose long markers all went away: {fixed}')
 print(f'  Angs with long markers only in the new run: {new_ or "none"}')
+print('\n== Banis (not scored: no finals for them; shows what changed for a listen)')
+BO = f'{OLD}/banis'
+BN = next((d for d in (f'{NEW}/banis', f'{NEW}_banis') if os.path.isdir(d)), None)
+if not BN or not os.path.isdir(BO):
+    print(f'  no Bani files to compare (old {BO}, new {BN})')
+else:
+    for f in sorted(glob.glob(f'{BO}/*.v5.json')):
+        b = os.path.basename(f); g = f'{BN}/{b}'
+        if not os.path.exists(g):
+            print(f'  {b[:-8]}: missing in the new run  <-- WORSE'); worse.append((b[:-8], 'missing')); continue
+        LO = [L for S in json.load(open(f))['sections'] for L in S['lines']]
+        LN = [L for S in json.load(open(g))['sections'] for L in S['lines']]
+        if len(LO) != len(LN) or any([w['word'] for w in x['words']] != [w['word'] for w in y['words']] for x, y in zip(LO, LN)):
+            print(f'  {b[:-8]}: text or line count changed  <-- WORSE'); worse.append((b[:-8], 'text')); continue
+        mv = []; nl = 0; ends_in = st = 0
+        for i, (x, y) in enumerate(zip(LO, LN)):
+            m = [(i + 1, wo['word'], round(wn['start'] - wo['start'], 2), round(wn['end'] - wo['end'], 2), round(wn['end'] - wn['start'], 2))
+                 for wo, wn in zip(x['words'], y['words'])
+                 if abs(wn['start'] - wo['start']) > 0.02 or abs(wn['end'] - wo['end']) > 0.02]
+            nl += bool(m); mv += m
+            st += sum(1 for _, _, ds, _, _ in m if abs(ds) > 0.02)
+            ends_in += sum(1 for _, _, ds, de, _ in m if abs(ds) <= 0.02 and de < 0)
+        short = [x for x in mv if x[4] < 0.08 and not is_marker(x[1])]
+        print(f'  {b[:-8]}: {nl} of {len(LO)} lines moved, {len(mv)} words ({ends_in} only ended earlier, {st} starts moved)'
+              + (f'; words under 80 ms: {short[:5]}' if short else ''))
+        for x in sorted(mv, key=lambda x: -max(abs(x[2]), abs(x[3])))[:3]:
+            print(f'    line {x[0]} {x[1]}: start {x[2]:+}, end {x[3]:+}')
 errs = sorted(glob.glob(f'{NEW}/*error.json'))
 if errs:
     print(f'\n{len(errs)} failed Angs in the new run: {[os.path.basename(e) for e in errs][:20]}'); worse.append(('failed', len(errs)))
