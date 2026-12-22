@@ -54,7 +54,15 @@ def main():
     pf = os.path.join(out, 'progress.json')
     prog = json.load(open(pf)) if os.path.exists(pf) else {'done': [], 'secs': {}}
     sess = detect_ic.make_session(os.environ['GTS_MODEL'])
-    todo = [a for a in angs if a not in prog['done']]
+    # an Ang counts as saved only if its file is really there and opens (Drive sync can lag behind progress.json)
+    def ok(a):
+        f = os.path.join(out, f'ang{a}.lp.npz')
+        try:
+            with np.load(f) as z: return z['q'].ndim == 3
+        except Exception:
+            return False
+    todo = [a for a in angs if not (a in prog['done'] and ok(a))]
+    prog.setdefault('meta', {'model_md5': 'f0fe0e26bde3a840d3f97414390754dd', 'format': 'uint8 -logp*12 clip 255, [4 phases, frames, vocab], frame 0.04 s, phase p offset p*0.01 s', 'win': WIN, 'ctx': CTX})
     t_all = time.time()
     for i, a in enumerate(todo, 1):
         t = time.time()
@@ -63,8 +71,10 @@ def main():
         tmp = os.path.join(out, f'ang{a}.lp.tmp.npz')
         np.savez_compressed(tmp, q=q)
         os.replace(tmp, os.path.join(out, f'ang{a}.lp.npz'))
+        if not ok(a):
+            print(f'Ang {a}: saved file does not open, will redo', flush=True); continue
         dt = time.time() - t
-        prog['done'].append(a); prog['secs'][str(a)] = round(dt, 1)
+        prog['done'] = sorted(set(prog['done']) | {a}); prog['secs'][str(a)] = round(dt, 1)
         json.dump(prog, open(pf + '.tmp', 'w')); os.replace(pf + '.tmp', pf)
         el = time.time() - t_all
         print(f"Ang {a:>5} | {dt:5.1f} s | audio {len(wav)/SR/60:4.1f} min | {len(prog['done'])} saved in all"

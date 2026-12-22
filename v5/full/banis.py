@@ -8,6 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', '..')); sys.path.insert(0, os.path.join(HERE, '..', '..', 'lib'))
 import numpy as np
 PAGES = 'https://karamofficial.github.io/gurbani-checker/data'
+RAW = 'https://raw.githubusercontent.com/KaramOfficial/gurbani-checker/main/data'
 BANIS = [('japji-sahib', 'japji_sahib', 'sggs'), ('jaap-sahib', 'jaap_sahib', 'dasam'),
          ('tav-prasad-savaiye', 'tav_prasad_savaiye', 'dasam'), ('chaupai-sahib', 'chaupai_sahib', 'dasam'),
          ('anand-sahib', 'anand_sahib', 'sggs'), ('rehraas-sahib', 'rehraas_sahib', 'sggs'),
@@ -21,9 +22,15 @@ def paths(work, stem):
 
 def fetch(work, folder, stem):
     mp3, js = paths(work, stem)
-    for u, p in ((f'{PAGES}/{folder}/{stem}.mp3', mp3), (f'{PAGES}/{folder}/{stem}.json', js)):
+    for f, p in ((f'{folder}/{stem}.mp3', mp3), (f'{folder}/{stem}.json', js)):
         if not os.path.exists(p):
-            urllib.request.urlretrieve(u, p + '.part'); os.replace(p + '.part', p)
+            for base in (PAGES, RAW):  # the Pages site, or the same file from the repo itself
+                try:
+                    urllib.request.urlretrieve(f'{base}/{f}', p + '.part'); os.replace(p + '.part', p); break
+                except Exception as e:
+                    print('fetch retry', f, e, flush=True)
+            else:
+                raise RuntimeError(f'cannot fetch {f}')
     return mp3, js
 
 

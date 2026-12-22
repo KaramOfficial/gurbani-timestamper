@@ -1,3 +1,6 @@
+> Line-by-line test tools (quick experiments). The scores that count come from whole runs:
+> `v5/run/compare_runs.py`, see [../../GUIDE.md](../../GUIDE.md).
+
 # v5 test-set run and checker page
 
 - `testset.json`: the 62 test lines (Ang, 1-based line). `original` holds the owner's final word timings, which are the reference (older listening notes are stale and are not used).

@@ -1,5 +1,10 @@
 # Gurbani Timestamper
 
+> **Working on the timer now? Start with [GUIDE.md](GUIDE.md)** (setup, runs, the regression
+> check, updating the Checker and Reader) and [LOG.md](LOG.md) (one entry a round). The live
+> timings come from the Fast pass in `lib/fastalign.py` over saved model output; the seven-stage
+> pipeline below is the earlier version, kept for history.
+
 Per-word timestamps for Gurbani recitation audio — the pipeline behind
 the word highlighting in the
 [Gurbani Checker](https://karamofficial.github.io/gurbani-checker/) and

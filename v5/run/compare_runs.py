@@ -8,7 +8,12 @@
 2. The 114 test lines (specs_all.txt): every line whose words moved more than 20 ms, with
    warning signs that need no reference: a spoken word shorter than 80 ms or squeezed to under
    half its old length, or text that changed.
-3. Whole SGGS: Angs whose text or line count changed, and verse markers (॥N॥) held 2 s or longer.
+3. Karam's ticked versions (v5/testset/ticks.json, exported from the test page's "finals"): per
+   line, boundaries within 50 ms of any version he ticked for it. WORSE when a line loses one.
+4. Karam's ear verdicts (v5/testset/ear_checks.json): OK/BAD per checked boundary. WORSE on OK -> BAD.
+5. Whole SGGS: Angs whose text or line count changed, and verse markers (॥N॥) held 2 s or longer.
+The last line reads RESULT: OK when nothing above is WORSE; anything else blocks a data update.
+This is the one scoring script: it scores whole runs, the timings that go live.
 usage: compare_runs.py OLD NEW
 """
 import json, os, sys, glob
@@ -84,22 +89,57 @@ for a, ln in spec:
     print(f'  Ang {a} line {ln}: max move {d:.2f} s' + (f'  <-- CHECK: {"; ".join(warn)}' if warn else ''))
 print(f'  {moved} of {len(spec)} lines moved; {flags} flagged')
 
+print('\n== Ticked versions (the test page ticks), boundaries within 50 ms of any ticked version')
+ticks = json.load(open(f'{HERE}/ticks.json'))
+by = {}
+for t in ticks.values():
+    by.setdefault((t['ang'], t['line']), []).append(t['words'])
+tt = [0, 0, 0]; tworse = []
+for (a, ln), vs in sorted(by.items()):
+    def tscore(ws):
+        ws = [w for w in ws if not is_marker(w[0])]; k = 0
+        for i, w in enumerate(ws):
+            for e in (1, 2):
+                k += any(i < len(v) and abs(w[e] - v[i][e]) <= 0.05 for v in vs)
+        return k, 2 * len(ws)
+    (ko, n_), (kn, _) = tscore(words(lines(OLD, a)[ln - 1])), tscore(words(lines(NEW, a)[ln - 1]))
+    tt[0] += n_; tt[1] += ko; tt[2] += kn
+    if kn < ko:
+        tworse.append((a, ln)); print(f'  Ang {a} line {ln}: old {ko}/{n_}, new {kn}/{n_}  <-- WORSE')
+    elif kn > ko:
+        print(f'  Ang {a} line {ln}: old {ko}/{n_}, new {kn}/{n_}  better')
+print(f'  all: old {tt[1]}/{tt[0]}, new {tt[2]}/{tt[0]} ({len(by)} lines); worse lines: {tworse or "none"}')
+worse += tworse
+
+print('\n== Ear verdicts')
+for c in json.load(open(f'{HERE}/ear_checks.json'))['checks']:
+    def ear(d):
+        w = next((w for w in words(lines(d, c['ang'])[c['line'] - 1]) if w[0] == c['word']), None)
+        return None if w is None else (w[1] if c['edge'] == 's' else w[2])
+    vo, vn = ear(OLD), ear(NEW)
+    okd = lambda v: v is not None and abs(v - c['t']) <= 0.05
+    tag = '  <-- WORSE' if okd(vo) and not okd(vn) else ''
+    if tag: worse.append((c['ang'], c['line']))
+    print(f"  {'OK ' if okd(vn) else 'BAD'} Ang {c['ang']} line {c['line']} {c['word']} {c['edge']}: new {vn}, old {vo}, heard {c['t']}{tag}")
+
 print('\n== All Angs')
-ch_text = []; mk = {OLD: [], NEW: []}; changed = 0
+ch_text = []; mk = {'old': [], 'new': []}; changed = 0; chg = []
 for a in range(1, 1431):
     O, N = lines(OLD, a), lines(NEW, a)
     if len(O) != len(N) or any([w.get('word') for w in x['words']] != [w.get('word') for w in y['words']] for x, y in zip(O, N)):
         ch_text.append(a)
     if json.dumps(O) != json.dumps(N):
-        changed += 1
-    for d, LL in ((OLD, O), (NEW, N)):
+        changed += 1; chg.append(a)
+    for d, LL in (('old', O), ('new', N)):
         for i, L in enumerate(LL):
             for w in L['words']:
                 if is_marker(w.get('word', '')) and w['end'] - w['start'] >= 2.0:
                     mk[d].append((a, i + 1, round(w['end'] - w['start'], 1)))
 print(f'  Angs with any change: {changed}; text/line count changed: {ch_text or "none"}')
-print(f'  verse markers held >= 2 s: old {len(mk[OLD])}, new {len(mk[NEW])}')
-fixed = sorted({x[0] for x in mk[OLD]} - {x[0] for x in mk[NEW]})
-new_ = sorted({x[0] for x in mk[NEW]} - {x[0] for x in mk[OLD]})
+print(f'  changed Angs: {chg}')
+print(f'  verse markers held >= 2 s: old {len(mk["old"])}, new {len(mk["new"])}')
+fixed = sorted({x[0] for x in mk['old']} - {x[0] for x in mk['new']})
+new_ = sorted({x[0] for x in mk['new']} - {x[0] for x in mk['old']})
 print(f'  Angs whose long markers all went away: {fixed}')
 print(f'  Angs with long markers only in the new run: {new_ or "none"}')
+print(f'\nRESULT: {"OK" if not worse else "WORSE on " + str(sorted(set(worse)))}')

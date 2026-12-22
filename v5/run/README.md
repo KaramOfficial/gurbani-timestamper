@@ -1,3 +1,6 @@
+> How the Dec 21 v6 fast run was done on the Mac. For the current steps on any machine, see
+> [../../GUIDE.md](../../GUIDE.md); `v5/mac` is now `v5/run` (`v5/mac` still links here).
+
 # v6 fast run: exact steps (as run on the Mac, 21 Dec 2026)
 
 This produced the v6 fast data now live in the Checker (`data/backup/v6fast/`,
@@ -23,12 +26,12 @@ What this branch adds:
   (marked `clamped: true` in the `.rep.json`; no Ang needed it at 75f6999).
 - `v5/full/banis.py`, `v5/full/start.py`: the Bani job and the Colab launcher (from
   `claude/v5-testset`).
-- `v5/mac/`: these notes, `run_v6fast.sh`, `fetch_lp.sh`, `to_checker.sh`, `compare_runs.py`,
+- `v5/run/`: these notes, `run_v6fast.sh`, `fetch_lp.sh`, `to_checker.sh`, `compare_runs.py`,
   `check_markers.py`, `requirements.txt`.
 
 ## 2. Environment
 
-Python 3.12.3 in a venv; packages in `v5/mac/requirements.txt` (numpy 2.5.5,
+Python 3.12.3 in a venv; packages in `v5/run/requirements.txt` (numpy 2.5.5,
 onnxruntime 1.32.0, librosa 1.0.1, scipy 1.18.1, soundfile 0.14.0, soxr 1.2.0,
 numba 0.68.1). ffmpeg 9.1 on PATH. CPU only; on an M1 Mac, 6 shards.
 onnxruntime is needed by the imports only: the timing pass doesn't run the model.
@@ -37,7 +40,7 @@ onnxruntime is needed by the imports only: the timing pass doesn't run the model
 
 | What | Where from |
 |---|---|
-| Model output `lp/ang<N>.lp.npz`, `lp/<bani>.lp.npz` | release `model-output-v6`: `W=... v5/mac/fetch_lp.sh` (downloads, checks sha256, unpacks) |
+| Model output `lp/ang<N>.lp.npz`, `lp/<bani>.lp.npz` | release `model-output-v6`: `W=... v5/run/fetch_lp.sh` (downloads, checks sha256, unpacks) |
 | Ang audio `audio/ang<N>.mp3` | fetched by `driver.py` from `karamofficial.github.io/gurbani-audio-{1,2,3}` (Angs 1–500, 501–1000, 1001–1430) |
 | Bani mp3 + json `banis/<stem>.{mp3,json}` | fetched by `banis.py` from `karamofficial.github.io/gurbani-checker/data/<folder>/` |
 | V4 files (text, line cuts) | Checker repo, `data/backup/v4-files/` (`V4D`) |
@@ -47,7 +50,7 @@ onnxruntime is needed by the imports only: the timing pass doesn't run the model
 
 ```bash
 W=$HOME/v6work OUT=v6fast3 V4D=/path/to/gurbani-checker/data/backup/v4-files N=6 \
-  PY=$HOME/v6work/venv/bin/python v5/mac/run_v6fast.sh
+  PY=$HOME/v6work/venv/bin/python v5/run/run_v6fast.sh
 ```
 
 Settings it sets: `GTS_W='{"fast": 1}' GTS_CLAMP=1 GTS_GRANTH=sggs` (the Dasam Banis too
@@ -61,8 +64,8 @@ Today's result: 1430/1430 Angs, 8/8 Banis, no `error.json`, no `clamped`.
 ## 5. Checks before replacing data
 
 ```bash
-python v5/mac/compare_runs.py $W/<live run> $W/$OUT
-python v5/mac/check_markers.py $W/<live run> $W/$OUT 92:4 956:50
+python v5/run/compare_runs.py $W/<live run> $W/$OUT
+python v5/run/check_markers.py $W/<live run> $W/$OUT 92:4 956:50
 ```
 
 - **Finalized lines**: the 23 `original` lines in `v5/testset/testset.json`, field `final`
@@ -86,7 +89,7 @@ python v5/mac/check_markers.py $W/<live run> $W/$OUT 92:4 956:50
 ## 6. Checker data
 
 ```bash
-W=$HOME/v6work OUT=v6fast3 GC=/path/to/gurbani-checker v5/mac/to_checker.sh
+W=$HOME/v6work OUT=v6fast3 GC=/path/to/gurbani-checker v5/run/to_checker.sh
 cd $GC && git add --sparse data/backup/v6fast reader-v6fast && git commit && \
   git -c http.postBuffer=524288000 push
 ```

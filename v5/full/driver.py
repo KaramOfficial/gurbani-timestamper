@@ -16,12 +16,15 @@ def audio(n):
     p = f'{AU}/ang{n}.mp3'
     if not os.path.exists(p):
         shard = 1 if n <= 500 else 2 if n <= 1000 else 3
+        # the Pages site first; the same file from the repo itself where Pages is out of reach
+        urls = [f'https://karamofficial.github.io/gurbani-audio-{shard}/ang{n}.mp3',
+                f'https://raw.githubusercontent.com/KaramOfficial/gurbani-audio-{shard}/main/ang{n}.mp3']
         for k in range(5):
             try:
-                urllib.request.urlretrieve(f'https://karamofficial.github.io/gurbani-audio-{shard}/ang{n}.mp3', p + '.part')
+                urllib.request.urlretrieve(urls[k % 2], p + '.part')
                 os.replace(p + '.part', p); break
             except Exception as e:
-                print('audio retry', n, e, flush=True); time.sleep(10)
+                print('audio retry', n, e, flush=True); time.sleep(2 if k == 0 else 10)
     return p
 
 
@@ -54,6 +57,8 @@ else:
         ready = [a for a in angs if a in have and a not in timed and (a == 1 or a - 1 in have or a == first)]
         if not ready:
             if all(a in timed for a in angs): break
+            if os.environ.get('NOWAIT'):  # no GPU worker is filling lp/: stop, naming what lacks model output
+                print('no model output for Angs', [a for a in angs if a not in timed], flush=True); break
             time.sleep(60); continue
         for a in ready[:PUSH]:
             audio(a); 

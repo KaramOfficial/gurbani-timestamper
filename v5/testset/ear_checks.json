@@ -1,0 +1,75 @@
+{
+ "note": "Karam's ear verdicts: the boundary he heard as right (s = word start, e = word end, seconds in the Ang's audio). 726:20 ਖਰਚੁ end 213.14 was accepted by ear (Dec 20), so that item may read BAD at 213.14 and is not a regression.",
+ "checks": [
+  {
+   "ang": 1389,
+   "line": 4,
+   "word": "ਗਹੀ",
+   "edge": "s",
+   "t": 45.33
+  },
+  {
+   "ang": 1356,
+   "line": 24,
+   "word": "ਬਿਚਰਤੇ",
+   "edge": "s",
+   "t": 271.9
+  },
+  {
+   "ang": 726,
+   "line": 20,
+   "word": "ਖਰਚੁ",
+   "edge": "e",
+   "t": 213.23
+  },
+  {
+   "ang": 726,
+   "line": 20,
+   "word": "ਲੈ",
+   "edge": "s",
+   "t": 213.26
+  },
+  {
+   "ang": 1430,
+   "line": 57,
+   "word": "ਸਭੈ",
+   "edge": "s",
+   "t": 446.68
+  },
+  {
+   "ang": 377,
+   "line": 40,
+   "word": "ਆਸਾ",
+   "edge": "s",
+   "t": 282.29
+  },
+  {
+   "ang": 548,
+   "line": 19,
+   "word": "ਵਾਰ",
+   "edge": "s",
+   "t": 181.4
+  },
+  {
+   "ang": 548,
+   "line": 19,
+   "word": "੪",
+   "edge": "e",
+   "t": 183.96
+  },
+  {
+   "ang": 466,
+   "line": 17,
+   "word": "ਵਿਚਿ.",
+   "edge": "s",
+   "t": 144.14
+  },
+  {
+   "ang": 8,
+   "line": 42,
+   "word": "ਵਾਵਣਹਾਰੇ",
+   "edge": "s",
+   "t": 288.59
+  }
+ ]
+}

@@ -1,3 +1,5 @@
+> Old handoff notes (Dec 19). The current guide is [../GUIDE.md](../GUIDE.md).
+
 # v5 aligner: handoff notes (work in progress)
 
 Code: `lib/v5align.py`. Not wired into `timestamp.py` yet; stage 8 (`stages/8_refine.py`) is still the live stage.
