@@ -5,6 +5,23 @@ Reader build with new word timings. **Update it, and add an entry to [LOG.md](LO
 round.** Older notes ([README.md](README.md), [v5/NOTES.md](v5/NOTES.md), `v5/testset/README.md`)
 describe earlier versions and are kept for history only.
 
+## 0. Who does what
+
+| Who | Does |
+|---|---|
+| Karam | listens on the test page, flags and ticks; allows each Mac round on a card |
+| The timer task (cloud) | fixes, test lines and the test page, small runs (a few Angs, model run on CPU), this guide and LOG.md; reads each round's report in `rounds/` |
+| Collab Run (Karam's Mac) | whole rounds: all Angs and Banis from the saved model output, the check, the report (`round.sh`); publishing to the Checker and Reader (`publish.sh`) |
+| The main chat | passes the round message to Collab Run |
+
+The message for a round (fill in VERSION and ROUND; nothing else changes):
+
+> Round ROUND of the timestamper. In your gurbani-timestamper clone: `git pull` on main, then
+> `W=<your work folder> GC=<your gurbani-checker> VERSION=main ROUND=ROUND v5/run/round.sh`.
+> Reply with the RESULT line and the report's path in `rounds/`. Don't publish; that's a
+> separate request: `W=... GC=... GR=<your gurbani-reader> ROUND=ROUND v5/run/publish.sh`,
+> then the boot check (open the reader with `?selftest`), and reply with the build number.
+
 ## 1. What lives where
 
 | What | Where | Notes |
@@ -12,7 +29,7 @@ describe earlier versions and are kept for history only.
 | Timing code | this repo, `main` | `lib/fastalign.py` (the Fast pass), `lib/v5align.py` (line windows, refrains, repeats, sung forms), `lib/refine.py`, `rules/` |
 | Run scripts | `v5/full/` (workers), `v5/run/` (one-machine commands) | `v5/mac` is a link to `v5/run`, kept for older notes |
 | Model | release [`model-v1`](https://github.com/KaramOfficial/gurbani-timestamper/releases/tag/model-v1) | `indicconformer-pa-ctc-fp32.onnx`; needed only to make new model output |
-| Model output (lp) | release [`model-output-v6`](https://github.com/KaramOfficial/gurbani-timestamper/releases/tag/model-output-v6) | one `ang<N>.lp.npz` per Ang and one per Bani, ~12 GB in 9 tars; `MANIFEST.txt` says which Angs each tar holds |
+| Model output (lp) | Karam's Drive (`MyDrive/gts_v5/lp`) and his Mac (the Mac run's work folder, `lp/`) | one `ang<N>.lp.npz` per Ang and one per Bani, 12.7 GB. Not on GitHub: the release [`model-output-v6`](https://github.com/KaramOfficial/gurbani-timestamper/releases/tag/model-output-v6) holds only its manifest (names, sizes, sha256). Whole rounds therefore run on the Mac. In the cloud, `v5/full/gpu_pass.py` makes one Ang's lp on CPU in about 5 minutes (4 cores), enough for a few Angs, not for all 1430 (~5 days) |
 | Ang audio | repos `KaramOfficial/gurbani-audio-1` (Angs 1–500), `-2` (501–1000), `-3` (1001–1430) | the scripts fetch from the Pages site and fall back to `raw.githubusercontent.com` |
 | Text and V4 line cuts | `gurbani-checker`, `data/backup/v4-files/` | the input text the timer aligns |
 | Live timings | `gurbani-checker`, `data/backup/v6fast/` (full files) and `reader-v6fast/` (the Reader's slim files) | built by the Checker's `pipeline/build_reader_v6fast.py` |
@@ -34,14 +51,20 @@ export W=$HOME/gts_work                          # work folder: lp/, audio/, run
 git clone --filter=blob:none --sparse https://github.com/KaramOfficial/gurbani-checker $W/gurbani-checker
 git -C $W/gurbani-checker sparse-checkout set data/backup/v4-files data/backup/v6fast reader-v6fast reader pipeline
 export GC=$W/gurbani-checker V4D=$W/gurbani-checker/data/backup/v4-files
-# the model output: all of it, or only the tars a round needs (ONLY='lp-ang0001-0187.tar ...')
-W=$W v5/run/fetch_lp.sh
+# the model output: on the Mac it is already in $W/lp. In the cloud, make it for a few Angs:
+mkdir -p $W/lp $W/audio   # put ang<N>.mp3 in $W/audio (raw.githubusercontent.com/KaramOfficial/gurbani-audio-<1|2|3>/main/ang<N>.mp3)
+GTS_MODEL=/path/to/indicconformer-pa-ctc-fp32.onnx python3 v5/full/gpu_pass.py $W/lp $W/audio 92 956
 ```
 
-`fetch_lp.sh` uses `curl` (no `gh` sign-in needed), checks every file's sha256 against the
-manifest and unpacks into `$W/lp`. An Ang is timed only if its own `.lp.npz` is there.
+The model file is the `model-v1` release asset. An Ang is timed only if its own `.lp.npz` is
+there. (`fetch_lp.sh` downloads lp tars from the `model-output-v6` release, if they are ever
+uploaded there.)
 
 ## 3. Run
+
+A whole round on the Mac is one command, `v5/run/round.sh` (it runs the steps below and writes
+the report to `rounds/` on main); publishing is `v5/run/publish.sh` (steps 5 and 6, refused unless
+the report says `RESULT: OK`). The steps by hand:
 
 ```bash
 # every Ang and the 8 Nitnem Banis (~3.5 s an Ang per worker on a cold start)
@@ -85,15 +108,18 @@ always the new run against the live one. Its last line is `RESULT: OK` or `RESUL
 Any `WORSE` blocks the data update until it is fixed or Karam accepts it by ear (then record it
 in `ear_checks.json` or `ticks.json` and in LOG.md).
 
-Scores to expect (Dec 22): finals 291/340, ticks 467/476, ear checks 8 of 10 OK
+Scores to expect (Dec 22, live t65): finals 318/340, ticks 467/476, ear checks 8 of 10 OK
 (726:20 ਖਰਚੁ end accepted by ear; 466:17 ਵਿਚਿ start is a known miss in whole runs).
 
-### Why line-by-line tests score higher
+### Line-by-line tests and whole runs
 
-`v5/testset/run_test.py` times each test line with only its neighbours (CPU model, cached), and
-the old `score_fold.py` trims word ends before scoring. That gives 316/340 on the same finals,
-against 291/340 for whole runs. Use it for quick experiments; judge a change by a whole run.
-(The Mac's earlier "151/340" was a bug: it scored verse markers too. Fixed.)
+`v5/testset/run_test.py` times each test line with its neighbours, running the model on CPU
+for each line's window. It scores 316/340 on the finals; a whole run over the saved model
+output scores 318/340. The earlier "291" and "151" were scoring bugs: the refrain sung after
+Ang 951 line 8 (14 final words, 7 of them in the verse marker) zeroed that line, and the
+Mac's first check also scored verse markers. Small differences remain because the saved model
+output and a per-window model run are not bit-identical (466:17 ਵਿਚਿ). The data's word ends are
+trimmed as the test page trims them (`end_trim`), so what Karam ticks is what the Reader plays.
 
 ## 5. Update the Checker
 

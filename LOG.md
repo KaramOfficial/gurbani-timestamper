@@ -11,9 +11,18 @@ Newest first. See [GUIDE.md](GUIDE.md) for how each step is run.
   (ਭਵ ਸਾਗਰੁ, Ang 92 line 4: ਭਵ ended inside the ਸ).
 - Short title lines (ਅਸਟਪਦੀ, ਆਸਾ, ਪਉੜੀ on Angs 288, 482, 551) no longer get an empty window
   (in t65 already).
+- Word ends in the data trimmed as the test page trims them (`end_trim`): what Karam ticks is
+  what the Reader plays.
 - Line-by-line test: 114 lines unchanged, 316/340, ticks 422/428.
+- Whole-run scoring fixed: the refrain on Ang 951 line 8 now scores from the run's report.
+  Live t65 rescored: finals 318/340, ticks 467/476, ear checks 8 of 10 (726:20 accepted by ear,
+  466:17 ਵਿਚਿ start open).
+- Cloud trial of `round.sh` on Angs 92 and 956 (model output made on CPU): RESULT OK; only
+  those two Angs change.
 - Repo: `main` brought up to the current timer; `v5/run/` commands work on any machine;
-  `compare_runs.py` scores finals, ticks and ear checks; this guide and log.
+  `compare_runs.py` scores finals, ticks and ear checks; `round.sh` (whole round on the Mac,
+  report into `rounds/`) and `publish.sh` (Checker and Reader, only on RESULT: OK); this guide
+  and log. Model output stays on Karam's Drive and Mac (not uploaded).
 - 17 new test lines on the test page (marked New) from the spots the Mac run flagged.
 
 ## 2026-12-21 (night): Reader t65
@@ -22,7 +31,7 @@ Newest first. See [GUIDE.md](GUIDE.md) for how each step is run.
   (੫ → ਪੰਜਵਾ, ਮਃ → ਮਹਲਾ, ੴ), and the title-line window fix. Run on the Mac.
 - 36 wrong verse-marker times gone (they came from the old ਰਹਾਉ search). Markers with time: 21,
   all in 947–956 and 1430.
-- Finals 291/340 (unchanged), 114 test lines unmoved.
+- Finals 318/340 (rescored Dec 22; reported then as 291), 114 test lines unmoved.
 
 ## 2026-12-21: Reader t62–t64
 - t62: whole rerun with the ਰਹਾਉ search stopped at a shabad's end (45 Angs changed; long

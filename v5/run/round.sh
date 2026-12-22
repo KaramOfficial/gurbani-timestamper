@@ -20,6 +20,7 @@ T0=$(date +%s)
 W=$W OUT=$ROUND V4D=$GC/data/backup/v4-files N=$N PY=$PY "$CODE/v5/run/run_v6fast.sh"
 T1=$(date +%s)
 ERR=$(ls "$W/$ROUND" | grep -c 'error.json$' || true)
+NT=$(ls "$W/$ROUND" | grep -c 'v5.json$' || true); NB=$(ls "$W/${ROUND}_banis" 2>/dev/null | grep -c 'v5.json$' || true)
 if [ "$ERR" != 0 ]; then echo "STOP: $ERR Angs failed (see $W/$ROUND/ang*.error.json)"; exit 1; fi
 W=$W GC=$GC "$CODE/v5/run/live_dir.sh"
 [ -z "$ANGS" ] || W=$W OUT=$ROUND "$CODE/v5/run/fill_run.sh"
@@ -30,7 +31,7 @@ R=$W/$ROUND/REPORT.md
   echo "- Code: \`$VERSION\` at $SHA"
   echo "- Compared with the live data: checker $(git -C "$GC" log --oneline -1 | cut -c1-80)"
   echo "- Live reader build: $(curl -s https://raw.githubusercontent.com/KaramOfficial/gurbani-reader/main/index.html | grep -o 'reader-build:t[0-9]*' | head -1 | cut -d: -f2)"
-  echo "- Timed: $(ls "$W/$ROUND" | grep -c 'v5.json$') Angs, $(ls "$W/${ROUND}_banis" 2>/dev/null | grep -c 'v5.json$') Banis, errors: $(ls "$W/$ROUND" | grep -c error || true), in $(( (T1 - T0) / 60 )) min"
+  echo "- Timed: $NT Angs, $NB Banis, in $(( (T1 - T0) / 60 )) min${ANGS:+ (only Angs $ANGS; the rest is the live data)}"
   echo
   echo '```'
   $PY "$CODE/v5/run/compare_runs.py" "$W/live" "$W/$ROUND" 2>&1
