@@ -4,6 +4,24 @@ One entry a round: date, what changed, scores, the Reader build that went live.
 Scores: whole run against Karam's finals (of 340 boundaries) and ticks, unless noted.
 Newest first. See [GUIDE.md](GUIDE.md) for how each step is run.
 
+## 2026-12-22: Round 3 fixes (branch claude/round3, on top of round 2)
+- Karam's weak-spot marks: 9 suggested timings he called good are now ticked versions
+  (`ticks.json`, ver "weak").
+- A short word (under 6 letters) never holds a breath: when one runs on across a breath of
+  0.2 s or more and the sound after it runs into the next word (or into a breath the next word
+  holds), that sound opens the next word (ਜੋ ਆਪਿ, ਵੇਖਦਾ ਆਪੇ, ਵਿਚਹੁ ਆਪੁ, ਨਿਰੰਜਨ ਪੁਰਖੁ,
+  ਭਗਤੁ ਭਗਤੁ). A silent hold right after voice in a word ending on a stop is its closure.
+  Breaths under 0.2 s are left alone (464:31, 452:21 not fixed: their breaths are 0.13-0.15 s,
+  and a shorter breath test broke finals on 92:10 and 951:8).
+- Long-island rule narrowed: stretches up to 1.5 s and no longer than the word; no more end
+  extension over an unowned stretch (Kirtan Sohila and Sukhmani moves in r2).
+- Kirtan Sohila: lines 1-4 searched from 87 s (the recording opens with two saloks not in the
+  text). Asa di Vaar added to the Banis; timed once its model output exists in lp/.
+- Line-by-line: finals 316/340, ticks 422/428, ear 9/10; 114 lines: 465:1 and 8:1 move.
+  Cloud trial (14 Angs): finals 318/340, weak-spot ticks 579 -> 589 of 606; 3 lines lose one
+  word end each (452:21, 464:31, 926:21): round 2's word-end trim ends them 60-130 ms before the
+  approved timing.
+
 ## 2026-12-22: Round 1 report, round 2 fixes (branch claude/round2)
 - Round 1 (main 8717ab0, run on the Mac): RESULT OK, but the word-end trim never ran: with the
   feature cache, timing.py gives the aligner a silent stand-in wav and the trim measured nothing.
