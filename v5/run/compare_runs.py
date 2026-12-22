@@ -202,6 +202,12 @@ else:
               + (f'; words under 80 ms: {short[:5]}' if short else ''))
         for x in sorted(mv, key=lambda x: -max(abs(x[2]), abs(x[3])))[:3]:
             print(f'    line {x[0]} {x[1]}: start {x[2]:+}, end {x[3]:+}')
+    for g in sorted(glob.glob(f'{BN}/*.v5.json')):
+        b = os.path.basename(g)
+        if not os.path.exists(f'{BO}/{b}'):
+            LN = bani_lines(json.load(open(g))); ws = [w for L in LN for w in L['words'] if not is_marker(w['word'])]
+            short = sum(1 for w in ws if w['end'] - w['start'] < 0.08)
+            print(f'  {b[:-8]}: new (no live file to compare), {len(LN)} lines, {len(ws)} words, {short} under 80 ms')
 errs = sorted(glob.glob(f'{NEW}/*error.json'))
 if errs:
     print(f'\n{len(errs)} failed Angs in the new run: {[os.path.basename(e) for e in errs][:20]}'); worse.append(('failed', len(errs)))

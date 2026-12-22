@@ -319,18 +319,20 @@ def _own_orphans(F, a0, T, idx, starts, ends, w, sung=None):
         hi = starts[k]
         for i0, i1 in _voiced_runs(vv, lo, hi, 3):
             if n and i1 - i0 > imax and w["fast_long_orphan"]:
-                # a long sung stretch between two words that the path left to no
-                # word (the model put ਸਾਧਸੰਗੇਣ's first letters on its second ਸ,
-                # Ang 1355): it is the nearer word's, with any hiss just before it
-                if i1 - i0 >= imax and hi - i1 <= i0 - lo:
+                # a long sung stretch the path left to no word, right before a word,
+                # that is the word's own first part (the model put ਸਾਧਸੰਗੇਣ's first
+                # letters on its second ਸ, Ang 1355): the word starts there, from any
+                # hiss just before it. Only when the stretch is nearer this word than
+                # the word before, no longer than 1.5 s and no longer than the rest of
+                # the word: a longer one is singing the text doesn't hold (the saloks
+                # before Kirtan Sohila), and stays with no word
+                if hi - i1 <= i0 - lo and (i1 - i0) * V.HOP <= 1.5 and i1 - i0 <= ends[k] - hi:
                     j = i0
                     hs = F.hiss[a0:a0 + T]
                     while j - 1 > lo and hs[max(lo, j - 6):j].any():
                         j -= 1
                     starts[k] = j
                     break
-                ends[idx[n - 1]] = i1
-                lo = i1
                 continue
             if i1 - i0 < imin or i1 - i0 > imax:
                 continue
@@ -375,6 +377,50 @@ def _own_orphans(F, a0, T, idx, starts, ends, w, sung=None):
             lo = i1
         else:
             break
+
+
+def _breath_split(F, a0, T, idx, starts, ends, w, nlet, sung=None):
+    """A short word never holds a breath (only a long joined word may, as the path
+    allows). When one runs on across a breath and the sound after the breath runs
+    straight into the next word's start, that sound is the next word's opening
+    (the ਆ of ਆਪਿ/ਆਪੇ after ਜੋ, Ang 143 line 46; ਵੇਖਦਾ ਆਪੇ, Ang 1094 line 7): the
+    word ends where the breath begins, the next word starts where the sound after
+    it begins (a hiss included)."""
+    snd = F.voiced[a0:a0 + T] | F.hiss[a0:a0 + T]
+    gap, reach = int(round(0.06 / V.HOP)), int(round(1.0 / V.HOP))
+    for n, k in enumerate(idx[:-1]):
+        nk = idx[n + 1]
+        if nlet[k] >= w["fast_breath_word"] or ends[k] - starts[k] < 3:
+            continue
+        b = inhale_mask(F, a0 + starts[k], a0 + ends[k], w["line_break"])
+        if not b.any():
+            continue
+        r = np.nonzero(b)[0]
+        b0, b1 = starts[k] + int(r[0]), starts[k] + int(r[-1]) + 1  # the last breath in the word
+        # voice, a short silent hold, then sound: the closure of the word's own last stop
+        # (ਵੇ|ਦੁ of ਵੇਦੁ), not a breath
+        if sung is not None and _last_cons(sung[k]) in _STOPS and (b1 - b0) * V.HOP <= w["fast_closure_max"] \
+                and F.voiced[a0 + max(0, b0 - 3):a0 + b0].any():
+            continue
+        j = b1
+        while j < starts[nk] and not snd[j]:
+            j += 1
+        if j >= starts[nk] or starts[nk] - j > reach or not snd[starts[k]:b0].any():
+            continue
+        # the sound from j runs on to the next word's start with no gap over 60 ms
+        q, run = j, 0
+        while q < starts[nk]:
+            run = 0 if snd[q] else run + 1
+            if run > gap:
+                break
+            q += 1
+        if q < starts[nk]:
+            continue
+        e = b0
+        while e > starts[k] + 1 and not snd[e - 1]:
+            e -= 1
+        ends[k] = e + int(round(0.02 / V.HOP))
+        starts[nk] = j
 
 
 def fast_line(F, sess, sung, a0, a1, pace, w):
@@ -614,6 +660,8 @@ def fast_line(F, sess, sung, a0, a1, pace, w):
         ends[k] = min(max(en, st + 1), e_hi, T)
     if w["fast_orphan"]:
         _own_orphans(F, a0, T, idx, starts, ends, w, sung)
+    if w["fast_breath_split"]:
+        _breath_split(F, a0, T, idx, starts, ends, w, nlet, sung)
     # confidence
     ok = True
     for k in idx:

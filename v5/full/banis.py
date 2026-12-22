@@ -12,7 +12,28 @@ RAW = 'https://raw.githubusercontent.com/KaramOfficial/gurbani-checker/main/data
 BANIS = [('japji-sahib', 'japji_sahib', 'sggs'), ('jaap-sahib', 'jaap_sahib', 'dasam'),
          ('tav-prasad-savaiye', 'tav_prasad_savaiye', 'dasam'), ('chaupai-sahib', 'chaupai_sahib', 'dasam'),
          ('anand-sahib', 'anand_sahib', 'sggs'), ('rehraas-sahib', 'rehraas_sahib', 'sggs'),
-         ('kirtan-sohila', 'kirtan_sohila', 'sggs'), ('sukhmani-sahib', 'sukhmani_sahib', 'sggs')]
+         ('kirtan-sohila', 'kirtan_sohila', 'sggs'), ('sukhmani-sahib', 'sukhmani_sahib', 'sggs'),
+         ('asa-di-vaar', 'asa_di_vaar', 'sggs')]
+# where the recording sings a Bani's first lines, when the source's (V4) line windows are wrong:
+# {stem: [start of line 1, line 2, ...]} in seconds, the last entry where the next line starts.
+# Kirtan Sohila's recording opens with two saloks that are not in its text (0-85 s); its lines 1-4
+# are sung from 87 s (heard on the sound picture, Dec 21).
+LINE_STARTS = {'kirtan_sohila': [87.0, 91.1, 96.7, 101.0, 106.0]}
+
+
+def fix_windows(stem, lines):
+    """Move the first lines' windows (and their word guesses, scaled) to LINE_STARTS."""
+    ls = LINE_STARTS.get(stem)
+    if not ls:
+        return
+    for i in range(len(ls)):
+        L = lines[i]
+        a, b = L['start'], L['end']
+        na = ls[i]; nb = ls[i + 1] if i + 1 < len(ls) else max(b, na + 0.5)
+        f = lambda t: na + (t - a) * (nb - na) / (b - a) if b > a else na
+        for w in L['words']:
+            w['start'], w['end'] = f(w['start']), f(w['end'])
+        L['start'], L['end'] = na, nb
 
 
 def paths(work, stem):
@@ -71,9 +92,12 @@ def main():
         for folder, stem, granth in jobs:
             OUTD = os.environ.get('BANIS_OUT', f'{work}/banis'); os.makedirs(OUTD, exist_ok=True); out = f'{OUTD}/{stem}.v5.json'
             if os.path.exists(out) and not os.environ.get('FORCE'): print(stem, 'timed already'); continue
+            if not os.path.exists(f'{work}/lp/{stem}.lp.npz'):
+                print(f'{stem}: no model output in {work}/lp, skipped (make it once: banis.py gpu {work} {folder})', flush=True); continue
             mp3, js = fetch(work, folder, stem); t = time.time()
             bani = json.load(open(js)); refs = flat_refs(bani)
             lines = [copy.deepcopy(L[i]) for L, i in refs]
+            fix_windows(stem, lines)
             full = V.load_audio(mp3); rules = get_rules(os.environ.get('GTS_GRANTH') or granth)
             # long Banis run in pieces of ~20 min, cut at line starts (one 4-hour run does not fit in memory)
             pieces, cur = [], []

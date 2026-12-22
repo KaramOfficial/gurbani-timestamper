@@ -310,7 +310,7 @@ W = dict(
     piece_lead=4,
     glide_cut=1,
     dip_letters="ਵਯਮਨਣਗਜਡਦਬ",
-    fast=0, fast_min_letter=0.06, fast_rmin=0.25, fast_rmax=5.0, fast_heard=0.0, fast_lead=0.2, fast_band=0.0, fast_lead_nas=1.0, fast_end_db=20.0, fast_resume=0.0, fast_cand=0, fast_cand_flux=1.5, fast_cand_bonus=0.0, fast_tail=0.0, fast_pause_start=1, fast_pause_min=0.12, fast_pause_reach=0.8, fast_closure_max=0.3, fast_no_silent_start=0, fast_pause_db=0.0, fast_breath_word=6, fast_orphan=1, fast_long_orphan=1, fast_breath_island=1, fast_onset=1, fast_hold_max=0.5, fast_pause_gap=0.0,
+    fast=0, fast_min_letter=0.06, fast_rmin=0.25, fast_rmax=5.0, fast_heard=0.0, fast_lead=0.2, fast_band=0.0, fast_lead_nas=1.0, fast_end_db=20.0, fast_resume=0.0, fast_cand=0, fast_cand_flux=1.5, fast_cand_bonus=0.0, fast_tail=0.0, fast_pause_start=1, fast_pause_min=0.12, fast_pause_reach=0.8, fast_closure_max=0.3, fast_no_silent_start=0, fast_pause_db=0.0, fast_breath_word=6, fast_orphan=1, fast_long_orphan=1, fast_breath_island=1, fast_breath_split=1, fast_onset=1, fast_hold_max=0.5, fast_pause_gap=0.0,
     fix=0, fix_pad=1.0, fix_grow=1.5, fix_min=0.25, fix_n=2, fix_v4=0.0, fix_v4s=0.8, fix_gain=0.0,
     break_back=3.0,  # s: how far before the next line's V4 start to look for the breath
     break_letter=2.0,  # weight of the next line's first letter right after a candidate breath  # s: quiet run between lines that closes a line's region (0: off)
