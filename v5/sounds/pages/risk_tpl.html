@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timestamper: risky lines in round 4</title>
+<meta name="claude:search" content="A listening review page for a Gurbani word timestamper: risky lines from a test version, each with its text, a sound strip with word cuts, sometimes a proposed fix strip, ticks to confirm a fault or mark the line final, and a note box. Tapping a word plays it.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi:wght@400;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#14201b,#e8f0ec);--mut:light-dark(#5b6b64,#9fb0a8);--now:light-dark(#8d9b95,#55655e);--g:light-dark(#00463c,#7fd6b4);--acc:#ff6f59;--card:light-dark(#f3f6f4,#17221d);--env:light-dark(#c9d3cf,#2c3a34)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:#00463c;color:#fff;padding:22px 16px 18px}
+header h1{font:700 28px/1.15 Inter,sans-serif;margin:0 auto 8px;max-width:900px}
+header p{margin:0 auto;max-width:900px;color:#e6f5c8;font-size:15px}
+main{max-width:900px;margin:0 auto;padding:12px 12px 40px}
+h2{font:700 20px Inter,sans-serif;margin:26px 4px 4px}
+.ph{color:var(--mut);margin:0 4px 6px;font-size:14px}
+section{background:var(--card);border-radius:14px;padding:14px 12px 12px;margin:14px 0}
+.t{font:600 19px/1.6 'Noto Sans Gurmukhi',sans-serif}
+.ref{color:var(--mut);font-size:13px}
+.lb{display:inline-block;font:600 12px Inter,sans-serif;border-radius:999px;padding:2px 9px;margin:6px 0 2px;border:1px solid var(--mut);color:var(--mut)}
+.lb.off{border-color:var(--acc);color:var(--acc)}
+.f{font:15px/1.55 'Noto Sans Gurmukhi',Inter,sans-serif;margin:6px 0 8px}
+.lab{font-size:13px;color:var(--mut);margin:8px 0 2px;font-weight:600}
+.strip{position:relative;height:66px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.strip svg{position:absolute;inset:0;width:100%;height:100%}
+.w{position:absolute;top:0;height:36px;border-radius:6px;background:var(--now);color:#fff;font:600 14px/36px 'Noto Sans Gurmukhi',sans-serif;text-align:center;overflow:hidden;white-space:nowrap;border:2px solid transparent}
+.g .w{background:var(--g);color:light-dark(#fff,#0f1714)}
+.w.d{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.w.on{filter:brightness(1.35)}
+.cur{position:absolute;top:0;bottom:0;width:2px;background:var(--acc);display:none}
+.ticks{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.ticks button{flex:1 1 150px;min-height:44px;border-radius:10px;border:2px solid var(--g);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif}
+.ticks button[aria-pressed=true]{background:var(--g);color:light-dark(#fff,#0f1714)}
+.ticks button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.nt{width:100%;margin-top:10px;font:16px Inter,sans-serif;padding:8px;border-radius:8px;border:1px solid var(--now);background:transparent;color:var(--ink)}
+.st{font-size:13px;color:var(--mut);min-height:18px;margin-top:6px}
+footer{max-width:900px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-size:14px}
+</style></head><body>
+<header><h1>Round 4: risky lines to hear</h1>
+<p>Lines picked by signs of risk, not by my own reading alone, so many may be fine. Each says what to listen for. Tap a word or a strip to hear it; words play exactly from their cut. Where I have a guess: tick <b>Correct issue</b> if I named the right fault, and <b>Guess is final</b> if every cut in my guess is right. Where I have none: tick <b>This is final</b> if the line is right. Unticked means no verdict.</p></header>
+<main id="list"></main>
+<footer>Nothing here is live. Your ticks and notes save as you go.</footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const L=JSON.parse(document.getElementById('data').textContent);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip=(e,i,kind)=>{const W=e[kind],span=e.t1-e.t0,X=t=>((t-e.t0)/span*100).toFixed(2)+'%';
+ const n=e.env.length,pts=e.env.map((v,k)=>`${(k/(n-1)*100).toFixed(2)},${(100-v*.5).toFixed(1)}`).join(' ');
+ return `<div class="strip ${kind==='guess'?'g':''}" data-i="${i}" data-k="${kind}"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,100 ${pts} 100,100" fill="var(--env)"/></svg>`+
+ W.map((w,j)=>`<div class="w${e.diff.includes(j)?' d':''}" data-j="${j}" style="left:${X(w[1])};width:calc(${X(w[2])} - ${X(w[1])})">${esc(w[0].replace(/[.;,]/g,''))}</div>`).join('')+'<div class="cur"></div></div>'};
+const heads={1:['Part 1: words opening on ਹ','ਹੈ, ਹਰਿ, ਹੋਇ, ਹੀ and ਹਉ after a vowel, a stop and a pause, including lines the dropped step would have moved.'],2:['Part 2: other blind spots','Soft openings, vowel openings, short endings, one-breath joins, repeated words, long holds, titles, and three Angs round 4 was not built on.']};
+let html='',lastP=0;
+L.forEach((e,i)=>{if(e.part!==lastP){html+=`<h2>${heads[e.part][0]}</h2><p class="ph">${heads[e.part][1]}</p>`;lastP=e.part}
+ const g=!!e.guess;
+ html+=`<section id="x${i}"><div class="t">${esc(e.text)}</div><div class="ref">Ang ${e.ang}, line ${e.line} · ${esc(e.kind)}</div>
+<span class="lb${e.label.startsWith('I think')?' off':''}">${esc(e.label)}</span><div class="f">${esc(e.note)}</div>
+<div class="lab">Round 4 (not live)</div>${strip(e,i,'now')}${g?'<div class="lab">My guess</div>'+strip(e,i,'guess'):''}
+<div class="ticks">${g?`<button id="b${i}-issue" data-i="${i}" data-t="issue" aria-pressed="false">✓ Correct issue</button><button id="b${i}-final" data-i="${i}" data-t="final" aria-pressed="false">✓ Guess is final</button>`:`<button id="b${i}-final" data-i="${i}" data-t="final" aria-pressed="false">✓ This is final</button>`}</div>
+<textarea class="nt" id="n${i}" data-i="${i}" rows="2" placeholder="Note (optional)" aria-label="Note"></textarea><div class="st" id="s${i}"></div></section>`});
+document.getElementById('list').innerHTML=html;
+let ctx=null,src=null,raf=0;const bufs={};
+const getCtx=()=>ctx||(ctx=new (window.AudioContext||window.webkitAudioContext)());
+const buf=i=>bufs[i]||(bufs[i]=fetch(L[i].clip).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((ok,no)=>getCtx().decodeAudioData(a,ok,no))).catch(x=>{delete bufs[i];throw x}));
+function stop(){if(src){try{src.stop()}catch(e){}src=null}cancelAnimationFrame(raf);document.querySelectorAll('.cur').forEach(c=>c.style.display='none');document.querySelectorAll('.w.on').forEach(w=>w.classList.remove('on'))}
+async function play(i,el,a,b,word){const c=getCtx();if(c.state==='suspended')c.resume();stop();const e=L[i];let B;try{B=await buf(i)}catch(x){document.getElementById('s'+i).textContent='The sound did not load. Tap again to retry.';return}
+ const s=c.createBufferSource();s.buffer=B;const gn=c.createGain();s.connect(gn);gn.connect(c.destination);const t=c.currentTime+.02,d=Math.max(.03,b-a);
+ gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(1,t+.004);gn.gain.setValueAtTime(1,t+Math.max(.004,d-.006));gn.gain.linearRampToValueAtTime(0,t+d);
+ s.start(t,Math.max(0,a-e.t0),d);src=s;if(word)word.classList.add('on');const cur=el.querySelector('.cur');cur.style.display='block';
+ const ws=el.querySelectorAll('.w'),W=e[el.dataset.k];
+ const tick=()=>{const p=a+(c.currentTime-t);if(p>b){stop();return}cur.style.left=((p-e.t0)/(e.t1-e.t0)*100)+'%';if(!word)ws.forEach((x,j)=>x.classList.toggle('on',p>=W[j][1]&&p<W[j][2]));raf=requestAnimationFrame(tick)};tick();s.onended=()=>{if(src===s)stop()}}
+const ticks={};let db=null;
+const id=(i,t)=>`a${L[i].ang}-l${L[i].line}-r1-${t}`;
+function show(){L.forEach((e,i)=>['issue','final'].forEach(t=>{const b=document.getElementById(`b${i}-${t}`);if(b)b.setAttribute('aria-pressed',!!ticks[id(i,t)])}))}
+function toggle(i,t){const k=id(i,t),on=!ticks[k],e=L[i],stEl=document.getElementById('s'+i);
+ if(on)ticks[k]={ang:e.ang,line:e.line,kind:t,hasGuess:!!e.guess,now:e.now,guess:e.guess||null,changed:e.diff,label:e.label,at:new Date().toISOString()};else delete ticks[k];show();
+ if(!db){stEl.textContent='Not saved: this view can\'t save ticks.';return}stEl.textContent='Saving…';
+ (on?db.doc('ticks/'+k).set(ticks[k]):db.doc('ticks/'+k).delete()).then(()=>{stEl.textContent='Saved'}).catch(()=>{stEl.textContent='Not saved. Tap again to retry.'})}
+document.getElementById('list').addEventListener('click',ev=>{
+ const tb=ev.target.closest('.ticks button');if(tb){toggle(+tb.dataset.i,tb.dataset.t);return}
+ const st=ev.target.closest('.strip');if(!st)return;const i=+st.dataset.i,e=L[i],W=e[st.dataset.k],w=ev.target.closest('.w');
+ if(w){const j=+w.dataset.j;play(i,st,W[j][1],W[j][2],w)}else play(i,st,W[0][1],W[W.length-1][2])});
+(async()=>{try{db=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){db=null}
+ if(!db)return;db.collection('ticks').onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache&&!s.docs.length)return;for(const k in ticks)delete ticks[k];s.docs.forEach(d=>{const x=d.data();if(x.kind==='note'){L.forEach((e,i)=>{if(id(i,'note')===d.id){const t=document.getElementById('n'+i);if(t&&document.activeElement!==t)t.value=x.note||''}})}else ticks[d.id]=x});show()},()=>{})})();
+const saveNote=t=>{const i=+t.dataset.i,e=L[i],k=id(i,'note'),stEl=document.getElementById('s'+i),v=t.value.trim();
+ if(!db){stEl.textContent='Not saved: this view can\'t save notes.';return}stEl.textContent='Saving…';
+ (v?db.doc('ticks/'+k).set({ang:e.ang,line:e.line,kind:'note',note:v,now:e.now,at:new Date().toISOString()}):db.doc('ticks/'+k).delete()).then(()=>{stEl.textContent='Saved'}).catch(()=>{stEl.textContent='Not saved'})};
+document.getElementById('list').addEventListener('change',ev=>{if(ev.target.classList.contains('nt'))saveNote(ev.target)});
+addEventListener('claude:export',e=>e.detail.setRows('#list',L.map((x,i)=>({Line:`Ang ${x.ang} line ${x.line}`,Kind:x.kind,Label:x.label,'Correct issue':ticks[id(i,'issue')]?'yes':'','Final':ticks[id(i,'final')]?'yes':''}))));
+}
+</script></body></html>

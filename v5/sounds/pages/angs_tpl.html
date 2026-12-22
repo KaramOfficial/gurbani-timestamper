@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timestamper: full Angs to hear</title>
+<meta name="claude:search" content="A listening page for a Gurbani word timestamper: three full Angs line by line, each line with its text and a thin strip of word boxes to play each word or the whole line, a note per line, and a button to mark each Ang as heard.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi:wght@400;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#14201b,#e8f0ec);--mut:light-dark(#5b6b64,#9fb0a8);--now:light-dark(#8d9b95,#55655e);--g:light-dark(#00463c,#7fd6b4);--acc:#ff6f59;--card:light-dark(#f3f6f4,#17221d);--env:light-dark(#d5ddd9,#26322d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:#00463c;color:#fff;padding:22px 16px 18px}
+header h1{font:700 28px/1.15 Inter,sans-serif;margin:0 auto 8px;max-width:900px}
+header p{margin:0 auto;max-width:900px;color:#e6f5c8;font-size:15px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--env);padding:8px 12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font:600 14px Inter,sans-serif;padding:6px 12px;border-radius:999px;border:1px solid var(--env)}
+nav a.done{background:var(--g);color:light-dark(#fff,#0f1714);border-color:var(--g)}
+main{max-width:900px;margin:0 auto;padding:4px 12px 40px}
+.ang{margin:22px 0 34px}
+.ah{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 2px 8px}
+.ah h2{font:700 22px Inter,sans-serif;margin:0}
+.heard{min-height:44px;border-radius:10px;border:2px solid var(--g);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;padding:0 14px}
+.heard[aria-pressed=true]{background:var(--g);color:light-dark(#fff,#0f1714)}
+.ln{padding:10px 4px 8px;border-bottom:1px solid var(--env)}
+.top{display:flex;align-items:flex-start;gap:8px}
+.pl{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--g);background:transparent;color:var(--g);font-size:14px;line-height:1;cursor:pointer}
+.tx{flex:1;font:600 18px/1.55 'Noto Sans Gurmukhi',sans-serif}
+.meta{font-size:12px;color:var(--mut);margin-top:1px}
+.tag{display:inline-block;border:1px solid var(--mut);border-radius:999px;padding:0 7px;margin-inline-start:6px;font-weight:600}
+.rk{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-inline-start:6px;vertical-align:middle}
+.strip{position:relative;height:30px;margin:6px 0 0 42px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.strip svg{position:absolute;inset:0;width:100%;height:100%}
+.w{position:absolute;top:2px;height:26px;border-radius:5px;background:var(--now);color:#fff;font:600 12.5px/26px 'Noto Sans Gurmukhi',sans-serif;text-align:center;overflow:hidden;white-space:nowrap;opacity:.92}
+.w.on{background:var(--acc);opacity:1}
+.cur{position:absolute;top:0;bottom:0;width:2px;background:var(--acc);display:none}
+.nb{margin:6px 0 0 42px;background:none;border:none;color:var(--mut);font:600 13px Inter,sans-serif;padding:6px 0;cursor:pointer}
+.nb.has{color:var(--g)}
+.na{margin-left:42px;display:none}
+.na.open{display:block}
+.why{font-size:13px;color:var(--mut);margin:2px 0 6px}
+.nt{width:100%;font:16px Inter,sans-serif;padding:8px;border-radius:8px;border:1px solid var(--now);background:transparent;color:var(--ink)}
+.st{font-size:12px;color:var(--mut);min-height:16px}
+footer{max-width:900px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-size:14px}
+</style></head><body>
+<header><h1>Round 4: three full Angs to hear</h1>
+<p>Every line in order. Tap a word to hear just that word, or ▶ for the whole line. Write a note under any line that sounds off. When you have heard a whole Ang, press <b>I've heard this Ang</b>: lines with a note become the next ones to fix, and every other line of that Ang becomes final at the times shown. A small red dot marks lines my checks flagged; the reason is in the note area.</p></header>
+<nav id="nav"></nav>
+<main id="list"></main>
+<footer>Nothing here is live. Notes save as you type.</footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LN=[];D.forEach((A,ai)=>A.lines.forEach((e,li)=>{e.ang=A.ang;e.ai=ai;LN.push(e)}));
+const strip=(e,i)=>{const W=e.words,span=e.t1-e.t0,X=t=>((t-e.t0)/span*100).toFixed(2)+'%';
+ const n=e.env.length,pts=e.env.map((v,k)=>`${(k/(n-1)*100).toFixed(2)},${(100-v).toFixed(1)}`).join(' ');
+ return `<div class="strip" data-i="${i}"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,100 ${pts} 100,100" fill="var(--env)"/></svg>`+
+ W.map((w,j)=>`<div class="w" data-j="${j}" style="left:${X(w[1])};width:calc(${X(w[2])} - ${X(w[1])})">${esc(w[0].replace(/[.;,]/g,''))}</div>`).join('')+'<div class="cur"></div></div>'};
+let html='';
+D.forEach((A,ai)=>{html+=`<div class="ang" id="ang${A.ang}"><div class="ah"><h2>Ang ${A.ang}</h2><button class="heard" id="h${ai}" data-a="${ai}" aria-pressed="false">I've heard this Ang</button></div>`;
+ A.lines.forEach(e=>{const i=LN.indexOf(e),has=e.words.length>0;
+  html+=`<div class="ln" id="l${i}"><div class="top">${has?`<button class="pl" data-i="${i}" aria-label="Play line ${e.line}">▶</button>`:'<span style="width:34px;flex:none"></span>'}<div style="flex:1"><div class="tx">${esc(e.text)}</div><div class="meta">Line ${e.line}${e.fin==='final'?'<span class="tag">final</span>':e.fin==='part'?'<span class="tag">part final</span>':''}${e.why?'<span class="rk" title="Flagged by my checks"></span>':''}</div></div></div>
+${has?strip(e,i):''}<button class="nb" id="nb${i}" data-i="${i}" aria-expanded="false">Note</button><div class="na" id="na${i}">${e.why?`<div class="why">Flagged by my checks: ${e.why.map(esc).join(' ')}</div>`:''}<textarea class="nt" id="n${i}" data-i="${i}" rows="2" placeholder="What sounds off?" aria-label="Note for line ${e.line}"></textarea><div class="st" id="s${i}"></div></div></div>`});
+ html+='</div>'});
+document.getElementById('list').innerHTML=html;
+document.getElementById('nav').innerHTML=D.map((A,ai)=>`<a href="#ang${A.ang}" id="nv${ai}">Ang ${A.ang}</a>`).join('');
+let ctx=null,src=null,raf=0;const bufs={};
+const getCtx=()=>ctx||(ctx=new (window.AudioContext||window.webkitAudioContext)());
+const buf=i=>bufs[i]||(bufs[i]=fetch(LN[i].clip).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((ok,no)=>getCtx().decodeAudioData(a,ok,no))).catch(x=>{delete bufs[i];throw x}));
+function stop(){if(src){try{src.stop()}catch(e){}src=null}cancelAnimationFrame(raf);document.querySelectorAll('.cur').forEach(c=>c.style.display='none');document.querySelectorAll('.w.on').forEach(w=>w.classList.remove('on'))}
+async function play(i,a,b,word){const c=getCtx();if(c.state==='suspended')c.resume();stop();const e=LN[i];let B;try{B=await buf(i)}catch(x){document.getElementById('s'+i).textContent='The sound did not load. Tap again to retry.';return}
+ if(LN[i+1]&&LN[i+1].clip)buf(i+1).catch(()=>{});
+ const s=c.createBufferSource();s.buffer=B;const gn=c.createGain();s.connect(gn);gn.connect(c.destination);const t=c.currentTime+.02,d=Math.max(.03,b-a);
+ gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(1,t+.004);gn.gain.setValueAtTime(1,t+Math.max(.004,d-.006));gn.gain.linearRampToValueAtTime(0,t+d);
+ s.start(t,Math.max(0,a-e.t0),d);src=s;const el=document.querySelector(`.strip[data-i="${i}"]`),cur=el.querySelector('.cur'),ws=el.querySelectorAll('.w');cur.style.display='block';if(word)word.classList.add('on');
+ const tick=()=>{const p=a+(c.currentTime-t);if(p>b){stop();return}cur.style.left=((p-e.t0)/(e.t1-e.t0)*100)+'%';if(!word)ws.forEach((x,j)=>x.classList.toggle('on',p>=e.words[j][1]&&p<e.words[j][2]));raf=requestAnimationFrame(tick)};tick();s.onended=()=>{if(src===s)stop()}}
+let db=null;const notes={},heard={};
+const nid=i=>`a${LN[i].ang}-l${LN[i].line}`;
+function showNote(i){const has=!!(notes[nid(i)]&&notes[nid(i)].note);const b=document.getElementById('nb'+i);b.classList.toggle('has',has);const open=document.getElementById('na'+i).classList.contains('open');b.textContent=(has?'✎ Note':'Note')+(open?' ▴':' ▾')}
+function showHeard(){D.forEach((A,ai)=>{const on=!!heard['a'+A.ang];document.getElementById('h'+ai).setAttribute('aria-pressed',on);document.getElementById('h'+ai).textContent=on?'✓ Heard (tap to undo)':"I've heard this Ang";document.getElementById('nv'+ai).classList.toggle('done',on)})}
+LN.forEach((e,i)=>showNote(i));
+const timers={};
+function saveNote(i){clearTimeout(timers[i]);const t=document.getElementById('n'+i),v=t.value.trim(),k=nid(i),e=LN[i],st=document.getElementById('s'+i);
+ if(!db){st.textContent='Not saved: this view can\'t save notes.';return}st.textContent='Saving…';
+ const val={ang:e.ang,line:e.line,note:v,words:e.words,final_before:e.fin||'',at:new Date().toISOString()};
+ if(v)notes[k]=val;else delete notes[k];showNote(i);
+ (v?db.doc('notes/'+k).set(val):db.doc('notes/'+k).delete()).then(()=>{st.textContent='Saved'}).catch(()=>{st.textContent='Not saved. Type again to retry.'})}
+document.getElementById('list').addEventListener('input',ev=>{const t=ev.target;if(!t.classList.contains('nt'))return;const i=+t.dataset.i;clearTimeout(timers[i]);document.getElementById('s'+i).textContent='';timers[i]=setTimeout(()=>saveNote(i),900)});
+document.getElementById('list').addEventListener('focusout',ev=>{const t=ev.target;if(t.classList&&t.classList.contains('nt')){const i=+t.dataset.i;const cur=(notes[nid(i)]||{}).note||'';if(t.value.trim()!==cur||timers[i])saveNote(i)}});
+document.getElementById('list').addEventListener('click',ev=>{
+ const hb=ev.target.closest('.heard');if(hb){const ai=+hb.dataset.a,A=D[ai],k='a'+A.ang,on=!heard[k];
+  if(!db){hb.textContent='Not saved: this view can\'t save';return}
+  const val={ang:A.ang,heard:true,at:new Date().toISOString(),lines:A.lines.map(e=>({line:e.line,words:e.words}))};
+  if(on)heard[k]=val;else delete heard[k];showHeard();
+  (on?db.doc('heard/'+k).set(val):db.doc('heard/'+k).delete()).catch(()=>{if(on)delete heard[k];else heard[k]=val;showHeard();hb.textContent='Not saved. Tap again'});return}
+ const nb=ev.target.closest('.nb');if(nb){const i=+nb.dataset.i,na=document.getElementById('na'+i);na.classList.toggle('open');nb.setAttribute('aria-expanded',na.classList.contains('open'));showNote(i);if(na.classList.contains('open'))document.getElementById('n'+i).focus({preventScroll:true});return}
+ const pl=ev.target.closest('.pl');if(pl){const i=+pl.dataset.i,e=LN[i];play(i,e.words[0][1],e.words[e.words.length-1][2]);return}
+ const st=ev.target.closest('.strip');if(!st)return;const i=+st.dataset.i,e=LN[i],w=ev.target.closest('.w');
+ if(w){const j=+w.dataset.j;play(i,e.words[j][1],e.words[j][2],w)}else play(i,e.words[0][1],e.words[e.words.length-1][2])});
+(async()=>{try{db=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){db=null}
+ if(!db)return;
+ db.collection('notes').onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache&&!s.docs.length)return;for(const k in notes)delete notes[k];s.docs.forEach(d=>{notes[d.id]=d.data()});
+  LN.forEach((e,i)=>{const t=document.getElementById('n'+i),x=notes[nid(i)];if(t&&document.activeElement!==t&&!timers[i]){t.value=x?x.note:'';}showNote(i)})},()=>{});
+ db.collection('heard').onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache&&!s.docs.length)return;for(const k in heard)delete heard[k];s.docs.forEach(d=>{heard[d.id]=d.data()});showHeard()},()=>{});
+})();
+addEventListener('claude:export',e=>e.detail.setRows('#list',LN.map((x,i)=>({Ang:x.ang,Line:x.line,Text:x.text,Note:(notes[nid(i)]||{}).note||'',Heard:heard['a'+x.ang]?'yes':''}))));
+}
+</script></body></html>
