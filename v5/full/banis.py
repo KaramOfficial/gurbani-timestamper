@@ -19,6 +19,27 @@ BANIS = [('japji-sahib', 'japji_sahib', 'sggs'), ('jaap-sahib', 'jaap_sahib', 'd
 # Kirtan Sohila's recording opens with two saloks that are not in its text (0-85 s); its lines 1-4
 # are sung from 87 s (heard on the sound picture, Dec 21).
 LINE_STARTS = {'kirtan_sohila': [87.0, 91.1, 96.7, 101.0, 106.0]}
+# a Bani's last lines sung again (the Bani-end repeat: words on the first singing, the second
+# singing folded into the closing verse marker, as SGGS's last line on Ang 1430):
+# {stem: (number of last lines, [start of the first of them, ..., end of the last], (repeat start, end))}
+# Jaap Sahib's closing couplet (॥੧੯੯॥) is sung twice; then the full Fateh, which is not in the
+# text, is spoken (2465.6 s to the end) and stays with no word (heard on the model's letters, Dec 22).
+END_REPEATS = {'jaap_sahib': (2, [2446.2, 2450.8, 2455.6], (2455.6, 2465.4))}
+
+
+def fix_end_repeat(stem, lines):
+    """Put a Bani's repeated last lines on their first singing (END_REPEATS)."""
+    if stem not in END_REPEATS:
+        return None
+    n, starts, _ = END_REPEATS[stem]
+    for i, L in enumerate(lines[-n:]):
+        a, b = L['start'], L['end']
+        na, nb = starts[i], starts[i + 1]
+        f = lambda t: na + (t - a) * (nb - na) / (b - a) if b > a else na
+        for w in L['words']:
+            w['start'], w['end'] = f(w['start']), f(w['end'])
+        L['start'], L['end'] = na, nb
+    return n
 
 
 def fix_windows(stem, lines):
@@ -98,6 +119,7 @@ def main():
             bani = json.load(open(js)); refs = flat_refs(bani)
             lines = [copy.deepcopy(L[i]) for L, i in refs]
             fix_windows(stem, lines)
+            n_rep = fix_end_repeat(stem, lines)
             full = V.load_audio(mp3); rules = get_rules(os.environ.get('GTS_GRANTH') or granth)
             # long Banis run in pieces of ~20 min, cut at line starts (one 4-hour run does not fit in memory)
             pieces, cur = [], []
@@ -116,6 +138,12 @@ def main():
                 d = {'lines': [dict(sh(x), words=[sh(w) for w in x['words']]) for x in pc], 'duration': end - off}
                 refr = V.find_refrains(d, [])
                 d2, reps = V.plan_repeats(d, rules); refr.update(reps)
+                if n_rep and pc is pieces[-1]:
+                    from markers import is_marker
+                    r0, r1 = END_REPEATS[stem][2]
+                    ws = [x for L in pc[-n_rep:] for x in L['words'] if not is_marker(x['word'])]
+                    refr[len(pc) - 1] = {'words': [s_ for s_ in V.sung_forms(ws, rules) if s_],
+                                         'span': (round(r0 - off, 2), round(r1 - off, 2))}
                 po, pr = T.align_safe(d2, wav, S, rules, F=V.Features(wav), refrains=refr)
                 for x in po['lines']:
                     x['start'] = x.get('start', 0) + off; x['end'] = x.get('end', 0) + off
