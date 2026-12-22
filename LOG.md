@@ -15,6 +15,7 @@ Newest first. See [GUIDE.md](GUIDE.md) for how each step is run.
   and a shorter breath test broke finals on 92:10 and 951:8).
 - Long-island rule narrowed: stretches up to 1.5 s and no longer than the word; no more end
   extension over an unowned stretch (Kirtan Sohila and Sukhmani moves in r2).
+- Full Fateh check of all 9 Bani recordings (model letters at each start and end, and Sukhmani's one long gap): only Jaap Sahib has the unwritten full Fateh, at its end (2465.6 s to the end). No word was on it before or now. Jaap's closing couplet is sung twice: now the Bani-end repeat (words on the first singing, the second in ॥੧੯੯॥); before, the last line was timed on the second singing.
 - Kirtan Sohila: lines 1-4 searched from 87 s (the recording opens with two saloks not in the
   text). Asa di Vaar added to the Banis; timed once its model output exists in lp/.
 - Line-by-line: finals 316/340, ticks 422/428, ear 9/10; 114 lines: 465:1 and 8:1 move.
