@@ -7,7 +7,7 @@ import sys, os, json, time, subprocess, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 mode, work, first, last = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
 BATCH = int(os.environ.get('BATCH', 20)); PUSH = int(os.environ.get('PUSH', 25))
-LP, TM, AU = f'{work}/lp', f'{work}/timing', os.environ.get('AUDIO', '/content/audio')
+LP, TM, AU = f'{work}/lp', os.environ.get('TIMING_DIR', f'{work}/timing'), os.environ.get('AUDIO', '/content/audio')
 V4D = os.environ['V4D']
 for d in (LP, TM, AU): os.makedirs(d, exist_ok=True)
 
@@ -29,6 +29,8 @@ def done(d):
     if d == TM:
         import glob
         return {int(os.path.basename(f)[3:].split('.')[0]) for f in glob.glob(f'{TM}/ang*.v5.json') + glob.glob(f'{TM}/ang*.error.json')}
+    if d == LP:
+        return {int(os.path.basename(f)[3:].split('.')[0]) for f in __import__('glob').glob(f'{LP}/ang*.lp.npz')}
     p = f'{d}/progress.json'
     return set(json.load(open(p))['done']) if os.path.exists(p) else set()
 

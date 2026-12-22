@@ -1,0 +1,8 @@
+# what the v6 fast timing run used on the Mac (Python 3.12.3; ffmpeg 9.1 on PATH for mp3 decode)
+numpy==2.5.5
+onnxruntime==1.32.0
+librosa==1.0.1
+scipy==1.18.1
+soundfile==0.14.0
+soxr==1.2.0
+numba==0.68.1
