@@ -387,7 +387,7 @@ def _breath_split(F, a0, T, idx, starts, ends, w, nlet, sung=None):
     word ends where the breath begins, the next word starts where the sound after
     it begins (a hiss included)."""
     snd = F.voiced[a0:a0 + T] | F.hiss[a0:a0 + T]
-    gap, reach = int(round(0.06 / V.HOP)), int(round(1.0 / V.HOP))
+    gap, reach = int(round(0.06 / V.HOP)), int(round(1.5 / V.HOP))
     for n, k in enumerate(idx[:-1]):
         nk = idx[n + 1]
         if nlet[k] >= w["fast_breath_word"] or ends[k] - starts[k] < 3:
@@ -396,30 +396,32 @@ def _breath_split(F, a0, T, idx, starts, ends, w, nlet, sung=None):
         if not b.any():
             continue
         r = np.nonzero(b)[0]
-        b0, b1 = starts[k] + int(r[0]), starts[k] + int(r[-1]) + 1  # the last breath in the word
-        # voice, a short silent hold, then sound: the closure of the word's own last stop
-        # (ਵੇ|ਦੁ of ਵੇਦੁ), not a breath
-        if sung is not None and _last_cons(sung[k]) in _STOPS and (b1 - b0) * V.HOP <= w["fast_closure_max"] \
-                and F.voiced[a0 + max(0, b0 - 3):a0 + b0].any():
+        g0 = int(r[-1])  # the last breath in the word
+        while g0 - 1 >= 0 and b[g0 - 1]:
+            g0 -= 1
+        b0, b1 = starts[k] + g0, starts[k] + int(r[-1]) + 1
+        # voice, a silent hold, then sound: the closure of the word's own last stop
+        # (ਵੇ|ਦੁ, ਅੰਮ੍ਰਿ|ਤੁ), not a breath
+        if sung is not None and nlet[k] >= 2 and _last_cons(sung[k]) in _STOPS \
+                and (b1 - b0) * V.HOP <= w["fast_closure_max"] and F.voiced[a0 + max(0, b0 - 3):a0 + b0].any():
             continue
         j = b1
         while j < starts[nk] and not snd[j]:
             j += 1
         if j >= starts[nk] or starts[nk] - j > reach or not snd[starts[k]:b0].any():
             continue
-        # the sound from j runs on to the next word's start with no gap over 60 ms
+        # the sound from j runs on to the next word's start with no gap over 60 ms, or to a
+        # breath that the next word itself holds (sung in two halves: ਪੁ | ਰਖੁ, Ang 1040)
+        nb = inhale_mask(F, a0 + j, a0 + starts[nk], w["line_break"])
         q, run = j, 0
         while q < starts[nk]:
             run = 0 if snd[q] else run + 1
             if run > gap:
                 break
             q += 1
-        if q < starts[nk]:
+        if q < starts[nk] and not (nb[q - j:].all() if q - j < len(nb) else False):
             continue
-        e = b0
-        while e > starts[k] + 1 and not snd[e - 1]:
-            e -= 1
-        ends[k] = e + int(round(0.02 / V.HOP))
+        ends[k] = b0
         starts[nk] = j
 
 
