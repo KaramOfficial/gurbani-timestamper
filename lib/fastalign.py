@@ -379,7 +379,7 @@ def _own_orphans(F, a0, T, idx, starts, ends, w, sung=None):
             break
 
 
-def _breath_split(F, a0, T, idx, starts, ends, w, nlet, sung=None):
+def _breath_split(F, a0, T, idx, starts, ends, w, nlet, sung=None, pace=0.25):
     """A short word never holds a breath (only a long joined word may, as the path
     allows). When one runs on across a breath and the sound after the breath runs
     straight into the next word's start, that sound is the next word's opening
@@ -392,6 +392,12 @@ def _breath_split(F, a0, T, idx, starts, ends, w, nlet, sung=None):
         nk = idx[n + 1]
         if nlet[k] >= w["fast_breath_word"] or ends[k] - starts[k] < 3:
             continue
+        # only a pair that looks wrong by its lengths: this word well over what its letters take
+        # and the next well under (one took the other's sound); good pairs are never touched
+        if w["fast_split_flag"]:
+            ex = lambda q: max(0.12, V.syllable_weight(sung[q]) * pace) / V.HOP
+            if (ends[k] - starts[k]) < 1.0 * ex(k) or (ends[nk] - starts[nk]) > 0.56 * ex(nk):
+                continue
         b = inhale_mask(F, a0 + starts[k], a0 + ends[k], w["line_break"])
         if not b.any():
             continue
@@ -419,7 +425,10 @@ def _breath_split(F, a0, T, idx, starts, ends, w, nlet, sung=None):
             if run > gap:
                 break
             q += 1
-        if q < starts[nk] and not (nb[q - j:].all() if q - j < len(nb) else False):
+        # (a breath inside a word is short: one over 0.35 s before the next word is a pause
+        # between words, and the sound before it ends this word: ਗਲੀ|ਈ ... ਢੂਢੀਐ, Ang 465 line 1)
+        if q < starts[nk] and not (q - j < len(nb) and nb[q - j:].all()
+                                   and (starts[nk] - q) * V.HOP <= 0.35):
             continue
         ends[k] = b0
         starts[nk] = j
@@ -663,7 +672,7 @@ def fast_line(F, sess, sung, a0, a1, pace, w):
     if w["fast_orphan"]:
         _own_orphans(F, a0, T, idx, starts, ends, w, sung)
     if w["fast_breath_split"]:
-        _breath_split(F, a0, T, idx, starts, ends, w, nlet, sung)
+        _breath_split(F, a0, T, idx, starts, ends, w, nlet, sung, pace)
     # confidence
     ok = True
     for k in idx:

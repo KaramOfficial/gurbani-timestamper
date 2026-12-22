@@ -11,8 +11,12 @@
 3. Karam's ticked versions (v5/testset/ticks.json, exported from the test page's "finals"): per
    line, boundaries within 50 ms of any version he ticked for it. WORSE when a line loses one.
 4. Karam's ear verdicts (v5/testset/ear_checks.json): OK/BAD per checked boundary. WORSE on OK -> BAD.
-5. Whole SGGS: Angs whose text or line count changed, and verse markers (॥N॥) held 2 s or longer.
-6. Banis: per Bani, lines and words that moved, the biggest moves (for a listen); WORSE only on
+5. Approved cuts: every word of every final and ticked line against his cut itself (not against
+   the old run): WORSE on a start or end off by more than 0.2 s, or on two neighbouring words
+   where one grew and the other shrank by more than 0.2 s (one took the other's sound).
+6. Whole SGGS: Angs whose text or line count changed, verse markers (॥N॥) held 2 s or longer,
+   and neighbouring words whose cut moved over 0.3 s against the old run (listed, for a listen).
+7. Banis: per Bani, lines and words that moved, the biggest moves (for a listen); WORSE only on
    changed text or a missing Bani.
 The last line reads RESULT: OK when nothing above is WORSE; anything else blocks a data update.
 This is the one scoring script: it scores whole runs, the timings that go live.
@@ -108,15 +112,20 @@ print('\n== Ticked versions (the test page ticks), boundaries within 50 ms of an
 ticks = json.load(open(f'{HERE}/ticks.json'))
 by = {}
 for t in ticks.values():
-    by.setdefault((t['ang'], t['line']), []).append(t['words'])
+    # a weak-spot approval counts only for the cuts it moved ('cuts'); a tick counts whole
+    m = {(k, 1 if e == 's' else 2) for k, e in t['cuts']} if 'cuts' in t else None
+    by.setdefault((t['ang'], t['line']), []).append((t['words'], m))
 tt = [0, 0, 0]; tworse = []
 for (a, ln), vs in sorted(by.items()):
     def tscore(ws):
         ws = [w for w in ws if not is_marker(w[0])]; k = 0
+        n = 0
         for i, w in enumerate(ws):
             for e in (1, 2):
-                k += any(i < len(v) and abs(w[e] - v[i][e]) <= 0.05 for v in vs)
-        return k, 2 * len(ws)
+                rel = [v for v, m in vs if i < len(v) and (m is None or (i, e) in m)]
+                if rel:
+                    n += 1; k += any(abs(w[e] - v[i][e]) <= 0.05 for v in rel)
+        return k, n
     (ko, n_), (kn, _) = tscore(words(lines(OLD, a)[ln - 1])), tscore(words(lines(NEW, a)[ln - 1]))
     tt[0] += n_; tt[1] += ko; tt[2] += kn
     if kn < ko:
@@ -125,6 +134,57 @@ for (a, ln), vs in sorted(by.items()):
         print(f'  Ang {a} line {ln}: old {ko}/{n_}, new {kn}/{n_}  better')
 print(f'  all: old {tt[1]}/{tt[0]}, new {tt[2]}/{tt[0]} ({len(by)} lines); worse lines: {tworse or "none"}')
 worse += tworse
+
+def pair_shifts(ref, ws, thr=0.2):
+    """Neighbouring words where the cut between them moved by more than thr s with one word
+    growing and the other shrinking (one took its neighbour's sound): (k, text)."""
+    out = []
+    for k in range(min(len(ref), len(ws)) - 1):
+        (w0, a0, b0), (w1, a1, b1) = ref[k], ref[k + 1]
+        (_, c0, d0), (_, c1, d1) = ws[k], ws[k + 1]
+        g0, g1 = (d0 - c0) - (b0 - a0), (d1 - c1) - (b1 - a1)
+        cut = ((d0 + c1) - (b0 + a1)) / 2
+        if abs(cut) > thr and g0 * g1 < 0 and min(abs(g0), abs(g1)) > thr:
+            out.append((k, f'{w0} {b0 - a0:.2f}->{d0 - c0:.2f} s, {w1} {b1 - a1:.2f}->{d1 - c1:.2f} s'))
+    return out
+
+
+print('\n== Approved cuts (your finals and every version you ticked), new run against them')
+appr = {}
+for e in ts['original']:
+    appr.setdefault((e['ang'], e['line']), []).append(([tuple(w) for w in e['final']], None))
+for t in ticks.values():
+    m = {(k, 1 if e == 's' else 2) for k, e in t['cuts']} if 'cuts' in t else None
+    appr.setdefault((t['ang'], t['line']), []).append(([tuple(w) for w in t['words'] if not is_marker(w[0])], m))
+nb = nf = 0; bad_lines = []
+for (a, ln), vs in sorted(appr.items()):
+    want = max(len(v) for v, m in vs)
+    ws = sung_words(NEW, a, ln, want)
+    far, near, ps = [], 0, []
+    whole = [v for v, m in vs if m is None and len(v) == len(ws)]
+    if whole:  # a whole approved version: the nearest one, every cut, and neighbour pairs
+        best = min(whole, key=lambda v: sum(abs(x - y) for x, y in zip(bounds(v), bounds(ws))))
+        far = [f'{w[0]} {"start" if i == 1 else "end"} {w[i]:.2f} (yours {v[i]:.2f})' for w, v in zip(ws, best) for i in (1, 2) if abs(w[i] - v[i]) > 0.2]
+        near = sum(1 for w, v in zip(ws, best) for i in (1, 2) if 0.05 < abs(w[i] - v[i]) <= 0.2)
+        ps = pair_shifts(best, ws)
+    else:  # approved cuts only: each one against its approved time
+        for v, m in vs:
+            if m is None or len(v) != len(ws):
+                continue
+            for k, i in sorted(m):
+                d_ = abs(ws[k][i] - v[k][i])
+                if d_ > 0.2:
+                    far.append(f'{ws[k][0]} {"start" if i == 1 else "end"} {ws[k][i]:.2f} (yours {v[k][i]:.2f})')
+                elif d_ > 0.05:
+                    near += 1
+        if not any(len(v) == len(ws) for v, m in vs):
+            far.append('word count differs from your cut')
+    nb += near; nf += len(far)
+    if far or ps:
+        bad_lines.append((a, ln))
+        print(f'  Ang {a} line {ln}: ' + '; '.join(far + [p[1] for p in ps]) + '  <-- WORSE')
+print(f'  {len(appr)} approved lines; cuts off by more than 0.2 s: {nf}; off by 50-200 ms: {nb}; failing lines: {bad_lines or "none"}')
+worse += bad_lines
 
 print('\n== Ear verdicts')
 for c in json.load(open(f'{HERE}/ear_checks.json'))['checks']:
@@ -155,6 +215,16 @@ for a in range(1, 1431):
                 if is_marker(w.get('word', '')) and w['end'] - w['start'] >= 2.0:
                     mk[d].append((a, i + 1, round(w['end'] - w['start'], 1)))
 print(f'  Angs with any change: {changed}; text/line count changed: {ch_text or "none"}')
+shifts = []
+for a in chg:
+    for i, (x, y) in enumerate(zip(lines(OLD, a), lines(NEW, a))):
+        o, n = spoken(x), spoken(y)
+        if [w[0] for w in o] == [w[0] for w in n]:
+            shifts += [(abs(((n[k][2] + n[k + 1][1]) - (o[k][2] + o[k + 1][1])) / 2), a, i + 1, t) for k, t in pair_shifts(o, n, 0.3)]
+shifts.sort(reverse=True)
+print(f'  neighbouring words where one took the other\'s sound (cut moved over 0.3 s), against the old run: {len(shifts)}')
+for d_, a, ln, t in shifts[:30]:
+    print(f'    Ang {a} line {ln}: {t}')
 print(f'  changed Angs: {chg}')
 print(f'  words whose start moved: {nst}; words that only ended earlier (word-end trim): {nend}')
 print(f'  verse markers held >= 2 s: old {len(mk["old"])}, new {len(mk["new"])}')

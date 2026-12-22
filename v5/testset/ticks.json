@@ -3181,7 +3181,7 @@
 "ver": "weak",
 "pre": 0,
 "at": "2026-12-22T04:33:48Z",
-"src": "weak-spot page: Karam marked this suggested timing good",
+"src": "weak-spot page: Karam marked this suggested timing good; counts only for the cuts it moved (Karam, Dec 22)",
 "words": [
 [
 "ਗਣਤ",
@@ -3233,6 +3233,16 @@
 399.82,
 401.77
 ]
+],
+"cuts": [
+[
+6,
+"e"
+],
+[
+7,
+"s"
+]
 ]
 },
 "a1094-l7-weak": {
@@ -3241,7 +3251,7 @@
 "ver": "weak",
 "pre": 0,
 "at": "2026-12-22T04:33:48Z",
-"src": "weak-spot page: Karam marked this suggested timing good",
+"src": "weak-spot page: Karam marked this suggested timing good; counts only for the cuts it moved (Karam, Dec 22)",
 "words": [
 [
 "ਆਪੇ",
@@ -3278,6 +3288,16 @@
 67.0,
 68.07
 ]
+],
+"cuts": [
+[
+3,
+"e"
+],
+[
+4,
+"s"
+]
 ]
 },
 "a1276-l10-weak": {
@@ -3286,7 +3306,7 @@
 "ver": "weak",
 "pre": 0,
 "at": "2026-12-22T04:33:48Z",
-"src": "weak-spot page: Karam marked this suggested timing good",
+"src": "weak-spot page: Karam marked this suggested timing good; counts only for the cuts it moved (Karam, Dec 22)",
 "words": [
 [
 "ਮੁਕਤਿ",
@@ -3328,6 +3348,16 @@
 121.24,
 122.42
 ]
+],
+"cuts": [
+[
+5,
+"e"
+],
+[
+6,
+"s"
+]
 ]
 },
 "a274-l15-weak": {
@@ -3336,7 +3366,7 @@
 "ver": "weak",
 "pre": 0,
 "at": "2026-12-22T04:33:48Z",
-"src": "weak-spot page: Karam marked this suggested timing good",
+"src": "weak-spot page: Karam marked this suggested timing good; counts only for the cuts it moved (Karam, Dec 22)",
 "words": [
 [
 "ਸਭ",
@@ -3368,6 +3398,16 @@
 101.3,
 102.49
 ]
+],
+"cuts": [
+[
+2,
+"e"
+],
+[
+3,
+"s"
+]
 ]
 },
 "a464-l31-weak": {
@@ -3376,7 +3416,7 @@
 "ver": "weak",
 "pre": 0,
 "at": "2026-12-22T04:33:48Z",
-"src": "weak-spot page: Karam marked this suggested timing good",
+"src": "weak-spot page: Karam marked this suggested timing good; counts only for the cuts it moved (Karam, Dec 22)",
 "words": [
 [
 "ਭੈ",
@@ -3403,6 +3443,16 @@
 261.1,
 262.28
 ]
+],
+"cuts": [
+[
+0,
+"e"
+],
+[
+1,
+"s"
+]
 ]
 },
 "a452-l21-weak": {
@@ -3411,7 +3461,7 @@
 "ver": "weak",
 "pre": 0,
 "at": "2026-12-22T04:33:48Z",
-"src": "weak-spot page: Karam marked this suggested timing good",
+"src": "weak-spot page: Karam marked this suggested timing good; counts only for the cuts it moved (Karam, Dec 22)",
 "words": [
 [
 "ਹਰਿ",
@@ -3463,6 +3513,16 @@
 208.55,
 209.32
 ]
+],
+"cuts": [
+[
+0,
+"e"
+],
+[
+1,
+"s"
+]
 ]
 },
 "a1040-l1-weak": {
@@ -3471,7 +3531,7 @@
 "ver": "weak",
 "pre": 0,
 "at": "2026-12-22T04:33:48Z",
-"src": "weak-spot page: Karam marked this suggested timing good",
+"src": "weak-spot page: Karam marked this suggested timing good; counts only for the cuts it moved (Karam, Dec 22)",
 "words": [
 [
 "ਸਰਬ",
@@ -3493,6 +3553,16 @@
 5.77,
 7.24
 ]
+],
+"cuts": [
+[
+1,
+"e"
+],
+[
+2,
+"s"
+]
 ]
 },
 "a283-l42-weak": {
@@ -3501,7 +3571,7 @@
 "ver": "weak",
 "pre": 0,
 "at": "2026-12-22T04:33:48Z",
-"src": "weak-spot page: Karam marked this suggested timing good",
+"src": "weak-spot page: Karam marked this suggested timing good; counts only for the cuts it moved (Karam, Dec 22)",
 "words": [
 [
 "ਭਗਤੁ",
@@ -3527,6 +3597,16 @@
 "ਲੋਇ",
 300.06,
 300.91
+]
+],
+"cuts": [
+[
+0,
+"e"
+],
+[
+1,
+"s"
 ]
 ]
 },
@@ -3587,6 +3667,788 @@
 "ਵੀਸਰੈ",
 229.83,
 231.49
+]
+]
+},
+"a1021-l9-weak": {
+"ang": 1021,
+"line": 9,
+"ver": "weak",
+"pre": 0,
+"at": "2026-12-22T15:44:27Z",
+"src": "weak-spot page: Karam marked the suggested timing good; counts only for the cuts it moved",
+"words": [
+[
+"ਆਪੇ",
+67.65,
+68.18
+],
+[
+"ਗਊ.",
+68.35,
+69.09
+],
+[
+"ਆਪੇ",
+69.45,
+70.22
+],
+[
+"ਰਖਵਾਲਾ",
+70.34,
+71.78
+]
+],
+"cuts": [
+[
+1,
+"e"
+],
+[
+2,
+"s"
+]
+]
+},
+"a569-l26-weak": {
+"ang": 569,
+"line": 26,
+"ver": "weak",
+"pre": 0,
+"at": "2026-12-22T15:44:27Z",
+"src": "weak-spot page: Karam marked the suggested timing good; counts only for the cuts it moved",
+"words": [
+[
+"ਨਾਨਕ.",
+255.77,
+256.97
+],
+[
+"ਮਾਣਸ",
+257.36,
+258.55
+],
+[
+"ਜਨਮੁ",
+258.64,
+259.81
+],
+[
+"ਦੁਲੰਭੁ",
+260.26,
+261.65
+],
+[
+"ਹੈ;",
+261.65,
+262.24
+],
+[
+"ਸਤਿਗੁਰਿ",
+262.69,
+264.45
+],
+[
+"ਬੂਝ",
+264.98,
+265.96
+],
+[
+"ਬੁਝਾਈ",
+266.18,
+267.33
+]
+],
+"cuts": [
+[
+4,
+"e"
+],
+[
+5,
+"s"
+]
+]
+},
+"a898-l53-weak": {
+"ang": 898,
+"line": 53,
+"ver": "weak",
+"pre": 0,
+"at": "2026-12-22T15:44:27Z",
+"src": "weak-spot page: Karam marked the suggested timing good; counts only for the cuts it moved",
+"words": [
+[
+"ਸੇਵਕੁ",
+307.76,
+309.33
+],
+[
+"ਅਪਨੀ;",
+309.46,
+310.27
+],
+[
+"ਲਾਇਓ",
+310.39,
+311.57
+],
+[
+"ਸੇਵ",
+311.66,
+312.8
+]
+],
+"cuts": [
+[
+0,
+"e"
+],
+[
+1,
+"s"
+]
+]
+},
+"a180-l4-weak": {
+"ang": 180,
+"line": 4,
+"ver": "weak",
+"pre": 0,
+"at": "2026-12-22T15:44:27Z",
+"src": "weak-spot page: Karam marked the suggested timing good; counts only for the cuts it moved",
+"words": [
+[
+"ਹੋਨੁ",
+21.98,
+23.31
+],
+[
+"ਨ",
+23.49,
+23.92
+],
+[
+"ਪਾਈਐ;",
+24.0,
+25.02
+],
+[
+"ਰਾਮ",
+25.5,
+26.5
+],
+[
+"ਕੇ",
+26.6,
+27.14
+],
+[
+"ਦਾਸਾ",
+27.29,
+28.63
+]
+],
+"cuts": [
+[
+2,
+"e"
+],
+[
+3,
+"s"
+]
+]
+},
+"a1107-l6-weak": {
+"ang": 1107,
+"line": 6,
+"ver": "weak",
+"pre": 0,
+"at": "2026-12-22T15:44:27Z",
+"src": "weak-spot page: Karam marked the suggested timing good; counts only for the cuts it moved",
+"words": [
+[
+"ਪ੍ਰਿਅ",
+61.55,
+62.56
+],
+[
+"ਬਾਝੁ",
+62.76,
+64.16
+],
+[
+"ਦੁਹੇਲੀ.",
+64.28,
+65.48
+],
+[
+"ਕੋਇ,",
+66.15,
+66.96
+],
+[
+"ਨ",
+67.15,
+67.8
+],
+[
+"ਬੇਲੀ;",
+67.91,
+68.95
+],
+[
+"ਗੁਰਮੁਖਿ",
+69.64,
+71.26
+],
+[
+"ਅੰਮ੍ਰਿਤੁ",
+71.6,
+73.6
+],
+[
+"ਪੀਵਾਂ",
+73.87,
+75.13
+]
+],
+"cuts": [
+[
+7,
+"e"
+]
+]
+},
+"a44-l10-weak": {
+"ang": 44,
+"line": 10,
+"ver": "weak",
+"pre": 0,
+"at": "2026-12-22T15:44:27Z",
+"src": "weak-spot page: Karam marked the suggested timing good; counts only for the cuts it moved",
+"words": [
+[
+"ਜਨਮੁ",
+77.11,
+78.59
+],
+[
+"ਪਦਾਰਥੁ",
+78.73,
+79.66
+],
+[
+"ਸਫਲੁ",
+80.8,
+82.49
+],
+[
+"ਹੈ;",
+82.49,
+83.28
+],
+[
+"ਜੇ",
+83.86,
+84.52
+],
+[
+"ਸਚਾ",
+84.58,
+85.51
+],
+[
+"ਸਬਦੁ",
+85.51,
+86.95
+],
+[
+"ਕਥਿ",
+87.12,
+88.04
+]
+],
+"cuts": [
+[
+6,
+"e"
+]
+]
+},
+"a122-l1-weak": {
+"ang": 122,
+"line": 1,
+"ver": "weak",
+"pre": 0,
+"at": "2026-12-22T15:44:27Z",
+"src": "weak-spot page: Karam marked the suggested timing good; counts only for the cuts it moved",
+"words": [
+[
+"ਮਾਇਆ",
+0.55,
+1.54
+],
+[
+"ਮੋਹੁ",
+1.8,
+2.72
+],
+[
+"ਇਸੁ",
+2.91,
+3.74
+],
+[
+"ਮਨਹਿ",
+3.86,
+4.78
+],
+[
+"ਨਚਾਏ;",
+4.99,
+6.16
+],
+[
+"ਅੰਤਰਿ",
+6.89,
+8.26
+],
+[
+"ਕਪਟੁ",
+8.37,
+9.9
+],
+[
+"ਦੁਖੁ",
+10.36,
+11.28
+],
+[
+"ਪਾਵਣਿਆ",
+11.46,
+12.82
+]
+],
+"cuts": [
+[
+6,
+"e"
+]
+]
+},
+"a1423-l20-weak": {
+"ang": 1423,
+"line": 20,
+"ver": "weak",
+"pre": 0,
+"at": "2026-12-22T15:44:27Z",
+"src": "weak-spot page: Karam marked the suggested timing good; counts only for the cuts it moved",
+"words": [
+[
+"ਜਿਨਾ.",
+235.4,
+236.31
+],
+[
+"ਇਕ",
+236.44,
+237.24
+],
+[
+"ਮਨਿ",
+237.39,
+238.26
+],
+[
+"ਇਕ",
+238.53,
+238.76
+],
+[
+"ਚਿਤਿ",
+239.71,
+240.87
+],
+[
+"ਧਿਆਇਆ;",
+241.11,
+242.12
+],
+[
+"ਸਤਿਗੁਰ",
+243.03,
+244.67
+],
+[
+"ਸਉ",
+244.72,
+245.52
+],
+[
+"ਚਿਤੁ",
+245.73,
+246.61
+],
+[
+"ਲਾਇ",
+246.73,
+247.81
+]
+],
+"cuts": [
+[
+1,
+"e"
+]
+]
+},
+"a954-l50-weak": {
+"ang": 954,
+"line": 50,
+"ver": "weak",
+"pre": 0,
+"at": "2026-12-22T15:44:27Z",
+"src": "weak-spot page: Karam marked the suggested timing good; counts only for the cuts it moved",
+"words": [
+[
+"ਨਾਨਕ.",
+406.96,
+408.46
+],
+[
+"ਗਾਹਕੁ",
+408.65,
+410.54
+],
+[
+"ਕਿਉ",
+410.85,
+411.76
+],
+[
+"ਲਏ;",
+411.86,
+412.79
+],
+[
+"ਸਕੈ",
+413.45,
+414.52
+],
+[
+"ਨ.",
+414.52,
+414.94
+],
+[
+"ਵਸਤੁ",
+415.06,
+416.73
+],
+[
+"ਪਛਾਣਿ",
+416.94,
+418.36
+]
+],
+"cuts": [
+[
+1,
+"e"
+]
+]
+},
+"a1290-l10-weak": {
+"ang": 1290,
+"line": 10,
+"ver": "weak",
+"pre": 0,
+"at": "2026-12-22T15:44:27Z",
+"src": "weak-spot page: Karam marked the suggested timing good; counts only for the cuts it moved",
+"words": [
+[
+"ਜਜਿ",
+109.29,
+110.58
+],
+[
+"ਕਾਜਿ",
+110.9,
+111.98
+],
+[
+"ਵੀਆਹਿ",
+112.24,
+113.36
+],
+[
+"ਸੁਹਾਵੈ;",
+113.43,
+114.85
+],
+[
+"ਓਥੈ",
+115.52,
+116.77
+],
+[
+"ਮਾਸੁ",
+116.9,
+118.46
+],
+[
+"ਸਮਾਣਾ",
+118.58,
+119.89
+]
+],
+"cuts": [
+[
+5,
+"e"
+]
+]
+},
+"a562-l39-weak": {
+"ang": 562,
+"line": 39,
+"ver": "weak",
+"pre": 0,
+"at": "2026-12-22T15:44:27Z",
+"src": "weak-spot page: Karam marked the suggested timing good; counts only for the cuts it moved",
+"words": [
+[
+"ਨਾਨਕ",
+308.42,
+309.59
+],
+[
+"ਸਾਹਿਬੁ",
+309.59,
+311.05
+],
+[
+"ਭਰਪੁਰਿ",
+311.48,
+313.04
+],
+[
+"ਲੀਣਾ",
+313.14,
+314.09
+]
+],
+"cuts": [
+[
+2,
+"e"
+]
+]
+},
+"a366-l31-weak": {
+"ang": 366,
+"line": 31,
+"ver": "weak",
+"pre": 0,
+"at": "2026-12-22T15:44:27Z",
+"src": "weak-spot page: Karam marked the suggested timing good; counts only for the cuts it moved",
+"words": [
+[
+"ਸਤਿਗੁਰੁ",
+268.8,
+270.97
+],
+[
+"ਪੁਰਖੁ",
+271.3,
+272.82
+],
+[
+"ਪਾਇਆ;",
+273.4,
+274.3
+],
+[
+"ਵਡਭਾਗੁ",
+274.63,
+276.96
+]
+],
+"cuts": [
+[
+1,
+"s"
+]
+]
+},
+"a218-l25-weak": {
+"ang": 218,
+"line": 25,
+"ver": "weak",
+"pre": 0,
+"at": "2026-12-22T15:44:27Z",
+"src": "weak-spot page: Karam marked the suggested timing good; counts only for the cuts it moved",
+"words": [
+[
+"ਮਿਲਿ",
+273.11,
+274.23
+],
+[
+"ਸਾਧੂਸੰਗਿ",
+274.43,
+276.51
+],
+[
+"ਉਧਾਰੁ",
+277.02,
+278.94
+],
+[
+"ਹੋਇ;",
+278.98,
+280.02
+],
+[
+"ਮੁਖ",
+280.42,
+281.47
+],
+[
+"ਊਜਲ",
+281.47,
+282.87
+],
+[
+"ਦਰਬਾਰਿ",
+283.33,
+285.43
+]
+],
+"cuts": [
+[
+2,
+"s"
+]
+]
+},
+"a1088-l24-weak": {
+"ang": 1088,
+"line": 24,
+"ver": "weak",
+"pre": 0,
+"at": "2026-12-22T15:44:27Z",
+"src": "weak-spot page: Karam marked the suggested timing good; counts only for the cuts it moved",
+"words": [
+[
+"ਕਿਰਪਾ",
+194.49,
+195.83
+],
+[
+"ਕਰਿ",
+196.04,
+196.93
+],
+[
+"ਕੈ",
+197.11,
+198.21
+],
+[
+"ਆਪਣੀ;",
+198.25,
+198.91
+],
+[
+"ਗੁਰਸਬਦਿ",
+199.45,
+202.24
+],
+[
+"ਮਿਲਾਇਆ",
+202.44,
+203.9
+]
+],
+"cuts": [
+[
+4,
+"s"
+]
+]
+},
+"a1430-l12-weak": {
+"ang": 1430,
+"line": 12,
+"ver": "weak",
+"pre": 0,
+"at": "2026-12-22T15:44:27Z",
+"src": "weak-spot page: Karam marked the suggested timing good; counts only for the cuts it moved",
+"words": [
+[
+"ਗੋਡਕਰੀ",
+95.64,
+97.29
+],
+[
+"ਅਰੁ",
+97.57,
+98.39
+],
+[
+"ਦੇਵਗੰਧਾਰੀ",
+98.62,
+101.89
+]
+],
+"cuts": [
+[
+2,
+"s"
+]
+]
+},
+"a1046-l27-weak": {
+"ang": 1046,
+"line": 27,
+"ver": "weak",
+"pre": 0,
+"at": "2026-12-22T15:44:27Z",
+"src": "weak-spot page: Karam marked the suggested timing good; counts only for the cuts it moved",
+"words": [
+[
+"ਇਕਿ",
+250.64,
+251.51
+],
+[
+"ਅਹਿਨਿਸਿ",
+252.11,
+254.3
+],
+[
+"ਨਾਮਿ",
+254.87,
+255.93
+],
+[
+"ਰਤੇ",
+256.06,
+257.22
+],
+[
+"ਨਿਰੰਕਾਰੀ",
+257.48,
+259.11
+]
+],
+"cuts": [
+[
+1,
+"s"
 ]
 ]
 }
