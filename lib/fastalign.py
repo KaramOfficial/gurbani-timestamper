@@ -318,6 +318,20 @@ def _own_orphans(F, a0, T, idx, starts, ends, w, sung=None):
         lo = ends[idx[n - 1]] if n else 0
         hi = starts[k]
         for i0, i1 in _voiced_runs(vv, lo, hi, 3):
+            if n and i1 - i0 > imax and w["fast_long_orphan"]:
+                # a long sung stretch between two words that the path left to no
+                # word (the model put ਸਾਧਸੰਗੇਣ's first letters on its second ਸ,
+                # Ang 1355): it is the nearer word's, with any hiss just before it
+                if i1 - i0 >= imax and hi - i1 <= i0 - lo:
+                    j = i0
+                    hs = F.hiss[a0:a0 + T]
+                    while j - 1 > lo and hs[max(lo, j - 6):j].any():
+                        j -= 1
+                    starts[k] = j
+                    break
+                ends[idx[n - 1]] = i1
+                lo = i1
+                continue
             if i1 - i0 < imin or i1 - i0 > imax:
                 continue
             before, after = i0 - lo, hi - i1
