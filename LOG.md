@@ -97,3 +97,9 @@ Newest first. See [GUIDE.md](GUIDE.md) for how each step is run.
 - 114 test lines: identical to q16 except 1132:17 (ਦੁਖੁ keeps its last syllable, ends 186.80 not 186.06).
 - Still off: 180:4, 562:39, 569:26, 898:53, 926:21, 1290:10 (short pauses broken up by hiss, so no clean pause to cut in).
 - 43 neighbouring pairs moved over 0.3 s in the 31 Angs, mostly short words (ਆਪੇ, ਆਪਿ, ਵਿਚਿ) getting back their first syllable. Needs Karam's ear before a full run. Timing only; no new model pass.
+
+## 2026-12-22 Round 4 prototype: sound-by-sound match of the whole line (branch claude/round4-sounds)
+- Karam's design: write each word as its sung sounds and match the line in order; ਿ/ੁ never silent; mukta a expected.
+- Approved cuts off by more than 0.2 s: live t65 52 of 674, Round 3b 33 of 176 (its 31 Angs), new 12 of 674. Held-back third: live 24, new 1 of 172.
+- All 6 lines Round 3b left off and all 6 faults it introduced are right. Still off: line starts on 1:1 (ੴ), 77:3, 96:24, 1046:27, small ones.
+- Moves vs live: 831 of 31,530 cuts (57 Angs) differ by more than 0.2 s; not yet heard.
