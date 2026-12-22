@@ -12,7 +12,7 @@ import v5align as V
 from crest import crests,sylrange
 from phon import sounds
 SRC,DST=sys.argv[1],sys.argv[2]; os.makedirs(DST,exist_ok=True)
-STEP1=os.environ.get('REBAL','0')=='1'; STEP2=os.environ.get('SOFT','1')=='1'; SOFT=set(os.environ.get('SOFTSET','h').split(','))
+STEP1=os.environ.get('REBAL','0')=='1'; STEP2=os.environ.get('SOFT','0')=='1'; SOFT=set(os.environ.get('SOFTSET','h').split(','))
 log=[]
 for f in glob.glob(f'{SRC}/ang*.v5.json'):
     a=int(re.search(r'ang(\d+)\.v5',f).group(1))

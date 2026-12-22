@@ -30,6 +30,22 @@ def lines():
                 if abs(x[2]-y[2])>.05: c.add((k,'e'))
             if (a,l) in L and L[(a,l)]['cuts'] is None: continue
             L[(a,l)]=dict(words=ws,cuts=c,src='guess-issue')
+    # test version check page (Dec 22 18:55): 1046:27 and 12:2 final; issue cuts approved on 954:36 and 1430:37 (1272:25 cut not approved)
+    G2=json.load(open('/home/claude/aud/guess2.json'))
+    for key,mode in [('1046:27','final'),('12:2','final'),('954:36','issue'),('1430:37','issue')]:
+        a,l=map(int,key.split(':')); g=G2[key]; ws=[tuple(w) for w in g['guess']]
+        if mode=='final': L[(a,l)]=dict(words=ws,cuts=None,src='check-final')
+        else:
+            c=set()
+            for k,(x,y) in enumerate(zip(g['now'],g['guess'])):
+                if abs(x[1]-y[1])>.05: c.add((k,'s'))
+                if abs(x[2]-y[2])>.05: c.add((k,'e'))
+            if (a,l) in L and L[(a,l)]['cuts'] is None: continue
+            if (a,l) in L: L[(a,l)]['cuts']|=c; L[(a,l)]['words']=ws
+            else: L[(a,l)]=dict(words=ws,cuts=c,src='check-issue')
+    # round 4 check page (Dec 22 19:45): 283:25 and 917:7 final at t65's cuts
+    for key,ws in json.load(open('/home/claude/aud/guess3.json')).items():
+        a,l=map(int,key.split(':')); L[(a,l)]=dict(words=[tuple(w) for w in ws],cuts=None,src='check2-final')
     return {k:v for k,v in L.items() if audio(k[0])}
 def held(k): return int(hashlib.md5(f'{k[0]}:{k[1]}'.encode()).hexdigest(),16)%3==0
 def feats(a,t0,t1):
