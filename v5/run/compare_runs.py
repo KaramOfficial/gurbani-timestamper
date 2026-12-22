@@ -41,12 +41,25 @@ def spoken(L):
     return [w for w in words(L) if not is_marker(w[0])]
 
 
+def sung_words(d, a, ln, want):
+    """The line's spoken words; where a final holds the refrain sung after the line (Ang 951
+    line 8), the words with the refrain from the run's report (.rep.json), which times each
+    refrain word that the data folds into the verse marker."""
+    ws = spoken(lines(d, a)[ln - 1])
+    rp = f'{d}/ang{a}.v5.rep.json'
+    if len(ws) != want and os.path.exists(rp):
+        r = json.load(open(rp))['lines'][ln - 1]
+        if r and len(r['words']) == want:
+            return [(w['word'], w['start'], w['end']) for w in r['words']]
+    return ws
+
+
 ts = json.load(open(f'{HERE}/testset.json'))
 print('== Finalized lines (Karam\'s final timings), boundaries within 50 ms')
 tot = [0, 0, 0]; worse = []
 for e in ts['original']:
     a, ln, fin = e['ang'], e['line'], e['final']
-    o, n = spoken(lines(OLD, a)[ln - 1]), spoken(lines(NEW, a)[ln - 1])
+    o, n = sung_words(OLD, a, ln, len(fin)), sung_words(NEW, a, ln, len(fin))
     fb = bounds(fin)
     def score(ws):
         b = bounds(ws)

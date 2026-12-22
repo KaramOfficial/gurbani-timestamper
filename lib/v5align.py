@@ -289,7 +289,8 @@ W = dict(
     gap_sound=0.0,  # per 10 ms frame of any non-quiet sound left between words (ਖਰਚੁ's ਚੁ)
     lead_room=0.8,  # s: how far before V4's first word a line's search may start
     line_break=0.2,
-    brk_room=0.3,   # s: a line break closer than this to the line's window start is ignored
+    brk_room=0.3,
+    end_trim=1,     # 1: word ends trimmed to where the body sound ends (as the test page)   # s: a line break closer than this to the line's window start is ignored
     sent_open=1,
     break_unvoiced=1,
     after_break=1,
@@ -806,6 +807,20 @@ def plan_repeats(data, rules):
     return d, out
 
 
+def _trim_end(lv, s, e, db=20.0, minrun=0.05, pad=0.02):
+    """Where a word's body sound ends: the last 10 ms frame within db of its loud level (80th
+    percentile), when at least minrun of quieter sound follows inside the word."""
+    i0, i1 = int(round(s / 0.01)), int(round(e / 0.01))
+    if i1 - i0 < 8:
+        return e
+    seg = lv[i0:i1]
+    idx = np.nonzero(seg >= np.percentile(seg, 80) - db)[0]
+    if not len(idx) or (len(seg) - 1 - idx[-1]) < int(minrun / 0.01):
+        return e
+    ne = round(float((i0 + idx[-1] + 1) * 0.01 + pad), 2)
+    return ne if ne - s >= 0.08 else e
+
+
 def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_curves=True, pins=None, F=None, refrains=None):
     """Align every line of one job. data: the V4 final (app_data shape).
     pins: {(line index, word index): start} from a person (overrides);
@@ -1201,6 +1216,21 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
         prev_sent = (a0 + starts[n]) * HOP if len(starts) > n else None
         report["lines"].append(dict(line=li + 1, words=out, total=round(total, 2), pace=round(pace, 3), path="fast" if fast_used else ("v5 band" if fast_band else "v5") if (not w["fast"] or fast_band) else ("v5" if not w["fast"] else "v5 (fast unsure: " + ", ".join(f"{sung_s[k] if k >= 0 else 'line'} {'/'.join(b)}" for k, b in (fast or {}).get("why", [])) + ")"),
                                     region=[round(t0, 2), round(t1, 2)]))
+    if w["end_trim"]:
+        # a word ends where its body sound ends: the level falls 20 dB below the word's loud
+        # level and stays down 50 ms (the test page's trim, so the data plays what Karam
+        # ticks). Done after every line is placed, so no window moves
+        import librosa
+        r_ = librosa.feature.rms(y=wav, frame_length=480, hop_length=160, center=True)[0]
+        lvl = 20 * np.log10(np.maximum(r_, 1e-6))
+        for L, rl in zip(lines, report["lines"]):
+            for o in (rl or {}).get("words", []):
+                if o.get("refrain"):
+                    continue
+                e = _trim_end(lvl, o["start"], o["end"])
+                if e < o["end"]:
+                    o["end"] = e
+                    L["words"][o["k"]]["end"] = e
     _park(lines)
     return d, report
 
