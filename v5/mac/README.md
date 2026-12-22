@@ -2,8 +2,8 @@
 
 This produced the v6 fast data now live in the Checker (`data/backup/v6fast/`,
 `reader-v6fast/`) and the Reader (build t65). The model is not run again: the timing
-pass reads the saved model output in release
-[`model-output-v6`](https://github.com/KaramOfficial/gurbani-timestamper/releases/tag/model-output-v6).
+pass reads the saved model output, which lives on **Google Drive** in `MyDrive/gts_v5/lp`
+(the Drive account the Colab GPU pass wrote to; it is not in a GitHub release).
 
 ## 1. Code
 
@@ -23,7 +23,7 @@ What this branch adds:
   (marked `clamped: true` in the `.rep.json`; no Ang needed it at 75f6999).
 - `v5/full/banis.py`, `v5/full/start.py`: the Bani job and the Colab launcher (from
   `claude/v5-testset`).
-- `v5/mac/`: these notes, `run_v6fast.sh`, `fetch_lp.sh`, `to_checker.sh`, `compare_runs.py`,
+- `v5/mac/`: these notes, `run_v6fast.sh`, `lp_manifest.json`, `to_checker.sh`, `compare_runs.py`,
   `check_markers.py`, `requirements.txt`.
 
 ## 2. Environment
@@ -37,11 +37,15 @@ onnxruntime is needed by the imports only: the timing pass doesn't run the model
 
 | What | Where from |
 |---|---|
-| Model output `lp/ang<N>.lp.npz`, `lp/<bani>.lp.npz` | release `model-output-v6`: `W=... v5/mac/fetch_lp.sh` (downloads, checks sha256, unpacks) |
+| Model output `lp/ang<N>.lp.npz`, `lp/<bani>.lp.npz` | Drive `MyDrive/gts_v5/lp` (1430 Ang files + 8 Bani files + `progress.json`, ~12 GB); copy into `$W/lp`. In Colab, mount Drive and point `W` at `/content/drive/MyDrive/gts_v5`. `v5/mac/lp_manifest.json` has every file's size and sha256 to check a copy |
 | Ang audio `audio/ang<N>.mp3` | fetched by `driver.py` from `karamofficial.github.io/gurbani-audio-{1,2,3}` (Angs 1–500, 501–1000, 1001–1430) |
 | Bani mp3 + json `banis/<stem>.{mp3,json}` | fetched by `banis.py` from `karamofficial.github.io/gurbani-checker/data/<folder>/` |
 | V4 files (text, line cuts) | Checker repo, `data/backup/v4-files/` (`V4D`) |
 | Feature cache `audio_features_cache/` | optional; built on the first run |
+
+Checked 21 Dec: Drive holds all 1438 `.lp.npz` files, by name and size, the same as the Mac's.
+The release `model-output-v6` on this repo was started and stopped: it holds only
+manifests, no model output, and is unused.
 
 ## 4. Run
 

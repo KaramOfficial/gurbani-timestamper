@@ -1,7 +1,7 @@
 #!/bin/bash
 # v6 fast timing pass over saved model output, on one machine (CPU only).
 #   W=/path/to/work OUT=v6fast3 V4D=/path/to/gurbani-checker/data/backup/v4-files v5/mac/run_v6fast.sh
-# W must hold lp/ (the model-output-v6 release, unpacked). Ang audio is fetched into $W/audio,
+# W must hold lp/ (the saved model output, from Drive MyDrive/gts_v5/lp). Ang audio is fetched into $W/audio,
 # Bani mp3/json into $W/banis. Output: $W/$OUT/ang<N>.v5.json (+ .rep.json), $W/${OUT}_banis/.
 # N parallel Ang shards (default 6); the Bani job runs alongside.
 set -e

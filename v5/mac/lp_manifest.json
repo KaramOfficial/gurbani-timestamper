@@ -1,0 +1,5757 @@
+{
+"what": "Saved model output (Drive MyDrive/gts_v5/lp): size and sha256 of each file",
+"files": {
+"ang1.lp.npz": {
+"size": 4366950,
+"sha256": "70ecf64934d50930a5a81bf8d5398637060270c9ff01bda2e7ea94ac8ab05bfc"
+},
+"ang2.lp.npz": {
+"size": 8602916,
+"sha256": "458ca5a47683bb7a6dd74b0fd9def4807b47f3be7683f19bafbfb2b81b856b3f"
+},
+"ang3.lp.npz": {
+"size": 9032992,
+"sha256": "18fc71aa587b64eafacd064624e4ba77367210649253f8efa55090c681a9ec12"
+},
+"ang4.lp.npz": {
+"size": 8192184,
+"sha256": "d04fb5a398229bbb5dc80f463df7b741907818f0b90d63ace1642dd9a9f71553"
+},
+"ang5.lp.npz": {
+"size": 8588534,
+"sha256": "fee99da7e0106adcaa48e4f47e23555e8ca369551b1adabf7a7e333ab9e95a18"
+},
+"ang6.lp.npz": {
+"size": 8575043,
+"sha256": "e877e02eb53cbf804a6398a9a03dc1dd984a8c3146a768967663d520b8a7c4a0"
+},
+"ang7.lp.npz": {
+"size": 8556507,
+"sha256": "e3b7c0a9967a1426fb5d7335f24461337fc71beaecb9b2cd22eda81b15ae8b40"
+},
+"ang8.lp.npz": {
+"size": 7979110,
+"sha256": "0c6c3011a614eaf991c8e289baedac1d26a5cbc85c127cf9abe1465c534f994a"
+},
+"ang9.lp.npz": {
+"size": 7341483,
+"sha256": "846b6c539bc54b911f44a1e1f66cc1ee9e014cdf6b41eaed371cea5be2c7b0a0"
+},
+"ang10.lp.npz": {
+"size": 7165774,
+"sha256": "f0706ef8569797595b7cd81219acdaaa5c20d199b820d9d8acee0cf0460fe056"
+},
+"ang11.lp.npz": {
+"size": 7185907,
+"sha256": "8d3cdfc341026c28bd4765dc82a7c630dfb5e003f17f98eb1af92f8adafbeae6"
+},
+"ang12.lp.npz": {
+"size": 7130598,
+"sha256": "f80d814040932625d29291a6f63d9c290ca3a00b25785936b194468999243c06"
+},
+"ang13.lp.npz": {
+"size": 8564345,
+"sha256": "677d0a71514779671e242828ccb985f55209ec3445987dfc3f5ab4768b132c48"
+},
+"ang14.lp.npz": {
+"size": 5608050,
+"sha256": "bd4e701e1c1928a154ebeb894498972bfcd31fdff3fde11c5466fda8585ebb64"
+},
+"ang15.lp.npz": {
+"size": 7966362,
+"sha256": "d5a1bb869f7514d432dee3634b0b1ccd00f9271f00f2685d70fb7ba56ed7bf0b"
+},
+"ang16.lp.npz": {
+"size": 7739741,
+"sha256": "bdf9c33453588e140937f59130e4fa1fb93940218f0647694492f2ea18ac7b37"
+},
+"ang17.lp.npz": {
+"size": 8049249,
+"sha256": "3387379cbbf5e3e3fcad1755bc77fa7a4062f10d6eac517b746186c8bfd6e183"
+},
+"ang18.lp.npz": {
+"size": 7538505,
+"sha256": "a24a5cbea87d3b7dff924edcee991d4f8b27565d9d8d4a3cc656fd5a31ec7ba7"
+},
+"ang19.lp.npz": {
+"size": 7862334,
+"sha256": "3bbf476765be3c7e2d4659363d80fc57e40d29a0cac1dff381f3cee64cd93747"
+},
+"ang20.lp.npz": {
+"size": 7900980,
+"sha256": "0c4ae5db6a2e5f8829359c58d6e4ec6fbf9bc28351f187c45460a302a4512be2"
+},
+"ang21.lp.npz": {
+"size": 7914131,
+"sha256": "25fac6fd1863863360e9b6ab5a1c88c23985acc7640079b4b098e3bf2a84ccf6"
+},
+"ang22.lp.npz": {
+"size": 8628381,
+"sha256": "8fc782eeedfeaae13d618dbb35609751c41fa0fe72c261b98822d80d89a9f1f1"
+},
+"ang23.lp.npz": {
+"size": 7913708,
+"sha256": "1d53a9d9190e0cd2929a4a8d00f9a0c96580adf56f628982512c97caead786e0"
+},
+"ang24.lp.npz": {
+"size": 7907440,
+"sha256": "3c6f6db787481182ae45e6c9f3494b78897ba2c284398ff9fbe549d8656f98d6"
+},
+"ang25.lp.npz": {
+"size": 8123951,
+"sha256": "ce8a699817a75cb6f5a119a5d0721acc6e8288357c70d10411897c83a0281380"
+},
+"ang26.lp.npz": {
+"size": 7402000,
+"sha256": "ee2079e4e75ec598ce0d80a282f219ad52ab4cd677222d6639abba4c84fe4e1f"
+},
+"ang27.lp.npz": {
+"size": 8162124,
+"sha256": "db24283ef4677131c7277d5ea5a28e49925eea70263ad87599aba1edc4f265b9"
+},
+"ang28.lp.npz": {
+"size": 7499435,
+"sha256": "4f214b231ece8359e17b21e0e2d4afae2786b18622a89ef0557ba58904cdf268"
+},
+"ang29.lp.npz": {
+"size": 7546324,
+"sha256": "3f924abc1b17317c476c1f79ec82f7f0926f0233447f07cecf6c3567ec34388c"
+},
+"ang30.lp.npz": {
+"size": 7881425,
+"sha256": "45d6321fe30a96a1acbe670cfb5e023b3d0e974fdea43c584210cf6d4ea2b5ba"
+},
+"ang31.lp.npz": {
+"size": 7679726,
+"sha256": "c8a0cd5fc2856392ee19c3b337667f74cbd3747ea60efeface539ed2d84dbd4d"
+},
+"ang32.lp.npz": {
+"size": 7462971,
+"sha256": "097bb853e3e0ea77a47a1f694542d9c3255c7110d56ddef3326972a3e646fda3"
+},
+"ang33.lp.npz": {
+"size": 7581706,
+"sha256": "52820b3d3b300e4cc9fb0c849db117017b9568b6c2a6c56fff889a4769dad892"
+},
+"ang34.lp.npz": {
+"size": 7841431,
+"sha256": "178b6b094fc8213524b78eb1e85ae5fea4849f07de52a192fa7d9b81c2559e54"
+},
+"ang35.lp.npz": {
+"size": 7621850,
+"sha256": "8199befd6c3af132f05b575adb7e50e1cdfa763092f52e028a4e9909e271f136"
+},
+"ang36.lp.npz": {
+"size": 7723778,
+"sha256": "bcd3425d7a91839b993c4a8b79c335628907d4e4ab8fe4e90ad491098c8f2189"
+},
+"ang37.lp.npz": {
+"size": 7525703,
+"sha256": "0e2f22f6cc78ac92e74d37866165d67aab1fce940d36d744eca7ab9dac038abf"
+},
+"ang38.lp.npz": {
+"size": 8198330,
+"sha256": "61dd67708dd55c581a53abadc0ace74211630a9d7142344fef7fa031a08f73f4"
+},
+"ang39.lp.npz": {
+"size": 7679437,
+"sha256": "0fb1ea974681a81d6b2bd0358aa6eaae263a0d38e18a33c2710d207f63e55037"
+},
+"ang40.lp.npz": {
+"size": 8480172,
+"sha256": "1a3be72f31b89a9a2da1b13a818dd4d4689b183ae790e90802f656543725d114"
+},
+"ang41.lp.npz": {
+"size": 8474748,
+"sha256": "398724a6fe6640b26cbcfb59134839fae65e2180fbaf6bd56fa03fab0921395c"
+},
+"ang42.lp.npz": {
+"size": 7666552,
+"sha256": "45a93eabbee9227aacac8c0c9808e8736aa8315a7d2ff223919d4ded2bd36e3f"
+},
+"ang43.lp.npz": {
+"size": 7532473,
+"sha256": "d05f2bdd31406159add9dc548776354c5d61e552e2f5783b015c676a061701d8"
+},
+"ang44.lp.npz": {
+"size": 8723588,
+"sha256": "b8e1864a00bc91fc21009eab7fc8f4fb2de6567ff5f0397371b4d81cd91df8cf"
+},
+"ang45.lp.npz": {
+"size": 8196339,
+"sha256": "2a5b539127f63e8514931bb70d15d51a555589821bb0309cffc9fc0b759f7f96"
+},
+"ang46.lp.npz": {
+"size": 7212160,
+"sha256": "69f32fe878294000d8ca6fde98befdb35e3bc69894c78b311841e24cc8d0b971"
+},
+"ang47.lp.npz": {
+"size": 7657073,
+"sha256": "2a707fd31eabc6599694168db37cfb991329437f9bab6ab77cccc816925d5042"
+},
+"ang48.lp.npz": {
+"size": 7818374,
+"sha256": "904e79a6c3e551c5f0f55520a976e0d6bac2ef9ba8cdec140e155f0f53e8321c"
+},
+"ang49.lp.npz": {
+"size": 8600970,
+"sha256": "cf6760cdaf660eb50e63e02ee29708378bd2970c28cf2b75edd0179a49259e59"
+},
+"ang50.lp.npz": {
+"size": 8246003,
+"sha256": "f9c32ed250aad3a232eeea6afd428d3de825acec73c4e23dc83a016798a42ad3"
+},
+"ang51.lp.npz": {
+"size": 8654042,
+"sha256": "069bc72c9e138531cefac325b8dc24ebedfceb3082d76391d4fd570b5b81d46a"
+},
+"ang52.lp.npz": {
+"size": 8746850,
+"sha256": "f4410cfd49eee2cd400c49860273ec8e4fc3e63dd2583ccdaea07fe743be6274"
+},
+"ang53.lp.npz": {
+"size": 7893420,
+"sha256": "1bac54e9f8599e1f204d3b6b12029afe4aaacc1c7a56091f9d4b78be354ac6cb"
+},
+"ang54.lp.npz": {
+"size": 8331409,
+"sha256": "a6b140e0b9a612022371110d2603f59aa6a34bfa67db7f635746f432a2d13843"
+},
+"ang55.lp.npz": {
+"size": 8631133,
+"sha256": "e14523b175869a38364fd300a3c268e3e1e2cf5fea6d4c466af92f0218706277"
+},
+"ang56.lp.npz": {
+"size": 9226964,
+"sha256": "8fe2de83339fca10863f59ca4bdf03aed9d4e709b3b5c71da298c842b79d812b"
+},
+"ang57.lp.npz": {
+"size": 9510645,
+"sha256": "af4b5e6546647788f2d5e4353769503dee087d62515d01701003740d765548d3"
+},
+"ang58.lp.npz": {
+"size": 9532534,
+"sha256": "999a22bf39de7f2f998d504a3c1da57540d1a4e8258708c2d495c5faf9342c71"
+},
+"ang59.lp.npz": {
+"size": 8779668,
+"sha256": "7dae0e4f9d144ea0e0f7e2daefb849b95421a3e4f0e300b6d38438d79891d257"
+},
+"ang60.lp.npz": {
+"size": 8943551,
+"sha256": "36781a722cbee5a151ba99c5aa6266244e2bc471bbfa64d4bfab50ef64d1b087"
+},
+"ang61.lp.npz": {
+"size": 8956003,
+"sha256": "878f25bb375ce3e274350f6e87951dc9d5a7f5e88d0912646ade68121923c270"
+},
+"ang62.lp.npz": {
+"size": 9704035,
+"sha256": "424b202b510ec0edd1544c1673e41ccc0fc914ecfeeba43dfb8a073fa5bdb1c1"
+},
+"ang63.lp.npz": {
+"size": 9183272,
+"sha256": "5d272d22acd583d4e794f9b93736476ad64014318d946df73580b58a4c7dd92c"
+},
+"ang64.lp.npz": {
+"size": 8698814,
+"sha256": "9515bc3f2509053cdd8292d97af6012455a1c8ac6bf6fec56b79571e63ca8524"
+},
+"ang65.lp.npz": {
+"size": 9213431,
+"sha256": "0e72dfab059ea31f14043af61e305d4832ad3a7f1e9055d498a38d8c8788eefe"
+},
+"ang66.lp.npz": {
+"size": 8946283,
+"sha256": "5058fa755c827e992295c7b93ca7db858ce1a641c09758166f7ba0799d283cb0"
+},
+"ang67.lp.npz": {
+"size": 9101901,
+"sha256": "ad0b176891e4c000f3303d2d8e328d0cf5e9c4b8c5c9dca0d75c779ed48ec3ce"
+},
+"ang68.lp.npz": {
+"size": 8737479,
+"sha256": "144850ff6fb5e1b7944938b3bd24bb30182ef8618b5adf32898764527f6dd300"
+},
+"ang69.lp.npz": {
+"size": 8532706,
+"sha256": "daaadaae24c72c267348720f992ef52dcc16aef2836de8f2f302baaafa9d6840"
+},
+"ang70.lp.npz": {
+"size": 9632741,
+"sha256": "9f24af1f39b79132a8b4482f36b09365805d66ddd2482dbfc3863f6ff39a0297"
+},
+"ang71.lp.npz": {
+"size": 7377050,
+"sha256": "cc5b5e1e95bb6890adf8b9c2f2f84136c48cdf9a4376a20295a01ef75455917c"
+},
+"ang72.lp.npz": {
+"size": 8122557,
+"sha256": "d4804fe276355cbda20dae39c8e69974a280057b838fb6e4d0978c4885739d57"
+},
+"ang73.lp.npz": {
+"size": 8299772,
+"sha256": "37491db67921ba1ebf328ebb134dd299a4227970a6a6eda2c7f5f175fb98c239"
+},
+"ang74.lp.npz": {
+"size": 8236397,
+"sha256": "bda60a1f2b043fea1dbdc5fd7b58617050d954787d843acfbba1667740d65f91"
+},
+"ang75.lp.npz": {
+"size": 8852513,
+"sha256": "cd841b239e6785b14c7c393924b648e4eb76ce17ebfec0f8cbf2bdf2a3786fc6"
+},
+"ang76.lp.npz": {
+"size": 9228103,
+"sha256": "1c63aeb668450fb0ab2b867297211bee55b8e0f51b3f9be833448b2ddd18ca28"
+},
+"ang77.lp.npz": {
+"size": 9148984,
+"sha256": "ae3d2a7f533af9352250e3322b4fc17b5ecf258c8765740ef7422ffef0970528"
+},
+"ang78.lp.npz": {
+"size": 8237662,
+"sha256": "09ba02aa199d2b0dc0b4dcbf3250bce5447c2c6ea65d5ca7851739cbd20c4fc7"
+},
+"ang79.lp.npz": {
+"size": 9087895,
+"sha256": "2fbc27bdbec8d7a9e957d12e3f8ef7567ab20539a55526492c8deb51b0ca0128"
+},
+"ang80.lp.npz": {
+"size": 7798055,
+"sha256": "1861325108df9f36ccf698d099ed55013558bfc7349c993f7a799a29fa647adf"
+},
+"ang81.lp.npz": {
+"size": 7886489,
+"sha256": "7c78a87ebe419e7dc4a6ef7f1e4d76d26ced5d0f55b7f8fc92b0912493a79a0f"
+},
+"ang82.lp.npz": {
+"size": 8688588,
+"sha256": "6cd21076ab2d7595102c578f3cc8742db0ccf8fb99d0dcce0666a34ecffcff0f"
+},
+"ang83.lp.npz": {
+"size": 9209031,
+"sha256": "439184eae2093bada94682d00df13d726114fc36680a6d7f9c1503053f403328"
+},
+"ang84.lp.npz": {
+"size": 8428207,
+"sha256": "84092c20fae6ecbe69d76d05f3b40f7fa4a22bf434d38deedaab7ca1b2a2e09a"
+},
+"ang85.lp.npz": {
+"size": 8963142,
+"sha256": "05285689b5df4b748674ad814bdc2295a3c03f00f71ee438d63fcfc37d5ede31"
+},
+"ang86.lp.npz": {
+"size": 9348801,
+"sha256": "1dd6e0ebe2cb8f8e8ad48a043eacd2d8aa864725c08b06226ce07a5d49e79b9d"
+},
+"ang87.lp.npz": {
+"size": 8626087,
+"sha256": "4edc02643d7adc246f5d7a04810cb98711ef22cf3837fbf7019ce8aac0093987"
+},
+"ang88.lp.npz": {
+"size": 8943136,
+"sha256": "12e007902789049bc88abb4c86b88199155d793a260e388a2b26a3e98b817047"
+},
+"ang89.lp.npz": {
+"size": 8385377,
+"sha256": "e0fe66ca1df772ce1517fd426f97845e3eac932898504e1bee0e06d120fa2791"
+},
+"ang90.lp.npz": {
+"size": 8184902,
+"sha256": "b81a7e9b9581a9aab2f9adab6aa336f1f57b48fc0a3712e50e52283158e7feb1"
+},
+"ang91.lp.npz": {
+"size": 8717875,
+"sha256": "0eafb64b4f4c2310cb83c714c2cf9bcc6aed6e35ac210d4482de031370d483fe"
+},
+"ang92.lp.npz": {
+"size": 9655331,
+"sha256": "842947523a7c505ef76209196db3725033fd72adf2f5d14610d6faff44d53cc4"
+},
+"ang93.lp.npz": {
+"size": 9275234,
+"sha256": "a86e14d722a00daf05aea178be992c55056b0df270936417186739a002b31b40"
+},
+"ang94.lp.npz": {
+"size": 7001001,
+"sha256": "48f7438174f17d1e0ff7d35c5ca17bdfa3148efd60e5626ff92c1815932d414c"
+},
+"ang95.lp.npz": {
+"size": 9177625,
+"sha256": "e507585cd37fef8afdcd0cac1498c24139db3d22fd636bc8e632cb131b7540a6"
+},
+"ang96.lp.npz": {
+"size": 7606789,
+"sha256": "a27ba5dc7c421ee46aac3d1d9fb818b83dfb572b9b05b566f630977218f5a9dc"
+},
+"ang97.lp.npz": {
+"size": 9017048,
+"sha256": "53e3fc0ae210805f35ca0a423c840ca256c65bc870e21c236f51563b2683612a"
+},
+"ang98.lp.npz": {
+"size": 7980357,
+"sha256": "0bd35a21d8a10e7445a829ed074ec83a614aa5b470419d64569a2f216887ce84"
+},
+"ang99.lp.npz": {
+"size": 8004131,
+"sha256": "61bb1db37e36c669a7519a21b3082bd8f9b49cbcfa522167f8050d119a2c2cbb"
+},
+"ang100.lp.npz": {
+"size": 8464216,
+"sha256": "12e29752317b96b78a146455306fbe58dc5f71960175619daa74f51f1061d6cd"
+},
+"ang101.lp.npz": {
+"size": 8128602,
+"sha256": "968bd65369fb5a722af3743ec0238edbff467f5f47e3a17ea541761ab8edec34"
+},
+"ang102.lp.npz": {
+"size": 8914094,
+"sha256": "98d3095a5b629e80d0649f27a4c31b71e5d002a0cd16082cc54c6d7993f3550c"
+},
+"ang103.lp.npz": {
+"size": 8675743,
+"sha256": "91ed8b8730ec606251383042bafeb86c76de4f9da76abdd45e7bf9839dc1ed16"
+},
+"ang104.lp.npz": {
+"size": 8149710,
+"sha256": "e47b5dd77a9a34d0d2da288bae7f63a32fe35549e3a47d2ac8374333a3994177"
+},
+"ang105.lp.npz": {
+"size": 8073504,
+"sha256": "01fbe424c1443e506414708f13ddee0854de94808af110fa0a7cebcbaabc6b9e"
+},
+"ang106.lp.npz": {
+"size": 7795924,
+"sha256": "c8cf6e4ceb6ecb72eb50a87896c7aab77e552fd71e2d905278276f86933b5a25"
+},
+"ang107.lp.npz": {
+"size": 7721959,
+"sha256": "ef4c88f4a247335a8110617b119f6e66923f9def094bbe5ad6071b9be13830a1"
+},
+"ang108.lp.npz": {
+"size": 7934747,
+"sha256": "798f42e0d5bd9fa1bc026235141829443474f021d3a1f2d0584f520cef832607"
+},
+"ang109.lp.npz": {
+"size": 7247139,
+"sha256": "8b967b9c86fd903ba703c841ff2e21e8255e79e30813191c005ae50acbd55f19"
+},
+"ang110.lp.npz": {
+"size": 7252959,
+"sha256": "abaf184d3243cdc5bdf2aef3bb3770dabdbcfe28c254bd7ebf63cb28e01bc6ad"
+},
+"ang111.lp.npz": {
+"size": 7250402,
+"sha256": "f43999a92bf2ae3c82beed26da2e9789cebe64dd848a10b6c1f60224e086acbe"
+},
+"ang112.lp.npz": {
+"size": 8440055,
+"sha256": "114a075315cc0487c08c41e31aee68fc9facde229ec30862c5fbd23125e191ad"
+},
+"ang113.lp.npz": {
+"size": 8503491,
+"sha256": "5015c170ac4c1a72b2c5c7fcc167cc318cdcab18253369a0d9dae51c19a2b27f"
+},
+"ang114.lp.npz": {
+"size": 8326063,
+"sha256": "75f7a42b8fb15373f318334fb63a7dc5f968e53c36d243ddbe82d6d9be4addeb"
+},
+"ang115.lp.npz": {
+"size": 7994331,
+"sha256": "700c12429ea3fdf8ba8a90d34e7d1e59e5b3eb6f0fab5b99821de6c0858ef23c"
+},
+"ang116.lp.npz": {
+"size": 7414361,
+"sha256": "a68abb1eb53e4391c9912980bb6823a93dec8a5769da4b02c772568cb88bb649"
+},
+"ang117.lp.npz": {
+"size": 8021195,
+"sha256": "c6b9f7ea629b8663da9c307dc327359b4c05234d5da1ef897f7d3406eddfa604"
+},
+"ang118.lp.npz": {
+"size": 8338985,
+"sha256": "fdd93c34cc07f8fad12f4ae93128d3b1a047a3d5841b6ba87a54edee981376fe"
+},
+"ang119.lp.npz": {
+"size": 8516802,
+"sha256": "e1b4199c6cf93232e68daf1ce4f6373a63587b67247fa19c748d185ab55aa37f"
+},
+"ang120.lp.npz": {
+"size": 8576870,
+"sha256": "e6106e5bf5cc7b2a193f97538b731f6a89a7780e67b2b8b0e269af913c4391b6"
+},
+"ang121.lp.npz": {
+"size": 8281594,
+"sha256": "2e00bd05438bf0cf387dc6d4ad02ebe994bdb225f21289b9f5989e6b169db9df"
+},
+"ang122.lp.npz": {
+"size": 7850745,
+"sha256": "09c15221c6ebe8f6d7a93edf26b9b56a769987783f12025de1d1ff2051412ca6"
+},
+"ang123.lp.npz": {
+"size": 7777429,
+"sha256": "75e362979b85acdc526f2eeaf59c1b0008452713b2d717e8441164773ee4e7fa"
+},
+"ang124.lp.npz": {
+"size": 8503397,
+"sha256": "833bb15049c1def25205fdeed85520c08a42a082855a747378b4517f3121cf1b"
+},
+"ang125.lp.npz": {
+"size": 8038162,
+"sha256": "a5fd27c357da5007f4f0a8473677e3b38923b67a193835ab18ca32acdc798d91"
+},
+"ang126.lp.npz": {
+"size": 8946781,
+"sha256": "a83823b987965a88c27847a5a57f502c11b384126295e8b0025b2e8342bd6ab8"
+},
+"ang127.lp.npz": {
+"size": 9116402,
+"sha256": "52058919aaa06671c3bc31c9d32963fa419f3bc2e4f82a97975f482eadbd5339"
+},
+"ang128.lp.npz": {
+"size": 8667633,
+"sha256": "bc7b3bdd3f45027dda048ddb65989924504ad51e816c308981dac311c8f5797b"
+},
+"ang129.lp.npz": {
+"size": 9034571,
+"sha256": "2c5c2c4ed4864a148ca80e2b66dfb371ffc7c7f1ef33a4b89bd3175b09b1d949"
+},
+"ang130.lp.npz": {
+"size": 9323914,
+"sha256": "229344b9122c3437935b71d537d8b5beabb875bdef0c40048ab5cdd70b84388d"
+},
+"ang131.lp.npz": {
+"size": 9430390,
+"sha256": "c2d61cf5e18c1e60e22b1129d7265d3b693f39a2923e98c164a3cb39cb0af025"
+},
+"ang132.lp.npz": {
+"size": 8843929,
+"sha256": "210e06bfadfc74066516783bbbea64b3f1a9c43a9ab20998d0aad31458b5dba4"
+},
+"ang133.lp.npz": {
+"size": 8600722,
+"sha256": "cc24965dfde8eced987aad69177532f72414795604bac0795f221e411fea9974"
+},
+"ang134.lp.npz": {
+"size": 9646119,
+"sha256": "d02126e49e33fa01eeb057b8ff609274b74da3b4a8ada73cd0736487a49390e8"
+},
+"ang135.lp.npz": {
+"size": 8897894,
+"sha256": "e2dc21affc7280b65a6b8ffe2b7c6c707338172178bf8a5f9fc16528b08591db"
+},
+"ang136.lp.npz": {
+"size": 9052326,
+"sha256": "24e8f809de1d62ea1c18058ace0ccd897ee98cc760d6d2a01e2f337c50596508"
+},
+"ang137.lp.npz": {
+"size": 9234242,
+"sha256": "602a18bc2d2b03510bbe351e6368947d27d7720cbaf9ab7e5d5770c71adbfabf"
+},
+"ang138.lp.npz": {
+"size": 9611176,
+"sha256": "cdd8e61cf533f3bbd46730fce813d30cc2a35a885317f6eb1fdf319fbbdd4c99"
+},
+"ang139.lp.npz": {
+"size": 9080034,
+"sha256": "d3b3636ad1782046b1314e9002b1ea368a1fa154a9a3a26c5c2ca72d309e8a0c"
+},
+"ang140.lp.npz": {
+"size": 9754637,
+"sha256": "a7dd2f93e3c9cf0dd8ade7f64c66fd4ae695e70f72fb94752f8fdc48fbe9fca5"
+},
+"ang141.lp.npz": {
+"size": 10220936,
+"sha256": "ddb0dbd1b5c8a8d3f01ed58fbf58a5a91b25bda2fec8132cd2b24df73f7b08e6"
+},
+"ang142.lp.npz": {
+"size": 9422128,
+"sha256": "67d741696d8028080c8fb7fe977a095ee16d2ff22fa0e9f8599c6c46ebcf8481"
+},
+"ang143.lp.npz": {
+"size": 9837914,
+"sha256": "862fd11f063d0cdc855222578dace06f148acc409713813cd10ac6f3413206b2"
+},
+"ang144.lp.npz": {
+"size": 9019545,
+"sha256": "c8e584348e4433172f34afc9d891e7f080171c387e5b28a12254c1c8b1187001"
+},
+"ang145.lp.npz": {
+"size": 9955946,
+"sha256": "49bcdbff3f635dc31d05f7ca8c96f57347bb3ed163868b18d3b759798fa99fe7"
+},
+"ang146.lp.npz": {
+"size": 9697752,
+"sha256": "616b6e41d78a0969adfe1cb128f29636f466834bd4d738fb14bf9160d3cfc8bc"
+},
+"ang147.lp.npz": {
+"size": 9998020,
+"sha256": "fb62971864a9efae008ffe44a39cc8374688b0141100a29f6fe26ced7d4e525a"
+},
+"ang148.lp.npz": {
+"size": 9138234,
+"sha256": "fa7508fa46f2a40eac545d41200a41d9d59feb375cb7b58a032842c1cee6ef29"
+},
+"ang149.lp.npz": {
+"size": 9479995,
+"sha256": "9c63575e961ac548b402f3d82ff0fb72f41eca4553d808d79a04c4602543646c"
+},
+"ang150.lp.npz": {
+"size": 9655327,
+"sha256": "370c859fed4638f47ddcb7305eed3a85e6164cc659bb5a2c684342be49a088f0"
+},
+"ang151.lp.npz": {
+"size": 7214845,
+"sha256": "bc351ccebc0689d62f8ce6223c85aefeceb6254eedbef5c2b0268d2b57eb3e65"
+},
+"ang152.lp.npz": {
+"size": 8467426,
+"sha256": "26708b738b5eb16b9580de93e2d97ef0a2e220e66c5783dad1e6291fe0af6217"
+},
+"ang153.lp.npz": {
+"size": 8626621,
+"sha256": "7d83eec0a7f69c4bd7349c024297bc4ce2db40faf85203ed7bfdec27b6ea5b98"
+},
+"ang154.lp.npz": {
+"size": 8854974,
+"sha256": "e9e14a0440a6915c068c47b05114600d98d437c02d533241ca72aa6a09b437a2"
+},
+"ang155.lp.npz": {
+"size": 9371536,
+"sha256": "20d75ae94eaa4acaaa1bded16c93bd5302c5dca9d50ae1ae531b080dae3b3ebd"
+},
+"ang156.lp.npz": {
+"size": 9746500,
+"sha256": "3612095ed723fd7bd1566816879ff7d3785e54ad40d2ca7229b2ff50cb3e92f5"
+},
+"ang157.lp.npz": {
+"size": 9289603,
+"sha256": "e522986bc859c7706eb6d208e62e6a16ccf6266ef4c8356e1bb6f19ea81f4532"
+},
+"ang158.lp.npz": {
+"size": 9238375,
+"sha256": "947122d66c6ff7c3af8ecbd2d8857b66870c694b40b857d2491327b21cc28d5b"
+},
+"ang159.lp.npz": {
+"size": 8685302,
+"sha256": "01852e2e7f1254920a947d6989e72ba8a74a05e391246424bcd86a185c32daa4"
+},
+"ang160.lp.npz": {
+"size": 8696891,
+"sha256": "6ec013b6330145efd3555f0255d1b02af9ac2a1114c91b10db80e00a4e4eda80"
+},
+"ang161.lp.npz": {
+"size": 8976224,
+"sha256": "7d6cfe8385680caf7c2f37f165590d5efe597e0d00e69b7b7f7f515987f8ecfa"
+},
+"ang162.lp.npz": {
+"size": 8540046,
+"sha256": "8b91012c2c1405099f94b6072a0b873471e55e53f4a0452ab5fd44463d71844b"
+},
+"ang163.lp.npz": {
+"size": 8412813,
+"sha256": "73b5e9842a3312e1e9833c41156b00068662e6c62858c7331786a11f95bdc97b"
+},
+"ang164.lp.npz": {
+"size": 8844783,
+"sha256": "97d9e22d67e6f29c96525ee907452cba24369660271d9f87e47304b5245d4aed"
+},
+"ang165.lp.npz": {
+"size": 8691129,
+"sha256": "c6373a7e9a0f70d66b1dd2f596f48bb3971ad2725c60bad8d386c89cac311240"
+},
+"ang166.lp.npz": {
+"size": 9184532,
+"sha256": "5e6bb8dbd4d752f9a14559c52dcc2a0cf2f3e48671df4e8a4d2c69514e13807c"
+},
+"ang167.lp.npz": {
+"size": 9612617,
+"sha256": "9c87203420314d829ff398db9c872e4a37da83e4fa413b476e9a2b995a377778"
+},
+"ang168.lp.npz": {
+"size": 9156477,
+"sha256": "238444fb0ab36e7749c3558de90177700dd5461b3d96a0be19630567f75b1591"
+},
+"ang169.lp.npz": {
+"size": 9285080,
+"sha256": "a2bd0eb1ed1139a6a1074d9a76763dd275525445eff743497543e6fb2a2a2678"
+},
+"ang170.lp.npz": {
+"size": 9881821,
+"sha256": "d5f8ecdace5c02fb721b568c42be37a60c23e2a5a8e1213336e6f521fd52c89b"
+},
+"ang171.lp.npz": {
+"size": 9333723,
+"sha256": "9b32f40557dc20c61982387b37585a1d757c3c95ca0080f80c94389009c1b0d8"
+},
+"ang172.lp.npz": {
+"size": 8969913,
+"sha256": "c123ac3c8e448ad24970d49f5f1f40c01db372d598bc39d6b5223d29b8176c10"
+},
+"ang173.lp.npz": {
+"size": 9706969,
+"sha256": "46624be090d15115e1ad91ec983b5738e7a3ca10be0a1ce1836bcd56ae9ae7ad"
+},
+"ang174.lp.npz": {
+"size": 9771013,
+"sha256": "eb2be31d108fd860288d55a6b0051f3cf14e955b8e6037348680fd9678c6360f"
+},
+"ang175.lp.npz": {
+"size": 8852776,
+"sha256": "57cc2a4ed7d828dcff45d6f35268804e05bddff8b401ba35de801bc0d6b6ef68"
+},
+"ang176.lp.npz": {
+"size": 9112611,
+"sha256": "55e72277f5f97b3bbca6d36abe64c746f8c3ddd39fb8b04b45a4292416813c25"
+},
+"ang177.lp.npz": {
+"size": 9499727,
+"sha256": "4d6ad17fd6049535094cdde1b7d65193b777ff2d12b491bbaa4addbefa757563"
+},
+"ang178.lp.npz": {
+"size": 9312245,
+"sha256": "61b796010b1f16a3d52900132c15d29cc654db97e016ec9f05611622dec11f2c"
+},
+"ang179.lp.npz": {
+"size": 9764136,
+"sha256": "c6239220924fbe6bf483c6bf538c379b28b7787efe018d6f94c88029b7d39643"
+},
+"ang180.lp.npz": {
+"size": 9590751,
+"sha256": "e269120eeae13fe5aca9f7a343f8fc0c9f02bcc639026c833b8c85794596343b"
+},
+"ang181.lp.npz": {
+"size": 9604228,
+"sha256": "47128757d1a2866eeae1de27972d7c9822c8e47c65b54502765bdce07f8d69f6"
+},
+"ang182.lp.npz": {
+"size": 9217551,
+"sha256": "ad0f5bf394e42e3272254dc4daef98927efcab3ef68a409d0015afb2d5b4c885"
+},
+"ang183.lp.npz": {
+"size": 8800072,
+"sha256": "b243fbc8b43acc47ff38ac86fba4042ce8fdbce898ceffc6811cd0cb9853d321"
+},
+"ang184.lp.npz": {
+"size": 8055403,
+"sha256": "0b2d44f5e99b6bdda1a38ff7dcecb8a60603d281c2a2df0641d8cf30ce101892"
+},
+"ang185.lp.npz": {
+"size": 8068110,
+"sha256": "1b2200a308d8ba83dbbf328bafca3fe7e9bb78a08c4aa5021fec268e81052e71"
+},
+"ang186.lp.npz": {
+"size": 8240920,
+"sha256": "3c11ed390b99af52b6d61de394c3c16b1370b985e232ffed354f6216f1dcf56c"
+},
+"ang187.lp.npz": {
+"size": 8938054,
+"sha256": "8341db6ea7f5f1cb3cefe4c42466645d0987191dc192418e6f09d96ceb43da52"
+},
+"ang188.lp.npz": {
+"size": 8629710,
+"sha256": "abd1cad465e1a5c2d593e9d9aa0fb31e70fc0df674d7ead19efcaa03517d8f19"
+},
+"ang189.lp.npz": {
+"size": 8756222,
+"sha256": "e6d8455171aa48921752edf45ee702b31b7a9f5509f5eb9f5016bf6f84fe5c32"
+},
+"ang190.lp.npz": {
+"size": 8381932,
+"sha256": "aee01da2751a576032c3aa2a82e8a597e844283b1fce1fdf08ea7003d179469d"
+},
+"ang191.lp.npz": {
+"size": 8255320,
+"sha256": "285e95013fb9af250158eedd74b9747b96815c2fd68d24a84b2687ae6f10a70a"
+},
+"ang192.lp.npz": {
+"size": 7988896,
+"sha256": "330b31bdedf76602997f65d660870d63cab100da3b0b2405a29c9d1edb9f24ec"
+},
+"ang193.lp.npz": {
+"size": 7828640,
+"sha256": "a4972b71dbe398f1e71b793a7ae202222554dadc8d7e4db1c4a7c2e22913e402"
+},
+"ang194.lp.npz": {
+"size": 7684775,
+"sha256": "73e91554c9319040b4a2951dee122b67c4115b170e9807c74b8d7d0c2fe277ba"
+},
+"ang195.lp.npz": {
+"size": 8078086,
+"sha256": "65109f0b8ad58923252f316ed54de38845e7478b37a14dd00caf6dcc5c0aac2d"
+},
+"ang196.lp.npz": {
+"size": 7243822,
+"sha256": "8e7a0262cd900fab1ae7e9fa111bdde60208e6cbaa891acaef4d28d6e9da31c3"
+},
+"ang197.lp.npz": {
+"size": 7345669,
+"sha256": "2408084be69377745de856013d4423d629901d27f439ea951f142f4b410ab5e1"
+},
+"ang198.lp.npz": {
+"size": 7591003,
+"sha256": "7860a028f75e1e72c194199b34e88ed524212d62093b7657c837d9565f12e640"
+},
+"ang199.lp.npz": {
+"size": 7327501,
+"sha256": "0ed352f65d3eefc415f70dc959baeaa40343c185037c7a0946b90fd506a7502a"
+},
+"ang200.lp.npz": {
+"size": 7449753,
+"sha256": "d00865e81e279cde8ae6030ba844e61351ea43e1dd973263a0f4130ca11532c0"
+},
+"ang201.lp.npz": {
+"size": 8019769,
+"sha256": "9f4cab8ed4d749bce41a65a631920dc51a87e4280f1a089978c6a65bee5e4a88"
+},
+"ang202.lp.npz": {
+"size": 8056568,
+"sha256": "0701b50882e1308ab1fa7fffc384536293630ca374d3e7e3f91ce9d435d33cae"
+},
+"ang203.lp.npz": {
+"size": 6702437,
+"sha256": "30b2dc294185691e9d3262b46414780492ecc8595679a80b7fae78cc5da96e73"
+},
+"ang204.lp.npz": {
+"size": 7737623,
+"sha256": "c9a90abe4df1551086dfae41a80dcbe485560f6a9066b540a327ac3726b5942d"
+},
+"ang205.lp.npz": {
+"size": 8744298,
+"sha256": "f0b686e8d513066332625a12c2267be1c75a7a7d184950e5c3a7b350d555a4a8"
+},
+"ang206.lp.npz": {
+"size": 8388727,
+"sha256": "c6c0cdfef45d1030725f637b7fbe458ede69d20d11723601486b9a89dd44f5ce"
+},
+"ang207.lp.npz": {
+"size": 8081592,
+"sha256": "ac3729da14ed1587bf002fd5c09bce9a6ebef589347bd6f4709360f49d677a51"
+},
+"ang208.lp.npz": {
+"size": 8753083,
+"sha256": "b901106cb3156f9d2d0427c65a6a3ab4db5167960df692d38863e01fa4a1d3bf"
+},
+"ang209.lp.npz": {
+"size": 8274766,
+"sha256": "c2381ff40e2c63178f768878d8685116cec7f20fb893ae8a3050fed3288bf115"
+},
+"ang210.lp.npz": {
+"size": 7644030,
+"sha256": "54cf73fa829016cec56398813819920fbd23500cf804792ffc22afe550668c1c"
+},
+"ang211.lp.npz": {
+"size": 8531777,
+"sha256": "9b454189de02fd8279199e61dc1c16671b7d50829a49a7f9720b7ee8b005d00c"
+},
+"ang212.lp.npz": {
+"size": 9127665,
+"sha256": "0cc3076e0a99e21da0b0d96d2ed2116cfa919efc76df9c0f5661800dc96b2896"
+},
+"ang213.lp.npz": {
+"size": 9215639,
+"sha256": "c8d8aa1c75113f702c2ed0f12fcbd016076c6d0c4f72696ac3e7cf466eb948dd"
+},
+"ang214.lp.npz": {
+"size": 7603720,
+"sha256": "6a61a0e379a286af0df65d9af175006a38f18f9e444ab68e7f3a10a93a2371ed"
+},
+"ang215.lp.npz": {
+"size": 9003868,
+"sha256": "b82ca7a571813bea8e656d1feeaac9448e2819473645ae69028f55d85f496a3e"
+},
+"ang216.lp.npz": {
+"size": 8565496,
+"sha256": "bf70c100d3b968422b8f327fed84908984de30e7dccff0f094dcd7851173f9fc"
+},
+"ang217.lp.npz": {
+"size": 8690665,
+"sha256": "fc7f4a25ce0acb64092ae01ea5c1e2d1c105a5faaa76dc1c70df88882c11b19c"
+},
+"ang218.lp.npz": {
+"size": 9415354,
+"sha256": "105ce875efaa90ac49ea18ed1e644716fe9e138246d744c8cc51fe7a26794e50"
+},
+"ang219.lp.npz": {
+"size": 9026371,
+"sha256": "2877b0dab28fb929d25189f49f97c9183439e6fe6afc0e119ba047033ccb72ed"
+},
+"ang220.lp.npz": {
+"size": 10075529,
+"sha256": "6db1aae62f8782262a6bc21d5eca323bb4fde65c42a6539eedce4d2576b7e078"
+},
+"ang221.lp.npz": {
+"size": 9356260,
+"sha256": "117143fd7349e84660f4ce60b527a61b60862883c0603b241705ba189c4488c8"
+},
+"ang222.lp.npz": {
+"size": 9847939,
+"sha256": "c7ed96f4977131611d9b309f4d7fe1ba30f4d8a68d0843ff7f76efc395c4d76f"
+},
+"ang223.lp.npz": {
+"size": 9542491,
+"sha256": "86147f364fa178c1b5a43ee25df99ec027789835a3b606d03260bfebf8d13cf3"
+},
+"ang224.lp.npz": {
+"size": 9477097,
+"sha256": "8bb142f072ff3ab29c33ce34ef39f536c745f26ded61137dfae38da825b9a088"
+},
+"ang225.lp.npz": {
+"size": 9004549,
+"sha256": "52a2bea80488bcafe91f796f3096c19d60b9328986d2d6db8a29f27cad6d5ef7"
+},
+"ang226.lp.npz": {
+"size": 9206309,
+"sha256": "708d526dab1c37762360336e687019aa257af88b703717798871a5a32a09c8c7"
+},
+"ang227.lp.npz": {
+"size": 9415257,
+"sha256": "1da834a605c2ab5d8f4c7540b24ac4b778eaa971a0dd7b368ab03b295e799ae1"
+},
+"ang228.lp.npz": {
+"size": 9002174,
+"sha256": "e3e11fa2c0fdc5c3ec326e2719f69561435005617626f6ca9f18fecd2e825f64"
+},
+"ang229.lp.npz": {
+"size": 8819907,
+"sha256": "53b977d2e8d13f935f065b933694f560677c25ef84990fa8f437db21ad67d2ea"
+},
+"ang230.lp.npz": {
+"size": 9189194,
+"sha256": "aac333ca5dc28b424d665d7df0b63dea273be614fe62d85128908b82e0b6bbd7"
+},
+"ang231.lp.npz": {
+"size": 9562172,
+"sha256": "009149c7f2688fc151b386f589632f2a4f346fdfc09bfd274fd02059ab01e2a7"
+},
+"ang232.lp.npz": {
+"size": 9807862,
+"sha256": "dd0d5dec988523b33e8e3bb92a075e2a469fa507f59f4cdebf113a49d06e8658"
+},
+"ang233.lp.npz": {
+"size": 9151965,
+"sha256": "9a953eaf7adda0de67a4d56dd61d4adbc2da9f3578feba3e0fa1594cec84dc66"
+},
+"ang234.lp.npz": {
+"size": 8974839,
+"sha256": "3e9af47858a185c82d5446e0e42a359e78499614985cc24ed9a6acb0f060837b"
+},
+"ang235.lp.npz": {
+"size": 8956762,
+"sha256": "a99fbde58f78e87d829f402938010eecf425cc5f39c8701a4b42665e1b044792"
+},
+"ang236.lp.npz": {
+"size": 10526297,
+"sha256": "3828ca9916cb24ef66a13c15a7b0b100ffadc7e18d872ecc93747dd4623f4b6c"
+},
+"ang237.lp.npz": {
+"size": 8946711,
+"sha256": "35cae10f23cce973ac419f461beb5a494adcee6c256e9964c0da23080edd73cf"
+},
+"ang238.lp.npz": {
+"size": 9438633,
+"sha256": "c2805ea37ed5b6336cef270789aa289654913723c930f72d7130f8061f14e681"
+},
+"ang239.lp.npz": {
+"size": 9605167,
+"sha256": "618daf0e1e64291ec46a53ae4f584904423700b211083ed079b79d509c040964"
+},
+"ang240.lp.npz": {
+"size": 8312753,
+"sha256": "7674bd57b0e53c24b7c85e1bfa0931387c5d3338a5144630cd534be544dead01"
+},
+"ang241.lp.npz": {
+"size": 7449037,
+"sha256": "5781e4924935dc4fe135672e10b844e450ec282bd194d6d61318d278f59c525d"
+},
+"ang242.lp.npz": {
+"size": 8174333,
+"sha256": "e3d06d7d5707d7ce39e7b74e9f985d8aa72d8bd3d276edaf694db6aed655a6af"
+},
+"ang243.lp.npz": {
+"size": 8956792,
+"sha256": "de6e6bd47bdbb8b5ec45eb4694b363e5f71112a8c1d2d45ae376bf0f4bf3f1f8"
+},
+"ang244.lp.npz": {
+"size": 8615096,
+"sha256": "e5d64dcd39419b80ec70820df2e4aac17fdd72e86182ae80b7e97ed79b8db99e"
+},
+"ang245.lp.npz": {
+"size": 8730910,
+"sha256": "2392bc45cfe2cb85c3ecc7e1e8f74b16e1221caec5522c37285dd6cd6bb8fe4a"
+},
+"ang246.lp.npz": {
+"size": 8491218,
+"sha256": "66ecc36bd74463d0474c99ba9dded3be4aa42cf2d50437a0e2837809b56dbf7a"
+},
+"ang247.lp.npz": {
+"size": 8833444,
+"sha256": "a7e2807c20907cbd4fd11f933db14fa3928fe5d74ce9b51800d4ed36b7a2667c"
+},
+"ang248.lp.npz": {
+"size": 9034429,
+"sha256": "44d5c1172625cb944798078fb23cfbb03d1f122623de3e64fe9928fc7193a868"
+},
+"ang249.lp.npz": {
+"size": 8563493,
+"sha256": "0e01afdeadd0f01e7a4af4428ed1fd399bc010188b5373c7088ffc80ab5deb3c"
+},
+"ang250.lp.npz": {
+"size": 9519593,
+"sha256": "485ca315201454e412e191b3054da369ba0bac73537c08afd0bb67e244083823"
+},
+"ang251.lp.npz": {
+"size": 9279167,
+"sha256": "35a22690946f074600ea72bc5ea509f860684a71ef60e621585efc813cc0a49e"
+},
+"ang252.lp.npz": {
+"size": 9101036,
+"sha256": "0164ba379125d70545541090fca6fb63182b63f1dbf4baeeca4e301818bccbc2"
+},
+"ang253.lp.npz": {
+"size": 8684866,
+"sha256": "6d750fcc6fd94d899b28068b66d7c9b485c68eb46e96e65b91ed7c33f62c9f9c"
+},
+"ang254.lp.npz": {
+"size": 8752942,
+"sha256": "1361fb5861ad4c3a5eecfea2d7c46e4d5757fde52da3cf29aad4c614f094274d"
+},
+"ang255.lp.npz": {
+"size": 8596466,
+"sha256": "3a1f2fae70d6df28043efdb98c3750d814dae37ff6be3d0592868b6d2c9bae7e"
+},
+"ang256.lp.npz": {
+"size": 8391152,
+"sha256": "b84fed5dd708a443d82406dbb54657fc4357745181374224e450b1e1b882c9d1"
+},
+"ang257.lp.npz": {
+"size": 8783567,
+"sha256": "a6414de090ca8d360ba0feb7b77a8f2c287248ac81157ceada216466120f6eda"
+},
+"ang258.lp.npz": {
+"size": 8930912,
+"sha256": "7e0adff8707b15fd6193054dd655a373057596c7a87a97e6eb05e59f7e8924a0"
+},
+"ang259.lp.npz": {
+"size": 8941259,
+"sha256": "e5569e2d770a3158f92875a8563b0ef72bf111fca15b229effe4662a868b885d"
+},
+"ang260.lp.npz": {
+"size": 8917677,
+"sha256": "4b6b85ea1cd8d128da8fbae9f827f759f97492dd64da528e2952f37d2978a469"
+},
+"ang261.lp.npz": {
+"size": 9066730,
+"sha256": "b1bc14a160fe60161c0a83825bcff5bd4512e9109793608f845d4db4e75f22f5"
+},
+"ang262.lp.npz": {
+"size": 9870318,
+"sha256": "f6d20eeeb18a6af44b220b6b940cd5508cdd3e898e29575335d3b25d1b5ac2c3"
+},
+"ang263.lp.npz": {
+"size": 9411348,
+"sha256": "1a2469c57b0860349f6c056bd9407d204c76831156ead1d55c6834719ddbf162"
+},
+"ang264.lp.npz": {
+"size": 8975458,
+"sha256": "5838f2f98579629e47f0b8e17b4ce8719a87902a456434d0f11996b241eb29b5"
+},
+"ang265.lp.npz": {
+"size": 9886807,
+"sha256": "68e85623b49ba7c4c7e8f9a5ca96b2399d695c2e2008f5db11906d003fff29e8"
+},
+"ang266.lp.npz": {
+"size": 9507282,
+"sha256": "587ce9bd17b4fbce4d1ae262c3b707f51c704c0407d3e40ecc731ad91094cc9b"
+},
+"ang267.lp.npz": {
+"size": 8991740,
+"sha256": "14332c5f0249340f8d59a04b9793f40ee60b3b0cff55214baa1cf5cc14e20959"
+},
+"ang268.lp.npz": {
+"size": 8671108,
+"sha256": "a82c782e0bb403a78bd1e682629aa686a87aa0449c388f5a6613e9ed25ff6f7d"
+},
+"ang269.lp.npz": {
+"size": 9064383,
+"sha256": "330cd9ea3aef50752fac93e5d60e40f622460cf67acde335cbce55e35a34103f"
+},
+"ang270.lp.npz": {
+"size": 9270340,
+"sha256": "4445e5ff8b3cc7cb4c613f794902ac8285d75dc941fbc53a1ef4009e69122840"
+},
+"ang271.lp.npz": {
+"size": 9435527,
+"sha256": "1e0eb65fc961f6dc40d4e0c0b387fb40b885ef860b09aa25e957f2b72bfcc529"
+},
+"ang272.lp.npz": {
+"size": 9259435,
+"sha256": "b34a09632d820ad8478c5732f10abfbbf0b00e9006af46e81bbd7697d69e54a3"
+},
+"ang273.lp.npz": {
+"size": 7522652,
+"sha256": "e3d6f6432126967a899fdd2e695a3a86c978f0de9098a4a2dd479bb9f1007225"
+},
+"ang274.lp.npz": {
+"size": 9585987,
+"sha256": "e0db38ff9da485c848dd284f586b44db387abaeeeefc2b972eb89e4aabf05555"
+},
+"ang275.lp.npz": {
+"size": 8838389,
+"sha256": "6ffd469d671a250d90b960766562cd0ea2c4584d527ef0c401e16c0b0837e2f7"
+},
+"ang276.lp.npz": {
+"size": 8522381,
+"sha256": "feb698a1084bb49ba49eaad80074f28db6f1433432314d1d1c2ec1e43c5d8bb4"
+},
+"ang277.lp.npz": {
+"size": 8398383,
+"sha256": "24e60fee38f45e0bb49ec5cd5fdba1d25a00ffa536a0fa93f85761e7c9998e78"
+},
+"ang278.lp.npz": {
+"size": 8708705,
+"sha256": "83260e95a1642057b1795edb7a24dc983443d67c06bb81317f85bad7123d6d25"
+},
+"ang279.lp.npz": {
+"size": 9771026,
+"sha256": "a04cbd960c7b55aac86e40bbdead7ccf37fd770541652a477a5cbfad3cbd36b4"
+},
+"ang280.lp.npz": {
+"size": 9428624,
+"sha256": "b4e00f3d5a8c0115f4fc6a1877d5d43aa289828ed946f61abc9a5a73d9a70a35"
+},
+"ang281.lp.npz": {
+"size": 9397684,
+"sha256": "6caa3ba1bf8ca9af1e9614740de6514a519bfc4b933de53d4143019c45a49a9f"
+},
+"ang282.lp.npz": {
+"size": 9160000,
+"sha256": "15c72aa147ada044633cd654873efab8aa8506367a3730da989dd667319be93e"
+},
+"ang283.lp.npz": {
+"size": 9335572,
+"sha256": "658abe895aeb0fc61184404687d8a708c2190691f1accd9bdefdf2fcee27c4ef"
+},
+"ang284.lp.npz": {
+"size": 8777604,
+"sha256": "8d5d6a893736a2df99dc83ace58ef1254f663b8e724798b0e93fe3c9c97f3f49"
+},
+"ang285.lp.npz": {
+"size": 8927003,
+"sha256": "7251e9ed9a531df50dc961f7f5468852ae552a8df102c5cec73ae207e1d57c64"
+},
+"ang286.lp.npz": {
+"size": 8861610,
+"sha256": "cdb514c2584b6e18096f759441571dcda5baf67ba3b8e6171992ac59ddd7f481"
+},
+"ang287.lp.npz": {
+"size": 9240093,
+"sha256": "6f73f214bcfc5c7db6085729fb4945ed391512174ceaa981d2e0094f773952ed"
+},
+"ang288.lp.npz": {
+"size": 9240779,
+"sha256": "368d3d7a74d8b9cd666ad095b0c47659b684cea58e51303d2a468d1edfbbfb35"
+},
+"ang289.lp.npz": {
+"size": 9092124,
+"sha256": "485fc716134596a707b0741d9d7726185e7ddda286d59a9299ed38a1ba82558c"
+},
+"ang290.lp.npz": {
+"size": 9002096,
+"sha256": "6a3c73159b57439c68f2365707ae681c4e85341e169eeb3a305132e7a9534f52"
+},
+"ang291.lp.npz": {
+"size": 9187551,
+"sha256": "7035676ef37d1651b751b8e175e782e9081b9eeac26e82ba44ba1f2555b428aa"
+},
+"ang292.lp.npz": {
+"size": 9309863,
+"sha256": "607a76e028b7c15c6a2aedd958e1a5daa76e91cd13b328a785bb9db948f5393c"
+},
+"ang293.lp.npz": {
+"size": 9346478,
+"sha256": "1c38d2e7ad1eb2ce28bf11f6264730be039508ae14c8c0054afd2a858d049bed"
+},
+"ang294.lp.npz": {
+"size": 9257600,
+"sha256": "5541ef77b25d931663e8ec3681d87505d42d1fa6b9683d28899d4e835417ae5e"
+},
+"ang295.lp.npz": {
+"size": 9475376,
+"sha256": "e11f1a6de965dc363b312f3c5842a49519241a6ca3321bee533a3ae318c9d315"
+},
+"ang296.lp.npz": {
+"size": 9367126,
+"sha256": "7f64c953eed9cf90809148e15f851c0dcd2b5bcf3b9feb406ed0ee03c2d9b956"
+},
+"ang297.lp.npz": {
+"size": 8970745,
+"sha256": "aec3d62fae2ee795c1a59d1ffa79ca099fd556fe30831fde15e2482564ddd6c7"
+},
+"ang298.lp.npz": {
+"size": 9112230,
+"sha256": "ae842ff0333e7974085dc3f3d5e209c8f539a227942a6c393ed3805c9971c307"
+},
+"ang299.lp.npz": {
+"size": 8730070,
+"sha256": "76137591122063bfea7f1e0e86cee7c7cc79fc03854a524c5168553189ff7a29"
+},
+"ang300.lp.npz": {
+"size": 8551148,
+"sha256": "d8213c5a287050f7d4fd3b5918252dae40f1f4f435bded9a6018bd8c80018496"
+},
+"ang301.lp.npz": {
+"size": 8833469,
+"sha256": "78d89cfab319549b591177dc53f37420ddc6b7fa6e06d2bd5a81e98924c55d7f"
+},
+"ang302.lp.npz": {
+"size": 8956993,
+"sha256": "7615232871b7059950fe08fa2377b51ce74ad4476712bb74482d9514b990d6d7"
+},
+"ang303.lp.npz": {
+"size": 8283705,
+"sha256": "12d6cec0926068a7990fcadd0f17b9d686222f588b4f3d8478cf969dbe69808b"
+},
+"ang304.lp.npz": {
+"size": 8544377,
+"sha256": "0ab24637f983c7eb1149120d9e69cc09280dd092cf65b736fb1f0c8cd72263a4"
+},
+"ang305.lp.npz": {
+"size": 9054444,
+"sha256": "1949d2060160822e0e1321c3e20b0aa508a672f19418ed44de80aeb198d39e84"
+},
+"ang306.lp.npz": {
+"size": 9389138,
+"sha256": "a01f6ee5ec2f9296030d0cb991edaf442165f2004467a4c76e3be328dbc54826"
+},
+"ang307.lp.npz": {
+"size": 8625024,
+"sha256": "8462fdf9b8fbbf7f93b295e7d9518764f0f041b1e0e2285a23037dd5c427b2de"
+},
+"ang308.lp.npz": {
+"size": 8771214,
+"sha256": "28c7325b5c47690917943dfc275208e55e1c82617c374a8a97faf38a8c979c73"
+},
+"ang309.lp.npz": {
+"size": 8740015,
+"sha256": "99998e97b9258c4ff3a28a2bc411334f23d83bbb08adf1fc5b5e7f1e149ef541"
+},
+"ang310.lp.npz": {
+"size": 9310852,
+"sha256": "2f9dbdc38e6ef52a4d9aa8205300c768ad18b7d1923ef7b0856fbdd27e5c4791"
+},
+"ang311.lp.npz": {
+"size": 8853947,
+"sha256": "27ed408a8c8820dfe3450f5c8f386031a4446e41eff2b3ac9510e9846815eea6"
+},
+"ang312.lp.npz": {
+"size": 8492129,
+"sha256": "10afecd3911503acd21dee2c4fbe6fadf5c17808fa5a14d649f49f15738b14a7"
+},
+"ang313.lp.npz": {
+"size": 8632191,
+"sha256": "7041acd4d71a6182b2b679f0c939b42fe46cc33bea16f245f57cd9bbf6ec8f4f"
+},
+"ang314.lp.npz": {
+"size": 8548761,
+"sha256": "fc704135848bc5937df4eefbcda574aed2fceadb04fc3c5b7da0eb00e9660dde"
+},
+"ang315.lp.npz": {
+"size": 8409135,
+"sha256": "8a96333d66d533f45e89bf5450a711dc55e21f7c482b96acd5f6fb8e192ef609"
+},
+"ang316.lp.npz": {
+"size": 8778278,
+"sha256": "af06277cfc6974fab66d959db6f0a910076e38e393831cdefadd8d5790ad5bd7"
+},
+"ang317.lp.npz": {
+"size": 9731666,
+"sha256": "245177106ce9119a3ea50253c59e7ab326bf4b50d63e07c9e166c7406aeda411"
+},
+"ang318.lp.npz": {
+"size": 8866335,
+"sha256": "ab8f22d218ce8a8a2bd5af18755c50865cad06f9e4da388a0759a72678267e41"
+},
+"ang319.lp.npz": {
+"size": 9658501,
+"sha256": "af40c816acc104abd8b36916ab707ae1bca2627dbd96a1028f2a94405a79e7cd"
+},
+"ang320.lp.npz": {
+"size": 9071519,
+"sha256": "f14f1194d0ca91d0e5ef3ce0cb980d45c3d98c7cfbd1cfa3bb07d919774851d5"
+},
+"ang321.lp.npz": {
+"size": 8789574,
+"sha256": "11ae8d40d3171cb25ead0079c3b0e5e013a156431161f1f382bb875554cbb425"
+},
+"ang322.lp.npz": {
+"size": 9013725,
+"sha256": "07c2ba5bca379ccea217c27405631f7208834e46a4b140fa5aa8633af9df34d6"
+},
+"ang323.lp.npz": {
+"size": 8611196,
+"sha256": "cdefc202506f6913a7124b55802bcf46a624ae6d4f6af740b09088b0f038464c"
+},
+"ang324.lp.npz": {
+"size": 8633266,
+"sha256": "980d603b9cb35bb929833b6b474acba6d41beb5967f8ba5ac49f1f30e5d2c678"
+},
+"ang325.lp.npz": {
+"size": 8503166,
+"sha256": "5eaac00c713f8c9dade5fae560ead8d9f36ee7cf648743b83605f8b9b7c39b6b"
+},
+"ang326.lp.npz": {
+"size": 8622993,
+"sha256": "71753bca90fc1a76736cd27d6feca7812344080a10fa6ccd3e089a2a3d56823a"
+},
+"ang327.lp.npz": {
+"size": 8260332,
+"sha256": "a71d370070935f8ea97da5bc0ccf080d8d4315ab7bd52d270d4b234ef19eb078"
+},
+"ang328.lp.npz": {
+"size": 8278243,
+"sha256": "d5a96c21281ea8b0dffd8e5dadfae6792b61cf77976b95174f73bb3bfbc89bc0"
+},
+"ang329.lp.npz": {
+"size": 8310806,
+"sha256": "4f2673205f6e2f71d56d555506dc01117a6fe54e21ef2152626f720061e709a7"
+},
+"ang330.lp.npz": {
+"size": 8787482,
+"sha256": "556d48324a54dc93a2a57000ac9dec00a4a1dfbd96a21072640d86fb47460f2e"
+},
+"ang331.lp.npz": {
+"size": 8132520,
+"sha256": "c8f24ecf548a8d85ec8939ae7bc12687091557cf0ea4f16b3e2b0acb69020790"
+},
+"ang332.lp.npz": {
+"size": 7859633,
+"sha256": "b754faff225db52dc07687e267583a2d2b3e8aed5c90b91de3a07d648e16ee4e"
+},
+"ang333.lp.npz": {
+"size": 8852636,
+"sha256": "a0333d940beb702577ab1b10599ecb9f274c7c6043a92d1f5014258326c71b0c"
+},
+"ang334.lp.npz": {
+"size": 8277363,
+"sha256": "5c3702baeea003cc0596c742c651f5badcb563249babad6e0b44a4b00704322a"
+},
+"ang335.lp.npz": {
+"size": 9038725,
+"sha256": "1d4bf8cdbb19eda7c16cf707efaa9fb2c158acd17130ec86cc7283bcd3d1e76f"
+},
+"ang336.lp.npz": {
+"size": 8420196,
+"sha256": "70b450151dd534a7b59749a97340eaefc07e0397add8481fb7056aea8ac1f821"
+},
+"ang337.lp.npz": {
+"size": 7920179,
+"sha256": "e10ccd9f19335f2b52b05b8de643409a7cf144b88a13fef60b810f63518dda5f"
+},
+"ang338.lp.npz": {
+"size": 8573084,
+"sha256": "da5d684002fb28690c6c7948bcb56f0b08fb6d181eb8103684c4ea6298a969c4"
+},
+"ang339.lp.npz": {
+"size": 9010211,
+"sha256": "724b458efb12035cfab2c6f3db0c0bea7bd3ddc4bd62e38f113e824556c2b89b"
+},
+"ang340.lp.npz": {
+"size": 8758502,
+"sha256": "0318b207e1a9bf2f3f301c5e38730da6ab8a5b79f2db42f3d8aecf92a7b34ff4"
+},
+"ang341.lp.npz": {
+"size": 9244840,
+"sha256": "ab8542f22d3d2c813facbcd8a6744fbd79dba7bdaed18ce9d3303fef010dab5c"
+},
+"ang342.lp.npz": {
+"size": 8833770,
+"sha256": "da67cc00758be294d9b637ac79644a9b5c76f2145d18375a9f35271f2e3f37b6"
+},
+"ang343.lp.npz": {
+"size": 8468526,
+"sha256": "6ea19aa3a96f70a23c32faa04674b807aa9673310e3160d0af12f87a1ff37699"
+},
+"ang344.lp.npz": {
+"size": 8303178,
+"sha256": "6e427069a8c8068733dd4051cc3800a6c4032c2740deb0744019063881fb5a73"
+},
+"ang345.lp.npz": {
+"size": 7590347,
+"sha256": "0bf293a4d18ad96ff9fc667f77f37df10cecf4d18c6682b665c1a8525f735141"
+},
+"ang346.lp.npz": {
+"size": 8169011,
+"sha256": "e2772ae395c43099f1f52d8223891f3a948ba760e5103a683aea77b7a89421cd"
+},
+"ang347.lp.npz": {
+"size": 6805065,
+"sha256": "a64754388ca725a2b4601662cc47436e320ca4f081d8b08441841c1898031bfc"
+},
+"ang348.lp.npz": {
+"size": 8796777,
+"sha256": "0dd5db715fecb798d5d787b149c878871d3a021103a6a1a674a68b4bde161e1f"
+},
+"ang349.lp.npz": {
+"size": 8475267,
+"sha256": "0df81483089f7925aa15df3e977c17d2c25b39f5d47805239d8ec93a72333aca"
+},
+"ang350.lp.npz": {
+"size": 8768082,
+"sha256": "1c5f0d49cbc8f514f4d2303e53ea1aa8ae413d8b1b9fb4db8cd02dc6d901c182"
+},
+"ang351.lp.npz": {
+"size": 8942431,
+"sha256": "fabe7ed4bc0d1d10d6b0cb7ae37ba5d0b7d4a7079db2303a8687d4e1c9a74381"
+},
+"ang352.lp.npz": {
+"size": 8770478,
+"sha256": "471749e245e0d3474d756bb46049ef524aac03e0a65fa51b17c53864c1d323d1"
+},
+"ang353.lp.npz": {
+"size": 9296397,
+"sha256": "7e18fa958070f346723629f5f2d70048ed687b20d34c8aa32c39aae1a7c6866a"
+},
+"ang354.lp.npz": {
+"size": 8680533,
+"sha256": "d0e35a20c055ffe1b82ceab5a1ca7958d92b736d8d71d7e523c1485cb35b94b0"
+},
+"ang355.lp.npz": {
+"size": 8456685,
+"sha256": "d377f389b486dcd860cc660691f62f62236b938162981cb54c2173da0e3ee459"
+},
+"ang356.lp.npz": {
+"size": 7634578,
+"sha256": "219ad2824bdf1a1aaab3e0b713a9519ec530d454069141200a7caec86745b9d2"
+},
+"ang357.lp.npz": {
+"size": 7367864,
+"sha256": "53110dfc22ec0c41bf071640f7adcd5d028bece4067a94073a005607a5d81bf5"
+},
+"ang358.lp.npz": {
+"size": 7966376,
+"sha256": "b2c9474833f89aab5443dddd0d1bf7ad5af2a28d2bd0993b49954ed7a352527f"
+},
+"ang359.lp.npz": {
+"size": 7181328,
+"sha256": "94228b22fbeecdf4404b41b9354a7745e2d5ac2a6ee898a4347330bc8f26ce59"
+},
+"ang360.lp.npz": {
+"size": 7699588,
+"sha256": "92515ec7182b1b6cefc24604590ebe9bc094a429d196d81bc0eec56f48328c06"
+},
+"ang361.lp.npz": {
+"size": 8233795,
+"sha256": "5f1237e962e048d84b797e16a68ca40a9bcdd061b8bca38f27137e15a2ce0309"
+},
+"ang362.lp.npz": {
+"size": 7945200,
+"sha256": "64608fb896822e0a65a29d79e38e083d6430984d8d9fe4bc6008b4a71f1d7cb2"
+},
+"ang363.lp.npz": {
+"size": 8253322,
+"sha256": "e7902cee916afae69298a348fec74bd7812706bffd76c440fa2026470caafe6e"
+},
+"ang364.lp.npz": {
+"size": 8050184,
+"sha256": "b03177d1eb841898b4ffee926333540758fc8f2de7609f24fa4cd2b41307280c"
+},
+"ang365.lp.npz": {
+"size": 6927076,
+"sha256": "b20f424d848e449187722e5a55148f2ccecfb7177344c5f250ed54ab1920e8c2"
+},
+"ang366.lp.npz": {
+"size": 8056462,
+"sha256": "cffaa84e3882c023a7aefca563bbb799f64b99cd83c5812ea66f3938b2fbe6e4"
+},
+"ang367.lp.npz": {
+"size": 7640108,
+"sha256": "b757b91fac9347567da7e5b061a91e29fe7c7286871c041ac376e8bc997c394b"
+},
+"ang368.lp.npz": {
+"size": 8940844,
+"sha256": "0d5dacdc60b7e380c167327445c0176f2839f7e44a2af9470997591c62739de1"
+},
+"ang369.lp.npz": {
+"size": 8599450,
+"sha256": "adc160756c93adf3149dc151a2e962bb25099de167d4c0cccea49c8f18383702"
+},
+"ang370.lp.npz": {
+"size": 7987251,
+"sha256": "40bef7c6a595a5a69d498068d592c310645c0d8cda5da3834c5c6560967474a4"
+},
+"ang371.lp.npz": {
+"size": 8426898,
+"sha256": "baee1e86e020718f2482921b1bb6c8dd4e2231b1abec74b5136482d20a088d18"
+},
+"ang372.lp.npz": {
+"size": 8359431,
+"sha256": "a2e219fc6a33121d9c178c59f86a18a7b242528a2e68a8c9c09ecf8f92056ba1"
+},
+"ang373.lp.npz": {
+"size": 8965446,
+"sha256": "f896dd46aebd92b66542433f61fc0466909521ba8a97f2676f3b50b0a5c7429a"
+},
+"ang374.lp.npz": {
+"size": 8884185,
+"sha256": "77dd13a32dde83fcebdd7d88c9e09b717e1396c4e242b0ebbe83008c1000662b"
+},
+"ang375.lp.npz": {
+"size": 8232878,
+"sha256": "0390243432383a8802ab824e1b70bffa3924b3d200b6da708a135a056d3e2570"
+},
+"ang376.lp.npz": {
+"size": 8195935,
+"sha256": "edac8ed56c87cd014b87cc9017a4fa5c9b4cb2827c8a3b9e5f34027876239645"
+},
+"ang377.lp.npz": {
+"size": 8511147,
+"sha256": "0e9b40d11c108bd4a2b9ed3bcc8668281830a5673b2ab8cdadf44522a39ba9b3"
+},
+"ang378.lp.npz": {
+"size": 8290022,
+"sha256": "6d41b3cb109dc9b409b81f1bfd2584a20deb7313e75e9e442a8a742278cdcfd4"
+},
+"ang379.lp.npz": {
+"size": 8185169,
+"sha256": "2bfa6cfdcdeb95418422610f87d07744e6a59a602f1e8a6736dc9c492ef5184e"
+},
+"ang380.lp.npz": {
+"size": 7961627,
+"sha256": "c6e777a8c5f5bd3ce76fb59b3c07e0809aee6de84fbfb07324f4ac621f4b523e"
+},
+"ang381.lp.npz": {
+"size": 8208429,
+"sha256": "24d44c2ffcf3707e957b8a492b6102cd4bca12d4b249559d93afff6a2749aa1f"
+},
+"ang382.lp.npz": {
+"size": 8514879,
+"sha256": "fa937de37f353aef41afa50fab034cad3f7869ed92dd17be939a873c0e0f8cb0"
+},
+"ang383.lp.npz": {
+"size": 8234260,
+"sha256": "db9cacea454eb2081335fcdb0d6df31e7f54eeb22b097b5011f1225d9528fcb0"
+},
+"ang384.lp.npz": {
+"size": 7817696,
+"sha256": "59369f92395a39c20223aa6264e4bad089e634c6de4c6a0aa4945fef3c2eeed4"
+},
+"ang385.lp.npz": {
+"size": 8167362,
+"sha256": "44c4ebb4ce7744fcd027bf7c87bc2cd8399be373d9a0e585744c0613c4e17b0c"
+},
+"ang386.lp.npz": {
+"size": 8516421,
+"sha256": "6dde87644e2ce6d81b27549ca76b156c7f66cf48bb7ca0c96da2d20fb83e5a92"
+},
+"ang387.lp.npz": {
+"size": 8245248,
+"sha256": "06e7eb4436de7d1eb9e6c56dd8c9943b4a8b4709ad2adf2203c601e693910c4f"
+},
+"ang388.lp.npz": {
+"size": 7704130,
+"sha256": "f55e252a43ce5ba73cee139a5632df3851e0aa80bbd637b61cfdb06cd6e33d78"
+},
+"ang389.lp.npz": {
+"size": 7890716,
+"sha256": "43dc60fc865f6e5ab610121105d5db34e770384f4507336bb8f38c471d437a1b"
+},
+"ang390.lp.npz": {
+"size": 7978835,
+"sha256": "50d3319e1efa66002872da86d24bfd9aa39e681cf137c026a42ee1102db07b58"
+},
+"ang391.lp.npz": {
+"size": 9140701,
+"sha256": "7c6ff4a32fa86a2ed65db3d3d87f677476f439eaeb3511b8b38ba3daf8d2fdd4"
+},
+"ang392.lp.npz": {
+"size": 8001916,
+"sha256": "30bd86597d00be9e42e8be8837e1ab5dad5794a178dfe694a930a6169e23f499"
+},
+"ang393.lp.npz": {
+"size": 8659703,
+"sha256": "bd679956dfade886b18e85372e6f69d0ffeea62f15351b6711ae773fce9c8a5b"
+},
+"ang394.lp.npz": {
+"size": 8127148,
+"sha256": "d3cc9e63fbdb4f8f489c9f93129caf7b807f6478405c2b4a10b1dc1f27df6f31"
+},
+"ang395.lp.npz": {
+"size": 8543096,
+"sha256": "1cf1030962791bee754feac8e1e280f6d7120e40a7b401fe6b4eb55c4341db25"
+},
+"ang396.lp.npz": {
+"size": 8382931,
+"sha256": "4c24d1ace6c287a9bd155f1b9b033fcd94dcf8e0b578fcbeca19c59993cee612"
+},
+"ang397.lp.npz": {
+"size": 8811968,
+"sha256": "f0a33a52e1ffec55257bdbf409a86adb499f06366f9140735a83b03da7bbe169"
+},
+"ang398.lp.npz": {
+"size": 8603075,
+"sha256": "cb3456bc65934b846721c8b49227a633ace6bc7c87d631e2396dd6e1fbdc5187"
+},
+"ang399.lp.npz": {
+"size": 8402872,
+"sha256": "273cc997f0214c27c1fb70651611f54ebb08cd4168d3f557baa61728bccd978e"
+},
+"ang400.lp.npz": {
+"size": 8616085,
+"sha256": "de14e5100226eacf76a2fe0866a6386ce82c1a4d50b24e053c1caac81afdcbec"
+},
+"ang401.lp.npz": {
+"size": 7953476,
+"sha256": "c7d748d86d2b2c7ea7102fb5d1e6b11d02ec2c8c9767f33cb9161c35e4adf381"
+},
+"ang402.lp.npz": {
+"size": 8731448,
+"sha256": "a9abaf50a18b2c6401feaa8f7aaa34f7d8b5dc253febd7a687afc008b44fa6ba"
+},
+"ang403.lp.npz": {
+"size": 8000554,
+"sha256": "7fe4c89a28feeeb61f40627c0019d6b738e7e427398b1467305e192d4261f5de"
+},
+"ang404.lp.npz": {
+"size": 8346294,
+"sha256": "42998bd03cf5fb55b165b78be3dd3304b228c854cb04e32481cf453b0ffc46f4"
+},
+"ang405.lp.npz": {
+"size": 8231159,
+"sha256": "6415f20f7d2f798872c19fd3c5366ef7768ba3064740765a490d89d7b0eb45dd"
+},
+"ang406.lp.npz": {
+"size": 7662844,
+"sha256": "62d634da5dd1dd5e8be6303ca681990dc1d2a0927511a6a76eb887140dbf8619"
+},
+"ang407.lp.npz": {
+"size": 7305936,
+"sha256": "a83d14f36b2abdd311a0ad0b86f4a735f81cd0f7ae4dc52a9b91e1cb7d8adbe3"
+},
+"ang408.lp.npz": {
+"size": 7670886,
+"sha256": "c6ae82233d556348d3cc9da5c887d86b04a8dad885a90729650be45d05732867"
+},
+"ang409.lp.npz": {
+"size": 8494698,
+"sha256": "3412cfe817df5badf26cae4270e24cfe490cacaa477dd6ceea165d74dd903781"
+},
+"ang410.lp.npz": {
+"size": 9833033,
+"sha256": "bd6478abb95788d04d187fb368072e882c6cca4c3869da59e03d96ed9156f833"
+},
+"ang411.lp.npz": {
+"size": 8235553,
+"sha256": "6aa6fb97c294c97b8b639df9beb44c467bdca80c175d602eca249e8ad1453e86"
+},
+"ang412.lp.npz": {
+"size": 8765765,
+"sha256": "29161cf29458614266ddfb5b2782cee9edb8670b5b588af2a88f4abd39f5f272"
+},
+"ang413.lp.npz": {
+"size": 8912005,
+"sha256": "a8cfc76952749a5f90cd070ad6ac373ef9f6976412c6f69be07b270313b3a606"
+},
+"ang414.lp.npz": {
+"size": 8553096,
+"sha256": "8d24e83dd5d4a1688770e5677efa99ea8c2ab1c8b9620e4f2287567ccafe96d1"
+},
+"ang415.lp.npz": {
+"size": 8562757,
+"sha256": "6ea91e65e6a4e8eed192ec133f7510c53d895ec7c978340aa5bad2cf0b940cda"
+},
+"ang416.lp.npz": {
+"size": 8145689,
+"sha256": "403b3e870b2334d2c175dd58f308d0a226bef04571563add1cf7bec96ee6cf74"
+},
+"ang417.lp.npz": {
+"size": 8426726,
+"sha256": "e2b87f090f8fc4908476339e2fe5dd679ac43c13dff288dd606eb336e7fd641e"
+},
+"ang418.lp.npz": {
+"size": 7827315,
+"sha256": "fb8a25e93dea2e353165ec2061cb9608d4e5ab1dc76bda3f4545c142447e0b59"
+},
+"ang419.lp.npz": {
+"size": 7837103,
+"sha256": "023ad693fc4bb5f831651432a2d529803cbfad10e086b2938f013ec3076a7e2f"
+},
+"ang420.lp.npz": {
+"size": 8170828,
+"sha256": "0ed96cb94d996dc34358f79e585c9c104abc06d2a8eedd6b2f4d9f552920bd6a"
+},
+"ang421.lp.npz": {
+"size": 8451236,
+"sha256": "91d7baa06f95821cc5e25b0fdea638e83eb4b879cbd1c186c5cf186bb24499bb"
+},
+"ang422.lp.npz": {
+"size": 8312505,
+"sha256": "41566b3fa6650d851baed121689729a9c8ae0f9a7e155e96d9a3a015dac792c9"
+},
+"ang423.lp.npz": {
+"size": 7659753,
+"sha256": "7387133cfa1e2eac8935e49663329fe3dab169bcd7f8dfc489fda1440950d705"
+},
+"ang424.lp.npz": {
+"size": 7752334,
+"sha256": "56c7e0300b3733c1f56af92bdedc70d4b5db1568bb81965648766a65799031fa"
+},
+"ang425.lp.npz": {
+"size": 8079611,
+"sha256": "08dbc598232da8b30e10c92a9aef8a8c9a6f001fe2f338eb3289d2a764b16cd5"
+},
+"ang426.lp.npz": {
+"size": 7761834,
+"sha256": "81671e9e390dbcf89107971736b6dd26c9ab8569dac65847a2f97bc324d39fc4"
+},
+"ang427.lp.npz": {
+"size": 8179719,
+"sha256": "9a661610de4e35727f7176b879d55761d731fc50f378f1de37b896977be531bd"
+},
+"ang428.lp.npz": {
+"size": 8057525,
+"sha256": "0cb58db62adf4256f2b110fb3fc8e13475699495ea8ffcfeadae32e0300e3626"
+},
+"ang429.lp.npz": {
+"size": 8420474,
+"sha256": "f2815cdb454e2ee3e95e651bb4333bcd2583480973734e7dcf9135c647f4eaff"
+},
+"ang430.lp.npz": {
+"size": 7921011,
+"sha256": "879b5d5914bb6904f5af7557ee83dd342019d1b4664703d533446456ffb7a3fb"
+},
+"ang431.lp.npz": {
+"size": 8057035,
+"sha256": "8050732ecb4c6ba6d04e4548b4b1725460392b1347b96ec1b4a0301654d63dc7"
+},
+"ang432.lp.npz": {
+"size": 7169022,
+"sha256": "9323f5459d0713a5689932c8b4168b3c6a666a59e4e382ea569631ccd587403e"
+},
+"ang433.lp.npz": {
+"size": 8340473,
+"sha256": "8bbac11ab799ed5905ee8f26d141ef15796eb811cc4eb3fafccb75e2fd7e2e28"
+},
+"ang434.lp.npz": {
+"size": 7524379,
+"sha256": "030532d3580b4123c241427801ac7e1eb18d1442dddd5e45a9526d4378cfd1db"
+},
+"ang435.lp.npz": {
+"size": 8010714,
+"sha256": "c7c5bb0fa4a868f383003cbb8146defc0903ddd7ba279431dccb7f9c70d29251"
+},
+"ang436.lp.npz": {
+"size": 8317232,
+"sha256": "777ad46825286b315fd8adbe0696eb8879be3ed989e8d66dfb6c8aff3b6d20ca"
+},
+"ang437.lp.npz": {
+"size": 7547459,
+"sha256": "4b9af3190de5dd3ed01a2501a583af7d0dbdce09014f80f9fd719165ae3d6088"
+},
+"ang438.lp.npz": {
+"size": 7364610,
+"sha256": "24f7fe607810f586660bf564ff117f259f5959b9f4e12bd8e90c47c387a619d0"
+},
+"ang439.lp.npz": {
+"size": 8262181,
+"sha256": "8311bdc14ae1df8daa42c991f7256f9f3b9c7d1aee7e37893ad1b438036fa184"
+},
+"ang440.lp.npz": {
+"size": 8310227,
+"sha256": "c6e5c9373476663269234f17f252725e0e70112ea52a483afde53933d7146caa"
+},
+"ang441.lp.npz": {
+"size": 8700923,
+"sha256": "ccd5cabb30ac8bd675dc87a5f36d529f83a8a21c7af656de89ea0ae0b3d92318"
+},
+"ang442.lp.npz": {
+"size": 7627163,
+"sha256": "6ed19b29701d1f39db91bde6b5b1e5b9c4a5a29bd0fdffddcff2851aa2f8f41f"
+},
+"ang443.lp.npz": {
+"size": 7698724,
+"sha256": "2f82d97d25627114075d0c7fee28d1fa74c89975f1a307e57db58c1f5d73c96d"
+},
+"ang444.lp.npz": {
+"size": 7381292,
+"sha256": "0d8395871f4bcc79a9bff646e7914b34b83151d42b4e41d6a099f79225b26da5"
+},
+"ang445.lp.npz": {
+"size": 7619665,
+"sha256": "71ba7bf236797f19530a263adc7ee354dce1aa19bf0b1b62def907432eeac67e"
+},
+"ang446.lp.npz": {
+"size": 7534672,
+"sha256": "254a465e88dfcbe1463a2498a6436881fa965326f463c5bc58bfc29406ff5024"
+},
+"ang447.lp.npz": {
+"size": 7864001,
+"sha256": "cd8efbd7c69615dc1512653609773abfd0f1c59168c78e80e41cb3bd40af1bd4"
+},
+"ang448.lp.npz": {
+"size": 7856549,
+"sha256": "2e279684853bab80958964bd9fa3ddedc2a42537ec42e3fd205737b55ca374d8"
+},
+"ang449.lp.npz": {
+"size": 8607732,
+"sha256": "8dd24b9b9c7c607a54eaea8f4239f44b0adcd00d9d251f9abc79ed5369313c46"
+},
+"ang450.lp.npz": {
+"size": 8436579,
+"sha256": "c83057fecca2e769c839e95ce12d02fefe0d42134f30052b1da9b435afa885a3"
+},
+"ang451.lp.npz": {
+"size": 7619776,
+"sha256": "97d4daa006e36cfb89348c7ea4b1ead99e8ae135b36a60f54d9a21c8945555ca"
+},
+"ang452.lp.npz": {
+"size": 7904319,
+"sha256": "3238debf975e1de526ee7aa5f64af59bcc428c257ab3c2d71b15f6ecb3686a5a"
+},
+"ang453.lp.npz": {
+"size": 7693728,
+"sha256": "38a1b952a96cf484639766580e50aa16cbb6ef882d10d3abe37ccbbda92f99d5"
+},
+"ang454.lp.npz": {
+"size": 7758942,
+"sha256": "61581eb4a3b6d42f4c697aa79abf5a489278880846373133089dd1884a0f79d8"
+},
+"ang455.lp.npz": {
+"size": 8051583,
+"sha256": "7899eb71796758c29534c18976f36b1dc52c834fa6d788bbd033d1f711625940"
+},
+"ang456.lp.npz": {
+"size": 8052359,
+"sha256": "e5be6b9c1783529e73d61dea3bf7d624e8b6ee46af866b00720e07ddcdea40e2"
+},
+"ang457.lp.npz": {
+"size": 8768815,
+"sha256": "51141a2533477e69036ef150ab53aa0c9e1bb7cb02b78141aa981b0b8ecaebc7"
+},
+"ang458.lp.npz": {
+"size": 8446936,
+"sha256": "cfd4f2fef1dd65d913010bbb2108a09befabbef815364ea07cb5740280e98979"
+},
+"ang459.lp.npz": {
+"size": 7741267,
+"sha256": "d8f93a979528d508f51372e725620a8e0a464ae145e095a2f9ab7795e794e706"
+},
+"ang460.lp.npz": {
+"size": 8087342,
+"sha256": "6235765635b4cc5c6f256adbedc6668169d626fa6fe3538e2db84b8ff3628a8d"
+},
+"ang461.lp.npz": {
+"size": 8251375,
+"sha256": "c492250ab89e9ee6792bd76df4df885da2417536fcc3763dca57cf6d7963c75c"
+},
+"ang462.lp.npz": {
+"size": 8490637,
+"sha256": "4403cda233f1a72afe3218322515b7a1963a688175424251621901eeac9861c7"
+},
+"ang463.lp.npz": {
+"size": 8082932,
+"sha256": "42dd2758f512ef5f78bc7e1f651ad055b64313343554b4370be7d327cfa0531d"
+},
+"ang464.lp.npz": {
+"size": 8906480,
+"sha256": "7c886f0bc87915df84a54df0109cd11ed3a5e9fce297ca47dd48bc5f83280067"
+},
+"ang465.lp.npz": {
+"size": 8383146,
+"sha256": "04c4d61bac89474d52cc68c227160c7197bbad36606fd7c3e5c76da57d67d2d4"
+},
+"ang466.lp.npz": {
+"size": 8309621,
+"sha256": "47d6f3a28564b2f4a04beea83626e385bb182626e9553f2755590c99950263c3"
+},
+"ang467.lp.npz": {
+"size": 8166476,
+"sha256": "eb9c3c01ebc0ac354f0b5cc902e8bdc0fe89cb8dad5f95c6f114232d962a7578"
+},
+"ang468.lp.npz": {
+"size": 9121241,
+"sha256": "f6f850f071fc944aecda2ed5e1faeb12b7b82c5d613608d3c5d7f48e38c1b994"
+},
+"ang469.lp.npz": {
+"size": 8242304,
+"sha256": "b942988009db568a578ce582867067428b3fda8b24f40dea35fa820d328e7bd3"
+},
+"ang470.lp.npz": {
+"size": 8815366,
+"sha256": "35321f3df55d0f784740df2620bf7259159b81ce06327d60403cec5ad7554aa8"
+},
+"ang471.lp.npz": {
+"size": 8200067,
+"sha256": "c869d92828271cf4fa0c8d1d1bcdcbd7a387b28bc1e0f79dffe4be53678a353c"
+},
+"ang472.lp.npz": {
+"size": 8292255,
+"sha256": "96bf0e1983724cdd11ee7f960c709feac959b7dd5a3ccc35ffd3698245e5a378"
+},
+"ang473.lp.npz": {
+"size": 7948639,
+"sha256": "30baf355b17dcfad1dc5acc63f08782b5c094e7895aedddf13105efe875633c0"
+},
+"ang474.lp.npz": {
+"size": 8226176,
+"sha256": "5ed3c970ae41072a60ecd290d7efd72ef38d569210de19050ed1ad106078f844"
+},
+"ang475.lp.npz": {
+"size": 7896484,
+"sha256": "dabe2d453719b9da579be8ed67e85a3913d2814a09bc15acdff05d9c5c263369"
+},
+"ang476.lp.npz": {
+"size": 8129041,
+"sha256": "223edeb490df217463e441f6b12af35823a347989f211bd8aa1e07e8a3e7c55e"
+},
+"ang477.lp.npz": {
+"size": 7948333,
+"sha256": "04085b868af07e0a0e1bc6f08f76f2b5b7ec6e70207293733dc104d31e5a143f"
+},
+"ang478.lp.npz": {
+"size": 7545643,
+"sha256": "6db05d5b9ad3652ae92d5ce324abab38f7d27cd03862fc000b035a328ad984c7"
+},
+"ang479.lp.npz": {
+"size": 8305301,
+"sha256": "746925f8b9d84b9eb73d37e8202edbd6142cd96c06c930e2fec29299d734ce07"
+},
+"ang480.lp.npz": {
+"size": 8378353,
+"sha256": "c87e0b67e121fe97155c34dbd42dd1b21bd3e5e2216d350bb2ccaccfaff81fe8"
+},
+"ang481.lp.npz": {
+"size": 8063758,
+"sha256": "16f9828cf6c834b9dd7dbebf8da2e6d36ee4c7f35324f2622da8a5ad442b19c0"
+},
+"ang482.lp.npz": {
+"size": 8223150,
+"sha256": "64551e5057138c849f710433eaf0dcb32be4c9e1303739255e307dd7f5104014"
+},
+"ang483.lp.npz": {
+"size": 8036749,
+"sha256": "f305cc5e66793207667688237768d89d3826d88ad6595504e66d2b0079eab789"
+},
+"ang484.lp.npz": {
+"size": 8237199,
+"sha256": "6a55ed4358ca44ca3cd631dfd214839f1ce46eafc73f80cafaa4389c56b64fbd"
+},
+"ang485.lp.npz": {
+"size": 8459354,
+"sha256": "fd10e6ef7dda24e4d894eeddfc05997398ed507610b57ea45d6066912ede1b7b"
+},
+"ang486.lp.npz": {
+"size": 8313716,
+"sha256": "f989d927e8b1604fde4b71e508dad26522179e56157625c04228e077268d2861"
+},
+"ang487.lp.npz": {
+"size": 8038545,
+"sha256": "5cdb054b2f80afcca2991e530e525cbf9af2baa55a9c5d6e844917f4cc397e18"
+},
+"ang488.lp.npz": {
+"size": 8031269,
+"sha256": "eef241c4cd2331faebc7eb69e43a313677239bc2be842e553b404089a786d2e4"
+},
+"ang489.lp.npz": {
+"size": 5861468,
+"sha256": "60aadd5752bd4ca8fb36894bec313361459532ae7e3c0a4b9d8abb78c27248dc"
+},
+"ang490.lp.npz": {
+"size": 8505202,
+"sha256": "713042a9803040a3dfa048ed18259d170f568bf666fb7b831e225cacbd235b7f"
+},
+"ang491.lp.npz": {
+"size": 8708139,
+"sha256": "a6d4b6474bf58e33c5c7b60e2f3dc14a3bcdcef2aac6e698286b5dd3165cbd00"
+},
+"ang492.lp.npz": {
+"size": 9010507,
+"sha256": "c0edb5fc47e7340a460da2d01233c0675fa66dbe491a4d33a1f9c580fe525714"
+},
+"ang493.lp.npz": {
+"size": 8730426,
+"sha256": "a1fce2bf472e27ccc0c20d4c7a4e3c0d89bdffead93e745bc98cf77b8ca0c99a"
+},
+"ang494.lp.npz": {
+"size": 7366526,
+"sha256": "997079a8330f06b1a32411d626cc13e53bc247e6eaf7564391df6694e7cecbaf"
+},
+"ang495.lp.npz": {
+"size": 7442832,
+"sha256": "37ddc50383a4db6ab76974e7edad720fc640388a682b106a16679d005d49c5b8"
+},
+"ang496.lp.npz": {
+"size": 8658140,
+"sha256": "20d95aa2a299b6a3d87ed7242b931731e818d57e0e27d8e28fe7c2383446c75c"
+},
+"ang497.lp.npz": {
+"size": 7471242,
+"sha256": "5d9989bfae7f0da07946670661a9ddd2104ccef4a1f20d392214991bb011230f"
+},
+"ang498.lp.npz": {
+"size": 8150714,
+"sha256": "4089f39ace47bad231f6d3a4898f137da5718b77861070003610116f4a76494e"
+},
+"ang499.lp.npz": {
+"size": 8679572,
+"sha256": "794b61f61ec2ede2eeecca5b379878204f62e727c4549328bcd3ce502fb2d2b6"
+},
+"ang500.lp.npz": {
+"size": 8542343,
+"sha256": "2e667312932f62f118ce440f5e123e12dea1978b1616e7534a3c41dc8eb0cf1d"
+},
+"ang501.lp.npz": {
+"size": 7669404,
+"sha256": "7d9cd5f03f43cddbf9eef376c4d89b11d68059d7af7565b1628711939fbcbe52"
+},
+"ang502.lp.npz": {
+"size": 7628770,
+"sha256": "232e9f4c1863688279f3790fea5d2531d08a3420c93d7e9bcf5297728ee3b9bb"
+},
+"ang503.lp.npz": {
+"size": 8162412,
+"sha256": "9aced355639906ec605e5e2256b845345892808b8b540e6aff9aa0a9a0e4fbe7"
+},
+"ang504.lp.npz": {
+"size": 7981383,
+"sha256": "7ac471293b85cf7da3ffe3c254a2efe913d319191a39e5d5a40492dcfa070e0a"
+},
+"ang505.lp.npz": {
+"size": 8249915,
+"sha256": "3e331d15b946368d74d8f91eb906ff216f7a195a43d0fceb237e0f3fd0cd0ea5"
+},
+"ang506.lp.npz": {
+"size": 7579130,
+"sha256": "ff9f1e90e5b8ad03ce5f6109b309ebae46af79035141b403160311397c0f005c"
+},
+"ang507.lp.npz": {
+"size": 7684913,
+"sha256": "9f222174505f178665752685de6bd8ec00b1dd543e67adcc158a242a84750cfd"
+},
+"ang508.lp.npz": {
+"size": 7324778,
+"sha256": "cd1d2d88ccfa1638f02f6a306dd4339a25f0ce722e25a957822b9b11c2be3b9b"
+},
+"ang509.lp.npz": {
+"size": 7933938,
+"sha256": "b5423af0b42201bbb712272d1ceff7beb2ed26bde90375c1464dee792c3d6ae4"
+},
+"ang510.lp.npz": {
+"size": 7661441,
+"sha256": "ae46847e813c2895b73602ca675643c5c8d56f2ef81b0b974fdc125d7ed66343"
+},
+"ang511.lp.npz": {
+"size": 7917245,
+"sha256": "915a70661125cd0d1661d1888db5bdee1a6560078de44a3b36be298d5a218554"
+},
+"ang512.lp.npz": {
+"size": 7907352,
+"sha256": "c072f3d8786f4440deed08f4b648c850fe8ee2cfe355db94484de03871c865ff"
+},
+"ang513.lp.npz": {
+"size": 7821688,
+"sha256": "0a859f344f9734ef2cfcb3aafdf724fe5c369def80eeb29dfdd4bc3a57099e65"
+},
+"ang514.lp.npz": {
+"size": 7434275,
+"sha256": "121b6280f87759fc0f111f264059f1d73fd09eab611803f5fd5316178b81123a"
+},
+"ang515.lp.npz": {
+"size": 7650014,
+"sha256": "8475fe2b6ce2bcae71a8deeb86c98f59c32ad09e46335d491ee8912127c65449"
+},
+"ang516.lp.npz": {
+"size": 8013275,
+"sha256": "2feb39d77728cf02be04781c91ccbde930290683a80dcfb23bb13d6511635ce0"
+},
+"ang517.lp.npz": {
+"size": 7043531,
+"sha256": "7fdfb8007604eadd8e33da44e3e79046be2373270e03588665b83da28e0b60d7"
+},
+"ang518.lp.npz": {
+"size": 8531095,
+"sha256": "9ffad42223a48f8c06cb66bca47406a0695bd80d776c88f6eb89c341eb62c0a7"
+},
+"ang519.lp.npz": {
+"size": 8542787,
+"sha256": "24e9244a407153d5c9e9efa845032bd3217f0c1249ebdc793c927cf9205b40bc"
+},
+"ang520.lp.npz": {
+"size": 8253899,
+"sha256": "0bfadc5da6cf851f688d139c1a286355eae505af074fbe726fdf20ef5fbad64b"
+},
+"ang521.lp.npz": {
+"size": 8904515,
+"sha256": "1757bd3694569da516e3e98e01f4f16a2397890f0df72be17de79ee59bc0f4b8"
+},
+"ang522.lp.npz": {
+"size": 8472584,
+"sha256": "cbd90d0be2b320e0e580315b5294b74f304f155da8bbf6a4f610f99ab6f86007"
+},
+"ang523.lp.npz": {
+"size": 8247184,
+"sha256": "14ede2b2c37fa0594972bd22179c39edeb17d94435e5441c1a27ecfadc03e41f"
+},
+"ang524.lp.npz": {
+"size": 7734108,
+"sha256": "a24b2a47c2541c7793e1a6c96d4e132dc9c6acfabe797784a25ed437ca4f07d9"
+},
+"ang525.lp.npz": {
+"size": 6917989,
+"sha256": "c375f79a09548db2e9184f25b0509f2c290533eed25ec166c3c50070df1800ff"
+},
+"ang526.lp.npz": {
+"size": 7795848,
+"sha256": "f43909a38eac9e9c27605b33b3b4d591746a8a6dede9ddd11e4327de0b379307"
+},
+"ang527.lp.npz": {
+"size": 5643452,
+"sha256": "637fec6e4d04066100b6da1da5c086c49dcff1baadddb567fee8dfd38317a58e"
+},
+"ang528.lp.npz": {
+"size": 7336044,
+"sha256": "2194b7883e0a360d1c9f1f785b9c097c754afd6d94d488021445325228bba3b1"
+},
+"ang529.lp.npz": {
+"size": 7734314,
+"sha256": "e62f883a51649127b90728a5aa27e13f810710021fc2ecd4b6f2f9aba7aaad5c"
+},
+"ang530.lp.npz": {
+"size": 7920482,
+"sha256": "852ac7e6b051bc5bae82842a1f2dc5c6a8b2a9b97f578b737dc340c3c924d705"
+},
+"ang531.lp.npz": {
+"size": 8187106,
+"sha256": "ccd1e029c3a9f0544c890654f7164fc7790b2181e7407aca38cff145547e026a"
+},
+"ang532.lp.npz": {
+"size": 7574450,
+"sha256": "78048ba9296597aa272fb647ca240684925d0d946520d6a9aa63191c7f4eaba1"
+},
+"ang533.lp.npz": {
+"size": 7227473,
+"sha256": "d79e20c6cf264bc4142b583edfaa60ba310384cb87deb9e2ba0c5559b91f6f68"
+},
+"ang534.lp.npz": {
+"size": 7430910,
+"sha256": "874ac3d4e547c1ba7be33e7e20b5ec35940bea5fb5f42801571ef2ab7f9e9a16"
+},
+"ang535.lp.npz": {
+"size": 8106643,
+"sha256": "54c3b40b45195c6ccd9d8923584468bfde2d59dba96fe993dcd2b4f1ad5d14d3"
+},
+"ang536.lp.npz": {
+"size": 6613891,
+"sha256": "d886a14110e267d4d962399afe58b63938a93dc1693d73c3485fad556d10ae9d"
+},
+"ang537.lp.npz": {
+"size": 5036256,
+"sha256": "76ce08e14f784e0beb2dd2a1815efe0243d860ea558769a8b3ce5561c69e4afd"
+},
+"ang538.lp.npz": {
+"size": 8065424,
+"sha256": "99ebc45834e4b90afeeb9d0bc7e2e9b4824d62e43f9cbdbce228ac79e54206c4"
+},
+"ang539.lp.npz": {
+"size": 8345025,
+"sha256": "f96871732eef99d00e26985a3e25868a275290fdf4064b26ca6792e6c094cb95"
+},
+"ang540.lp.npz": {
+"size": 9147748,
+"sha256": "79692734e2706259376288cbc9990dbc7c14dc8f55dd39a331103324e3204e83"
+},
+"ang541.lp.npz": {
+"size": 8023108,
+"sha256": "6431e809b092bb01283c1329ea961d0da18c406868047edf37ed8556bcaaeb68"
+},
+"ang542.lp.npz": {
+"size": 8348535,
+"sha256": "51872c6328819d6b21682c37f01f038f6ad25641f40768eac37f3320f533f822"
+},
+"ang543.lp.npz": {
+"size": 8365153,
+"sha256": "cef51a15828d9793520e669f7c5041d54a297d8e4e4a542519e1519d160b4332"
+},
+"ang544.lp.npz": {
+"size": 7268293,
+"sha256": "0cb471251c30159590ea2e277f56a99e97aa2c3bd1a811609f464a944f6e9404"
+},
+"ang545.lp.npz": {
+"size": 7750603,
+"sha256": "5283ae0a43faae5d4f4ba6e33335cad8e5ac0ae378432d938880b0c0020f76d4"
+},
+"ang546.lp.npz": {
+"size": 7591923,
+"sha256": "361cfc1be09cfcc2b3c8bb967be85a9f7cc00c401d253e59b73d53faef38c13d"
+},
+"ang547.lp.npz": {
+"size": 7750545,
+"sha256": "16a92eb96eb97dae53bd55103d481113240055a23f7586cf6509a1632ee65f6b"
+},
+"ang548.lp.npz": {
+"size": 7697510,
+"sha256": "22b9144699b1200152ab3b460e3382723503fcc5a3cee1e2877f3018bcb93702"
+},
+"ang549.lp.npz": {
+"size": 7284107,
+"sha256": "0444b8622d989f285561fd2b5737e7010b273252345fdea694c5fb09696a9dea"
+},
+"ang550.lp.npz": {
+"size": 7275628,
+"sha256": "c1a0d5b4fc33eb1ceb5bf487ca2c5c6747c0cad69d5d19bbb1b6c4d610b333a1"
+},
+"ang551.lp.npz": {
+"size": 7058308,
+"sha256": "d64bf1af608f249c98cfb845c539576100e37109be21a0dbf9727285532b67fd"
+},
+"ang552.lp.npz": {
+"size": 7529115,
+"sha256": "01bbbb8b124d473461729b903ab2f617010f2f8a8b92e81c384eac661fd23630"
+},
+"ang553.lp.npz": {
+"size": 7287162,
+"sha256": "95197ae874275897ba202f562cd9cbe632a0b834322dcf07106b7b7e1dcac560"
+},
+"ang554.lp.npz": {
+"size": 7906327,
+"sha256": "3cdfa4167d9e0e600b123d0bc6ed47e8eb28f413b147e8b7b77ad167721326dd"
+},
+"ang555.lp.npz": {
+"size": 7390303,
+"sha256": "1ae6d7d5e2a45c8e4c617d7de4f3b2ddd34f8b3d851d29af2e4cbcc1f8b90be6"
+},
+"ang556.lp.npz": {
+"size": 7441053,
+"sha256": "9bec5d73c1aea6d3a9fe95ad03fa1f87625ea93fd213d4b6b7c211fa9ae88bc5"
+},
+"ang557.lp.npz": {
+"size": 5716317,
+"sha256": "700e9206921f0fbbe46da41ed7be1014e9680129807a1e245fc98bde4ca44ef8"
+},
+"ang558.lp.npz": {
+"size": 7573753,
+"sha256": "dfdf81cf09104c3efa1c98a42731840ed118e050ce5d324c8ac228aafddd6f1b"
+},
+"ang559.lp.npz": {
+"size": 7333141,
+"sha256": "67e08cc7f01226dae7d06d23dafcedac603174ab1ae34d5230f9e533b974ceac"
+},
+"ang560.lp.npz": {
+"size": 7311776,
+"sha256": "4b8470be950c89f05bb8ffdaa824219f6ed5c6aacffb504565bd9f581410eba4"
+},
+"ang561.lp.npz": {
+"size": 7735028,
+"sha256": "2ba105de2db47111b8084c9fc59fac635e91773f1209d4ddf9dcdf0db13b596e"
+},
+"ang562.lp.npz": {
+"size": 7333253,
+"sha256": "6776ee35aa2492c19bea45682e995d593d2c1619410d6eda0c8695dc62c01b6f"
+},
+"ang563.lp.npz": {
+"size": 7081855,
+"sha256": "144e848f9577500129ddd6620c2ad53025cd22652119400c9aaf4f958c0e532a"
+},
+"ang564.lp.npz": {
+"size": 7172936,
+"sha256": "49f27a141f8b8aed9dd6ffc21f91a23faec112f9a6edc5232893442efb6a44ee"
+},
+"ang565.lp.npz": {
+"size": 7109797,
+"sha256": "3812f28328c7a8b42435cf495813df44ba2d143536c985b17cd6081a339a9556"
+},
+"ang566.lp.npz": {
+"size": 7206723,
+"sha256": "31737c8a280bc3ad48b2ef251ce09b007852664f25e81282870bd05d45d366dc"
+},
+"ang567.lp.npz": {
+"size": 7866981,
+"sha256": "aee10a8953edfef55dce4150f120170cd7b17f254a17250368183f756a2bd253"
+},
+"ang568.lp.npz": {
+"size": 7902294,
+"sha256": "39b029f344a17c013958ff4d75392075a67ed1424c5fc47bc72958e0b1337f86"
+},
+"ang569.lp.npz": {
+"size": 7700000,
+"sha256": "d7ea6f19df463b2dc77382906074f6aa68d1c471e9d84129a8926f6796ee53ff"
+},
+"ang570.lp.npz": {
+"size": 7881634,
+"sha256": "12e7acd3a669dbc7cdf865c04172e0aa21b0dcc4ba794003acca561717d58280"
+},
+"ang571.lp.npz": {
+"size": 7613838,
+"sha256": "f2a260243caaadca05b467c5e0aef56f8acaf3d8217702c465e0e528175e3f12"
+},
+"ang572.lp.npz": {
+"size": 7460331,
+"sha256": "f56b760ac5f1184c5a9e5517e76f755c72cbd85d77d5df802ced5ddf91e6b53d"
+},
+"ang573.lp.npz": {
+"size": 8030606,
+"sha256": "38b552f48f5b7b188ccce5b057124fdfb9c12cfed019ed62ecae2d9d046e8b42"
+},
+"ang574.lp.npz": {
+"size": 7587450,
+"sha256": "8294dd861c4a43372b8329f11d8eacc1f8b7e7b67db93a9e1679a999ba00a60a"
+},
+"ang575.lp.npz": {
+"size": 7205353,
+"sha256": "9a49d77428be32f17e10b6d0168b00efe134686ac6d0d45c9cee35b7d5d3bf03"
+},
+"ang576.lp.npz": {
+"size": 7587516,
+"sha256": "d3e3e5519a1d984feffd07b8121bb9e00f8aa362fc61ed3c5c33b465d6286d72"
+},
+"ang577.lp.npz": {
+"size": 7093027,
+"sha256": "aee98f06bde6d6ce5c81799b8deb242fbde94297a5761511fb8139b71e460e39"
+},
+"ang578.lp.npz": {
+"size": 6845578,
+"sha256": "a3f797fedd8dc230e48da3464731910c38768463b04b11c18a615c6142e4fe9e"
+},
+"ang579.lp.npz": {
+"size": 7145960,
+"sha256": "aa45f122d4c647cfb99b237a50cd92ea42d16b96947dbaa048633af2d2006953"
+},
+"ang580.lp.npz": {
+"size": 6817173,
+"sha256": "830b90cce2670c51b1f9c196a1205f495b133e595da69b758d989581cb4f1725"
+},
+"ang581.lp.npz": {
+"size": 7758054,
+"sha256": "a0954bb95b841edfc863cbd5c56747fe0fa01288d8da0cb5458b19ac1c57367f"
+},
+"ang582.lp.npz": {
+"size": 7247024,
+"sha256": "ab677ff164ee7c6d3b78d6dbb45efe4b44d6e733ee6cbe89017f1e6cf6c65d25"
+},
+"ang583.lp.npz": {
+"size": 7382391,
+"sha256": "fff3233b758e10230285cbf1c042451b9c5c33103210cab0ba67434d589289c9"
+},
+"ang584.lp.npz": {
+"size": 7527694,
+"sha256": "5d03ffc8e17f5535294928cb8077299fbfce2996ba1894eaa4791b4418a1fbcb"
+},
+"ang585.lp.npz": {
+"size": 7224516,
+"sha256": "65df7d725ae74dc3d4a6bb46a45be08ae18d333811fd6babde44fa2852610387"
+},
+"ang586.lp.npz": {
+"size": 8162285,
+"sha256": "89599073034d9092082fb12d0e2ae9e4fc3e624f96bb91b69bfea3a5ea51f7f6"
+},
+"ang587.lp.npz": {
+"size": 7847550,
+"sha256": "74602b85af2118f2d075d2e72123aeba99fb43bab035c11c88a4785ee32a5067"
+},
+"ang588.lp.npz": {
+"size": 7781187,
+"sha256": "68f8a6513fcc221159243f4604051fa1b0917e652c20ef8a0c8e34f8e309bca9"
+},
+"ang589.lp.npz": {
+"size": 7844319,
+"sha256": "6fabaefa5f12ed04c42f99084463623a42ee5231ced747b93a3397578c584502"
+},
+"ang590.lp.npz": {
+"size": 7185172,
+"sha256": "17248bdc254b174990d459d47dd2033171208f96d3481d52a42187f89d4392a6"
+},
+"ang591.lp.npz": {
+"size": 7660933,
+"sha256": "db853454ec93f4f21bca24b2b7bd8379f98cea2b2fa189b5dddb46ba178aedaf"
+},
+"ang592.lp.npz": {
+"size": 7908602,
+"sha256": "cab9a5619d8abcd32bbe0cd8868e63b6bbfb56b86d2583b1e9cd73a6babc21cf"
+},
+"ang593.lp.npz": {
+"size": 7191815,
+"sha256": "0961d608d3c4dbbb76a879164ec4e263ee29e815a0614ab0620ba555480984d4"
+},
+"ang594.lp.npz": {
+"size": 7370809,
+"sha256": "465db1bb6977a7be5112eecebb841022f248934475fc798238a223f87f2e7ad4"
+},
+"ang595.lp.npz": {
+"size": 5654684,
+"sha256": "2b29a754c3cdc24101b96570de8f0278c4c0f1e88fe8c1f0e6ee2782383f43ae"
+},
+"ang596.lp.npz": {
+"size": 8646609,
+"sha256": "2a43f9cda752fd2fff34386a5fca9a9c2bdace36a6cc51cf3c9d182a87dc4461"
+},
+"ang597.lp.npz": {
+"size": 8305876,
+"sha256": "d8312a750c0346cc979e30d5a9aab8c82416112c54764ab5d3cb6f6279a0d590"
+},
+"ang598.lp.npz": {
+"size": 8218968,
+"sha256": "bedab2f0bb57b5449834c174eebc4359423e169d2a5ef771becd0a64e8b59a99"
+},
+"ang599.lp.npz": {
+"size": 6982389,
+"sha256": "d04f123b7046306d0179be06975453dd984f64e910770ea2a402bd986b06faa7"
+},
+"ang600.lp.npz": {
+"size": 8021352,
+"sha256": "8cce6c6cb50c2a49fdad17f42d420f8d57f8603da5d3b9a0624485ce7ce0296a"
+},
+"ang601.lp.npz": {
+"size": 7437702,
+"sha256": "dc18148d53f8cc025d7b3e1fbcfb52be27f2945eb5abcce847f772665223d3b0"
+},
+"ang602.lp.npz": {
+"size": 7476494,
+"sha256": "acc878a4257a67704d99875d01912ef7c154a089e64ca6022372546ba3816c3a"
+},
+"ang603.lp.npz": {
+"size": 7510924,
+"sha256": "751748fb02331666c9472ce736efcf848475e0a5ebcb3246bf24b3ee35193ada"
+},
+"ang604.lp.npz": {
+"size": 7262121,
+"sha256": "f291a743f9af8d22cd054f8081d84651bc7413e4eabaa3f51cb143f00341f4d2"
+},
+"ang605.lp.npz": {
+"size": 7410256,
+"sha256": "7d4c1950b7115e1b76fde2a2acc0b918ffabe1268f6312d4c0db6f1292e0934b"
+},
+"ang606.lp.npz": {
+"size": 6748844,
+"sha256": "39e02f0e1ef23fbd41501e8454d3b1d8ad1b9dc3e84842e1e19779387b929bf5"
+},
+"ang607.lp.npz": {
+"size": 7302368,
+"sha256": "6a42b2395ae973a5d3ed237e48a4e75e94f2dc08bef6e2e76343bec33ebd98f3"
+},
+"ang608.lp.npz": {
+"size": 7448162,
+"sha256": "3105220b07949158454fb39e54ecac9674bdf3eeb606a29b88bd67d82fe7723a"
+},
+"ang609.lp.npz": {
+"size": 7634869,
+"sha256": "8d71ff15e0b2a7da6dba0fd6e18347b2cfbb6df62941236b16577f449c57e660"
+},
+"ang610.lp.npz": {
+"size": 7979949,
+"sha256": "5904b27f51493794f44d929ae177eadc6838a1183eb8524a59a80c3b57afb212"
+},
+"ang611.lp.npz": {
+"size": 7489566,
+"sha256": "db3fce3649ab4a16b9ab2c49970299abd082dd478203c98020ca9bc7c36a07c7"
+},
+"ang612.lp.npz": {
+"size": 8326520,
+"sha256": "e333bd376edf24b6f76e3f4f0bc888076e5ed9582adc1c3808dd430f5173f2e0"
+},
+"ang613.lp.npz": {
+"size": 8137948,
+"sha256": "d7506ba6bcaf20c57cf6915f2c534fe49351b22b99d3010dcd4b972c6b0c6e3b"
+},
+"ang614.lp.npz": {
+"size": 7599236,
+"sha256": "4f06d61a534a7dadaf209b568064eaa9e56ecd91a35ed24d1b8cea24d79640a8"
+},
+"ang615.lp.npz": {
+"size": 7723011,
+"sha256": "bad0b5f55693dc8028d07ef2ec0ad66135b591ea3f82940a3d0e5382914e2498"
+},
+"ang616.lp.npz": {
+"size": 7638385,
+"sha256": "624d61bed990b1b9288eea1773215c031dd3ca9c9674086caa6a66b42d4cdbf8"
+},
+"ang617.lp.npz": {
+"size": 7555526,
+"sha256": "517cffdbfa21263d8641978c113bdc8395921c3931d02a5386659cc263be0a0f"
+},
+"ang618.lp.npz": {
+"size": 8295804,
+"sha256": "0d14385ef386d3ebc303aac4566af5cb2646d1bb7bbf59f06bae02150ee32c93"
+},
+"ang619.lp.npz": {
+"size": 8380266,
+"sha256": "caa1a6e935d5a918c2b18c6f0ff20362f15aab729d3b055bbf5a04b83a82563a"
+},
+"ang620.lp.npz": {
+"size": 7864288,
+"sha256": "b011411a1f22ff5cb69837ce56b89c311034202d7676c8c994167ec72753e868"
+},
+"ang621.lp.npz": {
+"size": 7328493,
+"sha256": "cec4a4ce825cff2c437799b8d667adfcc3f0f889e85b1711b1e74462b59769c5"
+},
+"ang622.lp.npz": {
+"size": 6987597,
+"sha256": "c92cf9d0f81a6524d1d928cd76cb5569704837f289f1ae1ae48f6fc27a357619"
+},
+"ang623.lp.npz": {
+"size": 6730724,
+"sha256": "5d138b80d523dcb20f2171867901c08f2a719ba87adedad7faeac597a1d410bd"
+},
+"ang624.lp.npz": {
+"size": 7416628,
+"sha256": "7f91d128acaee739e47edeefced1c7e9909d62d5c526249096a812d74f6765a1"
+},
+"ang625.lp.npz": {
+"size": 6428724,
+"sha256": "b1c202583a897645c62a99749cff6089b42274f03859b8a524f7c23e2d696829"
+},
+"ang626.lp.npz": {
+"size": 7026775,
+"sha256": "44bb24a3d02ba63a797fd67d98412dee0784f82b79d84a65104d1922a993af14"
+},
+"ang627.lp.npz": {
+"size": 7137177,
+"sha256": "197f8a3bdfe7642897b9c7271880a3eb80139fe090fc2cb5d71ca3644dcaa1c3"
+},
+"ang628.lp.npz": {
+"size": 6453313,
+"sha256": "b77f164c693ee911b21877a91679921950f97b1b93d10b292e82e1981e2aa386"
+},
+"ang629.lp.npz": {
+"size": 6717712,
+"sha256": "54902b37faac2cf70e2e7feeea2208b7eac8d0b11fdb8bd690b5eb4c98019583"
+},
+"ang630.lp.npz": {
+"size": 6894918,
+"sha256": "ce0a96c8dd095a21f152bdcdab5834fed587cdf9f35bf7b9c4e58ab8ce888397"
+},
+"ang631.lp.npz": {
+"size": 7115518,
+"sha256": "79f40e626830f7329833f3be1d20f0f0d55d74ff67bc95c35b4a0ccdafe84a6a"
+},
+"ang632.lp.npz": {
+"size": 8165721,
+"sha256": "1f140a5c12e2fcfb2b833076992d86baa66356723713fe4c69de20336b4a7a32"
+},
+"ang633.lp.npz": {
+"size": 8106669,
+"sha256": "b18969d6bc0960d1d22d014898b3c7caceca0014e49e25f323a6454a9bddf504"
+},
+"ang634.lp.npz": {
+"size": 7455684,
+"sha256": "1fc365dbc5ac2c14be846c5909b7c9b67bf88dfb914283dcbf22922cc8b082ec"
+},
+"ang635.lp.npz": {
+"size": 7300082,
+"sha256": "d7e8674f45730e611056da2673c38fc31c5f2eb349afa7bc89fa36e15410438a"
+},
+"ang636.lp.npz": {
+"size": 7474565,
+"sha256": "74845b8947dc5288ebef3a4881d4091f98ccc2a1189be6f7a1dcb95e3d64bb72"
+},
+"ang637.lp.npz": {
+"size": 7399593,
+"sha256": "f12fc3a06c5bfe1d09530c2a0694472c242ddeb5b3bc20ccfc9eee81b3ec4b47"
+},
+"ang638.lp.npz": {
+"size": 7521650,
+"sha256": "ddacc97eb9391a5774d7a5ea7c141be6a0aecd420c2569460bf72f74d1da35ab"
+},
+"ang639.lp.npz": {
+"size": 7510857,
+"sha256": "2dcea5a521b50b8764a5d37d0f8d7d42d5ecd2fc846b504f0f29e19335db2b47"
+},
+"ang640.lp.npz": {
+"size": 7278365,
+"sha256": "bb8649cbb6c3221f2e2f7c4688e9a449d8568bb6b99ef824e2adfe5559a4dd40"
+},
+"ang641.lp.npz": {
+"size": 7038615,
+"sha256": "b6e610c6f6ad2650596c94edab297dd200d768790d939294cbe99a0674eae41d"
+},
+"ang642.lp.npz": {
+"size": 7550973,
+"sha256": "16b79bd89c7f2c0cb4d7c1e948cd7de9615a3c15e989a9311ce014178ed6768e"
+},
+"ang643.lp.npz": {
+"size": 7673527,
+"sha256": "5e0f613c43808e2579180909282ed14a1190041035442648f9c7c5deafbfeb38"
+},
+"ang644.lp.npz": {
+"size": 7580869,
+"sha256": "d0c0ce9dfbe93d7205d9a331b7c45c26289dbc9a31f8178b85ac46e2807e36a4"
+},
+"ang645.lp.npz": {
+"size": 7698555,
+"sha256": "2dc003e16e1da5244967462ac2b543e5b7ebd58730a94b90b3ac11a7e1a0e9d4"
+},
+"ang646.lp.npz": {
+"size": 7224281,
+"sha256": "966b68c042d6c8ece1f0443395c4ccc0145bb2d84c7fdbfbeaaa3c4912694cf1"
+},
+"ang647.lp.npz": {
+"size": 7357394,
+"sha256": "bf5af8d077bc5562a5f847f4aa36b7d3d88ed494c2d5a94e7089d118953e0f47"
+},
+"ang648.lp.npz": {
+"size": 7434950,
+"sha256": "0ba7645c3b3e91b8b4987337b2313018a13e4ad7669e343733acbd97770514bb"
+},
+"ang649.lp.npz": {
+"size": 7950541,
+"sha256": "c2a7b239c086c0d3d10b9d01299d073354dbd22658a5f5d3ab9c25ffcb0255bb"
+},
+"ang650.lp.npz": {
+"size": 8408753,
+"sha256": "afa92cb5515fde8833955563592b71464f4753e7fc32ad7c3821de610e901341"
+},
+"ang651.lp.npz": {
+"size": 8088030,
+"sha256": "5df70746cafb13f776577a35694028e9d6ad773c835ce4021888f8a03bb1ea98"
+},
+"ang652.lp.npz": {
+"size": 8026130,
+"sha256": "0d47a272cf4be8830c2e7cf2c6a6493306740397ee68da100e44e275644deb85"
+},
+"ang653.lp.npz": {
+"size": 8125407,
+"sha256": "6fb94462f35504eca7735ba1341ada97cc2e58f8ddcddf09761e974972a3e87c"
+},
+"ang654.lp.npz": {
+"size": 7343026,
+"sha256": "6f70f6b989b695e3f626ed5d4dccbfa3cc71ff5daa4651c427220c6feb2b31ae"
+},
+"ang655.lp.npz": {
+"size": 6704327,
+"sha256": "4b1f8e7495378b1f89c73186e7fe104f7a637dd6486c910c19a6d482d070ee93"
+},
+"ang656.lp.npz": {
+"size": 6629805,
+"sha256": "d15b05cbd21b5773eaa900327a44793e0e996ac88419f447c4ea20b775865a85"
+},
+"ang657.lp.npz": {
+"size": 7570296,
+"sha256": "37f1620f8e474f974c5ce2672c349265329e289ed4630e917c3de785e094aa9c"
+},
+"ang658.lp.npz": {
+"size": 7557048,
+"sha256": "23a2a684b5c41c29c4d08e6982e45504be7e6f75d814b51e0ec02222fe2ec55f"
+},
+"ang659.lp.npz": {
+"size": 7033305,
+"sha256": "c111a17164528c4a19e48fd976c7d93d67ba0a7dc4ac466f19c0e27176aaa051"
+},
+"ang660.lp.npz": {
+"size": 5847740,
+"sha256": "f6d4cea8b7307c0bac1e8fbc61ea1db4a735ad83a1682105653a1fafeaf076d7"
+},
+"ang661.lp.npz": {
+"size": 7368591,
+"sha256": "9e1088dc01a56341994019b5819e6e858f83b4f32337e4693f6a810b566258d7"
+},
+"ang662.lp.npz": {
+"size": 7475648,
+"sha256": "7c8f31cf1134f8d9ceb3831845f94c055eb56b62cac94ede02a74e41ca7feeb1"
+},
+"ang663.lp.npz": {
+"size": 7276841,
+"sha256": "769b9d73037ff688896759e87b6f2477819d5a4232699fba1369ff7664b01289"
+},
+"ang664.lp.npz": {
+"size": 8237681,
+"sha256": "982ea3e9b25e5db16405fa41f914b44c35009662fb206b924aef3c2f25ce6c37"
+},
+"ang665.lp.npz": {
+"size": 7270021,
+"sha256": "c8dee361e9db3eb5f7170f5e8d28b60d026250fc9a900d65fe39d4f6480a4069"
+},
+"ang666.lp.npz": {
+"size": 7527149,
+"sha256": "86ac74e3a444892341805a279cf6ade0c2f6146fd9ad98030c08fefbeedc99e8"
+},
+"ang667.lp.npz": {
+"size": 8502853,
+"sha256": "d7b701ea43accc18f6dd9b47e93dd6e42cae4244058cef062302dd5d90102518"
+},
+"ang668.lp.npz": {
+"size": 7678690,
+"sha256": "9db89681e1b220593e9cd08c3e2d36081f281e9230c648556565d4b598f39318"
+},
+"ang669.lp.npz": {
+"size": 8454154,
+"sha256": "aa9122324221835ae2a7c849a0438f791309a7bfdf936a34f40312d9cc792425"
+},
+"ang670.lp.npz": {
+"size": 7876549,
+"sha256": "a5e231c53f9dae00e0b166f97dd427bea1cf9b844dc085899438bb52134af9d4"
+},
+"ang671.lp.npz": {
+"size": 8398186,
+"sha256": "1e1590a371258e7801f186f24cbd4451bc82be6a8cb93873c4c643c6e9d518ec"
+},
+"ang672.lp.npz": {
+"size": 8806278,
+"sha256": "b3f413495d93435445e1cbaaf364366aac1d006dc479b1026b8b825170e7975a"
+},
+"ang673.lp.npz": {
+"size": 8868218,
+"sha256": "93c691eb22d4c3b2c28db3f214d2a40fb0b78f02c94d63b46f09891482c59b9e"
+},
+"ang674.lp.npz": {
+"size": 8607281,
+"sha256": "83385f4840c5d5bba1d71bede2d630029f96cca0b7fba40cc4b1f8114de91502"
+},
+"ang675.lp.npz": {
+"size": 7399966,
+"sha256": "b5bcd870da85100c2539332f3e3ad9b61acf3eb0448887fa052c6c37b4f75e23"
+},
+"ang676.lp.npz": {
+"size": 7355121,
+"sha256": "e08a3c13df6ae9db763952758ac8c28a8b513f8c271d47e44b26ca369845f79a"
+},
+"ang677.lp.npz": {
+"size": 7883988,
+"sha256": "dbbd3a2ad37a548dec90f821dd716ece03276e98d143f8be1209a923d8e154a7"
+},
+"ang678.lp.npz": {
+"size": 7802794,
+"sha256": "9ac5a8991f7a08a746d2ac91ecbbc5ffbfb33f55808a4e7c877ce8db0711ffec"
+},
+"ang679.lp.npz": {
+"size": 7016536,
+"sha256": "4c92264268d4f6c8e994d390a0a78a6c4588e2b98a5b757cb4fc40c80e69fa9f"
+},
+"ang680.lp.npz": {
+"size": 7490831,
+"sha256": "104155fcad6d789a2caf117d8f7e1ec59035fb68999129e9c005fc180b487275"
+},
+"ang681.lp.npz": {
+"size": 7633297,
+"sha256": "a712fc69bfc9928e61caa941130f2af5f65a1a77014037d2105002eeaa7c2f91"
+},
+"ang682.lp.npz": {
+"size": 7774054,
+"sha256": "c783370fe3f817860e8c6b3b08ffdadd48745398906e06c2f9b43cbe6fbc61a4"
+},
+"ang683.lp.npz": {
+"size": 7441766,
+"sha256": "65da9a0c20736c455e06b5d94f4f5b6207407a092fce06ca71a9a1f420637703"
+},
+"ang684.lp.npz": {
+"size": 7166658,
+"sha256": "7d05ebcc1858b67964919ceec4c98d22ce8c1d86c83e282e2deea6375ca8786f"
+},
+"ang685.lp.npz": {
+"size": 8083553,
+"sha256": "cbb395037f7377e14fd7735a4a088450f6ad4ce79dc30ec06c200d1ad5fe4714"
+},
+"ang686.lp.npz": {
+"size": 7956037,
+"sha256": "2c996f2eff8b0cee79aff0d0244a2cc9897b8ea049ca2ce89fcb3996d85f7bbf"
+},
+"ang687.lp.npz": {
+"size": 7886285,
+"sha256": "2b601c81aa26c2d0f9e570553b4813e8f732e36ac0a22bfd14a57a299d4cfd53"
+},
+"ang688.lp.npz": {
+"size": 8022932,
+"sha256": "3c77de43d77a12919fe078d3bd7524451fb6599e1ac691a8c49e80f587b2fdcf"
+},
+"ang689.lp.npz": {
+"size": 7599735,
+"sha256": "5f643baa7dfb1e7df0a600f1c95269cbaebeaec7cf955a50fb6fa38d09f01cc3"
+},
+"ang690.lp.npz": {
+"size": 7258167,
+"sha256": "8942f8ee34a1ac1bcaa461217da4e4aa48084a60f9facca1190becc3ae07318b"
+},
+"ang691.lp.npz": {
+"size": 7660193,
+"sha256": "b630b6db45ba648eaea1df4f879de1cff8e0b1acac7b284586e6047196f40fc2"
+},
+"ang692.lp.npz": {
+"size": 8184355,
+"sha256": "4ef7a52f4056764600d12f88564350b8300bd86c47db38b06989ed92ab4d5308"
+},
+"ang693.lp.npz": {
+"size": 8246140,
+"sha256": "5c1f81d58d5c7c0c50948c3ea62d6dfd7beab1d6dad0baa5f52fd9a0f48da83e"
+},
+"ang694.lp.npz": {
+"size": 8391366,
+"sha256": "63b397614fdf35303e8c794b9d9a6ca6442b447952430aa3bde43a06e77f0718"
+},
+"ang695.lp.npz": {
+"size": 8882538,
+"sha256": "fefea7042b2ce44abd06ffae7930ea06963fbcd7c01a25be8d35de4562042304"
+},
+"ang696.lp.npz": {
+"size": 6313052,
+"sha256": "9323890e5b8e2453b71133168f95ca58fad19164260d7630ee8a417452ef8b9a"
+},
+"ang697.lp.npz": {
+"size": 8566508,
+"sha256": "a1c681b6368851bb474fa021319229bb8e78622ad738189eee499c27f96bd33c"
+},
+"ang698.lp.npz": {
+"size": 8144705,
+"sha256": "117a49cf6e845df7ba6bf0c5da25492cfc90eb449e266c5e14e1f5574621e7c0"
+},
+"ang699.lp.npz": {
+"size": 8566346,
+"sha256": "bb178d39fd676a3ccdb28c25ec696d91c1af90474323446c3fb6e3569eca30e3"
+},
+"ang700.lp.npz": {
+"size": 7871393,
+"sha256": "b7bbcc013065ee409226b817ffff412d546be83967fc6b10a9b667fa2b09aee9"
+},
+"ang701.lp.npz": {
+"size": 8245247,
+"sha256": "43ba020678d13ece9c9a99ea42a308875c28eec91c255f06b6b1260ecf7b3105"
+},
+"ang702.lp.npz": {
+"size": 8232734,
+"sha256": "cea9e3959a79938f4a203b76aa91abffd2abdb6e2e99f400855fcdb7905d5778"
+},
+"ang703.lp.npz": {
+"size": 9104466,
+"sha256": "a6a907eda0e4772183665f96212a7acfa3ab6ad0c20b2bc93e983130085c6d52"
+},
+"ang704.lp.npz": {
+"size": 8780669,
+"sha256": "9a897aa086359df43bd0cd2ac258bd8378f23cdd8b3b6af672f7275517eb0005"
+},
+"ang705.lp.npz": {
+"size": 7970797,
+"sha256": "27c68d10a3bb5a2060e7b38b77aff8b922d4fe444b3b5cdf996a57d29feb5fcb"
+},
+"ang706.lp.npz": {
+"size": 7926581,
+"sha256": "3b825a091ab3287e7a23553a7424fd24125842242f10daba9be6e2b887ceca5c"
+},
+"ang707.lp.npz": {
+"size": 8092979,
+"sha256": "92be8e51e7997d0efc183d2017126c6e736f22a2b6393e59e49458d200912a2a"
+},
+"ang708.lp.npz": {
+"size": 7820203,
+"sha256": "0fffd3abf53989fef703ee5e5224cc46cf91fda605bc31762501e503e3ea9704"
+},
+"ang709.lp.npz": {
+"size": 7894615,
+"sha256": "4813c4274761fe2eb193f334058558f7ef99ef817969c5a011963dbdff6f9012"
+},
+"ang710.lp.npz": {
+"size": 7134448,
+"sha256": "ede7ef9cf7aea5ae43436cd3af51053d8f503cd358fb8ce25df086f5e9848c7a"
+},
+"ang711.lp.npz": {
+"size": 5270294,
+"sha256": "0199754df8920fad8142cc48475f6d5bc9cceb932ef459690c2418a66708a93a"
+},
+"ang712.lp.npz": {
+"size": 8071408,
+"sha256": "b6c37943543d9ba03df738a81677f2d7d3662bed693113b01fcca58d52078b15"
+},
+"ang713.lp.npz": {
+"size": 8334865,
+"sha256": "63217420debaf0d3c348222e92b4ddc7e198794e13dffefac416701b79852d48"
+},
+"ang714.lp.npz": {
+"size": 8245057,
+"sha256": "df8ec44f02b76641bbeba02cca7172d00368ccc660cf47cbd7bc92f22ed2d9a0"
+},
+"ang715.lp.npz": {
+"size": 7947681,
+"sha256": "41694e9a7680958f475a1668d3c13816e68dce4dce88ed3b18d47cbb2951079e"
+},
+"ang716.lp.npz": {
+"size": 9451727,
+"sha256": "09e4cbc1101864182819b45f60c6155972f466630e473810a8f396ff192c1fe8"
+},
+"ang717.lp.npz": {
+"size": 9298930,
+"sha256": "5e665ebbb5b78c917988f9027d238594f0669b5491b8ae90af53efa04a8403fc"
+},
+"ang718.lp.npz": {
+"size": 8658528,
+"sha256": "59247082630c9f1fc6ce4c351fca26cf1ef49a8b0faa81cc5686e250550afc2b"
+},
+"ang719.lp.npz": {
+"size": 5219147,
+"sha256": "f6609397f2ebea939b1f0caef781ee5ff87553c26a64b819c95518e3d65a0766"
+},
+"ang720.lp.npz": {
+"size": 7164956,
+"sha256": "54199dfd9b76bcb4f46bcc63ad65351f91d62f7166c8e069194805aa2f266d96"
+},
+"ang721.lp.npz": {
+"size": 6792611,
+"sha256": "93c425a20fe96b6f371970a3ca2e199166d31dd5c0889a549d384a639817b5ec"
+},
+"ang722.lp.npz": {
+"size": 9511002,
+"sha256": "91ff804264e6489508282822d68770d2689cc5955e9e47cc9a74f6d9d5d5e96c"
+},
+"ang723.lp.npz": {
+"size": 8976333,
+"sha256": "e023c2e176a9fdd045aa9ad75050cfc88c3ef5283ed64c225d338424954cc8b1"
+},
+"ang724.lp.npz": {
+"size": 8207879,
+"sha256": "2a170c9572948061aabb0bb91dd21a37f92dff544fdf3d0f2886458e4b1f25c9"
+},
+"ang725.lp.npz": {
+"size": 8816781,
+"sha256": "5c0a8b851a3f9ab5ad2528668f407504c41e44156943301f809140806a252991"
+},
+"ang726.lp.npz": {
+"size": 9125220,
+"sha256": "92970e9d37d9b12691e0f5bb6d503c7b1a77e67c98060bfe26e831bea34ca5b0"
+},
+"ang727.lp.npz": {
+"size": 10079548,
+"sha256": "dfd2dd48f9332f775d2e10825f0c2c53597e7a2d9d49076ea3c21e121876d3b5"
+},
+"ang728.lp.npz": {
+"size": 5564237,
+"sha256": "44934fada31c2460eacc72b07aab9a8b99b8898cc62faa24e469a3d0584d06f1"
+},
+"ang729.lp.npz": {
+"size": 8625148,
+"sha256": "5511f3794a15e888cd6d5c03ff2b1d2e608b8000b6611fce723b58d3d71ec614"
+},
+"ang730.lp.npz": {
+"size": 9504260,
+"sha256": "84f217e0b420974f15a83aea209984f6af26d36ea60e4b61da3e58fedfefde79"
+},
+"ang731.lp.npz": {
+"size": 9806341,
+"sha256": "8c96ea5a38dbe945379df177487dcc42b67c8357c95377dee4600d42c8318097"
+},
+"ang732.lp.npz": {
+"size": 8622805,
+"sha256": "a329f3b9794474b669e57401d0c92cf8d3b6ebaabcc8111f880b3f4397b95fc3"
+},
+"ang733.lp.npz": {
+"size": 9425984,
+"sha256": "aa779f410e5c5b476aa78983dcd1ceeedf84dbabe471e209dae91cfd352cc428"
+},
+"ang734.lp.npz": {
+"size": 9455777,
+"sha256": "677b08018bb547ac689c642a8aa351af6f559f3fa91d7ce403f695e7ecedf3be"
+},
+"ang735.lp.npz": {
+"size": 9216889,
+"sha256": "d6418e902a1da5b92fb5435853d8795cd284067c8aaf610e1e6d40f67c3cc238"
+},
+"ang736.lp.npz": {
+"size": 9060956,
+"sha256": "41a07d31ca831a105dbabe12f6525789ba4979309181c0fd5a2d6b6afb347c00"
+},
+"ang737.lp.npz": {
+"size": 8935796,
+"sha256": "93775400a6f2775b44ef0140b08d06d0efb2a488f7d71151a098f36861e5e0ee"
+},
+"ang738.lp.npz": {
+"size": 8904369,
+"sha256": "2168818afeb7dfd9f01f940562cd6085215f025b2c66f9aeec9f247ea6b1a303"
+},
+"ang739.lp.npz": {
+"size": 9090603,
+"sha256": "bc10701b6253975d8dd5e3099b018a619df902d12f14bd9e99ea18fec1082adc"
+},
+"ang740.lp.npz": {
+"size": 7920201,
+"sha256": "5d58f0fba3a28cd4b1c6b2572ea3e21f6f7a4b6dd1da8dc275f5e84ca5d411e3"
+},
+"ang741.lp.npz": {
+"size": 8394203,
+"sha256": "5bee86e7b15f34bb7983e80ec2a5534cf37d7a12088a6c05c08a28debe8182c8"
+},
+"ang742.lp.npz": {
+"size": 8480319,
+"sha256": "27733a074e0acc7935be6052dbf213fa15de5cf4964789938e03725194ffcb3c"
+},
+"ang743.lp.npz": {
+"size": 8692984,
+"sha256": "94e7466fb8582deb90163c24def14e5d4340478a70acd087567e2213f9ee491e"
+},
+"ang744.lp.npz": {
+"size": 8666289,
+"sha256": "face79adfc5c9d4a18b59ab234fc69fb6db2d8d574daff5ed9caf8c7b7f27d8d"
+},
+"ang745.lp.npz": {
+"size": 8598705,
+"sha256": "60d2cb161fcfe14d3f3a1ac9fb696a1e0f3526191616d5d071a96e4dafc7809a"
+},
+"ang746.lp.npz": {
+"size": 8652038,
+"sha256": "81bc32f6cbaa9106d91467d32c3dc7201ae8ea46afb9530b3012a3846d3cfee2"
+},
+"ang747.lp.npz": {
+"size": 9974474,
+"sha256": "5b25b0b00c4b9a378746da84943df1e0060512a5d381c6fb129336fd500b5c35"
+},
+"ang748.lp.npz": {
+"size": 8545204,
+"sha256": "eb3a9f463beb3224d0b8ba161215f01ba8d70c4d4366699b2e8c9033e7ea40a6"
+},
+"ang749.lp.npz": {
+"size": 9506099,
+"sha256": "a6ee0d9a1de79bd2987c88d02d9e5a3339441a32a6f333813ae08cf4b7627383"
+},
+"ang750.lp.npz": {
+"size": 7985904,
+"sha256": "0469a96eb49a323e1938b9a9656b94fed68a85e3e052185b6a29c1b5357edd30"
+},
+"ang751.lp.npz": {
+"size": 7847557,
+"sha256": "b20deb88fe165fc913e062b2889cb0a7ac17d173833471abafcf2daab5c087f2"
+},
+"ang752.lp.npz": {
+"size": 7969728,
+"sha256": "9288fd847bc27316635f943796d8f322c9005788d0ad8338f2602b560489ed65"
+},
+"ang753.lp.npz": {
+"size": 8255374,
+"sha256": "df11a7d37bdd6041cfd489a43f06bd539ad907f03a688ed277746c657519b3b1"
+},
+"ang754.lp.npz": {
+"size": 8100461,
+"sha256": "566827ce1c5a7b1295a4599593d11b7694e7afc00d349f07061ffde7c4e5e326"
+},
+"ang755.lp.npz": {
+"size": 7990064,
+"sha256": "317d1754277e75dbe6c50dc005f4b7f324dc96e8db9d1496ae4c8398991c26be"
+},
+"ang756.lp.npz": {
+"size": 8617792,
+"sha256": "461f96f76d095df7c1d8318b93ac0da58fa6d2391561e8a98c75c821c44a2574"
+},
+"ang757.lp.npz": {
+"size": 8721615,
+"sha256": "e711c65eff63c977d1a2c5b70331436c43d0df95664149aaa033679b85d043ee"
+},
+"ang758.lp.npz": {
+"size": 8047966,
+"sha256": "d23961d9f09bfee697177ef374a596080df0fdaa43340d2dc4069c7757a5ed03"
+},
+"ang759.lp.npz": {
+"size": 8195045,
+"sha256": "4f77ca9701cc939e4a67ece721fd7ec3b0c35419d7db4fa572560ded59e4773c"
+},
+"ang760.lp.npz": {
+"size": 7906338,
+"sha256": "a07ea3efefab6175eda80e7eb18b747cc8e371d649834574f136fa9cd61f05e2"
+},
+"ang761.lp.npz": {
+"size": 8750949,
+"sha256": "646aa931949937a5be0049dc525202303579b7ecedc1d0315b1f39c2828c9fae"
+},
+"ang762.lp.npz": {
+"size": 8873077,
+"sha256": "6f25d46a8a045ee117a26ad0b99799ae09954d2f23460f20bdc42ec3a7a03b87"
+},
+"ang763.lp.npz": {
+"size": 9077384,
+"sha256": "ed10b6a5c5938c5cc1461ae2d45c5894850b07ff8e4aafd92d5ed5a20d2e2abc"
+},
+"ang764.lp.npz": {
+"size": 8272294,
+"sha256": "03ccaa88cd8ee1c056d49a14de9d0754a20fe18e6880491804edd365e6e7cb51"
+},
+"ang765.lp.npz": {
+"size": 8322939,
+"sha256": "9ae6b1dc1f3c5256cd4bc9c26603205bab65ab264bf98a2e36312b386280c369"
+},
+"ang766.lp.npz": {
+"size": 8539580,
+"sha256": "f05141416174a6e4c35047bf4ba86e375a7098d3e0762bbaa3d6e9e366e2e4e0"
+},
+"ang767.lp.npz": {
+"size": 8546096,
+"sha256": "f3d1d7650ff0a14179d996752815410172ea22b4208123a0ea2994d0e4101242"
+},
+"ang768.lp.npz": {
+"size": 7863121,
+"sha256": "fe6951928148495f0b7f42e3dd30be11cc72f187ae3971019019c5cbac40c22c"
+},
+"ang769.lp.npz": {
+"size": 8347121,
+"sha256": "f4ef7cfd113861a623bef5a005f5295fdc6b905b4b237344660af6ada473ea99"
+},
+"ang770.lp.npz": {
+"size": 8779793,
+"sha256": "fa956bba1bf4d0957ccd47778384cd3f869a8855a20f37cebe15172efe5081cb"
+},
+"ang771.lp.npz": {
+"size": 8369426,
+"sha256": "bd3088443a76e1b62ca6e922fc0d40e7f46d7b072850dc98354e5b0967cdc3b3"
+},
+"ang772.lp.npz": {
+"size": 7977362,
+"sha256": "84ec3c30ab22e8a4d18bdb5ae05cee7f466acf4ca12e57848a14f49692e1184a"
+},
+"ang773.lp.npz": {
+"size": 8266430,
+"sha256": "b1682d6c2c61ca21838332dfece0d1498043b3eb9f32bae7515361c828257509"
+},
+"ang774.lp.npz": {
+"size": 7875547,
+"sha256": "3821432941729977394ebf282db2bff63319af49891607a8e2cba0ec93c1701f"
+},
+"ang775.lp.npz": {
+"size": 8433809,
+"sha256": "f96cb3db2d4383865d95b8fb380c6cd9d0c44cd299330bcfa0b2c4812f7c4557"
+},
+"ang776.lp.npz": {
+"size": 8416707,
+"sha256": "6d297ab0bb2fbfc26f57ecfa8c0949d6d1b6db6df8a69ddaa7eb9236140a93c2"
+},
+"ang777.lp.npz": {
+"size": 8139822,
+"sha256": "8747b41e67acf6315abb972790b9914a46996b251f19a7cfc73b189a026a4f4d"
+},
+"ang778.lp.npz": {
+"size": 8413180,
+"sha256": "0ff43709be1186ffd31a5565a525183fa8f3c3ae1f3b49041385562c7845d73e"
+},
+"ang779.lp.npz": {
+"size": 8036144,
+"sha256": "48d3ca3c91afc8f27c3d55e21f1d23fc2b11d61a75a5b98c65c00a622097d1fc"
+},
+"ang780.lp.npz": {
+"size": 8702972,
+"sha256": "d0cf60ae4c55e2dd4dd1930042fb3661804ec4ccff7b51d20d56abd3a9d81cc2"
+},
+"ang781.lp.npz": {
+"size": 8764125,
+"sha256": "e83d9fdb48c2d478dd5b9a8358e655b257df6432631e9a33d5c9b78b25cb2fea"
+},
+"ang782.lp.npz": {
+"size": 8468280,
+"sha256": "7c56759e64114e1a38225dcc96e1d4ad675d8182f3fa0877dcb2bdadb8f6b564"
+},
+"ang783.lp.npz": {
+"size": 8622283,
+"sha256": "b6d81124bc3f46c7d5a810227e9d474c1d6ea34d41fee11464402bff687b1ae7"
+},
+"ang784.lp.npz": {
+"size": 9236599,
+"sha256": "0f32b78e55904fec27a4213fa15f4434a8f20f2bd23c2e34a07c98249f0e9ed4"
+},
+"ang785.lp.npz": {
+"size": 8575312,
+"sha256": "10cc53fe5fda749a64f513512f49aab663d80e34990e6d06b042c26538c2ba2b"
+},
+"ang786.lp.npz": {
+"size": 9588895,
+"sha256": "9e05232cc0d2e8ea705a340b119bcc39e4c9823615f1e9dcc460824c58ae3003"
+},
+"ang787.lp.npz": {
+"size": 9100406,
+"sha256": "efdc3b64b22eb2ddc4d3503a2e1cb31e1647de1d18e20a35947a990ea84557af"
+},
+"ang788.lp.npz": {
+"size": 9244913,
+"sha256": "ab4d5c3eeb3240fa4e6fffadb55a66c7c65818055f8553d2796ad9c83c729687"
+},
+"ang789.lp.npz": {
+"size": 8838260,
+"sha256": "9a6e44e3037bb441f52ca71cf6945955578dd3e60dff9a79e07ad2e89503a544"
+},
+"ang790.lp.npz": {
+"size": 8805879,
+"sha256": "0b2faeac5676f38323dea75d770a8f107f1420f7870931da4c0ac49fd9728456"
+},
+"ang791.lp.npz": {
+"size": 8213927,
+"sha256": "7dc6e527e29921f7ef6d7cc4f8fafa877514e3ef896028e42876c512f16511cf"
+},
+"ang792.lp.npz": {
+"size": 8004951,
+"sha256": "d2952b60c9d6c037a50891917e4d3f42d4367208cf0a5f4477aebfbda8a0287d"
+},
+"ang793.lp.npz": {
+"size": 8720325,
+"sha256": "ad6d97e6472132c7661ab02dfb2759c67f92a2aed4ece5866a78d7cfb38e7159"
+},
+"ang794.lp.npz": {
+"size": 8363119,
+"sha256": "a3160d8df5d41757eb340d2ad5854d0d3180cbe33ecb78ddf246f81d0d58a7dc"
+},
+"ang795.lp.npz": {
+"size": 6586411,
+"sha256": "4e00c5ebb1dcd412fdf9dbd3d6bcbe0685c3048ab0c3b40a9239733c33d32560"
+},
+"ang796.lp.npz": {
+"size": 7630079,
+"sha256": "feb93329b1b811e2330f1baa837f22f70b8cd77742e5ac416fe0a8fb4941d9bc"
+},
+"ang797.lp.npz": {
+"size": 8100171,
+"sha256": "8f83406d3caf73715f30d6e51f783e594a5be8754e88f46d71d078a68ebb2210"
+},
+"ang798.lp.npz": {
+"size": 7796995,
+"sha256": "0470f684667eded718187cace42fd7e38cc50adbe34106f74c6d4197e0306aae"
+},
+"ang799.lp.npz": {
+"size": 9204717,
+"sha256": "a418b16d1192f367f09a6c5aa600a67914b95e96e501aab2f0c491568ffc48a6"
+},
+"ang800.lp.npz": {
+"size": 8220382,
+"sha256": "ec15a34147cea6479fda711267d88ccb6f0420f853a4cc38c91cffe6ed82b0ce"
+},
+"ang801.lp.npz": {
+"size": 8559746,
+"sha256": "63c8c7b25ea5c7e0e43dd5550e6e176ad41dd35751bfddc2388669a0ac1c2a78"
+},
+"ang802.lp.npz": {
+"size": 8583707,
+"sha256": "1c854655174c831b61e8a074ab203a3ab8c4d2bdaed6228d0a0afe3b8522b76d"
+},
+"ang803.lp.npz": {
+"size": 7578069,
+"sha256": "eaad204aa05a7b21bac17aaef70244e0db683988b3080e237e764aab35351519"
+},
+"ang804.lp.npz": {
+"size": 8026326,
+"sha256": "88981384cbac034f0eed036b5065ead5d24c4441b3d4087f74375dc76e03706d"
+},
+"ang805.lp.npz": {
+"size": 7880022,
+"sha256": "399f38641069c2766f0b6aca41414a91aee3630e656ef0f2f42491a29f4b6954"
+},
+"ang806.lp.npz": {
+"size": 7548013,
+"sha256": "e0745bde4718c4fe235764dcd71693fb77a11052a2de9a5d09ad0596b45e2aa1"
+},
+"ang807.lp.npz": {
+"size": 7564371,
+"sha256": "29c76b4fbbcb6ea088be0010325051fd9cbd5372024d841667f5f0faa83236de"
+},
+"ang808.lp.npz": {
+"size": 7228876,
+"sha256": "24cd35445336625fd6f2a09c970b89dc259fb5f1df376e275ad2c48d8225df36"
+},
+"ang809.lp.npz": {
+"size": 8648401,
+"sha256": "4f430c69a69170bd0e5d55411b0b85a04a03953a87c623ea69d8613cb90ffc2e"
+},
+"ang810.lp.npz": {
+"size": 9054307,
+"sha256": "8034e2bc2063b210eeecd581864e252db34b295c8accc17470f1c91a20945e54"
+},
+"ang811.lp.npz": {
+"size": 8856176,
+"sha256": "d913891797657fcecddf97d42cf57e10833993e92daea58ad722dfeacd76de55"
+},
+"ang812.lp.npz": {
+"size": 8374160,
+"sha256": "a29f7385de5bdf6ff488aa0b48b4b0c59a470cb516a9cd463bf357b3717f0f43"
+},
+"ang813.lp.npz": {
+"size": 8608889,
+"sha256": "3ed1624b4ccffa1eedafd7609eee5d2a46390846da34d8fb16940f73a8374b49"
+},
+"ang814.lp.npz": {
+"size": 8079370,
+"sha256": "f9183d5638de5357bb2c79dc1bf6227465b26bb927807417907ed690f1898e6e"
+},
+"ang815.lp.npz": {
+"size": 7813852,
+"sha256": "c3be5010a4533b7708581a2c5aae0a294e440f31d4ad0506c2e1e64c3ab5f5a2"
+},
+"ang816.lp.npz": {
+"size": 8542709,
+"sha256": "9766b8102996d2c24000d9828a7f5f31548f123a53fa865fc75389905bffaef8"
+},
+"ang817.lp.npz": {
+"size": 7651193,
+"sha256": "ff5f7782a61b855c2df9aa44513ea4b2933e1306f63f21f403d00888c7f9644f"
+},
+"ang818.lp.npz": {
+"size": 8273926,
+"sha256": "c581968b7d305b28de683cbf25edec1ccea359a67c81174e17268fd59264714c"
+},
+"ang819.lp.npz": {
+"size": 7997685,
+"sha256": "35ac2524efae472a59a4176b745f576a2be6f31b9a8444ebdc3001d4bf47fe6a"
+},
+"ang820.lp.npz": {
+"size": 8366985,
+"sha256": "0871caf310ab51cd788e01ed6daa951207fde27e168c99622ae03f66c5e89417"
+},
+"ang821.lp.npz": {
+"size": 8566586,
+"sha256": "225bf6808671ab6a2cd1e5389231131d31fa92792065bdafe70308149f2db261"
+},
+"ang822.lp.npz": {
+"size": 8362454,
+"sha256": "ef953c7b345ec2dd408d1a0de6ce6072b58c1ca6a3992a6e011ff4ff1d6b8cc8"
+},
+"ang823.lp.npz": {
+"size": 8186217,
+"sha256": "40eb72cd68c2af4f2fb44e72f1bdca32034c8b21f5a37114fe70181ac2eb9c29"
+},
+"ang824.lp.npz": {
+"size": 8671267,
+"sha256": "54ae3be9f5c4e8efcbdc724de9341f589b369ea6422db48fd2f0d3000f34f4ae"
+},
+"ang825.lp.npz": {
+"size": 8452663,
+"sha256": "4ba112ba8dc5adf597d2a79d3e81c0bb41b923620f8b74a83d11ffee20c122c6"
+},
+"ang826.lp.npz": {
+"size": 7760420,
+"sha256": "7d6be37c805ea983ae658881466195533899763e79bf370904c551225ab219a1"
+},
+"ang827.lp.npz": {
+"size": 7358286,
+"sha256": "972f2db63b4435d01a3aa46682b86e17973105546557310a698628e81ca6c8a4"
+},
+"ang828.lp.npz": {
+"size": 8113234,
+"sha256": "fd09e019a7ed14823e2fe653bc18e6d5d9dd58089261e1ac9ea54061630e0659"
+},
+"ang829.lp.npz": {
+"size": 8027248,
+"sha256": "31530d4887b496514d7d4bb41b990b99c1ab9f0bdb6388b0fe83f17bd87cc296"
+},
+"ang830.lp.npz": {
+"size": 7875725,
+"sha256": "ca87a70dc122b9b2e9b80cd01eb674a79e829a5cd36e6a119b0bd839de88ca7b"
+},
+"ang831.lp.npz": {
+"size": 8570876,
+"sha256": "58f8bb5517a0e857b7d6d6bbe5168ffa604de3c492962ae2d228b1e56607c156"
+},
+"ang832.lp.npz": {
+"size": 7930810,
+"sha256": "fcbfe10705bfc9183163774f8654f4067e3907233840a9a11464ec70e48ad182"
+},
+"ang833.lp.npz": {
+"size": 7732511,
+"sha256": "2721786f7fc0aa2d08c86a364b7cb9c8998c18f70c02f2520505d41c2db5a0cc"
+},
+"ang834.lp.npz": {
+"size": 8126121,
+"sha256": "7a8816364fc5d7b79748350f82fd40ce95b97bc85d7f955807ad749694266e0d"
+},
+"ang835.lp.npz": {
+"size": 8084011,
+"sha256": "32383270176bf8bee4464fd5d36da19e4020128ae0e69d9408013c1a68fc5032"
+},
+"ang836.lp.npz": {
+"size": 8635379,
+"sha256": "dd7472151f2c656f2b60665d3826153333a91566ca679d3e3352b45dca281877"
+},
+"ang837.lp.npz": {
+"size": 7646985,
+"sha256": "00139169666be753ee8994a423d62bc13cd06c21eb0d86fa907c8ed3cce669e1"
+},
+"ang838.lp.npz": {
+"size": 8179071,
+"sha256": "5f9f5eea48afe005f35d2a0c2fc9b968b824e10147f41afc290b6562c0c1ddeb"
+},
+"ang839.lp.npz": {
+"size": 8248311,
+"sha256": "fef2629971722cc61363c4cb6feedf5a2ffa454d525970eefb8cbb5404a0952f"
+},
+"ang840.lp.npz": {
+"size": 8316694,
+"sha256": "ad4f2da08c10e9c34ed05f9946aed701aa4de3daa1b4e822c99e3399006ad7f6"
+},
+"ang841.lp.npz": {
+"size": 7948289,
+"sha256": "55d24c990bd51d693a92d3fc2b078bed965dc46b338feb52b58a324e52d92fa3"
+},
+"ang842.lp.npz": {
+"size": 8868564,
+"sha256": "ffcccaf2570967729816a30edadd07f335cb6abffb03e5b62c5d15bee6b1e3bb"
+},
+"ang843.lp.npz": {
+"size": 7778536,
+"sha256": "0779c4a0fd74c4972da1249a3b5e3049e21ed61beb25e6bbff8728126cb76cfd"
+},
+"ang844.lp.npz": {
+"size": 8312901,
+"sha256": "6e89646b19290c272893b8b313040d93eb09111298ac5fe7d8af2c8ce54987e5"
+},
+"ang845.lp.npz": {
+"size": 8398488,
+"sha256": "03db5bc6a5c67d9d182f9fafb31eae60a259f68024cc69c84c07ae6fd5d0f59d"
+},
+"ang846.lp.npz": {
+"size": 9253835,
+"sha256": "fe7958f10a94ee86e7288b4dc90aec6330cba050bf565334e7fdaea7a1fe5887"
+},
+"ang847.lp.npz": {
+"size": 8624270,
+"sha256": "f95667686d8ba2e7d1f9230507cb9e7e1066ddd9940040b82d7cf8a21e907c73"
+},
+"ang848.lp.npz": {
+"size": 9005197,
+"sha256": "cbcfcb3036a9481a0a4ce4da041ecce6b1760c7507745273426efc63ca5ea78d"
+},
+"ang849.lp.npz": {
+"size": 8600244,
+"sha256": "c8950e80bab1a9d83d57ee0de20bf1562bc26a018d44429124b6076f7f1fd36c"
+},
+"ang850.lp.npz": {
+"size": 8652868,
+"sha256": "a1fb975aab098bdd82fb1728dd4fba7577d26c9a02867ae1f03a43d2dce3fb1f"
+},
+"ang851.lp.npz": {
+"size": 8752758,
+"sha256": "c399a4b3e55b6d157e6bed1ea377e5c65819fd9fcf8976c61edcf8194d4fa05c"
+},
+"ang852.lp.npz": {
+"size": 8732913,
+"sha256": "a7a64751bb2798a731864dd5f7c16c51fef0b66e995786c37c6249ab47d57df1"
+},
+"ang853.lp.npz": {
+"size": 8871817,
+"sha256": "dbe7898a46d5b0c08a5f2bf1361717a5ffc02af796e94507d0ee431d8237d897"
+},
+"ang854.lp.npz": {
+"size": 8794369,
+"sha256": "ebba76c39d11bae6d702e212b9d44b05ad28b8907a2abd54c72d1106c9007516"
+},
+"ang855.lp.npz": {
+"size": 8620687,
+"sha256": "66a98680277e5c96813715771d3bb927c6ecdf44b920ceb3a453d4e6edba9e61"
+},
+"ang856.lp.npz": {
+"size": 8381314,
+"sha256": "cc7fea1120af64656ef4542abd714a713e02e97cf41609dcd48a62123aa33820"
+},
+"ang857.lp.npz": {
+"size": 7668985,
+"sha256": "4eaf39f39a6dd0978b77f114463494852ed1eff25cbfcefe529d54ab66758233"
+},
+"ang858.lp.npz": {
+"size": 7775496,
+"sha256": "14d9fbde034d0a59e834ae96d7d40e6c456d253d2d30442abc7e09e3de3abb66"
+},
+"ang859.lp.npz": {
+"size": 4647660,
+"sha256": "409ee50fa1d974e67bd487b05b00341d66ede51bcfe73fee5bee7444575720be"
+},
+"ang860.lp.npz": {
+"size": 7817512,
+"sha256": "a6ef97442bd9777451acd9b738f50118a8dbb5451b73ff03efefffc5f5cf990f"
+},
+"ang861.lp.npz": {
+"size": 8274099,
+"sha256": "c1e9bb5ac5610aff8c8f8ae61e1d3390f03389cfe44310deb3fdd03354245f0a"
+},
+"ang862.lp.npz": {
+"size": 7386812,
+"sha256": "56fbc5cc9c486270ec5bb84d9c05f11325202556805764e8683809888c5cbb22"
+},
+"ang863.lp.npz": {
+"size": 8463589,
+"sha256": "1593ba3144072bf9fcb801179687fc101dad917c0492fb0f0ab02a334ddd28f6"
+},
+"ang864.lp.npz": {
+"size": 8540850,
+"sha256": "b8930e7e6586964f6ba5c2afd52aa6956896b3858d13ad43f09c122ca5a28680"
+},
+"ang865.lp.npz": {
+"size": 8100466,
+"sha256": "9c44706b5df719cd0b6cf80ae2a8f97ca20d6d128b26eb03f6be1b737e395b09"
+},
+"ang866.lp.npz": {
+"size": 7682363,
+"sha256": "a14a6afce6609faf6408109b80ae07b7a5cc79e06a0a534104d3706bc877d962"
+},
+"ang867.lp.npz": {
+"size": 8153374,
+"sha256": "8fd2f3a2dc7bdc65abe426e00721b16dcc65951a4ea45a8860f7a8801482881c"
+},
+"ang868.lp.npz": {
+"size": 8009675,
+"sha256": "e5449f1777de92debb38fdb1a0550569fc99f69788a2b6cdb0bebe33f12e467c"
+},
+"ang869.lp.npz": {
+"size": 7702743,
+"sha256": "70671bcf5c60c30d0cb64643a681f8278fb2e55b90846b03894dc4e6ac9a05c1"
+},
+"ang870.lp.npz": {
+"size": 7445262,
+"sha256": "1cec3fd498fdf18303324b72c3bde251be03d734a02a0f3599d688fe8937c60e"
+},
+"ang871.lp.npz": {
+"size": 7515836,
+"sha256": "9bdef6605252373c1b0ef4c146a952426a8fe36b184d6c0d00dc0a6d5300112f"
+},
+"ang872.lp.npz": {
+"size": 8379130,
+"sha256": "82579fcdba18893077dbe174b97dd16c4ac199873b18b191d92b4479345038d1"
+},
+"ang873.lp.npz": {
+"size": 7947036,
+"sha256": "9dc64eabd2e890c224edcd465ddcc3017724a300de8ba1ea36d7f0f8cd252e68"
+},
+"ang874.lp.npz": {
+"size": 8278678,
+"sha256": "88736ccbf96acfbed7143dfdf4b9ce67149692a49939415272cc0de334415abd"
+},
+"ang875.lp.npz": {
+"size": 6944574,
+"sha256": "762e41f55ab50471cdedfe9bad393715daf299c41fdc6c1eefbc46be8e853311"
+},
+"ang876.lp.npz": {
+"size": 4650196,
+"sha256": "f017f1fc4778340d0d803d6f0bf8200171fcb1d858b02e1f1cbb34ee2644ad4a"
+},
+"ang877.lp.npz": {
+"size": 7881134,
+"sha256": "0591f5ebde9a980cf66366d00cdf32e7fccff366467b506b691cb1232129605c"
+},
+"ang878.lp.npz": {
+"size": 7571134,
+"sha256": "3d25d0a888067142d819ed94367208ed5333af3921a96b06e4dbcc49d943f5b0"
+},
+"ang879.lp.npz": {
+"size": 6947569,
+"sha256": "a9bdb971fa50ab027b0ddd2cac562381cb8d14fb4458a47ab6ea7928c1c71706"
+},
+"ang880.lp.npz": {
+"size": 7389417,
+"sha256": "95786f40a225acb885a4b153a01d54e452b745693b0ff211e0dce52c5d428c15"
+},
+"ang881.lp.npz": {
+"size": 7665953,
+"sha256": "551c174f42ddcfea01b9726bad2e8c0fe722e6f126c8722bde63a22a92008138"
+},
+"ang882.lp.npz": {
+"size": 7724511,
+"sha256": "62a9cc6be4f0a85c283c544c11e3e31b4ad2ca8800168a08b3f42674f8b45055"
+},
+"ang883.lp.npz": {
+"size": 7960576,
+"sha256": "25e9d4e528550496e0d44329b0c74e845769335ebf447b562e8b920816aa7663"
+},
+"ang884.lp.npz": {
+"size": 7900082,
+"sha256": "e00ea97d21d8f4fb7b366c96ca3ad835be9f534940a770757cf41ee5cc28fa7e"
+},
+"ang885.lp.npz": {
+"size": 8039519,
+"sha256": "9e2ba340f8dd6ac22494be9f82d48537afb3eff36104e6604afd092e92371ea7"
+},
+"ang886.lp.npz": {
+"size": 7017118,
+"sha256": "dc5e79ba1744b0cd96310baccba626c814f59665cc941682e76c50f4718d9575"
+},
+"ang887.lp.npz": {
+"size": 7583528,
+"sha256": "18d647558a780a4060ba13a4159b61fd7a9b99d5c01967aa8ad23b747e7aeda1"
+},
+"ang888.lp.npz": {
+"size": 8037918,
+"sha256": "a545ff08749ff85a2dabf985830ca8d67aa71242ca3bf7f5c769a648a38b54af"
+},
+"ang889.lp.npz": {
+"size": 7854300,
+"sha256": "eabee595dd1a4ad7a04a29d652a29cd9fbe73078b3f9ac73a2c2bf52e7f52c5b"
+},
+"ang890.lp.npz": {
+"size": 7543276,
+"sha256": "4893f90d1b2fc25cf82b9e657ba4f64558e017aa3879fa9277a98b8033a73f8c"
+},
+"ang891.lp.npz": {
+"size": 7702834,
+"sha256": "780580f47ed872b936d6d5bd85c23473f43953da6409b5e372744a9525c3eaec"
+},
+"ang892.lp.npz": {
+"size": 7664888,
+"sha256": "a66f63666ad70cae5728e7394ba279101c5a60557053afeb404a2370aa70d8c9"
+},
+"ang893.lp.npz": {
+"size": 7796469,
+"sha256": "fd257c0d8aedf285a2aab2371d8491dfbdced66b180d738fe3b9fd8f2c08a857"
+},
+"ang894.lp.npz": {
+"size": 7355625,
+"sha256": "f184e5a78abad6b08b624a2af1f6b2bf69da90ea2d8b5125753e654da1d449d6"
+},
+"ang895.lp.npz": {
+"size": 7437650,
+"sha256": "35b4138fcaddcc60401f00f2d3e18a52d0f7b85b8122085599a14b1f9e93978b"
+},
+"ang896.lp.npz": {
+"size": 7356854,
+"sha256": "c27e746f7ce7a27e85d332048cea705e774c419d687dada6e8766ae72d154569"
+},
+"ang897.lp.npz": {
+"size": 7412313,
+"sha256": "62375f6e67d71375e8abaebc539ca91fb236081612c3e313002878639977f543"
+},
+"ang898.lp.npz": {
+"size": 7472533,
+"sha256": "f1825bda267b70521da77682ffe806df31edb110a3fa41526a7703556e6478c4"
+},
+"ang899.lp.npz": {
+"size": 8172901,
+"sha256": "e9ffa38253de8fc01f60898c62e76040d2733397a36a152012108f9443326187"
+},
+"ang900.lp.npz": {
+"size": 7304608,
+"sha256": "032596c851451fc6d5ee5e54c9813ae6f83e381fa8ce0e3c7c1360c65dfb76dc"
+},
+"ang901.lp.npz": {
+"size": 6151378,
+"sha256": "5a1a6f6d138c6bf76b6eb627c47d7d11f3079d5bb6a93716c048984ac0bbf669"
+},
+"ang902.lp.npz": {
+"size": 5904592,
+"sha256": "ba851447e6af190a7237b08988924715ac5840fa5477ea1bac69827c1b98ce45"
+},
+"ang903.lp.npz": {
+"size": 7740120,
+"sha256": "5a1d36a15e15e32d6fe423f8c13b6e03cfa34b9230909dfb996fc966fb3ad918"
+},
+"ang904.lp.npz": {
+"size": 7359679,
+"sha256": "a87d7f6a1102c8ad991225609a6e2117e7c19ee469810c071c261e3f5f4d2998"
+},
+"ang905.lp.npz": {
+"size": 8137487,
+"sha256": "873fe21d3995fdbd5e36b8987b636c0beffd8ad064ca1f846bfd31abeb21b28c"
+},
+"ang906.lp.npz": {
+"size": 7886866,
+"sha256": "a1df23834547566bbb69b00a64af323a328cb35e4fd570cf99c2c23b981f6302"
+},
+"ang907.lp.npz": {
+"size": 7805473,
+"sha256": "c6fb0afb335c1ead00ca93833e02fed66285d57de01c4348de9c9d2776c3acbc"
+},
+"ang908.lp.npz": {
+"size": 7889571,
+"sha256": "dbec4d023e54cb3097f5b9bdf0b344a169fbde23a79824840f3500abf2123ea1"
+},
+"ang909.lp.npz": {
+"size": 8239675,
+"sha256": "302ae43be79f1f94a164163f66bdd0a80689ba968b57054fecfa77763047d5b7"
+},
+"ang910.lp.npz": {
+"size": 7790120,
+"sha256": "7aace9cb11b358c54ea908851c057926df85be59fa8a0f6ca09e35c7b83de769"
+},
+"ang911.lp.npz": {
+"size": 7909650,
+"sha256": "6787c810135b09c4f026cd0fca0b9ea25047c255e43876f9bc7bc59ebd59738d"
+},
+"ang912.lp.npz": {
+"size": 6622441,
+"sha256": "362c386621fba44bd823ce00c7d2e9f4a24c1ea2dc3a75b9ef593c64f0c3f342"
+},
+"ang913.lp.npz": {
+"size": 7707399,
+"sha256": "8171b8485089129dbdc63e155a5b5d4e74ec518ce20d7d6ff72dbaeac41109f5"
+},
+"ang914.lp.npz": {
+"size": 7600079,
+"sha256": "31c9f45498bab2a7aa526866e7b15e28af878cf861ca68412fceb30c4bd3799b"
+},
+"ang915.lp.npz": {
+"size": 7466043,
+"sha256": "ebbd30a13584089c3a7ccff72844ba29c738daa090cccb35a7a27f2c86787efa"
+},
+"ang916.lp.npz": {
+"size": 7765304,
+"sha256": "6364520781d404e6829186326c92a24e6bc3a528b0807dacf4eb4922d32afa08"
+},
+"ang917.lp.npz": {
+"size": 8555649,
+"sha256": "6f0cdbd04bc27524c1d61863bc7254a4084896adcf971f27f9435a825ec76511"
+},
+"ang918.lp.npz": {
+"size": 8318707,
+"sha256": "ddc7063da4ea492d624d2f9e0326f5bbf8dec705a214c19b2866aaff0198b70f"
+},
+"ang919.lp.npz": {
+"size": 8822510,
+"sha256": "711935561b677fb5a2275e122d9b082b1479008a9700612a52e03f68692b7f8c"
+},
+"ang920.lp.npz": {
+"size": 8566717,
+"sha256": "640bc6c782b1f5761ebb8837bef25f940d91d1f08ab840db7e2bba3a1b8a40c8"
+},
+"ang921.lp.npz": {
+"size": 8460671,
+"sha256": "d7c358fc6237cfea097020a48fe573fbd70efb32aa945445f7c8986b987c6771"
+},
+"ang922.lp.npz": {
+"size": 8553156,
+"sha256": "dbe3e3010a3ba4398fe6e61bc12c15eb738ac80ded37da155ffee212e04fa2e3"
+},
+"ang923.lp.npz": {
+"size": 8381065,
+"sha256": "7fa257dc86ae29003b6209cd3d74b8f012ee86e35894ca5c8a94bb6043c93c47"
+},
+"ang924.lp.npz": {
+"size": 7922409,
+"sha256": "c7176f81ef361e3db72bd7b82eb24ab6052747e9a580e262ddf801bfaf75db0f"
+},
+"ang925.lp.npz": {
+"size": 8570203,
+"sha256": "f964fa158c27780ca9da5cdee656ff7ee42c2fb9d83461855533ac67bbbda78d"
+},
+"ang926.lp.npz": {
+"size": 9123370,
+"sha256": "c8cd1b41e0598f306af31f443af8f52bb115ff065bcf294aa6c3c5df7a4cf546"
+},
+"ang927.lp.npz": {
+"size": 8577288,
+"sha256": "11e5bd988c27592bdbd0d353a0f879d75761d569a318bdd7df18c8b9ca254956"
+},
+"ang928.lp.npz": {
+"size": 9718872,
+"sha256": "9cf0c9824865b1b9e28942f2610ad41fa465fbc89fde4bc532e34943942a932c"
+},
+"ang929.lp.npz": {
+"size": 8384187,
+"sha256": "2af05b346055bec58cfbca726b0056e400da694e693d107302ea8ca0c34ccab0"
+},
+"ang930.lp.npz": {
+"size": 9077569,
+"sha256": "44ceadb492dabe09c48e1d386623a48ccf56cb129e852009f11aca93da864ae1"
+},
+"ang931.lp.npz": {
+"size": 9160971,
+"sha256": "7d17ad7a9a675855ad6b1bdd76fee7f6b7f4656666dd023a4d3fd32543e6e1fd"
+},
+"ang932.lp.npz": {
+"size": 9136839,
+"sha256": "321d0112784499de288e9b801a6c9de30d21550aa554695f882fb42fdef214c0"
+},
+"ang933.lp.npz": {
+"size": 8650755,
+"sha256": "5428a3216ec40d42e664d2f2dd8839bf9cb10d6fa2b77be58cb2836225030c88"
+},
+"ang934.lp.npz": {
+"size": 9172750,
+"sha256": "dc53e388cae2b90b98103ee8000b7aa8546d64ade850e5a9fe10a30b64811c95"
+},
+"ang935.lp.npz": {
+"size": 8588913,
+"sha256": "3476889b96bf77c4ff5d0da34169337503bc630e095d6fc488c2cdbdb0e9f908"
+},
+"ang936.lp.npz": {
+"size": 8730741,
+"sha256": "a6c6f633ba2f76df550b5043fb1da6ead7bb2954aac366786f9292b73151b6f5"
+},
+"ang937.lp.npz": {
+"size": 8640015,
+"sha256": "e50ef885209fe2dea8ea3f81f1982fb610e670f964b00039d00777445ccaa219"
+},
+"ang938.lp.npz": {
+"size": 9369451,
+"sha256": "5b73909b078a455a31d35b713496a1cce2651622eea35768d5ffef49ed3ba674"
+},
+"ang939.lp.npz": {
+"size": 9415728,
+"sha256": "696d31a41e0ccf14ff67450f0b3fc80421a3f291e7363976b4bb58eec89c8dc1"
+},
+"ang940.lp.npz": {
+"size": 9185400,
+"sha256": "f182ed033472acb62691d35587a228bd25a30ac33d3d648b049eed92fd7e9192"
+},
+"ang941.lp.npz": {
+"size": 8730557,
+"sha256": "6e9eee152fc33a5abf102841caaafeb6d35ca0c1abd86cb82eb42d854c790890"
+},
+"ang942.lp.npz": {
+"size": 8148599,
+"sha256": "c52941fefdbcd62c3153aff81962d56342639c684221dfb866d12b8f83388682"
+},
+"ang943.lp.npz": {
+"size": 9261944,
+"sha256": "832f6a019d3086fb0ad968fba7927ee2ef8fd386ac2852444673acacadc84f3d"
+},
+"ang944.lp.npz": {
+"size": 8959366,
+"sha256": "4fa98f9b7868797a5c5d34b7ed47c2abaf345c61f5317539ef06cbca8cc92d13"
+},
+"ang945.lp.npz": {
+"size": 8944502,
+"sha256": "0b23df19405d1a857352ce1b39d0a214a710342a5182855b27c98d85b5bb7bc0"
+},
+"ang946.lp.npz": {
+"size": 7810196,
+"sha256": "eadc8864c9dc06594f36790983c43ded7f2fe9922cac76d0181ae6cb45b7d82f"
+},
+"ang947.lp.npz": {
+"size": 9691942,
+"sha256": "9973b6e1fbc011a15606c06115d0781cbee63910ce532a7bb4450a38c50cb67d"
+},
+"ang948.lp.npz": {
+"size": 10702719,
+"sha256": "ac672a39a155fe2245a53ced92c7cd0a99b7f8d201b3b899e46318b5d6a212c3"
+},
+"ang949.lp.npz": {
+"size": 11020498,
+"sha256": "4f16b61dd5e4e216dfb40ebd19d2947ef70a9084aa45c57fb9e9e3cc707c83fe"
+},
+"ang950.lp.npz": {
+"size": 10099159,
+"sha256": "d882eaf5ffbe0cc53bce20d0d084fb4936086c28b17d0e464f3ed7532f49476c"
+},
+"ang951.lp.npz": {
+"size": 9293606,
+"sha256": "7d87e7ba08485a78ef8d07eab629816af541f23130c2338f1005f1e99c51c967"
+},
+"ang952.lp.npz": {
+"size": 9414266,
+"sha256": "0b4080779fffc8240c717c37f19c1fa9b519883e1852d4695cfe80a1c6ac0e6f"
+},
+"ang953.lp.npz": {
+"size": 10092979,
+"sha256": "c33f65bd10af5e3f23d6d40f5e356c6f5e892d57f1d66411bf9f63ef0ffa830c"
+},
+"ang954.lp.npz": {
+"size": 9550573,
+"sha256": "23dbc6ed80bbcfb336757b7b30383a8e59cb8c6b10a2383dcc540f7804d98677"
+},
+"ang955.lp.npz": {
+"size": 9877754,
+"sha256": "7a13ea6f2ff6ec1f6f7eea7e81d2e2ba20a6f86332f777f9b4be27ac783f7976"
+},
+"ang956.lp.npz": {
+"size": 8996256,
+"sha256": "8e51b514462da5751f9d4bc762995badf26a0f20ac36f5752a6049ab742bb8b8"
+},
+"ang957.lp.npz": {
+"size": 8999022,
+"sha256": "96806fc8deb3575b2cb3f6a32114c4350c550d80d084a8eb4dbef748705b2195"
+},
+"ang958.lp.npz": {
+"size": 9733014,
+"sha256": "8c28879a37def6ae66703845803f357470e99315a95507523ad3c9a003f1c308"
+},
+"ang959.lp.npz": {
+"size": 9247608,
+"sha256": "bfedc7b3450cc94dc6a81ffc4a43820a896d761fe7f08ba71a79d766fc2faae0"
+},
+"ang960.lp.npz": {
+"size": 9887096,
+"sha256": "fadd75d3f859c9cd89630ad1709dc422b040d8024a7311374fc6c76a05e23aca"
+},
+"ang961.lp.npz": {
+"size": 9125747,
+"sha256": "b896cadc560ceb4d9ae3ee833a9c12fd454219634b6335250c271acfa6446e2b"
+},
+"ang962.lp.npz": {
+"size": 9791619,
+"sha256": "f4b923508bf75d9c016d25f236db99f79df850c5afdf379a1694f3c1c738c85a"
+},
+"ang963.lp.npz": {
+"size": 9684960,
+"sha256": "07a7c0b44476fabb990decc0b033ab50cf7867ab24320d04e788e7c74fd9f3c5"
+},
+"ang964.lp.npz": {
+"size": 9288495,
+"sha256": "563af85af6f085d72bc153ca8272c0bc20f15e56d5484fec3a8568d72d87d55c"
+},
+"ang965.lp.npz": {
+"size": 8459895,
+"sha256": "6c008b6901ef545db64b76238aeb41355a44e8716c06450aa90e5551ed896b4d"
+},
+"ang966.lp.npz": {
+"size": 9327412,
+"sha256": "d3159c564259fc40a702e5f863c84a206d2d7f71cb297e91be5480d3f144209b"
+},
+"ang967.lp.npz": {
+"size": 9283509,
+"sha256": "daa39475d6157cec528a9ead1463717fb372fca88b8d42f14dc92faa8802ab6e"
+},
+"ang968.lp.npz": {
+"size": 8897770,
+"sha256": "5507d5c49e31944ebca0bf7e4375186bcfaed464cca28db2834c6a0437ac7e19"
+},
+"ang969.lp.npz": {
+"size": 8978804,
+"sha256": "4c3fbaf122ddebaed2a0320d64aa14824c21b817cff2f5ddb32502d5c42c11a9"
+},
+"ang970.lp.npz": {
+"size": 8662123,
+"sha256": "693013f148b0eddd278e65af1590e9411e2ba2430ceba057aacaf7ac62ee8d4b"
+},
+"ang971.lp.npz": {
+"size": 8303533,
+"sha256": "6adae78bdca5afe87c62ca764894063c3c2785a354b58ebe67703b425da8958b"
+},
+"ang972.lp.npz": {
+"size": 7767446,
+"sha256": "68e1da7ec83fdf6031971a8417796c422c23f8e10578aeb3613a5c5ffd305588"
+},
+"ang973.lp.npz": {
+"size": 8258206,
+"sha256": "b65677e9d739b7b5cccebfee47691482e0ca507f0e1322c2cf665e1028dc77db"
+},
+"ang974.lp.npz": {
+"size": 7698390,
+"sha256": "632eb7009d4f101e24d46d19e777ea205a0a1eaf8073e817ef68a2fea5b564b2"
+},
+"ang975.lp.npz": {
+"size": 6653685,
+"sha256": "ca72daedff97957571e2dc6675e32d538ec6efd8151e7d32dd8c8b5fd048b4de"
+},
+"ang976.lp.npz": {
+"size": 9153066,
+"sha256": "05d01e8868c9605f186a14d9d89389d455c9fffe60c56f693775f74a7599e8d9"
+},
+"ang977.lp.npz": {
+"size": 8493697,
+"sha256": "d8c9315ed38d79046c764c7cda141abd230fbce4ea51ea9fba6063f5aba517f2"
+},
+"ang978.lp.npz": {
+"size": 8144180,
+"sha256": "b2439ba4e9e184467467b9544533af3b2c1bf5a191a11713fb7c9d9fe2c71b4b"
+},
+"ang979.lp.npz": {
+"size": 9168775,
+"sha256": "5377066fc2a3526526a5b7dc92fd92c72d923406a858186d2f5777faedc25e0f"
+},
+"ang980.lp.npz": {
+"size": 8475652,
+"sha256": "d40fd6f4d1426beca75cd9d5c3b21b34622a1246a036906075533d4495b11994"
+},
+"ang981.lp.npz": {
+"size": 9049199,
+"sha256": "d0a594fe0aea78b3961f311f057c1214bd5f584b110b6cc1e1f79accc24be30b"
+},
+"ang982.lp.npz": {
+"size": 8848641,
+"sha256": "42533a9dcb83e502f5e262b2935898b28097a4ac1499634ef29d002bb6672b64"
+},
+"ang983.lp.npz": {
+"size": 8628052,
+"sha256": "50b25747643e24cc4a87bcfb8be74d87dea31fa3ee3005b22c7f095352e9a14f"
+},
+"ang984.lp.npz": {
+"size": 6211883,
+"sha256": "ff39bbae7895a94903772354be67ef46580e11b0cb8a5f0155daa403eaec7a06"
+},
+"ang985.lp.npz": {
+"size": 8372435,
+"sha256": "de996a9c25d595de6cc5b49c8a6bf68f10f7737c63c54ceea70c65cf0efe157b"
+},
+"ang986.lp.npz": {
+"size": 8452687,
+"sha256": "4eb5186d34e1abb7cb8df848537474f6369850fd85238dd4c65aba4908e92419"
+},
+"ang987.lp.npz": {
+"size": 8088464,
+"sha256": "c04aaed078a0696b461bd177e5f65a77014d251c3bb1fbc98d4135a5c7dd5e44"
+},
+"ang988.lp.npz": {
+"size": 7906004,
+"sha256": "a5920abe96f215e023a3bd2f47607860be66d888e7a7be3b446bb1020569550d"
+},
+"ang989.lp.npz": {
+"size": 5572110,
+"sha256": "5d5e8ded7e3144a83b8f2b12380eac1801c47fa3e1f4d7013f1124253635f89c"
+},
+"ang990.lp.npz": {
+"size": 8544047,
+"sha256": "af745dbe206d04db9c62820a33b2d77e62732f9e95df378a590dd6a5cd7b569e"
+},
+"ang991.lp.npz": {
+"size": 7802017,
+"sha256": "42f03f6b5133a59fc71d135f9ab7baf361754a10336e669090d59b95fb85df94"
+},
+"ang992.lp.npz": {
+"size": 7917927,
+"sha256": "6bba0534a4bed4185746bc06071eebd43f267491df5763e93a823de77e8fa427"
+},
+"ang993.lp.npz": {
+"size": 7666896,
+"sha256": "029f338663d9a9a5d6dc1b3abf6e14fe81dd9d8c3b15e2cd20f8a34c114183de"
+},
+"ang994.lp.npz": {
+"size": 7868475,
+"sha256": "579029f3d2eae9faa3a7457651786e9b6c8e81df37ca00142839364cd37fdbfc"
+},
+"ang995.lp.npz": {
+"size": 7931374,
+"sha256": "f31f68114eb2d4278bbf833f5fc4618171c4e43c5722e2fda5c1a918e92fc1a5"
+},
+"ang996.lp.npz": {
+"size": 8335767,
+"sha256": "f850fb4645e1f4df3d630f47150e2e70539cf3781555a0c4694a7424a201e9e6"
+},
+"ang997.lp.npz": {
+"size": 8565975,
+"sha256": "1c5b7519c51ad822d7feef5712062db57dff6a67c98577b2dddc9272d269bb0c"
+},
+"ang998.lp.npz": {
+"size": 9180536,
+"sha256": "d947fc5fd11b2ce025f6f44efba739b3a4306d0ee4b8b1c73611b9cd4ad041b0"
+},
+"ang999.lp.npz": {
+"size": 9618327,
+"sha256": "dcf58fcb90a362ff64e51c41a9d44ccc401e1d50049d4ba6be9f1056f6a38bab"
+},
+"ang1000.lp.npz": {
+"size": 9364934,
+"sha256": "cce2720b5218c0ae1ea56ff6d090646963588c669f6786382170b1a6dae43b6a"
+},
+"ang1001.lp.npz": {
+"size": 8500001,
+"sha256": "bc812afe93b48d96c2226886e8fe61e660f8416c5f2cd8dde50b3c1e4f4aa6be"
+},
+"ang1002.lp.npz": {
+"size": 9295607,
+"sha256": "40fa5e9c7aa5dd87f1256629b9ae18386d6f3a5b7f25a3b0bdfa3ed0bb29a6b6"
+},
+"ang1003.lp.npz": {
+"size": 9240373,
+"sha256": "4792d4d041e73a3c5bc0baaa83711ddb1c4890b3312d52300e2e889bda0c77df"
+},
+"ang1004.lp.npz": {
+"size": 9021907,
+"sha256": "5c181689cec5a2ec7958265543feadc67396d14d168a67599d5fce57ba6ca410"
+},
+"ang1005.lp.npz": {
+"size": 8971710,
+"sha256": "e75613f94bdb4a1218fe1a081a3d9fe66dc357473a940e492f7abf3e0b54a247"
+},
+"ang1006.lp.npz": {
+"size": 9255081,
+"sha256": "613784e6895d6d7a2e8c0a53d88413e5efbb098adf51b4bf66ca2de5f6eb3d38"
+},
+"ang1007.lp.npz": {
+"size": 8806185,
+"sha256": "7175fd152c4245c1a4558f082526a1358e6d884c6b9ca33e35bfa1e31d1c3252"
+},
+"ang1008.lp.npz": {
+"size": 9371860,
+"sha256": "89a3fff56ac7b6fcdbeab88ec46cc2e621eca7ded9ff8dbbf84263175b2505e9"
+},
+"ang1009.lp.npz": {
+"size": 9289706,
+"sha256": "955d9a3a8171522c6a4a5d2aa34d4503c158ac6b9134abde9fd46a3e2c587bd3"
+},
+"ang1010.lp.npz": {
+"size": 9293143,
+"sha256": "d23d16e28986bbe0520372f90c64f74d3cecbb1e44fa461aeb2302deda136511"
+},
+"ang1011.lp.npz": {
+"size": 9153936,
+"sha256": "fc15e747aa722ecae8a33e9217fa46dae6fada6eaa4467ac37a60609f569288d"
+},
+"ang1012.lp.npz": {
+"size": 9414318,
+"sha256": "cc0a33ae4975d9df2d46cb8b1e420ef20458b2199f4964e118ee01cbae48ccdb"
+},
+"ang1013.lp.npz": {
+"size": 9785714,
+"sha256": "18f1f4afc9fd254b78fe582aa4bb615d895c8d66aec960d896c90ab720e0680d"
+},
+"ang1014.lp.npz": {
+"size": 9035128,
+"sha256": "807a39019cd167563333de787c4b1508b2a1ebecb485b53e2bf8af34b612c0cd"
+},
+"ang1015.lp.npz": {
+"size": 9387568,
+"sha256": "61a95b15de93aaa30fb9a41f27d8793ab3375434d378113c9b73a16b1bba5957"
+},
+"ang1016.lp.npz": {
+"size": 8023147,
+"sha256": "8cd618f780ed20182a4a67dbce6931211bd3303669a2ed82772b4f7e874241a1"
+},
+"ang1017.lp.npz": {
+"size": 9108975,
+"sha256": "6edfcf7aeaeb574208bd5ab89169b0a4d477853a7ae695896be6e27eb10e467c"
+},
+"ang1018.lp.npz": {
+"size": 9245926,
+"sha256": "5f34c87c3ba31b9e7be3e22d2b8c926d8c34048796cd94e5704e387f1f3cb637"
+},
+"ang1019.lp.npz": {
+"size": 8874093,
+"sha256": "0355ea005b7d507ff27231db93b4167e6d94a2d84ad034f971a28e136e549b6e"
+},
+"ang1020.lp.npz": {
+"size": 8392984,
+"sha256": "d9b9cbc2857a78c6c3988349119154cf6490d33ba10dd71435957ba2e0d0eb44"
+},
+"ang1021.lp.npz": {
+"size": 9240374,
+"sha256": "36c26d20d5847ccedad1d4beee5225314acdcf0f2cf802f50dda621313d53e3c"
+},
+"ang1022.lp.npz": {
+"size": 9031163,
+"sha256": "06cdf9978a21ed843772e9e66da24aaa84f68f581fa8d46c603c0747eb65b331"
+},
+"ang1023.lp.npz": {
+"size": 8742227,
+"sha256": "840b90d08401cfb84576d7d5153a229b0f6d97392926d44087d50230bebed6e7"
+},
+"ang1024.lp.npz": {
+"size": 8887629,
+"sha256": "c85cee7c18e918373513f5a5d5b0c1e2bc8cf8c41d737b4c30c6dc09562e2cc9"
+},
+"ang1025.lp.npz": {
+"size": 8763247,
+"sha256": "59691a9f73535661f3c063bfd2d7329df496012d506309c9facf9cc390632e20"
+},
+"ang1026.lp.npz": {
+"size": 8116416,
+"sha256": "4a0f925c4f8bab7315336d3f9a07486d469f07b70509ddce756bbdae0c870ffd"
+},
+"ang1027.lp.npz": {
+"size": 8184236,
+"sha256": "39b239a0b9142474cd978bb26036f8722ac1f85f7f0bd4fb9af110e85dc75710"
+},
+"ang1028.lp.npz": {
+"size": 8538436,
+"sha256": "cb886c782e20571e7e84aa86c3bd5fa072c67474ebe2b5f75e91501467ca0534"
+},
+"ang1029.lp.npz": {
+"size": 8589143,
+"sha256": "86c90a4e43e6c67ff54edcfa336b72c9369d980267f0f328d2f8ba5c98e13615"
+},
+"ang1030.lp.npz": {
+"size": 9474839,
+"sha256": "113a08e697d98dbf794f4a137572f84a5f4cca1f5d9d21af910e46a3b1aa181a"
+},
+"ang1031.lp.npz": {
+"size": 8542400,
+"sha256": "8b72144d2031d66b346873f055043c84aab87660022df23e31b5838f2ad265e3"
+},
+"ang1032.lp.npz": {
+"size": 8866471,
+"sha256": "e2eac05ca866ef6e9c63a4a957a362d19f0d215fccfd74507abc4df6045c844f"
+},
+"ang1033.lp.npz": {
+"size": 8682871,
+"sha256": "f5b7ac8556a1fe2ca4c8a0eaa7e70c4cadbc09344bcc676e4e4d22e6e4fd95ca"
+},
+"ang1034.lp.npz": {
+"size": 8731299,
+"sha256": "ef8240c91db00ec2acbff01dc45ac22073bc789a5c6be7f2dedfed3e334d1eea"
+},
+"ang1035.lp.npz": {
+"size": 9206332,
+"sha256": "30daa31c03984538e22a4ca5b8a9c078a39248cb3b65f08011b539e149ddbaff"
+},
+"ang1036.lp.npz": {
+"size": 7693878,
+"sha256": "623d65589ec2556275c722d02966a2bb34eeeb1d3f2d3d80c39d1a513c901dbc"
+},
+"ang1037.lp.npz": {
+"size": 8189166,
+"sha256": "aca007e9475579cc301182be3697bd616a8e3c990f4788157a34d0ed0878c8f6"
+},
+"ang1038.lp.npz": {
+"size": 8898372,
+"sha256": "a98ff56c791133961cde30eb94e43deb832f9dafc3e0950cc4e8ed4b9fd8a63e"
+},
+"ang1039.lp.npz": {
+"size": 9215776,
+"sha256": "eee50944786ccff135d509a807cc4ca65bd57f80c85263f082d284988254c68a"
+},
+"ang1040.lp.npz": {
+"size": 8734824,
+"sha256": "1c2a3fcfb950937b7018ab65dca2987fde1619e53595ed07f75ee84592af6ca4"
+},
+"ang1041.lp.npz": {
+"size": 8524161,
+"sha256": "52dd07b87f73cf70e07c4c3d75b3728ac87ef8edabd28eeaa0fc9cf23af9efc7"
+},
+"ang1042.lp.npz": {
+"size": 8734291,
+"sha256": "647cb1add71cd185dd1072f7eed4b84790708b930ae1eeb213642606aa3f3dd1"
+},
+"ang1043.lp.npz": {
+"size": 7993053,
+"sha256": "ac1989c38353db10203d3180656340c3ec36fd9dee0e572c7dccd92b3a1c505c"
+},
+"ang1044.lp.npz": {
+"size": 8438260,
+"sha256": "bdc579116117d52c95673430f28dba372ce32163723b4d63d71f75997d481550"
+},
+"ang1045.lp.npz": {
+"size": 8400315,
+"sha256": "100be093d354c1c01df568268b84bca2d8a8cdca2b08e704af4364bdf1efe542"
+},
+"ang1046.lp.npz": {
+"size": 8481005,
+"sha256": "cb54ee17556dbec852066280369462242fa82f03a6403f6422e6874b6a8d00ac"
+},
+"ang1047.lp.npz": {
+"size": 8816735,
+"sha256": "f66c4519b9a3ce8045631620184ba98872a09d63ac767b00b6bb41ca62ba5a7a"
+},
+"ang1048.lp.npz": {
+"size": 8994059,
+"sha256": "3bc27fea37d6df0097f31799fd4c01055110af44b58edeaba26d60a62d4b37d1"
+},
+"ang1049.lp.npz": {
+"size": 9031420,
+"sha256": "69e95c1d6294b26ae387c0741260f8f6dba445f6cec9bf8da0d9fd914fe04572"
+},
+"ang1050.lp.npz": {
+"size": 8869816,
+"sha256": "f3571a0cbc0815cf3ca64121d44403e7e5ad81fb1d8d4365863763b9e64f2198"
+},
+"ang1051.lp.npz": {
+"size": 9112670,
+"sha256": "a0b91afe3e24c14f118ea0015371ae17feb4f9bcf5fdb2524c64dd846fd6709e"
+},
+"ang1052.lp.npz": {
+"size": 9414191,
+"sha256": "d2deafc69b00e16435c2f91925099e76920973048f74e220d862172ca01fc52f"
+},
+"ang1053.lp.npz": {
+"size": 9152795,
+"sha256": "2a579702b9c16b84c1a99c8c83a1d367eb3e98aaf70750f7a772ba58ff03373a"
+},
+"ang1054.lp.npz": {
+"size": 9094852,
+"sha256": "bf75537f6292c4af7d8b9de2f6f6d442d1ba38d548a9a9362cc0f4d6679cf1de"
+},
+"ang1055.lp.npz": {
+"size": 9428780,
+"sha256": "52995fc3453fae259edeb74f59f17005b0f6e8ca7fa96226ec585c44a017d33e"
+},
+"ang1056.lp.npz": {
+"size": 9206293,
+"sha256": "b9ae6a187afb638f5a83c9f84f33d57d502981fb770e5cd366e47b08bb2dd9f5"
+},
+"ang1057.lp.npz": {
+"size": 9497985,
+"sha256": "7e00c697f024190b7c28c9241f42abad74cc89f05477ead5a90e16be92497937"
+},
+"ang1058.lp.npz": {
+"size": 9242530,
+"sha256": "690adae274725038bb95c04f966e69d37ccbeaafaa8c8a8f3baca3cb41542015"
+},
+"ang1059.lp.npz": {
+"size": 8443959,
+"sha256": "dbdd02e8a9b0fe1002cf856f6d39916fd8cbf8dc7ab5144f44504acce66f0849"
+},
+"ang1060.lp.npz": {
+"size": 8864503,
+"sha256": "00f9aca2517c0c5b1bebb21e3614674ea2420edcd9d9b7ef95f0aa0e2e190b80"
+},
+"ang1061.lp.npz": {
+"size": 9301527,
+"sha256": "b6b07783b54ab9b24e1baeb898f774fd7348dad54fd1c893cd289bb03df4e1d1"
+},
+"ang1062.lp.npz": {
+"size": 8633828,
+"sha256": "815afd01cbf26694e3827e8fe12321b1dd8e3c40b7b261ca5dc1d3bed31a9cf8"
+},
+"ang1063.lp.npz": {
+"size": 8784819,
+"sha256": "1ec3d23edcb04c77ca66076e09545d5cbd802d352297922e4047ff5525eb93f5"
+},
+"ang1064.lp.npz": {
+"size": 8797064,
+"sha256": "df1f1be4b162db278ca9ca5f231f71158a1c51a1949d0e77e53a5e0f4643d1eb"
+},
+"ang1065.lp.npz": {
+"size": 8319801,
+"sha256": "c7096f4d10eec48ecb30b894388287bc3c932eca5a4d387516394b81e08c4636"
+},
+"ang1066.lp.npz": {
+"size": 8063868,
+"sha256": "6969b8b74aa2f9caf002b79434e7c51f68344b5b182ea0d70fb54a3c05848bf3"
+},
+"ang1067.lp.npz": {
+"size": 8422132,
+"sha256": "9f440741a4a3ea33083c91016c30b8ace630c926ab41f8055d13714050a4797b"
+},
+"ang1068.lp.npz": {
+"size": 8731777,
+"sha256": "5fe6ef2eb0b693d375acc72828c778cb146142c1fe9b6a042fa501614e3c551c"
+},
+"ang1069.lp.npz": {
+"size": 8239093,
+"sha256": "a4d7e12d17c6d707b5c4302689d0484f1a04f8a3803033a74e5a7d0a2bfb91e1"
+},
+"ang1070.lp.npz": {
+"size": 8917403,
+"sha256": "2a532ffe4ee1fda7ac03ef7948dab5816f621dbde363e979ac4a01ed12e80f70"
+},
+"ang1071.lp.npz": {
+"size": 8587140,
+"sha256": "df626359d95ac4b755f0ec875c09c2f6c0568a84d3b328f6641a19ca73615b88"
+},
+"ang1072.lp.npz": {
+"size": 8548705,
+"sha256": "c79d8178a7a7c0cbaf3380dab77236cf5095790d14d9a396270a03a0c726d870"
+},
+"ang1073.lp.npz": {
+"size": 8673628,
+"sha256": "2e4365ed3f2845ebf7bcb907412acf58a51d7a1b83f784d1afc1b85dbe5a1f55"
+},
+"ang1074.lp.npz": {
+"size": 9307158,
+"sha256": "acdb7ba89f61fc1e3f66c248648cdf638beaaebd69f4aab99785c4cccb516806"
+},
+"ang1075.lp.npz": {
+"size": 9072738,
+"sha256": "6a1f89f1e62bad66f47bb2a7f56a6eee1a5287145b7d87cdbb180f193fdce9a7"
+},
+"ang1076.lp.npz": {
+"size": 8791013,
+"sha256": "cdc9b60b08e3be3ead5ab358697bcb2edb93a82a330593638b0746c1dc696008"
+},
+"ang1077.lp.npz": {
+"size": 9575101,
+"sha256": "f14297c10be694069cf0cde8cb800eeaf085952a2221b0f8a7d1c5dfb9f890be"
+},
+"ang1078.lp.npz": {
+"size": 9650623,
+"sha256": "d6890852223e238631a500d049410a3867c4a53d864d7de118dda8345cfc870a"
+},
+"ang1079.lp.npz": {
+"size": 9328264,
+"sha256": "b7f53c3247af104e94089cc16e99a4f6af107c9f9392552b468941998ad23912"
+},
+"ang1080.lp.npz": {
+"size": 9314844,
+"sha256": "5e12605a52e1b9073e00b7197ab8bc3db804022699ab335c46673dd7abd6e90f"
+},
+"ang1081.lp.npz": {
+"size": 8962400,
+"sha256": "1c41e2865147d1188f2725c82ee32143137e73bd90b0b4da10ac86a865839dce"
+},
+"ang1082.lp.npz": {
+"size": 9353891,
+"sha256": "37874ab505ee8237099ce9acc7a5af1e7689883bf5514fd1aa9863f9c136f10c"
+},
+"ang1083.lp.npz": {
+"size": 9610659,
+"sha256": "ec32d6071ac74c72d2d373a77507bc09c1223b40ac2291728703b040a29c8b14"
+},
+"ang1084.lp.npz": {
+"size": 10061810,
+"sha256": "ee5f14a12b8b24637d01e740484f7b1bd99b3908fbfd0ca3dee68b0287dbfd6f"
+},
+"ang1085.lp.npz": {
+"size": 8663482,
+"sha256": "d487763ca7772a007b25415c7e611a7ae71f99bb846cdd72a808c97f808744c9"
+},
+"ang1086.lp.npz": {
+"size": 8976264,
+"sha256": "d3e4060f2abe5c529c5156ae7fd56c3d4a88900ff643d02ab9699c10ea666254"
+},
+"ang1087.lp.npz": {
+"size": 9929453,
+"sha256": "b1b8dc263d9c8f5cf6457c4d7b88fbaab6e42890b45505f24bf96ac1bc69929e"
+},
+"ang1088.lp.npz": {
+"size": 8960740,
+"sha256": "84c3237b880567f61356103b7438ae6ede819765262ac1f7db6e4b0e65857992"
+},
+"ang1089.lp.npz": {
+"size": 9622570,
+"sha256": "8ae1fe72f3392e0d83b8f46bb2772babc3f7e961f391eb433eaee41300fb4fad"
+},
+"ang1090.lp.npz": {
+"size": 9738470,
+"sha256": "ce83c10dfa6a940e85403138c11718690bd94e1749259e2791bc6502e16f9ad6"
+},
+"ang1091.lp.npz": {
+"size": 9890090,
+"sha256": "01be94382feeeadd22f525ae62db3efc73e74a4ed2da5b86f5e87abc0eae5700"
+},
+"ang1092.lp.npz": {
+"size": 9361354,
+"sha256": "258f6fac969f4c0995aef8560b08ea54216ee305c6fb8f259c5180eaab96ebc6"
+},
+"ang1093.lp.npz": {
+"size": 9316367,
+"sha256": "eaf815345418cbc1c682e1ef29eae2a56a1fb4d720023c302e18089ace0a5d40"
+},
+"ang1094.lp.npz": {
+"size": 9345377,
+"sha256": "b1f10691b5da38687452375d60817f30385a7be30c22a8a98743fe499c5a08bb"
+},
+"ang1095.lp.npz": {
+"size": 10156074,
+"sha256": "6e0a6280003962f141c2bffa43eff766b0c2aab082b15557716d4348e66be3c1"
+},
+"ang1096.lp.npz": {
+"size": 9493941,
+"sha256": "445189a621d70667e69f189d92b7d9b5ab21248c3d843f490b44470ff2a54e8a"
+},
+"ang1097.lp.npz": {
+"size": 9909067,
+"sha256": "277055b0d98ec6687f243291ff3ef46f750ef393347b9684e0f12ff706b661c4"
+},
+"ang1098.lp.npz": {
+"size": 10413486,
+"sha256": "51e467bab61a0706a9b7f10862f267f02347dc74d55d282d7df4f1c90e39c797"
+},
+"ang1099.lp.npz": {
+"size": 10038438,
+"sha256": "4c1107e5d7e8e4ec88f91647a3e7981ca6c67467de3ab84895b8b17572341b11"
+},
+"ang1100.lp.npz": {
+"size": 9825096,
+"sha256": "b23699fec0b709c3ced848210e4609523445f1cd2164ac5d928fc40b5dae58a0"
+},
+"ang1101.lp.npz": {
+"size": 9853924,
+"sha256": "0dd9184b60ae360c320ead4f1255529e785ea668c5a956a2ff4394a44432fedf"
+},
+"ang1102.lp.npz": {
+"size": 9842560,
+"sha256": "a522ac35e4eb1afab7fcec401d7c2bfe2beaa1adb1dc8c4bdd61cdc321c6bd78"
+},
+"ang1103.lp.npz": {
+"size": 9636176,
+"sha256": "035926669940deebc38e8752bc8fe94d23c536980aaae3be44dfba9883063fe7"
+},
+"ang1104.lp.npz": {
+"size": 9323141,
+"sha256": "30f8928214d9c6d5f6074915fc2b023cfc13616190a18b443f2995058e1cbbad"
+},
+"ang1105.lp.npz": {
+"size": 9770297,
+"sha256": "d3bbddcfc9b513eb51077c39131380a5b7f10fd739fbe216331aa394a572e567"
+},
+"ang1106.lp.npz": {
+"size": 8777474,
+"sha256": "71b46cdeee87abcd2bd2e4cb4ea69275afa24494cb5e9f9745eecbe9c7dd04b4"
+},
+"ang1107.lp.npz": {
+"size": 7235817,
+"sha256": "7f277ed1871417b62c4de1796d31baad3f50884d34f5e76e3c76c158d458e549"
+},
+"ang1108.lp.npz": {
+"size": 9782805,
+"sha256": "964bd3d373ceb0af1f0d9d0a499624b358820aa3bdf8c0e577a560255b9d67ba"
+},
+"ang1109.lp.npz": {
+"size": 9752145,
+"sha256": "5fb410084ff2ae9835cf6950ddb21c379feb6f861874037eb107568c34f70df7"
+},
+"ang1110.lp.npz": {
+"size": 9660157,
+"sha256": "d6a1de87fb54076556c79bdab0cb4f9ad5a4f4878ecb76949dff7cdb9516c4da"
+},
+"ang1111.lp.npz": {
+"size": 9698411,
+"sha256": "fa21dc06d9a1b98e31122aa5d4aa6dad8a9eacb3272244eff976526b140741df"
+},
+"ang1112.lp.npz": {
+"size": 9755032,
+"sha256": "74be1a9fb680c09f99a26a9f376238b319c3b53dc5cae70af555ce214bda6363"
+},
+"ang1113.lp.npz": {
+"size": 9643793,
+"sha256": "85770b82be5d57b84504ddd32b9199c7ae0785e73ef0446d283b789cbddf2692"
+},
+"ang1114.lp.npz": {
+"size": 10080012,
+"sha256": "56f44daf47cd932425e14de2a3fd228f586b3f381f571bae1293b1b5a2b747f8"
+},
+"ang1115.lp.npz": {
+"size": 9201902,
+"sha256": "cf745e821b4915997854e9de18647249e6e252a66bc45bfa9fded2d674ad2dc4"
+},
+"ang1116.lp.npz": {
+"size": 8737216,
+"sha256": "d9dd56831948b81ac31f87bde02f7985347b87337a65e94ea6d78a3d7e2a21da"
+},
+"ang1117.lp.npz": {
+"size": 9225857,
+"sha256": "cd5597865ffc843b598fb231b07bfbd03e63a3ace644ded770dc2c6ccb00ee68"
+},
+"ang1118.lp.npz": {
+"size": 6681884,
+"sha256": "2b3efc85d411c618ef14bb4116a29d912278f56b7e5884b04a90b5eea581e19a"
+},
+"ang1119.lp.npz": {
+"size": 8693651,
+"sha256": "cb7911ef559874acff9e7b1bef0102517e917626b75a44d7cd7917f913c0aaec"
+},
+"ang1120.lp.npz": {
+"size": 9915263,
+"sha256": "04e3214192a3ecca69944120bdb971bf78cd192bf4a922b8f3516ccd38ed62de"
+},
+"ang1121.lp.npz": {
+"size": 9939332,
+"sha256": "8923ec994a0c8711aa1586cbd4e2e5dce0d58a68cdafb44f9f45b0c89dd46896"
+},
+"ang1122.lp.npz": {
+"size": 9348845,
+"sha256": "afc8a96e9ff8ffb1eb453da068800e0629c0d96791a9efa38b4a553c0ab26e0f"
+},
+"ang1123.lp.npz": {
+"size": 8771597,
+"sha256": "e28868f67b41ce27186797eec388c6c6b40c4a5ed8afab92e7d7a75c8c0c4077"
+},
+"ang1124.lp.npz": {
+"size": 8330828,
+"sha256": "f7ee8abfdf07fd786510b5139a6159e47416fd4cbf6f2c7db2da2e6db01457d1"
+},
+"ang1125.lp.npz": {
+"size": 5994908,
+"sha256": "a60ceb79e618e614ff08358d28eb86ee74feb2965b4893f7da4e7f39f522e88f"
+},
+"ang1126.lp.npz": {
+"size": 8136342,
+"sha256": "968e8de4a61765265e65ab1d57af916e0e694c4737a66656718e989741b33a36"
+},
+"ang1127.lp.npz": {
+"size": 8722228,
+"sha256": "72a8e7265e41cdbfc428a4d99bda8a42fe97b0aaf8b33b4694d00c19f0084264"
+},
+"ang1128.lp.npz": {
+"size": 9035638,
+"sha256": "70264e70ca536f78cacda9f93fc69414c85b4a6efe499b0d227526fbaaa50751"
+},
+"ang1129.lp.npz": {
+"size": 8622152,
+"sha256": "673d5b336586347a0c94266f4d3d73504e95e0059d1df346251d343d923c2ffb"
+},
+"ang1130.lp.npz": {
+"size": 8796487,
+"sha256": "e6849fa41a060ecbd7158f8230b66e3c6a231ae14e38b7ef55f6cd2b4c634993"
+},
+"ang1131.lp.npz": {
+"size": 8980891,
+"sha256": "ed62182c2bd28cd65df23e0e9d1bcc69d9c13dba405b53fa82bd639870d837d5"
+},
+"ang1132.lp.npz": {
+"size": 8899236,
+"sha256": "6ac8b019b9f01228abd688fd6cd8522e80abd83093d77ce5198282dd2b92904e"
+},
+"ang1133.lp.npz": {
+"size": 8741587,
+"sha256": "f2276ee56707be64dbf97ed16ce9db9012bd6e35b0d3a5af7e2212dbf7987206"
+},
+"ang1134.lp.npz": {
+"size": 9302644,
+"sha256": "1b2553321f0117c92cc85e03d73b0461195e7ba15d47385dae298cc3f7e9ed4f"
+},
+"ang1135.lp.npz": {
+"size": 9095086,
+"sha256": "b1fe4332658993242c453ba5f6dc6b79c3a76d110ede67a73200a49b4fbd7a2c"
+},
+"ang1136.lp.npz": {
+"size": 8344819,
+"sha256": "921313d48ded41332e3fb6cfc59072d6a51a011af5df844252d29a78ab7c1c37"
+},
+"ang1137.lp.npz": {
+"size": 9287992,
+"sha256": "e12bd993b47018aee08caf98cafd290e81e18e2d1d838bb081d584445ddc5712"
+},
+"ang1138.lp.npz": {
+"size": 8421946,
+"sha256": "214d47a1943d21c8e6e769574b2dd714dce818f12eee50c573850b70c3e6e289"
+},
+"ang1139.lp.npz": {
+"size": 9212168,
+"sha256": "d1c728390fff5a73d092c681287d2d34d0e9f4d916a9bb21d4e1e6f49957ed9f"
+},
+"ang1140.lp.npz": {
+"size": 9027680,
+"sha256": "6266ce26787a2cfabab2ba8047768698aca3d46aa57c26abfcb29c5b884d0045"
+},
+"ang1141.lp.npz": {
+"size": 8724316,
+"sha256": "b3cf8dbf5ce601f9f52201b8e05cfd44965449bce8393bb61dd61c8c5645846f"
+},
+"ang1142.lp.npz": {
+"size": 8682012,
+"sha256": "d80b0f124a8d4ffda38931a5a98b7fff85147d9f1410866bdaef86b3d8696c67"
+},
+"ang1143.lp.npz": {
+"size": 8214990,
+"sha256": "28fa42d5eaf8f1bab9792612504c0a842e5668553d1798c926916c0fde6fae70"
+},
+"ang1144.lp.npz": {
+"size": 8901615,
+"sha256": "40ee91c8f18f36acdc337187319afa657bc4993c6abb2a53fc1cf30f857d6107"
+},
+"ang1145.lp.npz": {
+"size": 8346447,
+"sha256": "3005a9cf260ae1d8cfb50d1dd2614213a3ca4839df3ce8e59142de291ff9f072"
+},
+"ang1146.lp.npz": {
+"size": 8413211,
+"sha256": "63bc2d06eebf87972fc9329759de70121154aaccaf3def307660408992a3e8bc"
+},
+"ang1147.lp.npz": {
+"size": 8340736,
+"sha256": "05bde35d1ebbae95b81f5824aac2a1e464a26b2199f188fbde84e649a6eb7fb5"
+},
+"ang1148.lp.npz": {
+"size": 8359005,
+"sha256": "29a6d44773f1953d50db7f82ccfa6f0a3fa4128557761ad1695ec8a53d2feef1"
+},
+"ang1149.lp.npz": {
+"size": 7972301,
+"sha256": "9b273f8bca5c4b04d92593df1b0c5310b4a416f0ccdcbd593bec401ee74f0240"
+},
+"ang1150.lp.npz": {
+"size": 8840323,
+"sha256": "8b07d285a4ef125ecf46f345a846e35a4fdf52fd59ea536687b0a37ecb5f2a10"
+},
+"ang1151.lp.npz": {
+"size": 8307363,
+"sha256": "2435f2a404d72a5fd546296adc4440dd7aabf3e848df1d65414b8ab43d2f283a"
+},
+"ang1152.lp.npz": {
+"size": 5167221,
+"sha256": "32984b439da543dc9072071542af1ea6e3f4e96b1d6fe145e48a1fd6c334757a"
+},
+"ang1153.lp.npz": {
+"size": 8245159,
+"sha256": "a16b6488f4d766e123900d7c7c6d02d362e3a6dc007864bad76953fdb9217343"
+},
+"ang1154.lp.npz": {
+"size": 7693647,
+"sha256": "b784e32a8638fd05784f9777ff4420f7a56010ffdf96f482dcf941bef374aa6a"
+},
+"ang1155.lp.npz": {
+"size": 8013544,
+"sha256": "24f2f6131a3ea22f5a39602e9e9d0aa804c57dc4819a2c1da6cedb20861b53ea"
+},
+"ang1156.lp.npz": {
+"size": 8457619,
+"sha256": "4302a0784c9b4b04d5be77a308548f0111fe8e730173a00cd245be0e47545a08"
+},
+"ang1157.lp.npz": {
+"size": 8595720,
+"sha256": "06b13d46446c93354d33243f1b26581ef1661b9cf7ec1107e16c6415daaad072"
+},
+"ang1158.lp.npz": {
+"size": 9085634,
+"sha256": "5c23da11622e1072d89123eda3e934c7c3401d96d93ba3dd8b257cc4759cf8d7"
+},
+"ang1159.lp.npz": {
+"size": 8885826,
+"sha256": "5d49bfe20ce4ec3cadeb232903dded38100f441c74759ddb5c6ebc4335345514"
+},
+"ang1160.lp.npz": {
+"size": 9092213,
+"sha256": "1e435f8f71b56ec31e123eb8f9c79d3b8d0d4d36fd877d617620a2e69f447ea2"
+},
+"ang1161.lp.npz": {
+"size": 9538906,
+"sha256": "209f8f336a8d4c495358090ed9f6e331ac99fad7812363a15632c5a9b685d9ab"
+},
+"ang1162.lp.npz": {
+"size": 8579597,
+"sha256": "217cad5fa3ce0f6bbe9fafeed92dad89e50bdd65a66253d42fd5eaf89248b0ab"
+},
+"ang1163.lp.npz": {
+"size": 8945601,
+"sha256": "46d26fbf943c76ee072ae7e7ef007a1a4c47ac365b9d35ff9de54d3f198780f0"
+},
+"ang1164.lp.npz": {
+"size": 7998040,
+"sha256": "aa60d409ae2afaa3c491bf0aabd4e959fcfadf3e43a8302a9c87c2d7cd1fbab6"
+},
+"ang1165.lp.npz": {
+"size": 8974503,
+"sha256": "24c7068b446cb157625963691c6233d67ed0fed1fa461b2a5f1df83371abba30"
+},
+"ang1166.lp.npz": {
+"size": 8357809,
+"sha256": "1340050bb955890ee4870c5ef3698bf5f813e00813ff36ca54ef13791f1f5898"
+},
+"ang1167.lp.npz": {
+"size": 7934990,
+"sha256": "cf624f27fb1e85810d1e7a6f65c9079f38a4414233d204c767eb174078d13c94"
+},
+"ang1168.lp.npz": {
+"size": 6975358,
+"sha256": "dc6d175c39fdbda915337ca17ee03d63d89bf0b4920b75c0a707ae2f1a2661b9"
+},
+"ang1169.lp.npz": {
+"size": 8691850,
+"sha256": "6755b38738d5d93155ebf663756e79bd6d8116724b239879dec2993ddc0d8038"
+},
+"ang1170.lp.npz": {
+"size": 8266104,
+"sha256": "f6358b674a8fe566852687c44f9fc19ca1be05928be5d36e567e9466b2969a3d"
+},
+"ang1171.lp.npz": {
+"size": 8561952,
+"sha256": "23035d2150a751c0d1bb5d4b1cd1dd781e8ba500b0b22898dfd81d0c02089352"
+},
+"ang1172.lp.npz": {
+"size": 8164706,
+"sha256": "c3c1963abc71e01fa780e424a01d5192cb6471468bde9ac458e9d08c6744300a"
+},
+"ang1173.lp.npz": {
+"size": 8549404,
+"sha256": "8c3a1553194fbdca556b4417260356272da6e08b9ec0a6fc038c9c5a09019d4e"
+},
+"ang1174.lp.npz": {
+"size": 8518329,
+"sha256": "38b4d48c4ae29acd661c30d761a7313ae25cc8c36443c42f4e8bd1121440570c"
+},
+"ang1175.lp.npz": {
+"size": 8533193,
+"sha256": "cbeb27e356f216081befecee5289682ae846f61f424dac25471f78633c787603"
+},
+"ang1176.lp.npz": {
+"size": 8824000,
+"sha256": "208e9b6fd223209ace9c5cc6d84257181a2641c88f7e72925f4abae4c0af2ba0"
+},
+"ang1177.lp.npz": {
+"size": 7794307,
+"sha256": "083e3cf79a43545f702e4d72a23d87f8a299849effc2bcfd2e6db17022875754"
+},
+"ang1178.lp.npz": {
+"size": 9077869,
+"sha256": "4897025b5875d042a28ded151bddbd4a376701c14fe4e0aad5c2f2664831701e"
+},
+"ang1179.lp.npz": {
+"size": 8662412,
+"sha256": "3ad03156d50410a3f1ae373dd785b71b06ff56917e22e02d77bfa3c32b212f1b"
+},
+"ang1180.lp.npz": {
+"size": 8932031,
+"sha256": "8a298a73639e420ea33a619faa99c8f0b28bcd4c035bedb067b8a754b528c81f"
+},
+"ang1181.lp.npz": {
+"size": 9660715,
+"sha256": "6d9ac3bb9e7a8ba55062ae809df40dbd298ceef4ca8bc0cbe6babf180c271542"
+},
+"ang1182.lp.npz": {
+"size": 9296690,
+"sha256": "505f0c3f99a610ffb55187cd3ea7e57e9a0e81537bf409458e08b29a809609f1"
+},
+"ang1183.lp.npz": {
+"size": 9128569,
+"sha256": "2f1d6174f9efdfc9e9d340a63799bf89c15ffad09512945565a33e0bcfb5f048"
+},
+"ang1184.lp.npz": {
+"size": 8588780,
+"sha256": "c865210126258231217d3975bfbb266fe24d5237b2e140f3884481dd39076407"
+},
+"ang1185.lp.npz": {
+"size": 8117056,
+"sha256": "ff92726622ca003171aef8953fbc891341c1176f9bd71a67ece8c2e2d416cc46"
+},
+"ang1186.lp.npz": {
+"size": 9527175,
+"sha256": "116eb4810901b02603707f9fa98a37439827090239a53c52a995d9a2c1204614"
+},
+"ang1187.lp.npz": {
+"size": 9396385,
+"sha256": "2d08866ffdffad925b7a40deee995aaebf3f1779d7cba6601db16c02928d8bf3"
+},
+"ang1188.lp.npz": {
+"size": 9093802,
+"sha256": "8e78aeeef4d93736dbc786408b536250de136b5f1d307ae4db22b48ba8037104"
+},
+"ang1189.lp.npz": {
+"size": 9251272,
+"sha256": "5a16655079e32da406f79deaf03b887fda5608f69b870ebdc1142bb89927b36e"
+},
+"ang1190.lp.npz": {
+"size": 8673618,
+"sha256": "984c5f5555c393912af7588181d6bbb93246655f491dcdeda47e961a56d2f592"
+},
+"ang1191.lp.npz": {
+"size": 8882630,
+"sha256": "7b618c810811a9f18dca49337c04a4949a76a85e6c43ec2d1351e24817fc5eae"
+},
+"ang1192.lp.npz": {
+"size": 10122494,
+"sha256": "5e264071efcdec3acdf6d7947eab37d85620ac305bfbc579ed0c4068b10fa3de"
+},
+"ang1193.lp.npz": {
+"size": 9240624,
+"sha256": "c0ef75a102423e8a9fec3241e4ae421183c494236c66549287edb8c79da1cbd0"
+},
+"ang1194.lp.npz": {
+"size": 10287124,
+"sha256": "991ee3677a0b279880f9c078ec7727388c199290af8c8685dc10499885322d14"
+},
+"ang1195.lp.npz": {
+"size": 9222991,
+"sha256": "d2f9b564aaaedfd546a04e753ad001a31cf49e458cb02f103b8be65fbee1389f"
+},
+"ang1196.lp.npz": {
+"size": 9369529,
+"sha256": "42672a67a5d9420208f8a64e0e85936f681b7376732057afda6a5c2f485f3803"
+},
+"ang1197.lp.npz": {
+"size": 8151882,
+"sha256": "7750727d4a12c36c021bafb5f172ec014d6f19f4b12dfa6d20d6a2856d69cbd7"
+},
+"ang1198.lp.npz": {
+"size": 9663584,
+"sha256": "f6fc50e377c7a481f3d0f52565318c2464a9512dcd3bf9828d208c7d734aef7b"
+},
+"ang1199.lp.npz": {
+"size": 9995263,
+"sha256": "0e08b86d7e823c91a96709a7a19147fd74c509f733205a3f4a2a29948e197a7a"
+},
+"ang1200.lp.npz": {
+"size": 10199710,
+"sha256": "151d6163501facc16c0045276d227dfc04898bef7c695b73d7f97074fefac3e7"
+},
+"ang1201.lp.npz": {
+"size": 10827724,
+"sha256": "7084a6b10d9d152af75f1722981685318030e97100b224dafc8742119e0cb5f4"
+},
+"ang1202.lp.npz": {
+"size": 8752234,
+"sha256": "cda9790433f4f0172714e51680c2f17fed90713df4a77983e651302a7fcfcae7"
+},
+"ang1203.lp.npz": {
+"size": 9677854,
+"sha256": "f1ccf8d80e3a7489745b3c00267f9b46a1347f368734c422e5eb73d2bec633c6"
+},
+"ang1204.lp.npz": {
+"size": 9423968,
+"sha256": "047f655b72f15b1aa25d48d8b521a0564f1f8799ef4d473bdd47ce42837f07c4"
+},
+"ang1205.lp.npz": {
+"size": 10272753,
+"sha256": "44269229d7706b76e906040297985c00a700bf7060e6c58e1367b8a862f0c98c"
+},
+"ang1206.lp.npz": {
+"size": 9897181,
+"sha256": "8bb325b87b351ae15a680d650920e7f08fadadf7202fa3a793de577673c91790"
+},
+"ang1207.lp.npz": {
+"size": 9596188,
+"sha256": "d77af877e1e159eacc123e28ef4ab7172ca5398616993ec88654ecbd2e00a995"
+},
+"ang1208.lp.npz": {
+"size": 9574765,
+"sha256": "5523194f9daea71857a47935f20b8b100e7e519ae1fd61fa77abde956bc07c2c"
+},
+"ang1209.lp.npz": {
+"size": 8936162,
+"sha256": "d0db09190ca76040903a2e7abf32f8eb85e7019ed5715a0d65cf4c835604c552"
+},
+"ang1210.lp.npz": {
+"size": 9364103,
+"sha256": "dac34784153dc76b243120c281ad99c174dcc70f6a4e30c820670b237c212a44"
+},
+"ang1211.lp.npz": {
+"size": 8883893,
+"sha256": "0e94fd54fa90a21264a104f91baf809b03d531356750164c5cf5f117b67e9db5"
+},
+"ang1212.lp.npz": {
+"size": 9495386,
+"sha256": "b9b48c95e5738cf67de6a837f1a4e79cb5e53f3a65c1cb4138c45d4397d7f1a6"
+},
+"ang1213.lp.npz": {
+"size": 9474898,
+"sha256": "d455aa24a9a2940c28c104b19ea8a3d97c6f2bf88c3ee521b45b9d3e85503715"
+},
+"ang1214.lp.npz": {
+"size": 9196610,
+"sha256": "6ebb2b50d325cecc6b4804662c9ac877c47533f2d04757bfeb1612eefa82fc9f"
+},
+"ang1215.lp.npz": {
+"size": 9339077,
+"sha256": "7aba5089075eaa35fed9aec17091ad2807b65d46f89ad17033d89db2977dc56e"
+},
+"ang1216.lp.npz": {
+"size": 9021048,
+"sha256": "6927a864544c4225624a24b5c7bd059add0ea8fcfcda9b8e231d0b6726932d98"
+},
+"ang1217.lp.npz": {
+"size": 9515205,
+"sha256": "f52cf4855c7774e85df6277c46decf4b1aca407d7ec39f4b6885a58559ba344a"
+},
+"ang1218.lp.npz": {
+"size": 8895624,
+"sha256": "3e9e78f2499de74ff20f918863da1a891021d04bc66c750d269430a993f96be7"
+},
+"ang1219.lp.npz": {
+"size": 8958350,
+"sha256": "74fc898c4b7fde10abe4fe92e30d62f8332d2e63baf7bf6eb1bfce82f6a4141e"
+},
+"ang1220.lp.npz": {
+"size": 8290475,
+"sha256": "1db417bc990dcdaf633815b344c9b17fb474049b0ade3744aaf4238589b4826d"
+},
+"ang1221.lp.npz": {
+"size": 9578815,
+"sha256": "0835b32246461cd32aec1930ce22b2b8af578bdb7eaa3766bdf6e40782fc320d"
+},
+"ang1222.lp.npz": {
+"size": 9597395,
+"sha256": "f4a64789f46a3b3d93dfaf62742dfa829bea835a215ec47e25df4da1b3b48742"
+},
+"ang1223.lp.npz": {
+"size": 9173729,
+"sha256": "d3fbef16770b514a2ebb3d062b22791d96272f392bd98fbf26521b9d389ebe11"
+},
+"ang1224.lp.npz": {
+"size": 8804856,
+"sha256": "19ac8b63848526e8767afd6c9a8dd7ab85f66f884bcced24ff348d74eb804ab9"
+},
+"ang1225.lp.npz": {
+"size": 9206662,
+"sha256": "99dc3dfb1a2b10eba0a2f7d91461e14c4133c1c60896bd62ae1a58454e4085c0"
+},
+"ang1226.lp.npz": {
+"size": 9464462,
+"sha256": "16348f7dde84b8bea6a0e87445edd3bddd5e79c06f7f92f0e53f709878b82151"
+},
+"ang1227.lp.npz": {
+"size": 9206496,
+"sha256": "484fd368770c37a0b12879bf4eeeac9f978788c30bd0c481e04e89b7b2cc554e"
+},
+"ang1228.lp.npz": {
+"size": 9151127,
+"sha256": "c0a73c66bf2ba2d47eb9d241785e3d981e3cdf9abfc636df0c346e0bef1fb961"
+},
+"ang1229.lp.npz": {
+"size": 8770744,
+"sha256": "6626f0ea40d30f4fa788be898596fe5fc461565f0b76e26c04d52a832e9fc975"
+},
+"ang1230.lp.npz": {
+"size": 9067924,
+"sha256": "55721abbbfe11963c6143c0c935e7661a8d2d1d771c9d203fec26fcfcc5789c0"
+},
+"ang1231.lp.npz": {
+"size": 8726852,
+"sha256": "3be8a2a7308237edadf7a29b031cdc7fbcab9e860462fac2a6023de6631c1728"
+},
+"ang1232.lp.npz": {
+"size": 9019132,
+"sha256": "fb9cabc68fc8c58d559b386476a0e7dd070aadc345e2448d516b621ef191e7ba"
+},
+"ang1233.lp.npz": {
+"size": 8955527,
+"sha256": "017d29312c5d99910dc848d1d4c3a8d892067341c691c095075f8ba7f39d8b68"
+},
+"ang1234.lp.npz": {
+"size": 9203380,
+"sha256": "41f8db4342ac8479f11d782f91d9b3f3319433070d2e6964ccd9fb8d8a0d4966"
+},
+"ang1235.lp.npz": {
+"size": 8837841,
+"sha256": "4798b8d30c69987309bb83263d983b78e3006c91213b979311e39591043095f2"
+},
+"ang1236.lp.npz": {
+"size": 8368097,
+"sha256": "e98d51ea465097e29fc7c304cf91407104d655c87371bdcd4e1aeb922b768931"
+},
+"ang1237.lp.npz": {
+"size": 8538646,
+"sha256": "ea9b543a628954ef8b870b00599071f3eb7439f44b689f6ef01711b739abfcc8"
+},
+"ang1238.lp.npz": {
+"size": 9666167,
+"sha256": "626ddc6e14664313c89371213f4bb31e0ce3502507dc7738c474b71674b176dd"
+},
+"ang1239.lp.npz": {
+"size": 9310029,
+"sha256": "b8e0be7d56b7117340046f3a42efe52113f67b48cfd272ef4f707880cac9aa89"
+},
+"ang1240.lp.npz": {
+"size": 9336298,
+"sha256": "a04c345830b816fb8d2dad9d735d2ccd880d839722fad91287864a51708e3889"
+},
+"ang1241.lp.npz": {
+"size": 9671192,
+"sha256": "10986c8858a68d3dbc3b47740e96098b18f82a8a0ed0d3ecb91891907969c351"
+},
+"ang1242.lp.npz": {
+"size": 8733419,
+"sha256": "a9869ababbe6d4542e9aefcd1231b9a1dba16fdfd7f0cd119c6ac8216fcc691a"
+},
+"ang1243.lp.npz": {
+"size": 9712693,
+"sha256": "5611591d88df527ff531f041ef1c29a62228d4eb15348dbb875413c0f8edad22"
+},
+"ang1244.lp.npz": {
+"size": 9027724,
+"sha256": "3262632d9f3a5d78ce9bfae792c19f9e27015c311d1b03dadeffa13535d91a05"
+},
+"ang1245.lp.npz": {
+"size": 9473413,
+"sha256": "f02dab17ee2376e81e0226bceb579105478a8a185a1bc6f7f5baa54e6eaf3de2"
+},
+"ang1246.lp.npz": {
+"size": 9584774,
+"sha256": "8604e92a07548026a2e5eae78b391f9a84c6fc891802588341d76c1eb3012c30"
+},
+"ang1247.lp.npz": {
+"size": 9059342,
+"sha256": "fd0e7c75354332733547a7c683408d950a66537a512d19e81c255a6af31b5e94"
+},
+"ang1248.lp.npz": {
+"size": 9254572,
+"sha256": "af5e8b351e4bb051ca31dd3df7740ed4af75fdfa27b97eb272943f63aed57c5a"
+},
+"ang1249.lp.npz": {
+"size": 9444451,
+"sha256": "d3a96758bb7026882ff23d02aa57e60f3185cc98244cf8f80e8daa397545b66e"
+},
+"ang1250.lp.npz": {
+"size": 9557339,
+"sha256": "050b11c1b0e48ccf9236e0664aede128ba2e8c5f207a7c6ee3f3b932302e867f"
+},
+"ang1251.lp.npz": {
+"size": 9276784,
+"sha256": "14a2cb13c1a6ebacfb5c69d225e64fc3cd3e5957f01c960941ccaae350fa6a76"
+},
+"ang1252.lp.npz": {
+"size": 10069770,
+"sha256": "46bc7297fd5d42b93eb85dc691a19f23bcb2fd438de9544c62ace2ac37ffc01b"
+},
+"ang1253.lp.npz": {
+"size": 8156678,
+"sha256": "40de3dd162c345be7f82d5db41c1d979ae1caa5fcdd1450218c05c2d13f42f97"
+},
+"ang1254.lp.npz": {
+"size": 7063395,
+"sha256": "8c295ea19648b18713595c3804c7b3eaee17a42cf99101e087705754bdbc544b"
+},
+"ang1255.lp.npz": {
+"size": 9571267,
+"sha256": "b3bff9311161e818e0c8f0c9a1dc125970f7a5b8ce1608d748d2398473c57986"
+},
+"ang1256.lp.npz": {
+"size": 9052085,
+"sha256": "1c80ebb4bcb257cacb209bb9369bd69b31e3f9cba4ef4b5fd6b0bb056366f42e"
+},
+"ang1257.lp.npz": {
+"size": 9298370,
+"sha256": "76fc3e9c95ecd2c73b23179028cd149b25f66facb4fdef7895e08c8c3b548191"
+},
+"ang1258.lp.npz": {
+"size": 9322414,
+"sha256": "e5dd8ddbf9a0ab6d4cac7919d60a036fdaa677a0537adb9694aec4f56cd5c217"
+},
+"ang1259.lp.npz": {
+"size": 8867210,
+"sha256": "54177e0859ed398a2242b7a45519beb60c2a135d3e9057027e2415571794a14c"
+},
+"ang1260.lp.npz": {
+"size": 9071593,
+"sha256": "bcd4e028fc2160e2522a8412692719ac03da743ae7e76c994e775a2554734247"
+},
+"ang1261.lp.npz": {
+"size": 8500428,
+"sha256": "5a49b88a1217cdb17d69d522a67241e31afb9cf50e5f8262ba193f11ae33d072"
+},
+"ang1262.lp.npz": {
+"size": 8712415,
+"sha256": "46235a36cf3ad847163fb40d210c54e87dc11732b6c8254c561688a233c2113f"
+},
+"ang1263.lp.npz": {
+"size": 9747975,
+"sha256": "6a85197dfec7cc00ad750be7a17bbbff957524f5b99d03e2a1978e53a67c123b"
+},
+"ang1264.lp.npz": {
+"size": 9618102,
+"sha256": "f3e54acceeee269ed344b2ec858684f7d9a20dbbf5711bdae27e4b0fa41959cb"
+},
+"ang1265.lp.npz": {
+"size": 8485878,
+"sha256": "34a8978528cb376842ed4a3f0105fc08f45b2daee8a814a6f6edb72cc4f8e395"
+},
+"ang1266.lp.npz": {
+"size": 9083809,
+"sha256": "becb229f5b71d90442a5a1a8fccb5ef3b7626b7510b4d2a93180d5737dd752f5"
+},
+"ang1267.lp.npz": {
+"size": 8652576,
+"sha256": "d2203942a9aa8f436f6368df0af48f253e3aeaec78c678f81d8a3d0db61bae4b"
+},
+"ang1268.lp.npz": {
+"size": 9320491,
+"sha256": "66edcb6659c1392285d8436d683ef62fdcedf51cf9d2e7294c651f20948e04bd"
+},
+"ang1269.lp.npz": {
+"size": 9402829,
+"sha256": "51e481768f2bfdf2cb35b9274ab18b1fb39abeee8154375e451a242e4bf8f886"
+},
+"ang1270.lp.npz": {
+"size": 9014983,
+"sha256": "bd849e326e39eba902aa96741f063dd9ac09f3376191c8e87d480830e2c26353"
+},
+"ang1271.lp.npz": {
+"size": 8834192,
+"sha256": "c881843d907002fe01381e1a242f3d493befb4d2d87787a6d86474976c0d5e03"
+},
+"ang1272.lp.npz": {
+"size": 9476206,
+"sha256": "df87a22632ec25fd0916f5ccc3283058b8611a6cde79174ffac6b8b0f7e48443"
+},
+"ang1273.lp.npz": {
+"size": 9552238,
+"sha256": "0b506f702884799037b0a54bbf8f0994cabfdff1647204c8139e44c225fa5f7a"
+},
+"ang1274.lp.npz": {
+"size": 8940037,
+"sha256": "3fa03c632f3f0f9991745644575dcd73b37debb7539973cb83b5c1e85a9e794e"
+},
+"ang1275.lp.npz": {
+"size": 9469129,
+"sha256": "77a50355d879ae63442535015333a40a2ab17420a426b3038fc63c3b23b6ce53"
+},
+"ang1276.lp.npz": {
+"size": 9102662,
+"sha256": "3f47c841d3fb76cc00158f55467ab1af6e52b70d986037ac2861f9d2ef60d137"
+},
+"ang1277.lp.npz": {
+"size": 8644107,
+"sha256": "3571410d8de7fcd3f91ec7ad13c3fbbbfa65c9050f2e92a657145be951c1bb97"
+},
+"ang1278.lp.npz": {
+"size": 8579514,
+"sha256": "7b01f826c691b4ad44c13a6c8adc9db0fdaf4ee2532cc4b99229defd5cdbcad0"
+},
+"ang1279.lp.npz": {
+"size": 9372378,
+"sha256": "f00eb492bc0942ac824700bd947e4414967688abe264a6a0ed1f9fe8916924b9"
+},
+"ang1280.lp.npz": {
+"size": 9106258,
+"sha256": "994822d24f7a08b524b90775f63cff99dfa493f7ea81b46313ce4a1677ed18ae"
+},
+"ang1281.lp.npz": {
+"size": 9232451,
+"sha256": "0601ede92f0f936b3bdf79510bd85a593f7bff8d632dffd16c61d59f5bdc0807"
+},
+"ang1282.lp.npz": {
+"size": 9506731,
+"sha256": "fdad16c81c64a72b99c9a38c5fe2d2bb7184679574815db413aa22fdcd04390a"
+},
+"ang1283.lp.npz": {
+"size": 9699981,
+"sha256": "157a2e2ba50d0da65294fc4b4f190e808f69ec7459d620e2c6a8c6813e16c6aa"
+},
+"ang1284.lp.npz": {
+"size": 9234419,
+"sha256": "8f317b6e04004bf4d34930b19854a634a862b1cfed268e01f4f477f84d86b0ab"
+},
+"ang1285.lp.npz": {
+"size": 9255406,
+"sha256": "e54b95cfce5a3e470b49a6b82e95a140a376737e041e7ce4140f86ef1e80938d"
+},
+"ang1286.lp.npz": {
+"size": 9240961,
+"sha256": "4c841566290194d0e71e173f2a1f8a6aa716db29431c3abbd4d753c745919972"
+},
+"ang1287.lp.npz": {
+"size": 9620525,
+"sha256": "deb6621c2e689cdc2c27c626ee5a3b70b844097fad0972eca9d07e2caeca2aa9"
+},
+"ang1288.lp.npz": {
+"size": 9706469,
+"sha256": "902633b8cea3284f256bebfdf6dedbafc421b1b091a334360e1fa3496a613a99"
+},
+"ang1289.lp.npz": {
+"size": 9966960,
+"sha256": "98ab6dd9f96316c206290c0f2975231fb6fe397094bded44b9cfc463018483b2"
+},
+"ang1290.lp.npz": {
+"size": 9731630,
+"sha256": "3159b89336c7c2474a24c8272557734ef3bb8d782c974823fd594f0b13e2ccba"
+},
+"ang1291.lp.npz": {
+"size": 9523242,
+"sha256": "e186606d852b2c2349ea6f7dd2b56f2f00ca477fee979bb8e5db6fa3c649debc"
+},
+"ang1292.lp.npz": {
+"size": 10108764,
+"sha256": "3bf4f63145aa5f29a4679989b37e8378dc4b778791ed24552430427634193c47"
+},
+"ang1293.lp.npz": {
+"size": 8762305,
+"sha256": "2b0856fab66a66fef671a5e86e5feaba0b3b3378d696f2029681e56df319d818"
+},
+"ang1294.lp.npz": {
+"size": 6951698,
+"sha256": "37435580816d60dd119b6cd4d7a6ee7311b19450cef52135b9d53230a544e893"
+},
+"ang1295.lp.npz": {
+"size": 10137161,
+"sha256": "a9d664e3b761976b95234938a47da9dc8e9f68bf162135aff4cb325ecdb8f8aa"
+},
+"ang1296.lp.npz": {
+"size": 9694085,
+"sha256": "b6d40d52b4a59e75c42b91035aa760ecd8f042bcb2b16bde5272d4c06cf12d14"
+},
+"ang1297.lp.npz": {
+"size": 10024252,
+"sha256": "61f7e641b867a5dbeef5070eb3d93c0a212c713c15df017b4fa579a5e00a65fd"
+},
+"ang1298.lp.npz": {
+"size": 9204528,
+"sha256": "90e7449549256443eac123b3bc62831e313df938f5c34041f12ca10e456be8c8"
+},
+"ang1299.lp.npz": {
+"size": 8721309,
+"sha256": "16374a9436c808977ff19f07394ad0418b1b531aeaaa735b54eec672ee4e572b"
+},
+"ang1300.lp.npz": {
+"size": 8477737,
+"sha256": "9c493b8bae24e3aa5f47e8b892f22cae01ecfee47ec8de7a7fc604c4718a7ced"
+},
+"ang1301.lp.npz": {
+"size": 8442569,
+"sha256": "99ba13b72c410c85cec90f0dcac0f3302511f2e3ec22f0cb12a1255a7f282445"
+},
+"ang1302.lp.npz": {
+"size": 9143275,
+"sha256": "8817219397489805e32b4ad27e637fcba8bd783c7fe3938e8a28e22bbde145f4"
+},
+"ang1303.lp.npz": {
+"size": 8871946,
+"sha256": "28f229373b782516ad99640fc8df582f823b7ca423eb86918e7bbb625117e289"
+},
+"ang1304.lp.npz": {
+"size": 8283416,
+"sha256": "81a810b54c31e2ca53b5ace99ff4f92ee6ee468432e8e8755e3b6ac052f02b20"
+},
+"ang1305.lp.npz": {
+"size": 8001660,
+"sha256": "87f391591ad9529e45deacb64e7096b8d974ecc975b7b095ff649a6f83ebbe48"
+},
+"ang1306.lp.npz": {
+"size": 8925697,
+"sha256": "26a2f61e65a4839552e78258ad2a0a2a8a9305c527225345da46a5b7a49b5b43"
+},
+"ang1307.lp.npz": {
+"size": 7703894,
+"sha256": "6bd29feeb41bb039f8538820407a752d4a26e9c37f283fccbe2247cd5acc7c83"
+},
+"ang1308.lp.npz": {
+"size": 9359074,
+"sha256": "c7f9ef4b87c165aed026d7b8efd9413dbad358b2f2aed7f30373c306fa9fa10e"
+},
+"ang1309.lp.npz": {
+"size": 10244714,
+"sha256": "259085d73d9c36a86204f53dfc80b737d69259ffaf7fd7d7c424a7813282f809"
+},
+"ang1310.lp.npz": {
+"size": 10054134,
+"sha256": "c10726ee17c104a88c422cdd612215d279efca6da3dd9ad67d6c95481e42bb7d"
+},
+"ang1311.lp.npz": {
+"size": 9463883,
+"sha256": "f4705aaccdbf5161e51824c623ca6b049589f05696f17d963ffe620353603906"
+},
+"ang1312.lp.npz": {
+"size": 8423954,
+"sha256": "7c7dd56824951a96e0684943c2f21d6b63c86b572bbfbb16a17e7486d31a886b"
+},
+"ang1313.lp.npz": {
+"size": 8552484,
+"sha256": "9539711aa658f2ebcad5de3da7fa4d27c59c7a15ca0f52110296c21bdc3a7f09"
+},
+"ang1314.lp.npz": {
+"size": 9102261,
+"sha256": "485f21ac0b5f921e1149ec30f0f8aae851bb60ef0c1ae485cd299e98c71cfe83"
+},
+"ang1315.lp.npz": {
+"size": 9225547,
+"sha256": "18a0fc2d387b859338874b7685195a017a640ba1285e72c3025d636d49f54d03"
+},
+"ang1316.lp.npz": {
+"size": 9274976,
+"sha256": "d94e3cac7d3ac0843edeec11723b6d4b2f4f00d5d1c6ac5d8adfeb17749f4d6c"
+},
+"ang1317.lp.npz": {
+"size": 9452090,
+"sha256": "2072bfed49f2eea27d0921c713d5b6cb293ae1cdc899238f84fbe26239d13dff"
+},
+"ang1318.lp.npz": {
+"size": 8738893,
+"sha256": "7523dae7bc0933053205311b181fb708876db9a44834fccee5136c6c82cdef09"
+},
+"ang1319.lp.npz": {
+"size": 7061111,
+"sha256": "c117c9b8853c35220c6648cd5995bdf1f73163c567e09b90074f205ab7604438"
+},
+"ang1320.lp.npz": {
+"size": 9565902,
+"sha256": "edfa8c84cf6c4125928eb9cfd4cc290f81c2e26c44c79c42d7f3da1cbc57906e"
+},
+"ang1321.lp.npz": {
+"size": 7978979,
+"sha256": "ab3111edc36c76d6506e1d47dd15e97e11ee09b3e74b91e1a043d29aaeb8d3d7"
+},
+"ang1322.lp.npz": {
+"size": 8794004,
+"sha256": "12b305cf37bef95a66d9d6497242ccdfb2f4b176dc08249b8f8843bef5f658d2"
+},
+"ang1323.lp.npz": {
+"size": 9294520,
+"sha256": "832f568a6a4e9f442e9df438c9c0180880c4b8373edae61b61218a0d5520e338"
+},
+"ang1324.lp.npz": {
+"size": 9615741,
+"sha256": "656ae22945f2593d9f10d4017cec0d1cf2c21e850dfbe50618b030b5ea02070a"
+},
+"ang1325.lp.npz": {
+"size": 9086262,
+"sha256": "ff2d2faeb2829fbedcfa074816528a35808628a454abefb2def1162e864315fb"
+},
+"ang1326.lp.npz": {
+"size": 7851450,
+"sha256": "2229d2ebf2c379ac4068067229357a7eac524823fcbe77b40b5b669d195f6abb"
+},
+"ang1327.lp.npz": {
+"size": 5523356,
+"sha256": "995a9c169c9600c56dc74aae766270ef494207b79473d72f3babc258c2150f26"
+},
+"ang1328.lp.npz": {
+"size": 8029782,
+"sha256": "826dbd668aa0b7589dbc61b8a98702089bdd55c3d8e0e4ab5760ef6597ccc83f"
+},
+"ang1329.lp.npz": {
+"size": 8400335,
+"sha256": "a44109eaba40fa0b57d51f428dc62927ba719b602bc6e2aff0d2b47885fabad5"
+},
+"ang1330.lp.npz": {
+"size": 8380286,
+"sha256": "a661c08c40d13bee310295f08599fc8d1ee0e99f1648e7cb3097d71b81b23885"
+},
+"ang1331.lp.npz": {
+"size": 9046959,
+"sha256": "14d3e3b9c026e2ce561753236386989e66564fd8b7fdfd756e807c9cf0439b2d"
+},
+"ang1332.lp.npz": {
+"size": 7718058,
+"sha256": "06cdb6bc812a8a9719eeb732f55a38fdcd798f6144bad57d77ebf1404a236cb8"
+},
+"ang1333.lp.npz": {
+"size": 8552328,
+"sha256": "9773f25cb0240502dd642a801eb62d9e8678879c98cac0ef78409b53157cd590"
+},
+"ang1334.lp.npz": {
+"size": 8966211,
+"sha256": "2b34c2d2f6b0766da1221ef2e6242e105cfbd2a96a83364f20e883139f8f9389"
+},
+"ang1335.lp.npz": {
+"size": 8472468,
+"sha256": "3391e04af49238dbc1ce4db884a6f154f7ae34968409c2114feb93dc51f23726"
+},
+"ang1336.lp.npz": {
+"size": 9106445,
+"sha256": "d163df66b4ed856c568399b21384db9ffb568594894e3ddf00a8b880a15ed3b6"
+},
+"ang1337.lp.npz": {
+"size": 8094456,
+"sha256": "037ef215d34de4c299ed9b9041f25c470040246f1c868f3414b21754bb05a587"
+},
+"ang1338.lp.npz": {
+"size": 8418721,
+"sha256": "d1077a71e815ab68a3cc31788341fbc175e117a65dbd2d26662d254f0e40e59b"
+},
+"ang1339.lp.npz": {
+"size": 8348224,
+"sha256": "9bdb0a150a2b5e1a20300b1a96e969f377e5d44bb9b2b63202382c2a8c069d1f"
+},
+"ang1340.lp.npz": {
+"size": 8431997,
+"sha256": "149d6aff58e85001ae62fc26a0f42e829a3411a5ede65dad39b9359d066ab436"
+},
+"ang1341.lp.npz": {
+"size": 7110839,
+"sha256": "a7cedca5e7e76e4f2c2e8d5be897863c468c8e36a65fe18120e641a1bbb11568"
+},
+"ang1342.lp.npz": {
+"size": 7769517,
+"sha256": "c62a4a49067d91de56c808a2f2c67017a3dea240f8d54bc3c01ff70cf790e4d7"
+},
+"ang1343.lp.npz": {
+"size": 8453620,
+"sha256": "3cef7eca6cc9fb0fc86133494b5aa1bf1b4026649b543c0e448db6b0076904cb"
+},
+"ang1344.lp.npz": {
+"size": 8451901,
+"sha256": "b331611e30fc597331617115cc4df145d824eef46da4330d6ec6e978592256b0"
+},
+"ang1345.lp.npz": {
+"size": 8547998,
+"sha256": "67560f9c689ee44587c16194733bf700b8dfd2c1a352d60a98288bd57c6b472e"
+},
+"ang1346.lp.npz": {
+"size": 7830463,
+"sha256": "31f00d69a8675e39aae9a8e3564fb9e7c7005d08cd1c9b9394e63236f7ed086a"
+},
+"ang1347.lp.npz": {
+"size": 8185860,
+"sha256": "52419d6ad315b48ec460cb1d3534b39faf048c2381fc35e9144fc9f7eed5731b"
+},
+"ang1348.lp.npz": {
+"size": 8417023,
+"sha256": "5570bed2c8bc93e5f6cc41a968f7f30d750a33229dbaefc12353d8d3653b7f02"
+},
+"ang1349.lp.npz": {
+"size": 8672142,
+"sha256": "d997ff626f68c40401b9c693ebab7944e0d2a7111ec00139daf0af677bd60c89"
+},
+"ang1350.lp.npz": {
+"size": 8347442,
+"sha256": "2d480b23cea64c05e196b8b1f5a2f38763d52bf037bfb778c8b021a2278abe1a"
+},
+"ang1351.lp.npz": {
+"size": 7867977,
+"sha256": "1f132e6e56246437a19dec99b6a2270cf8685222b28b6df7eb2e5ca782c49bc1"
+},
+"ang1352.lp.npz": {
+"size": 6981563,
+"sha256": "45ae1c65b272d69cc918e1d477dbc4a1616822fefa8a7b19e581ae5e4c6f5512"
+},
+"ang1353.lp.npz": {
+"size": 7740699,
+"sha256": "c6962aa1e8efe03a76db62ae519ace749c2413f72082e33923d1b760de0d4cbc"
+},
+"ang1354.lp.npz": {
+"size": 9745018,
+"sha256": "0919b07f68cd415375d8c77cf086a06336ae110b5beae5e5b11a62606b53f9c2"
+},
+"ang1355.lp.npz": {
+"size": 9847250,
+"sha256": "f50c22de499df2cb14e4452ad85896c77ab23f68671a0dd1f32d2b3505a61ef5"
+},
+"ang1356.lp.npz": {
+"size": 9190657,
+"sha256": "283920553ee21bfa1493ed2d82975aec52f0db00cf1c9b3bab77a6bfb99391bd"
+},
+"ang1357.lp.npz": {
+"size": 9600706,
+"sha256": "d88304220873ddd86f3502c01bed77815fd2dc37a38ef28c67ba16155ef58496"
+},
+"ang1358.lp.npz": {
+"size": 10262695,
+"sha256": "77fba80f431792c8b93bf14c96e5dd031b2468637f9baec43780fdb06667014f"
+},
+"ang1359.lp.npz": {
+"size": 9381679,
+"sha256": "f91476b30b6f1ef596ba3e477b1a1ac5239a4236fd8e949fa327b5912ab708c2"
+},
+"ang1360.lp.npz": {
+"size": 9003871,
+"sha256": "0da5985ac43eff19f62c9c5836fa264a717a6a3aa014dc5df5c968f8f4f88c33"
+},
+"ang1361.lp.npz": {
+"size": 8740905,
+"sha256": "8f483697df8d045b7a600b10878e5f5c1a7975faaee141c54c64e635c3ffe5ba"
+},
+"ang1362.lp.npz": {
+"size": 8922604,
+"sha256": "57a53e0b45ad4fe0e1272f2058ba52014eee79e8849257728ef58dfd215bbf45"
+},
+"ang1363.lp.npz": {
+"size": 8592891,
+"sha256": "749f518b482cbe4c3df0f7ca694615e537489a5dcad0ee17acb47db1bd5bde75"
+},
+"ang1364.lp.npz": {
+"size": 9597182,
+"sha256": "6b2b2c6a03874271d4d4b0e19262155427dd1921e90150d7ade9ad525a94a263"
+},
+"ang1365.lp.npz": {
+"size": 8854382,
+"sha256": "31cac1ea3b53b42e543957b7999d329b451df5dffa4c3cb78ce78da271531816"
+},
+"ang1366.lp.npz": {
+"size": 9083585,
+"sha256": "1a88584c94635abc843bf0bbda7df040d1411016e9b4fa3650110832168486f2"
+},
+"ang1367.lp.npz": {
+"size": 8728273,
+"sha256": "5d94ed16a613c8ff940ca493fed10f1c267b3d41e54efb22d62737db46182bf9"
+},
+"ang1368.lp.npz": {
+"size": 9026651,
+"sha256": "3459a4bcfc8af8e5efd1cca2345e0f74e0d9314d5889fb39b556c3195322532b"
+},
+"ang1369.lp.npz": {
+"size": 9258367,
+"sha256": "715cb20458d79dd0f90472c55c8d94c7775ffb5dc7b91fb6b761e2795066fe35"
+},
+"ang1370.lp.npz": {
+"size": 8880952,
+"sha256": "b5098c3fb1ffed6448b43d2b6515ca6356113a83bdc8af59c253711b51479172"
+},
+"ang1371.lp.npz": {
+"size": 8593461,
+"sha256": "08635b60db508db74b1ee990604a3be0623e069125d44cf6508f419b7db5968f"
+},
+"ang1372.lp.npz": {
+"size": 8714997,
+"sha256": "30a8a253af1871bfd2b2681fe60d34eb06769c4f60a5d7fb2ac5800d0e3e92f6"
+},
+"ang1373.lp.npz": {
+"size": 8601295,
+"sha256": "f5877fa0bdf66bab736c953dd883bfb99e37db828930fe8e8d2fa073b3fbb12f"
+},
+"ang1374.lp.npz": {
+"size": 8825280,
+"sha256": "b6939a48a6b047939b54e7f1bda944b4112b8963bc15a6cba6d7241d8e40763d"
+},
+"ang1375.lp.npz": {
+"size": 8942192,
+"sha256": "7c0e1ac3e88a6c6810f586ab67132451e1ce89b0d9ac0ccec8f3eddaa33e9ca3"
+},
+"ang1376.lp.npz": {
+"size": 9023386,
+"sha256": "83a033699a2d226c56cdd312fe9c3361916a33799d659bf8bc5d4dff6bbde557"
+},
+"ang1377.lp.npz": {
+"size": 8860835,
+"sha256": "5a7556b20533be39b9b1a750af5ce23cd8755957bd675d4e8295a17fca751b23"
+},
+"ang1378.lp.npz": {
+"size": 9059142,
+"sha256": "84c5c4d0e5a9da260f970784df9588bf7bc4c6a0529345f684fa11e02522f49d"
+},
+"ang1379.lp.npz": {
+"size": 8804294,
+"sha256": "4f2bf00f8d9b4c8e5eed6c03c86a9836d7d1a9b4b8edc6f56f1e2c952c116705"
+},
+"ang1380.lp.npz": {
+"size": 9371922,
+"sha256": "4aeb154c436866af15f088ff56c136d1098e9bdb16b96a3a8d64b042fd7d443e"
+},
+"ang1381.lp.npz": {
+"size": 9193679,
+"sha256": "55353ec16a238eb67ee0f221185895774a6f31ebf99e367007494a53e3aa8422"
+},
+"ang1382.lp.npz": {
+"size": 8692013,
+"sha256": "c2e627a8060a9fe3a7ed93500a4a3e6c161e9091135ab80d7bd4baf809448158"
+},
+"ang1383.lp.npz": {
+"size": 8654898,
+"sha256": "3dd3c1f45708715918965d105d0cb16fae00b597ad6febcb873899ce2d1cd907"
+},
+"ang1384.lp.npz": {
+"size": 8883099,
+"sha256": "efad3ae489c6c8e4bbe845109f4c04336194135fb4a32cef3f2db8162d420afd"
+},
+"ang1385.lp.npz": {
+"size": 5902110,
+"sha256": "4be4df61fb25d9294a263d7e34dac2117f5c00798380d88bddfbafcd3fe6a96d"
+},
+"ang1386.lp.npz": {
+"size": 9652669,
+"sha256": "e1d6cf4f1476805244bfbc3ef7de7cf2ae406d2a563dc16d1ccae812cc25d5a1"
+},
+"ang1387.lp.npz": {
+"size": 8791025,
+"sha256": "4ad9b7a63db9dcc4ad8d05338d172531fbf9ee44e3bc96d4541d98f81d20ae93"
+},
+"ang1388.lp.npz": {
+"size": 9449826,
+"sha256": "c59a23b391bfa466480178b47356370d8a4455c9cc800485f25584287aa5c4d4"
+},
+"ang1389.lp.npz": {
+"size": 8448811,
+"sha256": "1d9dd04e5bfb96996cdaed96a9204664f45f181c87c7975a4f29504cc4eee2bb"
+},
+"ang1390.lp.npz": {
+"size": 8786863,
+"sha256": "63ec71b56e12ed3f79a15e351cdc25e2c0adb70f04e3db9433a6f583d0ddeebc"
+},
+"ang1391.lp.npz": {
+"size": 9456230,
+"sha256": "9e3132bc8ed1cf262a1ae101b766f760e3d0370ed54d48b90a0567ff0097ab81"
+},
+"ang1392.lp.npz": {
+"size": 9516868,
+"sha256": "3c9fe45c903485d4634ce5be39fd6381b3e1322c857d577ce9391f88a9010305"
+},
+"ang1393.lp.npz": {
+"size": 9934213,
+"sha256": "45b29c6337f1ecaa35be37562c9c405539af7b66e08fa9c82aec54c37c961063"
+},
+"ang1394.lp.npz": {
+"size": 10409682,
+"sha256": "7b288d1e9e5a19923f4d1b8a7f13d3b074847293743d01c4a42e2d36273c36cc"
+},
+"ang1395.lp.npz": {
+"size": 10152776,
+"sha256": "a3da431b8ee59d827d4ecb6ce3362717ccd6061225dd4083fdd6b64b0517e6e2"
+},
+"ang1396.lp.npz": {
+"size": 9301470,
+"sha256": "2d0f4be76ddca7b6f4bf59640d17ffa4f18ccca8cffb99e062c0e6f5d35d5f9d"
+},
+"ang1397.lp.npz": {
+"size": 10311213,
+"sha256": "523d3e4b29184d94a83d676b0240de610a21edfb1e647c40f581fbb6e7745547"
+},
+"ang1398.lp.npz": {
+"size": 9577684,
+"sha256": "b0a1799cf5468625e99f67647865d3867ec83da9f38fcd1cc8ed96e4c48da0b1"
+},
+"ang1399.lp.npz": {
+"size": 9512229,
+"sha256": "d616c71d201a417e33c6fdb8ed3e6b17102852ebc8fe4ee27d8e3e2cdf0e9375"
+},
+"ang1400.lp.npz": {
+"size": 9949898,
+"sha256": "4a9906f31db933f124e9272642da928fc5f168da3d81e594257bbd5049b239d5"
+},
+"ang1401.lp.npz": {
+"size": 9963256,
+"sha256": "44789c2dabe4ba7c2dd119c7fac61cc27dea93a81ddfef6895828dacb02230e1"
+},
+"ang1402.lp.npz": {
+"size": 10270889,
+"sha256": "166b8bb48c543bc7744043556258a84fbc9d2527f576be950e3a8ffdd87a7fa3"
+},
+"ang1403.lp.npz": {
+"size": 10088431,
+"sha256": "d8563cf094ea4498da227583f6cd824e4ec476143c570ab127916fb8eab4ec67"
+},
+"ang1404.lp.npz": {
+"size": 9812643,
+"sha256": "40212a481cc4f9006d8b4a7f2ed2b5afb2b6180969cbc124e92fd55acb956496"
+},
+"ang1405.lp.npz": {
+"size": 10971079,
+"sha256": "eaa6ea7c709c64c905a97d2b9eba1cbe925146f2d2d3a22cfd08637cf2cbfda1"
+},
+"ang1406.lp.npz": {
+"size": 10181287,
+"sha256": "f31fa5457a8405becde15b02d5ff2e1d563ec2f0b329a1a07bbe34598aa97207"
+},
+"ang1407.lp.npz": {
+"size": 10283072,
+"sha256": "0f37b7ffce55d682eef794a40818bc4162ea593a398fb516630130eacc72fcf3"
+},
+"ang1408.lp.npz": {
+"size": 10311561,
+"sha256": "78ae14eef80e9e4221d4b5dd442c7383b9fcd16320dc526acaf66f071c3d0b47"
+},
+"ang1409.lp.npz": {
+"size": 9961243,
+"sha256": "5325dcf2c1113d1238ce35ed11dfe2d478056fda3b682c95924a7f82fd3b4851"
+},
+"ang1410.lp.npz": {
+"size": 7424290,
+"sha256": "847ae6e482b7c1201dae659775bea88913dff30fb84c2cddb03c946e8623abb1"
+},
+"ang1411.lp.npz": {
+"size": 9761926,
+"sha256": "3aa0fc10f355ea801f974452b15c30ff5fee6c7ec3e46bea3272e5f2e649134b"
+},
+"ang1412.lp.npz": {
+"size": 8436908,
+"sha256": "b5e6eeb6e52f1295ffeefb81a6d5fb9d555187eb58b0689f7370b9b576140661"
+},
+"ang1413.lp.npz": {
+"size": 8826779,
+"sha256": "391b1378831acf598ebde49e35200b72321d5a252b97d2ac253547adc4a73796"
+},
+"ang1414.lp.npz": {
+"size": 9019020,
+"sha256": "4887ddc5183ccf6d593ee915b0f3c43c34be5a1f85873659d82b9a61d8bec465"
+},
+"ang1415.lp.npz": {
+"size": 9463856,
+"sha256": "d5999093230d720c17623ea1a4ac46983b187b48fad80ada3837e19cb3cd634e"
+},
+"ang1416.lp.npz": {
+"size": 8812499,
+"sha256": "5974acedeb928f1ef8f4ffe9caa3f164c13a45f011631d7a9aa7933e75f2d6de"
+},
+"ang1417.lp.npz": {
+"size": 9567619,
+"sha256": "689f0868f70d272ecba85f57e9986ff0c7d3c79ed918681cdc0a1f5ece2b20e5"
+},
+"ang1418.lp.npz": {
+"size": 9806773,
+"sha256": "c85b8bcbf872a24e49680bcfdebe79faad4e81a8d6027215bb79e0606ae5b72f"
+},
+"ang1419.lp.npz": {
+"size": 9380585,
+"sha256": "a46a60cf6e4298ee807e88b59f11103b6893063e57e8c2006cc78610438b963a"
+},
+"ang1420.lp.npz": {
+"size": 9766585,
+"sha256": "a20845a8854c277a2ffcd16b9f30403d26012d10e210d57ff284790877efecc0"
+},
+"ang1421.lp.npz": {
+"size": 9113467,
+"sha256": "4ee3c662eee85da34bda1d702e55b6306c3503fc5e448023c36c1c16f858b51c"
+},
+"ang1422.lp.npz": {
+"size": 8865806,
+"sha256": "4654c7258968d516bab3a02b05990cd63ee84114c5c6d22aba5db235191b05e4"
+},
+"ang1423.lp.npz": {
+"size": 8346811,
+"sha256": "2a86972b892189440bfb8137a4723d175a60bd58713adc8ba05d234bf5466601"
+},
+"ang1424.lp.npz": {
+"size": 7762134,
+"sha256": "2695c7629499ae4f1f753818c1f98e5358fdf09bca08479d3e078a7e20d68468"
+},
+"ang1425.lp.npz": {
+"size": 8430930,
+"sha256": "057273aa830b836fa5ee7a6997b25744466dc82a36d18a91cf67beab3c4b1c22"
+},
+"ang1426.lp.npz": {
+"size": 9300654,
+"sha256": "97d7954f9e03f8ea83de88dab353ead2973a618cffbca50d5f003a70760d7831"
+},
+"ang1427.lp.npz": {
+"size": 11761621,
+"sha256": "7318e31d41f6bf9a305edb0e198d487fe90f7dc393f46ee999fe37e4807171c0"
+},
+"ang1428.lp.npz": {
+"size": 11167611,
+"sha256": "386b040a271caed0a055d6c4b8aecf1db004d4b84d4004c97f21fd28e303923a"
+},
+"ang1429.lp.npz": {
+"size": 10556697,
+"sha256": "c1aed7d9b83b373ad1a75aed927b18a338e4b50fe9fb85880a5ffcc12dd138a4"
+},
+"ang1430.lp.npz": {
+"size": 10563558,
+"sha256": "b0930fb24f26cd79e9036b8c32cbc1c14ab5ac63961e57f0252eb4e2848ba35e"
+},
+"anand_sahib.lp.npz": {
+"size": 51210348,
+"sha256": "f197a99c3ba9f10b18594f6b0cf96012a1404f5b12283379d86ad9fdfb0d3456"
+},
+"chaupai_sahib.lp.npz": {
+"size": 15478584,
+"sha256": "522794f0a6adc4c6e6b38b3376c1d583cf7aceb63c71a168f0bbbc115db77309"
+},
+"jaap_sahib.lp.npz": {
+"size": 54396535,
+"sha256": "314ed1c0de3e39041084f795cac2ff114aa0bdb9833595bf161f6b5ad6bede38"
+},
+"japji_sahib.lp.npz": {
+"size": 63942940,
+"sha256": "2b53202d6453675e733c63905f67a1966fe4b9efb9a4b28179a88d0352b55c90"
+},
+"rehraas_sahib.lp.npz": {
+"size": 58631931,
+"sha256": "1bd62f1721e592fd45d92d3c197ba6c5a56afb661dbc22d4b99a67eb38d50e8a"
+},
+"sukhmani_sahib.lp.npz": {
+"size": 321118480,
+"sha256": "a8955d04c7c4d46b0e6400be680514875dad569c036366a3dddfbdcadae98cf5"
+},
+"kirtan_sohila.lp.npz": {
+"size": 17800886,
+"sha256": "62d1afab50db829ac444fe35ad03c15e805ed6ae06ce1a2269bd94e3760ff2de"
+},
+"tav_prasad_savaiye.lp.npz": {
+"size": 10070192,
+"sha256": "735108c05a41a492255c5d11df5af8c8ad338be9b975bad08257666de449213d"
+}
+}
+}
