@@ -74,6 +74,10 @@ def _main():
                     return sum(1 for x in sd if G.get(x,x) in h)
                 x,y=sc(ws[frm]['word'],frm<to),sc(ws[to]['word'],to<frm)
                 return x>y or (os.environ.get('TIE')=='1' and x==y and x>0)
+            # a stretch sung over three or more syllables in one breath is too long to move whole
+            CCs=crests(F,max(.2,t0),t1,5.0) if os.environ.get('MAXSYL','3')!='0' else []
+            for i,(x,y) in enumerate(I):
+                if sum(1 for c in CCs if x-.02<=(c[0]+c[1])/2<=y+.02)>int(os.environ.get('MAXSYL','3')): split.add(i)
             def changed(k):  # boundary before word k
                 for i in range(len(I)):
                     if i in split: continue
