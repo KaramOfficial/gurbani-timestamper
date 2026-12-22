@@ -204,6 +204,24 @@ def _h_onset(F, a0, T, st, prev_st):
     return min(j, st)
 
 
+def _hiss_head(hs, vo, j, lo):
+    """The first frame of the hiss run at j, reaching back over a voicing blip
+    of 60 ms or less between two hiss runs: that blip is still the ਸ (ਭਵ
+    ਸਾਗਰੁ), not the word before."""
+    gap, blip = int(round(0.1 / V.HOP)), int(round(0.06 / V.HOP))
+    while j - 1 > lo and hs[j - 1]:
+        j -= 1
+    while True:
+        k = j - 1
+        while k > lo and not hs[k] and j - k <= gap:
+            k -= 1
+        if not (k > lo and hs[k] and j - 1 - k <= gap and 0 < int(vo[k + 1:j].sum()) <= blip):
+            return j
+        j = k
+        while j - 1 > lo and hs[j - 1]:
+            j -= 1
+
+
 def _onset_fix(F, a0, T, cls, st, prev_st, s1, first='', prev_word=''):
     """A word's first sound, where the model's mark sits off it.
     - opens on a stop (ਪ of ਪਹਿਲਾ): if the voice before the mark runs on
@@ -260,7 +278,8 @@ def _onset_fix(F, a0, T, cls, st, prev_st, s1, first='', prev_word=''):
         while j < min(T - 1, st + int(round(0.1 / V.HOP))) and not hs[j]:
             j += 1
         if hs[j] and vo[st:j].all():
-            return j
+            h = _hiss_head(hs, vo, j, max(prev_st + 1, st - int(round(0.3 / V.HOP))))
+            return h if h > 2 and vo[h - 3:h].any() else j
     if cls == "sib" and first in _HISS and st < T:
         # only a hiss sung straight on from the word before's voice; a hiss
         # after a pause is breath. The start may sit in the hiss or just after
@@ -274,8 +293,9 @@ def _onset_fix(F, a0, T, cls, st, prev_st, s1, first='', prev_word=''):
         lo = max(prev_st + 1, st - int(round(0.3 / V.HOP)))
         while j - 1 > lo and hs[j - 1]:
             j -= 1
-        if j > 2 and vo[j - 3:j].any():
-            return j
+        for h in (_hiss_head(hs, vo, j, lo), j):
+            if h > 2 and vo[h - 3:h].any():
+                return h
     return st
 
 

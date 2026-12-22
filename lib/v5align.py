@@ -870,21 +870,28 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
             # written word and the next line, so the last word keeps only
             # its own sound
             mk = max(k for k, x in enumerate(L["words"]) if is_marker(x["word"]))
-            t_end = ws[-1]["end"]
+            # the refrain is sung right after the marker: a written word after
+            # it (ਸੁਧੁ closing a Vaar) is sung after the refrain
+            pos = sum(1 for k in sp if k < mk)
+            tail = ws[pos:]
+            t_end = ws[pos - 1]["end"]
             t_next = None
             for lj in range(li + 1, len(lines)):
                 if spoken[lj]:
                     t_next = lines[lj]["words"][spoken[lj][0]]["start"]
                     break
-            t_next = t_next if t_next is not None else t_end + 1.5 * len(refr_li)
+            t_next = t_next if t_next is not None else t_end + 1.5 * len(refr_li) + 1.0 * len(tail)
             if rspan is not None:
                 t_end, t_next = max(t_end, rspan[0]), rspan[1]
-            step = max(0.2, (t_next - t_end) / len(refr_li))
-            for j, rw in enumerate(refr_li):
-                ws.append({"word": rw, "start": round(t_end + j * step, 2), "end": round(t_end + (j + 1) * step, 2),
-                           "_ref": mk})
-                sung.append(rw)
-                sp = sp + [mk]
+            t_ref = max(t_end + 0.2 * len(refr_li), t_next - 1.0 * len(tail))
+            step = max(0.2, (t_ref - t_end) / len(refr_li))
+            rws = [{"word": rw, "start": round(t_end + j * step, 2), "end": round(t_end + (j + 1) * step, 2), "_ref": mk}
+                   for j, rw in enumerate(refr_li)]
+            for j, x in enumerate(tail):   # V4's guess for the tail moves after the refrain
+                x["start"], x["end"] = round(t_ref + j * 1.0, 2), round(t_ref + (j + 1) * 1.0, 2)
+            ws = ws[:pos] + rws + tail
+            sung = sung[:pos] + list(refr_li) + sung[pos:]
+            sp = sp[:pos] + [mk] * len(refr_li) + sp[pos:]
             nref = len(refr_li)
         v4s = [x["start"] for x in ws]
         v4e = [x["end"] for x in ws]
@@ -1185,7 +1192,7 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
                 continue
             x["start"], x["end"] = o["start"], o["end"]
         if nref:
-            mx = L["words"][out[-1]["k"]]
+            mx = L["words"][next(o["k"] for o in out if o.get("refrain"))]
             rs = [o for o in out if o.get("refrain")]
             mx["start"], mx["end"] = rs[0]["start"], rs[-1]["end"]
             mx["sung"] = " ".join(refr_li)
