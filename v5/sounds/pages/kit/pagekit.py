@@ -13,4 +13,11 @@ def handcut(t):
     a="db.collection('ticks').onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache&&!s.docs.length)return;for(const k in ticks)delete ticks[k];s.docs.forEach(d=>{const x=d.data();if(x.kind==='note')"
     assert a in t; t=t.replace(a,a.replace("s.docs.forEach(d=>{const x=d.data();if(x.kind==='note')","const cd=[];s.docs.forEach(d=>{const x=d.data();if(x.kind==='cut'){cd.push([d.id,x]);return}if(x.kind==='note')"))
     a="else ticks[d.id]=x});show()"; assert a in t; t=t.replace(a,"else ticks[d.id]=x});cutsFromSnapshot(cd);show()")
+    a="let ctx=null,src=null,raf=0;"; assert a in t; t=t.replace(a,a+"const XS=[];",1)
+    a="function stop(){if(src){try{src.stop()}catch(e){}src=null}"; assert a in t; t=t.replace(a,a+"XS.forEach(x=>{try{x.stop()}catch(e){}});XS.length=0;",1)
+    return t
+def soft_start(t,ms=10):
+    """Words start with a ms fade-in in the page player (and the magnified view), so a cut in mid-sound doesn't click."""
+    a="gn.gain.linearRampToValueAtTime(1,t+.004);gn.gain.setValueAtTime(1,t+Math.max(.004,d-.006))"
+    if a in t: t=t.replace(a,f"gn.gain.linearRampToValueAtTime(1,t+{ms/1000});gn.gain.setValueAtTime(1,t+Math.max({ms/1000},d-.006))")
     return t

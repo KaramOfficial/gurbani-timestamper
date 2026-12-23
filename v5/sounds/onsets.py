@@ -15,8 +15,25 @@ SRC,DST=sys.argv[1],sys.argv[2]; os.makedirs(DST,exist_ok=True)
 HSTEP=os.environ.get('HSTEP','1')=='1'; SSTEP=os.environ.get('SSTEP','1')=='1'
 
 KIND=['']
-FRAC=float(os.environ.get('HFRAC','0.3')); PTHR=float(os.environ.get('HPER','0.70'))
-def hstart(F,s,pe,ws,we):
+FRAC=float(os.environ.get('HFRAC','0.4')); FRAC_AA=float(os.environ.get('HFRAC_AA','0.3')); BSTEP=os.environ.get('BSTEP','1')=='1'; PTHR=float(os.environ.get('HPER','0.70'))
+def ends_aa(word):
+    x=sounds(word); return bool(x) and x[-1][0]=='aa'
+def bstart(F,s,lo):
+    """Breath noise after a silence running straight into a ਹ word belongs to it (Karam, 274:21 and 954:43):
+    start where the noise begins."""
+    si=int(round(s*100)); j=si-1; miss=0
+    while j>max(int(lo*100),si-45):
+        if F.breath[j]: miss=0
+        elif F.sil[j]: break
+        else:
+            miss+=1
+            if miss>1: break
+        j-=1
+    b0=j+1+miss
+    while b0<si and not F.breath[b0]: b0+=1
+    if si-b0<5 or not F.sil[max(0,b0-3):b0].any(): return None
+    return b0/100
+def hstart(F,s,pe,ws,we,frac=None):
     """Where a ਹ word starts. After a silence: where the sound first rises to its level. Otherwise the ਹ is the
     rough stretch between two clean vowels (pitch clarity F.per below PTHR); the cut goes FRAC of the way in,
     and a cut already in the middle of it stays."""
@@ -39,7 +56,7 @@ def hstart(F,s,pe,ws,we):
     while r1<r0+40 and r1+2<len(P) and not (P[r1]>=PTHR and P[r1+1]>=PTHR and P[r1+2]>=PTHR): r1+=1
     L=r1-r0
     if os.environ.get('HKEEP','0')=='1' and r0+.2*L<=si<=r0+.4*L: return None
-    return (r0+FRAC*L)/100
+    return (r0+(frac if frac is not None else FRAC)*L)/100
 log=[]
 def runs(m):
     d=np.diff(np.r_[0,m.astype(int),0]); return list(zip(np.nonzero(d==1)[0],np.nonzero(d==-1)[0]))
@@ -52,10 +69,15 @@ for f in sorted(glob.glob(f'{SRC}/ang*.v5.json')):
         for k,w in enumerate(W):
             s=w['start']; pe=W[k-1]['end'] if k else prev_end
             if HSTEP and k and w['word'].startswith('ਹ') and s-pe<=.35 and not ends_fric(W[k-1]['word']):
-                t=hstart(F,s,pe,W[k-1]['start'],w['end'])
+                t=hstart(F,s,pe,W[k-1]['start'],w['end'],FRAC_AA if ends_aa(W[k-1]['word']) else None)
                 if t is not None and abs(t-s)>.02:
                     log.append((a,li+1,W[k-1]['word'],w['word'],'h',s,t,KIND[0])); w['start']=round(t,2)
                     if W[k-1]['end']>t or s-pe<=.03: W[k-1]['end']=round(t,2)
+            if BSTEP and w['word'].startswith('ਹ') and (k==0 or s-pe>.06):
+                s=w['start']; t=bstart(F,s,pe if k else max(prev_end,s-.6))
+                if t is not None and s-t>.02 and (k==0 or t>=pe):
+                    log.append((a,li+1,W[k-1]['word'] if k else '|',w['word'],'h',s,t,'breath')); w['start']=round(t,2)
+                    if k==0 and lastw is not None and lastw['end']>t: lastw['end']=round(t,2)
             if SSTEP and w['word'][:1] in 'ਸਛ' and (k==0 or s-pe>=.25):
                 i1=int(round(s*100)); i0=int(round((s-.5 if k==0 else max(pe+.05,s-.5))*100)); hs=F.hiss.astype(bool)
                 if i1-i0>6:
@@ -79,6 +101,7 @@ for f in sorted(glob.glob(f'{SRC}/ang*.v5.json')):
                             log.append((a,li+1,W[k-1]['word'] if k else '|',w['word'],'s',s,t)); w['start']=round(t,2)
                             if k==0 and lastw is not None and lastw['end']>t: lastw['end']=round(t,2)
         if W and 'start' in L: L['start']=min(L['start'],W[0]['start'])
+        if W: lastw=W[-1]; prev_end=W[-1]['end']
     json.dump(D,open(f'{DST}/ang{a}.v5.json','w'),ensure_ascii=False)
     r=f.replace('.v5.json','.v5.rep.json')
     if os.path.exists(r): shutil.copy(r,DST)

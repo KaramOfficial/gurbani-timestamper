@@ -14,3 +14,4 @@
 #hcp #hcx{flex:0 0 44px}
 #hcp #hcundo[hidden]{display:none}
 #hcp button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#hcp #hcdip[aria-pressed=true]{background:var(--g);color:light-dark(#fff,#0f1714)}

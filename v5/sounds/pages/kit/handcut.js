@@ -39,7 +39,7 @@ function openPop(i,k,b){const e=L[i],W=e[k],W0=e[k+'0'];
  document.getElementById('hcw').textContent=b.side==='s'?(before&&b.touch?`${plain(before)} | ${plain(after)}`:`Start of ${plain(after)}`):`End of ${plain(before)}`;
  const pa=document.getElementById('hcpa'),pb=document.getElementById('hcpb');
  pa.hidden=!before;pa.textContent=before?`▶ ${plain(before)}`:'';pb.hidden=!after;pb.textContent=after?`▶ ${plain(after)} from the cut`:'';if(!after){pa.textContent=`▶ ${plain(before)} to the cut`}
- document.getElementById('hcundo').hidden=!saved;
+ document.getElementById('hcundo').hidden=!saved;document.getElementById('hcboth').hidden=!(before&&after);
  recentre(true);hcp.hidden=false;place(i,k);draw();
  Promise.resolve().then(()=>buf(i)).then(B=>{if(bufs[i])bufs[i].__b=B;draw()}).catch(()=>{})}
 function place(i,k){const st=stripEl(i,k),r=st.getBoundingClientRect(),vw=innerWidth,vh=innerHeight,w=Math.min(440,vw-16);hcp.style.width=w+'px';hcp.style.left=((vw-w)/2)+'px';
@@ -59,14 +59,24 @@ function draw(){if(!pop)return;const sg=pop.t-pop.orig;document.getElementById('
  const xo=X(pop.orig);g.strokeStyle=mut;g.setLineDash([4,4]);g.lineWidth=1.5;g.beginPath();g.moveTo(xo,0);g.lineTo(xo,Hd-14);g.stroke();g.setLineDash([]);
  const xc=X(pop.t);g.strokeStyle='#ff6f59';g.lineWidth=3;g.beginPath();g.moveTo(xc,0);g.lineTo(xc,Hd-14);g.stroke();
  g.fillStyle=ink;g.font='600 13px "Noto Sans Gurmukhi",sans-serif';if(pop.before){g.textAlign='right';g.fillText(plain(pop.before),xc-6,15)}if(pop.after){g.textAlign='left';g.fillText(plain(pop.after),xc+6,15)}g.textAlign='left';
- if(pplay){const p=pplay.a+(getCtx().currentTime-pplay.t);if(p<=pplay.b){const xp=X(p);g.fillStyle=ink;g.fillRect(xp,0,2,Hd-14)}}}
+ if(pplay){let el=getCtx().currentTime-pplay.t,p=pplay.a+el;if(pplay.gap){const k=pplay.cut-pplay.a;p=el<k?pplay.a+el:(el<k+pplay.gap?-1:pplay.cut+el-k-pplay.gap)}if(p>=0&&p<=pplay.b){const xp=X(p);g.fillStyle=ink;g.fillRect(xp,0,2,Hd-14)}}}
 function popPlay(a,b){if(!pop)return;const st=stripEl(pop.i,pop.k);play(pop.i,st,a,b,null).then(()=>{pplay={a,b,t:getCtx().currentTime+.02};cancelAnimationFrame(praf);const loop=()=>{if(!pop||!pplay)return;draw();if(getCtx().currentTime-pplay.t>pplay.b-pplay.a+.05){pplay=null;draw();return}praf=requestAnimationFrame(loop)};loop()})}
+let dipOn=false;const DIP={down:.03,gap:.06,up:.03};
+async function playParts(i,parts){const c=getCtx();if(c.state==='suspended')c.resume();stop();const e=L[i];let B;try{B=await buf(i)}catch(x){cutStatus(i,'The sound did not load. Try again.');return null}
+ let t=c.currentTime+.02;const t0=t;parts.forEach(p=>{if(p.gap){t+=p.gap;return}const d=Math.max(.02,p.b-p.a),s=c.createBufferSource();s.buffer=B;const g=c.createGain();s.connect(g);g.connect(c.destination);
+  const fi=p.fin||.01,fo=p.fout||.006;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+fi);g.gain.setValueAtTime(1,t+Math.max(fi,d-fo));g.gain.linearRampToValueAtTime(0,t+d);
+  s.start(t,Math.max(0,p.a-e.t0),d);XS.push(s);t+=d});return{t0,end:t}}
+function bothPlay(){if(!pop)return;const e=L[pop.i],W=e[pop.k],b=pop.b,jb=b.side==='s'?b.j-1:b.j,ja=b.side==='s'?b.j:b.j+1;if(jb<0||ja>=W.length)return;
+ const A=W[jb][1],Bt=W[ja][2],cut=pop.t;const parts=dipOn?[{a:A,b:cut,fout:DIP.down},{gap:DIP.gap},{a:cut,b:Bt,fin:DIP.up}]:[{a:A,b:Bt}];
+ playParts(pop.i,parts).then(r=>{if(!r)return;pplay={a:A,b:Bt,t:r.t0,cut,gap:dipOn?DIP.gap:0};cancelAnimationFrame(praf);const loop=()=>{if(!pop||!pplay)return;draw();if(getCtx().currentTime>r.end+.05){pplay=null;draw();return}praf=requestAnimationFrame(loop)};loop()})}
 function closePop(){stop();pplay=null;cancelAnimationFrame(praf);hcp.hidden=true;pop=null}
 hcp.addEventListener('click',ev=>{const bt=ev.target.closest('button');if(!bt||!pop)return;const e=L[pop.i],W=e[pop.k],b=pop.b;
  if(bt.dataset.d){setT(pop.t+(+bt.dataset.d)/1000);return}
  if(bt.id==='hcx'){closePop();return}
  if(bt.id==='hcpa'){const j=b.side==='s'?b.j-1:b.j;popPlay(W[j][1],pop.t);return}
  if(bt.id==='hcpb'){const j=b.side==='s'?b.j:b.j+1;popPlay(pop.t,W[j][2]);return}
+ if(bt.id==='hcboth'){bothPlay();return}
+ if(bt.id==='hcdip'){dipOn=!dipOn;bt.setAttribute('aria-pressed',dipOn);bt.textContent='Dip at the cut: '+(dipOn?'on':'off');return}
  if(bt.id==='hcok'){saveCut();return}
  if(bt.id==='hcundo'){undoCut();return}});
 addEventListener('keydown',ev=>{if(!pop)return;if(ev.key==='Escape')closePop();if(ev.key==='ArrowLeft')setT(pop.t-(ev.shiftKey?.005:.001));if(ev.key==='ArrowRight')setT(pop.t+(ev.shiftKey?.005:.001))});
