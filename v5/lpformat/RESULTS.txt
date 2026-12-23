@@ -1,0 +1,119 @@
+Saved model output: smaller copies, 2026-12-23, 214 s
+== 1: 3.4 min, today 4.37 MB, read 0.07 s
+A exact=True 2.22 MB ratio 0.5081 write 10.3 s read 0.46 s
+B exact=True 1.84 MB ratio 0.4222 write 10.6 s read 0.68 s
+frames: blank>.9 0.887, a letter>.5 0.090, a letter .1-.5 0.022; scores: over 1% 0.0012, over .01% 0.0260, at floor 0.184
+words 153, lines timed by the older search 0
+exact A: 0.0000 | words changed 0, over 50 ms 0, over 200 ms 0, most 0.00 s | whole result same True | letter check frames changed 0
+exact B: 0.0000 | words changed 0, over 50 ms 0, over 200 ms 0, most 0.00 s | whole result same True | letter check frames changed 0
+faint under .01% dropped: 0.0341 | words changed 4, over 50 ms 3, over 200 ms 2, most 0.50 s | whole result same False | letter check frames changed 0
+best 8 letters + blank: 0.0587 | words changed 21, over 50 ms 12, over 200 ms 7, most 1.30 s | whole result same False | letter check frames changed 0
+spikes only: 0.0047 | words changed 9, over 50 ms 5, over 200 ms 3, most 1.47 s | whole result same False | letter check frames changed 0
+one 40 ms grid: 0.1853 | words changed 14, over 50 ms 5, over 200 ms 3, most 0.50 s | whole result same False | letter check frames changed 1509
+== 92: 7.4 min, today 9.66 MB, read 0.13 s
+A exact=True 4.78 MB ratio 0.4946 write 23.8 s read 0.97 s
+B exact=True 3.84 MB ratio 0.3981 write 27.5 s read 1.92 s
+frames: blank>.9 0.902, a letter>.5 0.075, a letter .1-.5 0.020; scores: over 1% 0.0012, over .01% 0.0294, at floor 0.166
+words 291, lines timed by the older search 0
+exact A: 0.0000 | words changed 0, over 50 ms 0, over 200 ms 0, most 0.00 s | whole result same True | letter check frames changed 0
+exact B: 0.0000 | words changed 0, over 50 ms 0, over 200 ms 0, most 0.00 s | whole result same True | letter check frames changed 0
+faint under .01% dropped: 0.0370 | words changed 15, over 50 ms 6, over 200 ms 0, most 0.13 s | whole result same False | letter check frames changed 0
+best 8 letters + blank: 0.0557 | words changed 20, over 50 ms 8, over 200 ms 3, most 0.37 s | whole result same False | letter check frames changed 0
+spikes only: 0.0041 | words changed 41, over 50 ms 14, over 200 ms 5, most 0.98 s | whole result same False | letter check frames changed 0
+one 40 ms grid: 0.1789 | words changed 18, over 50 ms 6, over 200 ms 0, most 0.19 s | whole result same False | letter check frames changed 2785
+== 196: 5.6 min, today 7.24 MB, read 0.10 s
+A exact=True 3.72 MB ratio 0.5137 write 16.8 s read 0.73 s
+B exact=True 3.02 MB ratio 0.4171 write 19.9 s read 1.14 s
+frames: blank>.9 0.883, a letter>.5 0.095, a letter .1-.5 0.022; scores: over 1% 0.0013, over .01% 0.0300, at floor 0.171
+words 286, lines timed by the older search 14
+exact A: 0.0000 | words changed 0, over 50 ms 0, over 200 ms 0, most 0.00 s | whole result same True | letter check frames changed 0
+exact B: 0.0000 | words changed 0, over 50 ms 0, over 200 ms 0, most 0.00 s | whole result same True | letter check frames changed 0
+faint under .01% dropped: 0.0380 | words changed 4, over 50 ms 0, over 200 ms 0, most 0.04 s | whole result same False | letter check frames changed 0
+best 8 letters + blank: 0.0591 | words changed 17, over 50 ms 6, over 200 ms 1, most 0.20 s | whole result same False | letter check frames changed 0
+spikes only: 0.0051 | words changed 14, over 50 ms 5, over 200 ms 0, most 0.18 s | whole result same False | letter check frames changed 0
+one 40 ms grid: 0.1879 | words changed 16, over 50 ms 5, over 200 ms 0, most 0.16 s | whole result same False | letter check frames changed 2570
+== 302: 6.8 min, today 8.96 MB, read 0.12 s
+A exact=True 4.57 MB ratio 0.5100 write 21.2 s read 0.97 s
+B exact=True 3.63 MB ratio 0.4055 write 25.1 s read 1.40 s
+frames: blank>.9 0.885, a letter>.5 0.092, a letter .1-.5 0.021; scores: over 1% 0.0015, over .01% 0.0365, at floor 0.157
+words 323, lines timed by the older search 0
+exact A: 0.0000 | words changed 0, over 50 ms 0, over 200 ms 0, most 0.00 s | whole result same True | letter check frames changed 0
+exact B: 0.0000 | words changed 0, over 50 ms 0, over 200 ms 0, most 0.00 s | whole result same True | letter check frames changed 0
+faint under .01% dropped: 0.0432 | words changed 11, over 50 ms 4, over 200 ms 0, most 0.15 s | whole result same False | letter check frames changed 0
+best 8 letters + blank: 0.0549 | words changed 33, over 50 ms 18, over 200 ms 7, most 0.70 s | whole result same False | letter check frames changed 0
+spikes only: 0.0047 | words changed 42, over 50 ms 19, over 200 ms 6, most 0.37 s | whole result same False | letter check frames changed 0
+one 40 ms grid: 0.1855 | words changed 28, over 50 ms 15, over 200 ms 9, most 0.95 s | whole result same False | letter check frames changed 3043
+== 466: 6.4 min, today 8.31 MB, read 0.11 s
+A exact=True 4.25 MB ratio 0.5117 write 19.6 s read 0.85 s
+B exact=True 3.48 MB ratio 0.4188 write 23.1 s read 1.38 s
+frames: blank>.9 0.879, a letter>.5 0.097, a letter .1-.5 0.021; scores: over 1% 0.0013, over .01% 0.0287, at floor 0.179
+words 307, lines timed by the older search 0
+exact A: 0.0000 | words changed 0, over 50 ms 0, over 200 ms 0, most 0.00 s | whole result same True | letter check frames changed 0
+exact B: 0.0000 | words changed 0, over 50 ms 0, over 200 ms 0, most 0.00 s | whole result same True | letter check frames changed 0
+faint under .01% dropped: 0.0368 | words changed 17, over 50 ms 4, over 200 ms 2, most 0.42 s | whole result same False | letter check frames changed 0
+best 8 letters + blank: 0.0586 | words changed 46, over 50 ms 13, over 200 ms 8, most 1.07 s | whole result same False | letter check frames changed 0
+spikes only: 0.0051 | words changed 30, over 50 ms 11, over 200 ms 5, most 0.83 s | whole result same False | letter check frames changed 0
+one 40 ms grid: 0.1876 | words changed 17, over 50 ms 8, over 200 ms 2, most 0.26 s | whole result same False | letter check frames changed 3005
+== 956: 6.9 min, today 9.00 MB, read 0.08 s
+A exact=True 4.47 MB ratio 0.4966 write 20.5 s read 1.65 s
+B exact=True 3.63 MB ratio 0.4032 write 27.9 s read 2.06 s
+frames: blank>.9 0.894, a letter>.5 0.088, a letter .1-.5 0.016; scores: over 1% 0.0012, over .01% 0.0291, at floor 0.173
+words 298, lines timed by the older search 1
+exact A: 0.0000 | words changed 0, over 50 ms 0, over 200 ms 0, most 0.00 s | whole result same True | letter check frames changed 0
+exact B: 0.0000 | words changed 0, over 50 ms 0, over 200 ms 0, most 0.00 s | whole result same True | letter check frames changed 0
+faint under .01% dropped: 0.0352 | words changed 22, over 50 ms 6, over 200 ms 0, most 0.18 s | whole result same False | letter check frames changed 0
+best 8 letters + blank: 0.0552 | words changed 36, over 50 ms 17, over 200 ms 9, most 0.82 s | whole result same False | letter check frames changed 0
+spikes only: 0.0044 | words changed 43, over 50 ms 20, over 200 ms 8, most 1.07 s | whole result same False | letter check frames changed 0
+one 40 ms grid: 0.1841 | words changed 27, over 50 ms 12, over 200 ms 5, most 0.72 s | whole result same False | letter check frames changed 2959
+== 1272: 7.2 min, today 9.48 MB, read 0.08 s
+A exact=True 4.56 MB ratio 0.4815 write 24.1 s read 1.11 s
+B exact=True 3.62 MB ratio 0.3825 write 27.2 s read 1.40 s
+frames: blank>.9 0.901, a letter>.5 0.075, a letter .1-.5 0.023; scores: over 1% 0.0013, over .01% 0.0333, at floor 0.151
+words 280, lines timed by the older search 0
+exact A: 0.0000 | words changed 0, over 50 ms 0, over 200 ms 0, most 0.00 s | whole result same True | letter check frames changed 0
+exact B: 0.0000 | words changed 0, over 50 ms 0, over 200 ms 0, most 0.00 s | whole result same True | letter check frames changed 0
+faint under .01% dropped: 0.0403 | words changed 23, over 50 ms 7, over 200 ms 4, most 0.28 s | whole result same False | letter check frames changed 0
+best 8 letters + blank: 0.0576 | words changed 33, over 50 ms 17, over 200 ms 9, most 0.86 s | whole result same False | letter check frames changed 0
+spikes only: 0.0047 | words changed 51, over 50 ms 18, over 200 ms 10, most 0.80 s | whole result same False | letter check frames changed 0
+one 40 ms grid: 0.1768 | words changed 17, over 50 ms 3, over 200 ms 2, most 0.29 s | whole result same False | letter check frames changed 2774
+== 1356: 7.1 min, today 9.19 MB, read 0.08 s
+A exact=True 4.60 MB ratio 0.5001 write 23.5 s read 0.99 s
+B exact=True 3.74 MB ratio 0.4069 write 25.4 s read 1.47 s
+frames: blank>.9 0.887, a letter>.5 0.083, a letter .1-.5 0.027; scores: over 1% 0.0014, over .01% 0.0277, at floor 0.174
+words 263, lines timed by the older search 0
+exact A: 0.0000 | words changed 0, over 50 ms 0, over 200 ms 0, most 0.00 s | whole result same True | letter check frames changed 0
+exact B: 0.0000 | words changed 0, over 50 ms 0, over 200 ms 0, most 0.00 s | whole result same True | letter check frames changed 0
+faint under .01% dropped: 0.0359 | words changed 18, over 50 ms 8, over 200 ms 4, most 0.90 s | whole result same False | letter check frames changed 0
+best 8 letters + blank: 0.0579 | words changed 19, over 50 ms 6, over 200 ms 2, most 0.90 s | whole result same False | letter check frames changed 0
+spikes only: 0.0049 | words changed 38, over 50 ms 15, over 200 ms 8, most 0.90 s | whole result same False | letter check frames changed 0
+one 40 ms grid: 0.1826 | words changed 15, over 50 ms 4, over 200 ms 0, most 0.15 s | whole result same False | letter check frames changed 2867
+== 1429: 8.2 min, today 10.56 MB, read 0.08 s
+A exact=True 4.86 MB ratio 0.4608 write 28.4 s read 1.00 s
+B exact=True 3.99 MB ratio 0.3784 write 31.3 s read 1.57 s
+frames: blank>.9 0.916, a letter>.5 0.064, a letter .1-.5 0.019; scores: over 1% 0.0010, over .01% 0.0232, at floor 0.180
+words 284, lines timed by the older search 0
+exact A: 0.0000 | words changed 0, over 50 ms 0, over 200 ms 0, most 0.00 s | whole result same True | letter check frames changed 0
+exact B: 0.0000 | words changed 0, over 50 ms 0, over 200 ms 0, most 0.00 s | whole result same True | letter check frames changed 0
+faint under .01% dropped: 0.0303 | words changed 21, over 50 ms 8, over 200 ms 2, most 0.48 s | whole result same False | letter check frames changed 0
+best 8 letters + blank: 0.0538 | words changed 34, over 50 ms 13, over 200 ms 8, most 1.14 s | whole result same False | letter check frames changed 0
+spikes only: 0.0038 | words changed 35, over 50 ms 8, over 200 ms 3, most 0.48 s | whole result same False | letter check frames changed 0
+one 40 ms grid: 0.1690 | words changed 18, over 50 ms 7, over 200 ms 3, most 0.90 s | whole result same False | letter check frames changed 2712
+== 1430: 8.1 min, today 10.56 MB, read 0.08 s
+A exact=True 5.00 MB ratio 0.4733 write 25.7 s read 1.04 s
+B exact=True 4.04 MB ratio 0.3820 write 28.3 s read 1.21 s
+frames: blank>.9 0.907, a letter>.5 0.074, a letter .1-.5 0.017; scores: over 1% 0.0012, over .01% 0.0263, at floor 0.160
+words 265, lines timed by the older search 0
+exact A: 0.0000 | words changed 0, over 50 ms 0, over 200 ms 0, most 0.00 s | whole result same True | letter check frames changed 0
+exact B: 0.0000 | words changed 0, over 50 ms 0, over 200 ms 0, most 0.00 s | whole result same True | letter check frames changed 0
+faint under .01% dropped: 0.0337 | words changed 21, over 50 ms 8, over 200 ms 0, most 0.19 s | whole result same False | letter check frames changed 0
+best 8 letters + blank: 0.0566 | words changed 27, over 50 ms 9, over 200 ms 4, most 1.51 s | whole result same False | letter check frames changed 0
+spikes only: 0.0043 | words changed 41, over 50 ms 16, over 200 ms 4, most 0.79 s | whole result same False | letter check frames changed 0
+one 40 ms grid: 0.1743 | words changed 25, over 50 ms 9, over 200 ms 2, most 0.68 s | whole result same False | letter check frames changed 2886
+== chaupai_sahib: 11.9 min, today 15.48 MB, read 0.13 s
+A exact=True 7.88 MB ratio 0.5092 write 34.7 s read 1.23 s
+B exact=True 6.25 MB ratio 0.4041 write 31.3 s read 1.60 s
+frames: blank>.9 0.870, a letter>.5 0.104, a letter .1-.5 0.023; scores: over 1% 0.0013, over .01% 0.0293, at floor 0.167
+== kirtan_sohila: 13.6 min, today 17.80 MB, read 0.14 s
+A exact=True 8.67 MB ratio 0.4873 write 40.7 s read 1.36 s
+B exact=True 6.90 MB ratio 0.3878 write 34.7 s read 1.73 s
+frames: blank>.9 0.888, a letter>.5 0.091, a letter .1-.5 0.019; scores: over 1% 0.0013, over .01% 0.0318, at floor 0.162
