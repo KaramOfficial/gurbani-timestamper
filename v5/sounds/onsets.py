@@ -13,6 +13,33 @@ def ends_fric(word):
 from markers import is_marker
 SRC,DST=sys.argv[1],sys.argv[2]; os.makedirs(DST,exist_ok=True)
 HSTEP=os.environ.get('HSTEP','1')=='1'; SSTEP=os.environ.get('SSTEP','1')=='1'
+
+KIND=['']
+FRAC=float(os.environ.get('HFRAC','0.3')); PTHR=float(os.environ.get('HPER','0.70'))
+def hstart(F,s,pe,ws,we):
+    """Where a ਹ word starts. After a silence: where the sound first rises to its level. Otherwise the ਹ is the
+    rough stretch between two clean vowels (pitch clarity F.per below PTHR); the cut goes FRAC of the way in,
+    and a cut already in the middle of it stays."""
+    lo,hi=max(s-.35,ws+.12),min(s+.25,we-.12); i0,i1=int(round(lo*100)),int(round(hi*100))
+    if i1-i0<6: return None
+    sl=[j for j in range(max(i0,int(round(pe*100))-2),int(round(s*100))+3) if F.sil[j]]
+    if sl and s-pe>.06:   # after a pause: where the breath or the h rises from the silence
+        j=sl[-1]+1; pl=float(np.median(F.v[j:j+10]))
+        while j<i1+10 and F.v[j]<pl-4: j+=1
+        v0=int(round(s*100)); br=sum(1 for q in range(j,max(j+1,v0)) if F.hiss[q] or F.breath[q] or F.hf[q]>=-60)
+        KIND[0]='pause+breath' if br>=3 else 'pause'
+        return j/100
+    KIND[0]='rough'
+    P=F.per; si=int(round(s*100)); best=None
+    for r0 in range(i0+3,min(i1,si+15)):
+        if P[r0]<PTHR and P[r0-1]>=PTHR and P[r0-3:r0].min()>=PTHR-.08 and (P[r0:r0+3]<PTHR).sum()>=2:
+            if best is None or abs(r0-si)<abs(best-si) or r0<=si: best=r0 if (best is None or r0<=si or abs(r0-si)<abs(best-si)) else best
+    if best is None: return None
+    r0=best; r1=r0+1
+    while r1<r0+40 and r1+2<len(P) and not (P[r1]>=PTHR and P[r1+1]>=PTHR and P[r1+2]>=PTHR): r1+=1
+    L=r1-r0
+    if os.environ.get('HKEEP','0')=='1' and r0+.2*L<=si<=r0+.4*L: return None
+    return (r0+FRAC*L)/100
 log=[]
 def runs(m):
     d=np.diff(np.r_[0,m.astype(int),0]); return list(zip(np.nonzero(d==1)[0],np.nonzero(d==-1)[0]))
@@ -25,27 +52,10 @@ for f in sorted(glob.glob(f'{SRC}/ang*.v5.json')):
         for k,w in enumerate(W):
             s=w['start']; pe=W[k-1]['end'] if k else prev_end
             if HSTEP and k and w['word'].startswith('ਹ') and s-pe<=.35 and not ends_fric(W[k-1]['word']):
-                lo=max(s-.30,W[k-1]['start']+.15); hi=min(s+.12,w['end']-.15)
-                i0,i1=int(round(lo*100)),int(round(hi*100))
-                if i1-i0>4:
-                    R=[(x+i0,y+i0) for x,y in runs(~vo[i0:i1]) if y-x>=2]
-                    t=None
-                    if R:
-                        x,y=min(R,key=lambda r:abs(r[0]/100-s))
-                        sl=[j for j in range(x,y) if F.sil[j]]
-                        if sl:  # vowel fades into silence: the ਹ starts where its breath rises to its level
-                            j=sl[-1]+1; pl=float(np.median(F.v[j:j+10])) if j+3<len(F.v) else F.v[j]
-                            while j<y+10 and F.v[j]<pl-4: j+=1
-                            x=j
-                        else:   # inside the unvoiced stretch, the ਹ starts with its breath noise if there is any
-                            b=[j for j in range(x,y) if F.hiss[j] or F.hf[j]>=-60]
-                            if b and b[0]-x<=8: x=b[0]
-                        t=x/100
-                    else:
-                        j0,j1=int(round(max(lo,s-.15)*100)),i1; t=(j0+int(np.argmin(F.v[j0:j1])))/100
-                    if t is not None and abs(t-s)>.02:
-                        log.append((a,li+1,W[k-1]['word'],w['word'],'h',s,t)); w['start']=round(t,2)
-                        if W[k-1]['end']>t or s-pe<=.03: W[k-1]['end']=round(t,2)
+                t=hstart(F,s,pe,W[k-1]['start'],w['end'])
+                if t is not None and abs(t-s)>.02:
+                    log.append((a,li+1,W[k-1]['word'],w['word'],'h',s,t,KIND[0])); w['start']=round(t,2)
+                    if W[k-1]['end']>t or s-pe<=.03: W[k-1]['end']=round(t,2)
             if SSTEP and w['word'][:1] in 'ਸਛ' and (k==0 or s-pe>=.25):
                 i1=int(round(s*100)); i0=int(round((s-.5 if k==0 else max(pe+.05,s-.5))*100)); hs=F.hiss.astype(bool)
                 if i1-i0>6:
