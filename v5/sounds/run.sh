@@ -8,5 +8,6 @@ HERE=$(cd "$(dirname "$0")" && pwd); OUT=$1; shift
 export GTS_PH=${GTS_PH:-$OUT.ph}; mkdir -p "$GTS_PH" "$OUT.own" "$OUT"
 printf '%s\n' "$@" | xargs -n 8 -P ${JOBS:-4} python3 "$HERE/runall.py" > "$OUT.log" 2>&1
 python3 "$HERE/own.py" "$OUT.own" >> "$OUT.log" 2>&1
-python3 "$HERE/rebal.py" "$OUT.own" "$OUT" >> "$OUT.log" 2>&1
+python3 "$HERE/rebal.py" "$OUT.own" "$OUT.reb" >> "$OUT.log" 2>&1
+python3 "$HERE/onsets.py" "$OUT.reb" "$OUT" >> "$OUT.log" 2>&1
 tail -2 "$OUT.log"

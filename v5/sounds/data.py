@@ -43,7 +43,7 @@ def lines():
             if (a,l) in L and L[(a,l)]['cuts'] is None: continue
             if (a,l) in L: L[(a,l)]['cuts']|=c; L[(a,l)]['words']=ws
             else: L[(a,l)]=dict(words=ws,cuts=c,src='check-issue')
-    # round 4 check page (Dec 22 19:45): 283:25 and 917:7 final at t65's cuts
+    # round 4 check page (Dec 22): 283:25, 917:7, 1272:25 final; risky-lines page: 44:20 final
     for key,ws in json.load(open('/home/claude/aud/guess3.json')).items():
         a,l=map(int,key.split(':')); L[(a,l)]=dict(words=[tuple(w) for w in ws],cuts=None,src='check2-final')
     return {k:v for k,v in L.items() if audio(k[0])}
