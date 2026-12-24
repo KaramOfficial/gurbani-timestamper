@@ -62,6 +62,18 @@ uploaded there.)
 
 ## 3. Run
 
+**Current timer: round 4** (sound-by-sound match on top of live, ownership, ਹ and ਸ starts; see
+[v5/sounds/README.md](v5/sounds/README.md), and the story in [TIMELINE.md](TIMELINE.md)). A whole
+round on the Mac, then publishing:
+
+```bash
+W=$W GC=$W/gurbani-checker GTS_MODEL=$MODEL JOBS=6 v5/sounds/round4.sh        # report: $W/r4/REPORT.md
+W=$W GC=$GC GR=$GR ROUND=r4 ALLOW="<lines Karam accepted as worse>" v5/run/publish.sh
+```
+
+The Fast-pass round below is what round 4 builds on.
+
+
 A whole round on the Mac is one command, `v5/run/round.sh` (it runs the steps below and writes
 the report to `rounds/` on main); publishing is `v5/run/publish.sh` (steps 5 and 6, refused unless
 the report says `RESULT: OK`). The steps by hand:
