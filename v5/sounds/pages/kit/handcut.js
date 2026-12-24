@@ -61,14 +61,14 @@ function draw(){if(!pop)return;const sg=pop.t-pop.orig;document.getElementById('
  g.fillStyle=ink;g.font='600 13px "Noto Sans Gurmukhi",sans-serif';if(pop.before){g.textAlign='right';g.fillText(plain(pop.before),xc-6,15)}if(pop.after){g.textAlign='left';g.fillText(plain(pop.after),xc+6,15)}g.textAlign='left';
  if(pplay){let el=getCtx().currentTime-pplay.t,p=pplay.a+el;if(pplay.gap){const k=pplay.cut-pplay.a;p=el<k?pplay.a+el:(el<k+pplay.gap?-1:pplay.cut+el-k-pplay.gap)}if(p>=0&&p<=pplay.b){const xp=X(p);g.fillStyle=ink;g.fillRect(xp,0,2,Hd-14)}}}
 function popPlay(a,b){if(!pop)return;const st=stripEl(pop.i,pop.k);play(pop.i,st,a,b,null).then(()=>{pplay={a,b,t:getCtx().currentTime+.02};cancelAnimationFrame(praf);const loop=()=>{if(!pop||!pplay)return;draw();if(getCtx().currentTime-pplay.t>pplay.b-pplay.a+.05){pplay=null;draw();return}praf=requestAnimationFrame(loop)};loop()})}
-let dipOn=false;const DIP={down:.03,gap:.06,up:.03};
+let dipOn=false;
 async function playParts(i,parts){const c=getCtx();if(c.state==='suspended')c.resume();stop();const e=L[i];let B;try{B=await buf(i)}catch(x){cutStatus(i,'The sound did not load. Try again.');return null}
  let t=c.currentTime+.02;const t0=t;parts.forEach(p=>{if(p.gap){t+=p.gap;return}const d=Math.max(.02,p.b-p.a),s=c.createBufferSource();s.buffer=B;const g=c.createGain();s.connect(g);g.connect(c.destination);
-  const fi=p.fin||.01,fo=p.fout||.006;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+fi);g.gain.setValueAtTime(1,t+Math.max(fi,d-fo));g.gain.linearRampToValueAtTime(0,t+d);
+  env(g.gain,t,d,p.fin||FADE.in,p.fout||FADE.out);
   s.start(t,Math.max(0,p.a-e.t0),d);XS.push(s);t+=d});return{t0,end:t}}
 function bothPlay(){if(!pop)return;const e=L[pop.i],W=e[pop.k],b=pop.b,jb=b.side==='s'?b.j-1:b.j,ja=b.side==='s'?b.j:b.j+1;if(jb<0||ja>=W.length)return;
- const A=W[jb][1],Bt=W[ja][2],cut=pop.t;const parts=dipOn?[{a:A,b:cut,fout:DIP.down},{gap:DIP.gap},{a:cut,b:Bt,fin:DIP.up}]:[{a:A,b:Bt}];
- playParts(pop.i,parts).then(r=>{if(!r)return;pplay={a:A,b:Bt,t:r.t0,cut,gap:dipOn?DIP.gap:0};cancelAnimationFrame(praf);const loop=()=>{if(!pop||!pplay)return;draw();if(getCtx().currentTime>r.end+.05){pplay=null;draw();return}praf=requestAnimationFrame(loop)};loop()})}
+ const A=W[jb][1],Bt=W[ja][2],cut=pop.t;const parts=dipOn?[{a:A,b:cut,fout:FADE.dipOut},{gap:FADE.dipGap},{a:cut,b:Bt,fin:FADE.in}]:[{a:A,b:Bt}];
+ playParts(pop.i,parts).then(r=>{if(!r)return;pplay={a:A,b:Bt,t:r.t0,cut,gap:dipOn?FADE.dipGap:0};cancelAnimationFrame(praf);const loop=()=>{if(!pop||!pplay)return;draw();if(getCtx().currentTime>r.end+.05){pplay=null;draw();return}praf=requestAnimationFrame(loop)};loop()})}
 function closePop(){stop();pplay=null;cancelAnimationFrame(praf);hcp.hidden=true;pop=null}
 hcp.addEventListener('click',ev=>{const bt=ev.target.closest('button');if(!bt||!pop)return;const e=L[pop.i],W=e[pop.k],b=pop.b;
  if(bt.dataset.d){setT(pop.t+(+bt.dataset.d)/1000);return}

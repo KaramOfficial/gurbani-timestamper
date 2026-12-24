@@ -16,8 +16,11 @@ def handcut(t):
     a="let ctx=null,src=null,raf=0;"; assert a in t; t=t.replace(a,a+"const XS=[];",1)
     a="function stop(){if(src){try{src.stop()}catch(e){}src=null}"; assert a in t; t=t.replace(a,a+"XS.forEach(x=>{try{x.stop()}catch(e){}});XS.length=0;",1)
     return t
-def soft_start(t,ms=10):
-    """Words start with a ms fade-in in the page player (and the magnified view), so a cut in mid-sound doesn't click."""
-    a="gn.gain.linearRampToValueAtTime(1,t+.004);gn.gain.setValueAtTime(1,t+Math.max(.004,d-.006))"
-    if a in t: t=t.replace(a,f"gn.gain.linearRampToValueAtTime(1,t+{ms/1000});gn.gain.setValueAtTime(1,t+Math.max({ms/1000},d-.006))")
+def soft_start(t,ms=15):
+    """One fade shape for every word the page plays (strips, magnified view, dips):
+    in = quarter sine (equal power: keeps the quiet start of a ਹ, no click), out = raised cosine (smooth to silence)."""
+    a="gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(1,t+.004);gn.gain.setValueAtTime(1,t+Math.max(.004,d-.006));gn.gain.linearRampToValueAtTime(0,t+d);"
+    assert a in t; t=t.replace(a,"env(gn.gain,t,d,FADE.in,FADE.out);")
+    a="async function play(i,el,a,b,word){"; assert a in t
+    t=t.replace(a,"const FADE={in:%s,out:.012,dipOut:.04,dipGap:.06};const CIN=new Float32Array(64).map((_,k)=>Math.sin(k/63*Math.PI/2)),COUT=new Float32Array(64).map((_,k)=>.5+.5*Math.cos(k/63*Math.PI));\nfunction env(g,t,d,fi,fo){const s=Math.min(1,(d-.002)/(fi+fo));fi*=s;fo*=s;g.setValueCurveAtTime(CIN,t,fi);g.setValueCurveAtTime(COUT,t+d-fo,fo)}\n"%(ms/1000)+a,1)
     return t

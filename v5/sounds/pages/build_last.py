@@ -45,7 +45,7 @@ for part,kind,a,l,ticks,pre in P:
 t=open('/home/claude/scr/risk_tpl.html').read()
 t=t.replace('<title>Timestamper: risky lines in round 4</title>','<title>Timestamper: last ਹ check</title>')
 t=t.replace('<h1>Round 4: risky lines to hear</h1>','<h1>Last ਹ check: later starts and breath</h1>')
-t=t.replace(t[t.index('<p>Lines picked'):t.index('</p></header>')],'<p>Top strip: the test version you heard last. Lower strip: the new rule. Tap a word or a strip to hear it. Every word now starts with a 10 ms fade-in, on both strips and in the magnified view, so a cut in mid-sound shouldn\'t click. To set a cut yourself, hold the strip on a cut for a moment.')
+t=t.replace(t[t.index('<p>Lines picked'):t.index('</p></header>')],'<p>Top strip: the test version you heard last. Lower strip: the new rule. Tap a word or a strip to hear it. Every word fades in over 15 ms on a smooth curve that keeps the quiet start of a ਹ, and fades out smoothly at its end. The strips, the magnified view and the dip all use the same shape. To set a cut yourself, hold the strip on a cut for a moment.')
 t=t.replace(t[t.index("const heads={"):t.index("let html=''")],"const heads={1:['ਹ after a vowel, a bit later','The new rule cuts 40% of the way into the rough stretch (it was a third). After ਾ it stays at a third.'],2:['Breath into ਹ','When breath noise after a silence runs straight into a ਹ word, the new rule starts the word where the noise begins, as you chose on 274:21 and 954:43.']};\n")
 t=t.replace('<div class="lab">Round 4 (not live)</div>','<div class="lab">Test version you heard</div>')
 t=t.replace("'<div class=\"lab\">My guess</div>'","'<div class=\"lab\">New rule</div>'")
@@ -53,5 +53,5 @@ t=t.replace('>✓ Correct issue</button>','>${e.ticks[0]}</button>').replace('>�
 t=t.replace("-r1-${t}","-w1-${t}")
 assert 'w1-' in t
 t=pagekit.handcut(pagekit.soft_start(t))
-assert 't+0.01)' in t
+assert 'env(gn.gain' in t and 'FADE.dipOut' in t
 open(f'{OUT}/index.html','w').write(t.replace('__DATA__',json.dumps(L,ensure_ascii=False).replace('</','<\\/')))
