@@ -9,7 +9,13 @@ gitas() { local a; a=$(who "$1"); git -C "$1" -c user.name="${a%%|*}" -c user.em
 : "${W:?}" "${GC:?}" "${GR:?}" "${ROUND:?}"
 R=$W/$ROUND/REPORT.md
 [ -f "$R" ] || { echo "no report at $R: run round.sh first"; exit 1; }
-grep -q '^RESULT: OK' "$R" || { echo "refusing: the round's check did not pass ($(grep '^RESULT' "$R"))"; exit 1; }
+# Lines Karam has accepted as worse can be listed in ALLOW (e.g. ALLOW="12:7 77:6"); anything else blocks.
+if ! grep -q '^RESULT: OK' "$R"; then
+  worse=$(grep '^RESULT: WORSE on' "$R" | grep -o '([0-9]*, [0-9]*)' | tr -d '() ' | tr ',' ':')
+  bad=""; for x in $worse; do case " ${ALLOW:-} " in *" $x "*) ;; *) bad="$bad $x";; esac; done
+  if [ -z "$worse" ] || [ -n "$bad" ]; then echo "refusing: the round's check did not pass ($(grep '^RESULT' "$R")); not in ALLOW:$bad"; exit 1; fi
+  echo "accepting lines Karam knows are worse: $worse"
+fi
 CODE=$W/code_$ROUND; SHA=$(git -C "$CODE" rev-parse --short HEAD)
 git -C "$GC" pull -q --ff-only; git -C "$GR" pull -q --ff-only
 echo "go back to: checker $(git -C "$GC" rev-parse --short HEAD), reader $(git -C "$GR" rev-parse --short HEAD)" | tee "$W/$ROUND/ROLLBACK.txt"

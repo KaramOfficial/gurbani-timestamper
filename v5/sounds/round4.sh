@@ -3,11 +3,13 @@
 #   W=/path/to/work GC=/path/to/gurbani-checker GTS_MODEL=/path/to/model.onnx v5/sounds/round4.sh
 # 1. Asa di Vaar's model output (once) and its timing; Jaap Sahib timed again and only its last two
 #    lines (the couplet sung twice, ॥੧੯੯॥) taken into the live file. Other Banis stay as live.
-# 2. Every Ang: the sound match on top of the live timings (v5/sounds/run.sh).
+# 2. Sound features for Angs that have none (fillfeat.py), then every Ang: the sound match on top of
+#    the live timings, ownership, ਹ and ਸ starts (v5/sounds/run.sh).
 # 3. compare_runs against live (timing and numbers only). Report in $W/$ROUND/REPORT.md.
-# A trial: ANGS="92 956" BANIS=0.  Publish afterwards with v5/run/publish.sh (needs RESULT: OK).
+# A trial: ANGS="92 956" BANIS=0.  Publish afterwards with v5/run/publish.sh (needs RESULT: OK, or
+# every WORSE line listed in ALLOW).
 set -e; : "${W:?set W}" "${GC:?set GC}"
-ROUND=${ROUND:-r4}; VERSION=${VERSION:-claude/round4-sounds}; PY=${PY:-python3}
+ROUND=${ROUND:-r4}; VERSION=${VERSION:-main}; PY=${PY:-python3}
 REPO=$(cd "$(dirname "$0")/../.." && pwd)
 git -C "$REPO" fetch -q origin; git -C "$GC" pull -q --ff-only
 CODE=$W/code_$ROUND; rm -rf "$CODE"; git -C "$REPO" worktree prune
@@ -22,6 +24,9 @@ if [ "${BANIS:-1}" = 1 ]; then
   $PY "$CODE/v5/sounds/take_end.py" "$W/live/banis/jaap_sahib.v5.json" "$W/${ROUND}_banis.new/jaap_sahib.v5.json" "$W/${ROUND}_banis/jaap_sahib.v5.json" 2
 fi
 T1=$(date +%s)
+# sound features for any Ang that has none yet (each recording decoded once; skipped where they exist)
+printf '%s\n' ${ANGS:-$(seq 1 1430)} | GTS_FEAT=$W/audio_features_cache GTS_AUDIO=$W/audio xargs -n 20 -P ${JOBS:-6} $PY "$CODE/v5/sounds/fillfeat.py" | grep -c '^features' | sed 's/^/features made for Angs: /' || true
+grep -L . /dev/null >/dev/null; for a in ${ANGS:-$(seq 1 1430)}; do [ -f "$W/audio_features_cache/ang$a.feat.npz" ] || echo "WARNING: Ang $a has no features (no recording?): it keeps live's cuts"; done | tee "$W/$ROUND.nofeat.txt" | head -5
 GTS_BASE=$W/live GTS_LP=$W/lp GTS_FEAT=$W/audio_features_cache GTS_AUDIO=$W/audio GTS_MFCC=$W/mfcc \
   JOBS=${JOBS:-6} "$CODE/v5/sounds/run.sh" "$W/$ROUND" ${ANGS:-$(seq 1 1430)}
 T2=$(date +%s)
