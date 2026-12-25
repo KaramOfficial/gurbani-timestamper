@@ -1,8 +1,8 @@
 #!/bin/bash
 # Round 4 on the machine that holds the saved model output (Karam's Mac). Changes nothing live.
 #   W=/path/to/work GC=/path/to/gurbani-checker GTS_MODEL=/path/to/model.onnx v5/sounds/round4.sh
-# 1. Asa di Vaar's model output (once) and its timing; Jaap Sahib timed again and only its last two
-#    lines (the couplet sung twice, ॥੧੯੯॥) taken into the live file. Other Banis stay as live.
+# 1. Asa di Vaar's model output (once) and its timing. Jaap Sahib's last two lines (the couplet sung
+#    twice, ॥੧੯੯॥) only with JAAP=1, once the Dasam Granth rules exist. Other Banis stay as live.
 # 2. Sound features for Angs that have none (fillfeat.py), then every Ang: the sound match on top of
 #    the live timings, ownership, ਹ and ਸ starts (v5/sounds/run.sh).
 # 3. compare_runs against live (timing and numbers only). Report in $W/$ROUND/REPORT.md.
@@ -19,9 +19,15 @@ W=$W GC=$GC "$CODE/v5/run/live_dir.sh"
 rm -rf "$W/$ROUND" "$W/$ROUND.own" "$W/$ROUND.ph" "$W/${ROUND}_banis"; mkdir -p "$W/${ROUND}_banis"
 if [ "${BANIS:-1}" = 1 ]; then
   [ -f "$W/lp/asa_di_vaar.lp.npz" ] || { : "${GTS_MODEL:?set GTS_MODEL for the Asa di Vaar model pass}"; GTS_MODEL=$GTS_MODEL $PY "$CODE/v5/full/banis.py" gpu "$W" asa-di-vaar; }
-  BANIS_OUT=$W/${ROUND}_banis.new $PY "$CODE/v5/full/banis.py" timing "$W" asa-di-vaar jaap-sahib
-  cp "$W/${ROUND}_banis.new/asa_di_vaar.v5.json" "$W/${ROUND}_banis/"
-  $PY "$CODE/v5/sounds/take_end.py" "$W/live/banis/jaap_sahib.v5.json" "$W/${ROUND}_banis.new/jaap_sahib.v5.json" "$W/${ROUND}_banis/jaap_sahib.v5.json" 2
+  # Asa di Vaar: a failure here leaves it on live and never stops the Angs
+  if BANIS_OUT=$W/${ROUND}_banis.new $PY "$CODE/v5/full/banis.py" timing "$W" asa-di-vaar && [ -f "$W/${ROUND}_banis.new/asa_di_vaar.v5.json" ]; then
+    cp "$W/${ROUND}_banis.new/asa_di_vaar.v5.json" "$W/${ROUND}_banis/"
+  else echo "WARNING: Asa di Vaar timing failed; it stays as live"; fi
+  # Jaap Sahib's end needs the Dasam Granth rules (rules/dasam.py, not settled yet): off unless JAAP=1
+  if [ "${JAAP:-0}" = 1 ]; then
+    BANIS_OUT=$W/${ROUND}_banis.new $PY "$CODE/v5/full/banis.py" timing "$W" jaap-sahib
+    $PY "$CODE/v5/sounds/take_end.py" "$W/live/banis/jaap_sahib.v5.json" "$W/${ROUND}_banis.new/jaap_sahib.v5.json" "$W/${ROUND}_banis/jaap_sahib.v5.json" 2
+  fi
 fi
 T1=$(date +%s)
 # sound features for any Ang that has none yet (each recording decoded once; skipped where they exist)
