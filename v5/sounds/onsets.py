@@ -33,21 +33,7 @@ def bstart(F,s,lo):
     while b0<si and not F.breath[b0]: b0+=1
     if si-b0<5 or not F.sil[max(0,b0-3):b0].any(): return None
     return b0/100
-SGAP=os.environ.get('SGAP','1')=='1'
-def sgap(F,s,ws):
-    """Start of a ਸ word that touches the word before: a silence of 0.03 s or more within 0.3 s before the cut,
-    then hiss from the silence's end up to the cut (at least 0.06 s, 70% of its frames hiss). None if not so."""
-    si=int(round(s*100)); lo=max(int(round(ws*100))+15,si-30)
-    j=si-1; end=None
-    while j>=lo:
-        if F.sil[j] and F.sil[j-1] and F.sil[j-2]: end=j+1; break
-        j-=1
-    if end is None: return None
-    span=range(end,si-1)
-    if len(span)<6 or si-end<8: return None
-    if sum(1 for q in span if F.hiss[q])<.7*len(span): return None
-    if any(F.voiced[q] for q in range(end,end+4)): return None
-    return end/100
+from sgap import sgap,SGAP
 def hstart(F,s,pe,ws,we,frac=None):
     """Where a ਹ word starts. After a silence: where the sound first rises to its level. Otherwise the ਹ is the
     rough stretch between two clean vowels (pitch clarity F.per below PTHR); the cut goes FRAC of the way in,
