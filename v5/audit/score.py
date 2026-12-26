@@ -26,12 +26,12 @@ for a in map(int,sys.argv[5:]):
             c=int(round(B['start']*100)); lo=max(int(round(A['start']*100))+10,c-40); hi=min(int(round(B['end']*100))-Wn,c+40)
             if hi-lo<4 or c<lo or c>hi or hi+Wn>=n: continue
             before=np.maximum(LP[:,CI[eA]],G); after=LP[:,CI[sB]]
-            if sB in 'TD': after=np.maximum(after,G)
             cb=np.r_[0,np.cumsum(before)]; ca=np.r_[0,np.cumsum(after)]
             def sc(x): return (cb[x]-cb[x-Wn])+(ca[x+Wn]-ca[x])
             cand=list(range(lo,hi+1)); s=[sc(x) for x in cand]; b=cand[int(np.argmax(s))]
             # how well the two sounds are told apart here (0 when the end and start sounds are the same class)
-            res.append(dict(a=a,l=li,k=k,A=A['word'],B=B['word'],eA=eA,sB=sB,cut=c/100,best=b/100,
+            x0,x1=sorted((b,c)); snd=int(sum(1 for j in range(x0,x1) if G[j]<np.log(.5)))   # frames of sound that change hands
+            res.append(dict(a=a,l=li,k=k,A=A['word'],B=B['word'],eA=eA,sB=sB,cut=c/100,best=b/100,snd=snd,
                 gain=round(float((max(s)-sc(c))/(2*Wn)),3),fit=round(float(sc(c)/(2*Wn)),3),gap=round(B['start']-A['end'],2),
                 join=join(F,c,lo,hi)))
         # singing left in gaps between words (>=0.3 s gap): voiced frames the classifier hears as a sound, not a gap
