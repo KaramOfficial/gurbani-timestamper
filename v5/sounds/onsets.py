@@ -33,7 +33,9 @@ def bstart(F,s,lo):
     while b0<si and not F.breath[b0]: b0+=1
     if si-b0<5 or not F.sil[max(0,b0-3):b0].any(): return None
     return b0/100
-from sgap import sgap,SGAP
+from sgap import SGAP
+from steps import sgap_pass,vstart_pass
+VSTEP=os.environ.get('VSTEP','1')=='1'; plog=[]
 def hstart(F,s,pe,ws,we,frac=None):
     """Where a ਹ word starts. After a silence: where the sound first rises to its level. Otherwise the ਹ is the
     rough stretch between two clean vowels (pitch clarity F.per below PTHR); the cut goes FRAC of the way in,
@@ -79,13 +81,6 @@ for f in sorted(glob.glob(f'{SRC}/ang*.v5.json')):
                 if t is not None and s-t>.02 and (k==0 or t>=pe):
                     log.append((a,li+1,W[k-1]['word'] if k else '|',w['word'],'h',s,t,'breath')); w['start']=round(t,2)
                     if k==0 and lastw is not None and lastw['end']>t: lastw['end']=round(t,2)
-            if SSTEP and SGAP and k and w['word'][:1] in 'ਸਛ' and s-pe<.25:
-                # words that touch: the ਸ's hiss coming out of a short silence that the word before has kept
-                # (1370:27 ਜਿਉ|ਸੋਨ, 1370:28 ਗਾਡਿਓ|ਸੋਝਾਈ, Karam on t84): the ਸ starts where the hiss leaves the silence
-                t=sgap(F,w['start'],W[k-1]['start'])
-                if t is not None:
-                    s0=w['start']; log.append((a,li+1,W[k-1]['word'],w['word'],'s',s0,t,'s-gap')); w['start']=round(t,2)
-                    if W[k-1]['end']>t or s0-pe<=.06: W[k-1]['end']=round(t,2)
             if SSTEP and w['word'][:1] in 'ਸਛ' and (k==0 or s-pe>=.25):
                 i1=int(round(s*100)); i0=int(round((s-.5 if k==0 else max(pe+.05,s-.5))*100)); hs=F.hiss.astype(bool)
                 if i1-i0>6:
@@ -110,8 +105,11 @@ for f in sorted(glob.glob(f'{SRC}/ang*.v5.json')):
                             if k==0 and lastw is not None and lastw['end']>t: lastw['end']=round(t,2)
         if W and 'start' in L: L['start']=min(L['start'],W[0]['start'])
         if W: lastw=W[-1]; prev_end=W[-1]['end']
+    # round r5: the passes after the main loop (steps.py), in order
+    if SGAP: n=sgap_pass(F,D['lines'],a,plog)
+    if VSTEP: n=vstart_pass(F,D['lines'],a,plog)
     json.dump(D,open(f'{DST}/ang{a}.v5.json','w'),ensure_ascii=False)
     r=f.replace('.v5.json','.v5.rep.json')
     if os.path.exists(r): shutil.copy(r,DST)
-json.dump(log,open(f'{DST}.onsets.json','w'),ensure_ascii=False)
+json.dump(log+[tuple(x) for x in plog],open(f'{DST}.onsets.json','w'),ensure_ascii=False)
 print('onsets: h',sum(1 for x in log if x[4]=='h'),'s',sum(1 for x in log if x[4]=='s'))
