@@ -1,0 +1,10 @@
+{
+ "1061:40": "Sabhu s is given to previous line or something. Which probably caused this issue as well. Think of how we can audit line cuts the same way.",
+ "1081:11": "Hai naahi , naahi took the ai of hai",
+ "1296:32": "First ghumi squished into hau, second ghume taking both, then rest are good.",
+ "201:9": "Both work, your guess is a bit better.",
+ "202:8": "Same as the previous one",
+ "481:1": "Ki went into taa then kiti got labelled as ki kiti. Eh labelled way before it's actual start, maybe coz line cut was late",
+ "506:25": "Vela too the aa of saa",
+ "860:12": "A is just skipped, not given to sabhe, so the problem class might be different and might surface more issues."
+}
