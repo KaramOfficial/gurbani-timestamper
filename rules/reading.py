@@ -118,13 +118,18 @@ def lines_of(d):
 def annotate(data, granth='sggs', stem=None, strict=True):
     """Mark every word dict of a job (app_data / v5 shape) with what read_line says:
     read=False on tokens that are not read (markers excepted: is_marker already says so),
-    sung=<form> where the sung form differs from the written word. Idempotent. Returns the
+    sung=<form> where the sung form differs from the written word, foot=<sung form> where an
+    override says the word's small foot number is sung (its time is placed by v5/decide/foot.py,
+    after the word's own cuts, which it never moves). Idempotent. Returns the
     number of unread tokens."""
     n = 0
     for li, L in enumerate(lines_of(data)):
         toks = [x['word'] for x in L['words']]
         rd = read_line(toks, granth, f'{stem}:{li + 1}' if stem else None, strict)
-        for x, r in zip(L['words'], rd):
+        for j, (x, r) in enumerate(zip(L['words'], rd)):
+            o = overrides(granth).get(f'{stem}:{li + 1}:{j + 1}') if stem else None
+            if o and o.get('written') == x['word'] and o.get('foot'):
+                x['foot'] = o['foot']   # a foot number that is sung here: timed by v5/decide/foot.py
             if not stem and 'ovr' in x:
                 continue  # an override set earlier with this line's key stands
             x.pop('read', None); x.pop('ovr', None)

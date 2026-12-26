@@ -7,7 +7,7 @@ touched (one cut), and never lets the word before end after it.
 usage: apply.py IN_DIR OUT_DIR [ANG...]   (files ang<N>.v6fast.json)"""
 import sys, os, json, glob, collections
 HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(os.path.join(HERE, '../..'))
-sys.path[:0] = [f'{R}/v5/sounds', f'{R}/lib', R]
+sys.path[:0] = [HERE, f'{R}/v5/sounds', f'{R}/lib', R]
 from rules.reading import annotate, silent
 DEC = os.path.join(HERE, 'decisions.json')
 
@@ -52,9 +52,13 @@ def claude_cuts():
 
 def apply_ang(a, D, cuts, log):
     annotate(D, 'sggs', stem=f'ang{a}')
+    if any(x.get('foot') for L in D['lines'] for x in L['words']):
+        from foot import apply_feet
+        sys.path.insert(0, f'{R}/v5/audit'); from common import cfg
+        apply_feet(D, cfg.feat(a), log, a)
     for li, L in enumerate(D['lines']):
-        c = cuts.get((a, li + 1))
-        if not c:
+        c = cuts.get((a, li + 1)) or {}
+        if not c and not any(x.get('foot') for x in L['words']):
             continue
         W = [w for w in L['words'] if not silent(w) and w.get('start') is not None]
         for (k, edge), (word, t, by) in sorted(c.items()):
