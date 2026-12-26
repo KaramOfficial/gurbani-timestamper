@@ -26,23 +26,18 @@ BLANK = len(toks) - 1
 
 def tokenize_word(w, prev=None, prev2=None, nxt=None):
     raw = unicodedata.normalize('NFC', w)
-    # ੴ is sung as two words, ਇਕ ਓਅੰਕਾਰ (same expansion as ctc_align):
-    # align the written symbol against the tokens of its spoken form.
-    if raw == 'ੴ':
-        return tokenize_word('ਇਕ') + tokenize_word('ਓਅੰਕਾਰ')
-    # A BARE digit word (no dandas) is SPOKEN in the recitation — e.g. the
-    # ੫ of ਗਉੜੀ ਮਹਲਾ ੫ is sung ਪੰਜਵਾ. Expand it to its spoken form so the
-    # forced alignment has a token path. Digit MARKERS wrapped in ॥ ॥
-    # (verse numbers) are unspoken: they keep the old path (digits stripped
-    # -> no tokens -> no FA start -> interpolated span, as in ctc_align).
-    bare = ''.join(ch for ch in raw if ch not in '।॥;,.·—-() ')
-    if '॥' not in raw and '।' not in raw and bare in ORDINAL:
-        form = spoken_form(bare, prev, prev2, nxt)
-        if form is None:
-            return []  # unsung set-number: no token path, like a marker
-        w = form
-    else:
-        w = ''.join(ch for ch in raw if ch not in STRIP)
+    # What is sung comes from the reading layer (rules/reading.py), the one place that
+    # decides it: a bare title number is expanded to its sung form (੫ after ਮਹਲਾ = ਪੰਜਵਾ),
+    # ੴ to ਇਕ ਓਅੰਕਾਰ, a number written onto a word (ਦੇਵਗੰਧਾਰੀ੫॥) to the word and its
+    # ordinal; a token that is not read gets no token path (like a verse marker).
+    from rules.reading import read_line
+    before = [x for x in (prev2, prev) if x is not None]
+    r = read_line(before + [raw] + ([nxt] if nxt is not None else []))[len(before)]
+    if r.reason == 'verse marker' or r.form is None:
+        return []
+    if ' ' in r.form:
+        return [i for part in r.form.split(' ') for i in tokenize_word(part)]
+    w = ''.join(ch for ch in r.form if ch not in STRIP)
     ids, pos, first = [], 0, True
     while pos < len(w):
         best, bestlen = None, 0

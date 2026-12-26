@@ -28,13 +28,13 @@ CASES = [
     ("੧੨", "ਪੂਰਬੀ", "ਗਉੜੀ", None, "ਬਾਰਵੀਂ"),    # feminine: Purbi too
     ("੧", "ਛਕਾ", None, None, "ਇੱਕ"),           # count nouns -> cardinals
     ("੨", "ਛਕੇ", None, None, "ਦੋ"),
-    ("੯", "ਪੰਚਪਦੇ", None, None, "ਨੌ"),          # nine panchpadas follow
+    ("੯", "ਪੰਚਪਦੇ", None, None, "ਨੌਂ"),          # nine panchpadas follow
     ("੧੪", "ਚਉਪਦੇ", None, None, "ਚੌਦਾਂ"),       # the Pothi's own example
     ("੫", "ਮਾਲਾ", "ਗਉੜੀ", None, "ਪੰਜਵਾ"),       # NOT a count: position in the
                                                 # garland series (owner's ear,
                                                 # Ang 216 — the only ਮਾਲਾ title)
     ("੭", "ਕੇ", "ਜੀਉ", None, "ਸੱਤ"),            # ਵਾਰ ਕਬੀਰ ਜੀਉ ਕੇ ੭ IS sung
-    ("੩", "ਕੇ", "ਘਰੁ", None, "ਤੀਨ"),            # ਘਰੁ ੬ ਕੇ ੩: trailing = count
+    ("੩", "ਕੇ", "ਘਰੁ", None, "ਤਿੰਨ"),           # ਘਰੁ ੬ ਕੇ ੩: trailing = count (pothi: ਤਿੰਨ)
     ("੧", "ਕੇ", "ਪਹਿਲੇ", None, None),           # ਸਵਈਏ ਮਹਲੇ ਪਹਿਲੇ ਕੇ ੧: silent
     ("੫", "ਕੇ", "ਪੰਜਵੇ", None, None),           # ਸਵਈਏ ਮਹਲੇ ਪੰਜਵੇ ਕੇ ੫: silent
 ]

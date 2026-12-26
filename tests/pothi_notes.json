@@ -1,0 +1,1028 @@
+{
+"about": "Title numbers as the Vishraam Pothi says to read them, one entry per title line that a pothi note speaks of: the line as our text writes it, and the sung form of its numbers in order (null = not read). When a note names fewer numbers than the line has, they are its last numbers. Built 26 Dec 2026 from the pothi's 127 title notes; the books' own words are not copied here.",
+"tests": [
+{
+"where": "ang14:2",
+"tokens": [
+"ਰਾਗੁ",
+"ਸਿਰੀਰਾਗੁ",
+"ਮਹਲਾ",
+"ਪਹਿਲਾ",
+"੧",
+"ਘਰੁ",
+"੧"
+],
+"numbers": [
+"ਪਹਿਲਾ",
+"ਪਹਿਲਾ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 14) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang23:21",
+"tokens": [
+"ਸਿਰੀਰਾਗੁ",
+"ਮਹਲਾ",
+"੧",
+"ਘਰੁ",
+"ਦੂਜਾ",
+"੨"
+],
+"numbers": [
+null
+],
+"source": "Vishraam Pothi note before this title (near Ang 23) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang94:1",
+"tokens": [
+"ਰਾਗੁ",
+"ਮਾਝ",
+"ਚਉਪਦੇ",
+"ਘਰੁ",
+"੧",
+"ਮਹਲਾ",
+"੪"
+],
+"numbers": [
+"ਪਹਿਲਾ",
+"ਚੌਥਾ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 94) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang204:29",
+"tokens": [
+"ਰਾਗੁ",
+"ਗਉੜੀ",
+"ਪੂਰਬੀ₁",
+"ਮਹਲਾ",
+"੫"
+],
+"numbers": [
+"ਪੰਜਵਾ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 204) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang205:22",
+"tokens": [
+"ਗਉੜੀ₂",
+"ਮਹਲਾ",
+"੫"
+],
+"numbers": [
+"ਪੰਜਵਾ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 205) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang212:1",
+"tokens": [
+"ਗਉੜੀ₂",
+"ਮਹਲਾ",
+"੫"
+],
+"numbers": [
+"ਪੰਜਵਾ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 205) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang214:21",
+"tokens": [
+"ਰਾਗੁ",
+"ਗਉੜੀ₁",
+"ਮਾਲਾ",
+"ਮਹਲਾ",
+"੫"
+],
+"numbers": [
+"ਪੰਜਵਾ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 214) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang216:24",
+"tokens": [
+"ਰਾਗੁ",
+"ਗਉੜੀ",
+"ਮਾਝ₁",
+"ਮਹਲਾ",
+"੫"
+],
+"numbers": [
+"ਪੰਜਵਾ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 216) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang219:2",
+"tokens": [
+"ਰਾਗੁ",
+"ਗਉੜੀ",
+"ਮਹਲਾ",
+"੯"
+],
+"numbers": [
+"ਨਾਵਾਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 219) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang323:30",
+"tokens": [
+"ਗਉੜੀ",
+"ਗੁਆਰੇਰੀ",
+"ਸ੍ਰੀ",
+"ਕਬੀਰ",
+"ਜੀਉ",
+"ਕੇ",
+"ਚਉਪਦੇ",
+"੧੪"
+],
+"numbers": [
+"ਚੌਦਾਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 323) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang326:48",
+"tokens": [
+"ਗਉੜੀ",
+"ਕਬੀਰ",
+"ਜੀ;",
+"ਤਿਪਦੇ",
+"ਚਾਰਤੁਕੇ₂"
+],
+"numbers": [],
+"source": "Vishraam Pothi note before this title (near Ang 326) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang327:28",
+"tokens": [
+"ਗਉੜੀ",
+"ਕਬੀਰ",
+"ਜੀ",
+"ਤਿਪਦੇ₁₅"
+],
+"numbers": [],
+"source": "Vishraam Pothi note before this title (near Ang 327) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang337:17",
+"tokens": [
+"ਗਉੜੀ੯॥"
+],
+"numbers": [
+"ਨਾਵੀਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 337) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang338:6",
+"tokens": [
+"ਰਾਗੁ",
+"ਗਉੜੀ",
+"੧੧"
+],
+"numbers": [
+"ਗਿਆਰਵੀਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 338) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang338:28",
+"tokens": [
+"ਗਉੜੀ",
+"੧੩"
+],
+"numbers": [
+"ਤੇਰਵੀਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 338) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang344:27",
+"tokens": [
+"ਰਾਗੁ",
+"ਗਉੜੀ",
+"ਵਾਰ",
+"ਕਬੀਰ",
+"ਜੀਉ",
+"ਕੇ",
+"੭"
+],
+"numbers": [
+"ਸੱਤ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 344) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang368:2",
+"tokens": [
+"ਮਹਲਾ",
+"੪",
+"ਰਾਗੁ",
+"ਆਸਾ,",
+"ਘਰੁ",
+"੬",
+"ਕੇ",
+"੩"
+],
+"numbers": [
+"ਚੌਥਾ",
+"ਛੇਵੇਂ",
+"ਤਿੰਨ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 368) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang369:2",
+"tokens": [
+"ਰਾਗੁ",
+"ਆਸਾ",
+"ਘਰੁ",
+"੮",
+"ਕੇ",
+"ਕਾਫੀ₂,",
+"ਮਹਲਾ",
+"੪"
+],
+"numbers": [
+"ਅੱਠਵੇਂ",
+"ਚੌਥਾ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 369) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang369:24",
+"tokens": [
+"ਰਾਗੁ",
+"ਆਸਾਵਰੀ",
+"ਘਰੁ",
+"੧੬",
+"ਕੇ",
+"੨",
+"ਮਹਲਾ",
+"੪",
+"ਸੁਧੰਗ"
+],
+"numbers": [
+"ਸੋਲ੍ਹਵੇਂ",
+"ਦੋ",
+"ਚੌਥਾ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 369) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang374:25",
+"tokens": [
+"ਆਸਾ",
+"ਮਹਲਾ",
+"੫",
+"ਇਕਤੁਕੇ",
+"੨"
+],
+"numbers": [
+"ਪੰਜਵਾ",
+"ਦੋ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 374) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang390:35",
+"tokens": [
+"ਆਸਾ",
+"ਮਹਲਾ",
+"੫",
+"ਦੁਤੁਕੇ",
+"੯"
+],
+"numbers": [
+"ਪੰਜਵਾ",
+"ਨੌਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 390) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang393:35",
+"tokens": [
+"ਆਸਾ",
+"ਮਹਲਾ",
+"੫",
+"ਪੰਚਪਦਾ₁"
+],
+"numbers": [
+"ਪੰਜਵਾ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 393) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang393:48",
+"tokens": [
+"ਆਸਾ",
+"ਮਹਲਾ",
+"੫",
+"ਦੁਪਦਾ",
+"੧"
+],
+"numbers": [
+"ਪੰਜਵਾ",
+"ਇੱਕ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 393) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang409:11",
+"tokens": [
+"ਰਾਗੁ",
+"ਆਸਾ",
+"ਮਹਲਾ",
+"੫",
+"ਘਰੁ",
+"੧੭",
+"ਆਸਾਵਰੀ"
+],
+"numbers": [
+"ਪੰਜਵਾ",
+"ਸਤਾਰਵਾਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 409) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang411:11",
+"tokens": [
+"ਰਾਗੁ",
+"ਆਸਾ",
+"ਮਹਲਾ",
+"੯"
+],
+"numbers": [
+"ਨਾਵਾਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 411) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang431:1",
+"tokens": [
+"ਆਸਾਵਰੀ",
+"ਮਹਲਾ",
+"੫",
+"ਘਰੁ",
+"੩"
+],
+"numbers": [
+"ਪੰਜਵਾ",
+"ਤੀਜਾ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 431) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang479:7",
+"tokens": [
+"ਆਸਾ",
+"ਸ੍ਰੀ",
+"ਕਬੀਰ",
+"ਜੀਉ",
+"ਕੇ",
+"ਪੰਚਪਦੇ",
+"੯",
+"ਦੁਤੁਕੇ",
+"੫"
+],
+"numbers": [
+"ਨੌਂ",
+"ਪੰਜ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 479) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang480:31",
+"tokens": [
+"ਆਸਾ",
+"ਇਕਤੁਕੇ",
+"੪"
+],
+"numbers": [
+"ਚਾਰ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 480) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang481:44",
+"tokens": [
+"ਆਸਾ",
+"ਸ੍ਰੀ",
+"ਕਬੀਰ",
+"ਜੀਉ",
+"ਕੇ",
+"ਤਿਪਦੇ",
+"੮",
+"ਦੁਤੁਕੇ",
+"੭",
+"ਇਕਤੁਕਾ",
+"੧"
+],
+"numbers": [
+"ਅੱਠ",
+"ਸੱਤ",
+"ਇੱਕ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 481) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang492:1",
+"tokens": [
+"ਗੂਜਰੀ",
+"ਮਹਲਾ",
+"੩",
+"ਤੀਜਾ"
+],
+"numbers": [
+"ਤੀਜਾ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 492) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang537:2",
+"tokens": [
+"ਰਾਗੁ",
+"ਬਿਹਾਗੜਾ",
+"ਚਉਪਦੇ",
+"ਮਹਲਾ",
+"੫",
+"ਘਰੁ",
+"੨",
+"ਦੇ"
+],
+"numbers": [
+"ਪੰਜਵਾ",
+"ਦੂਜੇ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 537) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang541:23",
+"tokens": [
+"ਬਿਹਾਗੜਾ",
+"ਮਹਲਾ",
+"੫",
+"ਛੰਤ",
+"ਘਰੁ",
+"੧"
+],
+"numbers": [
+"ਪੰਜਵਾ",
+"ਪਹਿਲਾ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 537) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang553:2",
+"tokens": [
+"ਸਲੋਕੁ",
+"ਮਰਦਾਨਾ",
+"੧"
+],
+"numbers": [
+"ਪਹਿਲਾ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 553) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang578:37",
+"tokens": [
+"ਰਾਗੁ",
+"ਵਡਹੰਸੁ",
+"ਮਹਲਾ",
+"੧",
+"ਘਰੁ",
+"੫",
+"ਅਲਾਹਣੀਆ"
+],
+"numbers": [
+"ਪਹਿਲਾ",
+"ਪੰਜਵਾ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 578) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang582:19",
+"tokens": [
+"ਵਡਹੰਸੁ",
+"ਮਹਲਾ",
+"੩",
+"ਮਹਲਾ",
+"ਤੀਜਾ"
+],
+"numbers": [
+"ਤੀਜਾ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 582) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang604:32",
+"tokens": [
+"ਸੋਰਠਿ",
+"ਮਹਲਾ",
+"੪",
+"ਚਉਥਾ"
+],
+"numbers": [
+"ਚੌਥਾ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 604) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang631:21",
+"tokens": [
+"ਸੋਰਠਿ",
+"ਮਹਲਾ",
+"੯"
+],
+"numbers": [
+"ਨਾਵਾਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 632) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang631:29",
+"tokens": [
+"ਸੋਰਠਿ",
+"ਮਹਲਾ",
+"੯"
+],
+"numbers": [
+"ਨਾਵਾਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 632) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang631:36",
+"tokens": [
+"ਸੋਰਠਿ",
+"ਮਹਲਾ",
+"੯"
+],
+"numbers": [
+"ਨਾਵਾਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 632) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang632:6",
+"tokens": [
+"ਸੋਰਠਿ",
+"ਮਹਲਾ",
+"੯"
+],
+"numbers": [
+"ਨਾਵਾਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 632) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang632:15",
+"tokens": [
+"ਸੋਰਠਿ",
+"ਮਹਲਾ",
+"੯"
+],
+"numbers": [
+"ਨਾਵਾਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 632) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang632:24",
+"tokens": [
+"ਸੋਰਠਿ",
+"ਮਹਲਾ",
+"੯"
+],
+"numbers": [
+"ਨਾਵਾਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 632) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang632:31",
+"tokens": [
+"ਸੋਰਠਿ",
+"ਮਹਲਾ",
+"੯"
+],
+"numbers": [
+"ਨਾਵਾਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 632) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang633:3",
+"tokens": [
+"ਸੋਰਠਿ",
+"ਮਹਲਾ",
+"੯"
+],
+"numbers": [
+"ਨਾਵਾਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 632) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang633:10",
+"tokens": [
+"ਸੋਰਠਿ",
+"ਮਹਲਾ",
+"੯"
+],
+"numbers": [
+"ਨਾਵਾਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 632) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang633:19",
+"tokens": [
+"ਸੋਰਠਿ",
+"ਮਹਲਾ",
+"੯"
+],
+"numbers": [
+"ਨਾਵਾਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 632) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang633:28",
+"tokens": [
+"ਸੋਰਠਿ",
+"ਮਹਲਾ",
+"੯"
+],
+"numbers": [
+"ਨਾਵਾਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 632) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang634:1",
+"tokens": [
+"ਸੋਰਠਿ",
+"ਮਹਲਾ",
+"੯"
+],
+"numbers": [
+"ਨਾਵਾਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 632) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang636:32",
+"tokens": [
+"ਸੋਰਠਿ",
+"ਮਹਲਾ",
+"੧",
+"ਪਹਿਲਾ",
+"ਦੁਤੁਕੀ"
+],
+"numbers": [
+"ਪਹਿਲਾ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 636) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang642:15",
+"tokens": [
+"ਰਾਗੁ",
+"ਸੋਰਠਿ",
+"ਵਾਰ",
+"ਮਹਲੇ",
+"੪",
+"ਕੀ"
+],
+"numbers": [
+"ਚਉਥੇ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 642) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang664:40",
+"tokens": [
+"ਧਨਾਸਰੀ",
+"ਮਹਲਾ",
+"੩",
+"ਤੀਜਾ"
+],
+"numbers": [
+"ਤੀਜਾ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 664) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang718:8",
+"tokens": [
+"ਟੋਡੀ",
+"ਮਹਲਾ",
+"੯"
+],
+"numbers": [
+"ਨਾਵਾਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 718) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang830:32",
+"tokens": [
+"ਰਾਗੁ",
+"ਬਿਲਾਵਲੁ",
+"ਮਹਲਾ",
+"੯",
+"ਦੁਪਦੇ"
+],
+"numbers": [
+"ਨਾਵਾਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 830) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang838:61",
+"tokens": [
+"ਬਿਲਾਵਲੁ",
+"ਮਹਲਾ",
+"੧",
+"ਥਿਤੀ",
+"ਘਰੁ",
+"੧੦",
+"ਜਤਿ"
+],
+"numbers": [
+"ਪਹਿਲਾ",
+"ਦਸਵਾਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 838) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang1052:16",
+"tokens": [
+"ਮਾਰੂ",
+"ਸੋਲਹੇ",
+"੩"
+],
+"numbers": [
+"ਤੀਜਾ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 1052) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang1169:14",
+"tokens": [
+"ਬਸੰਤੁ",
+"ਮਹਲਾ",
+"੩",
+"ਤੀਜਾ"
+],
+"numbers": [
+"ਤੀਜਾ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 1169) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang1186:13",
+"tokens": [
+"ਰਾਗੁ",
+"ਬਸੰਤੁ",
+"ਹਿੰਡੋਲ",
+"ਮਹਲਾ",
+"੯"
+],
+"numbers": [
+"ਨਾਵਾਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 1186) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang1193:15",
+"tokens": [
+"ਬਸੰਤ",
+"ਕੀ",
+"ਵਾਰ",
+"ਮਹਲੁ",
+"੫"
+],
+"numbers": [
+"ਪੰਜਵਾ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 1193) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang1231:14",
+"tokens": [
+"ਰਾਗੁ",
+"ਸਾਰੰਗ",
+"ਮਹਲਾ",
+"੯"
+],
+"numbers": [
+"ਨਾਵਾਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 1231) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang1333:31",
+"tokens": [
+"ਪ੍ਰਭਾਤੀ",
+"ਮਹਲਾ₅",
+"੩"
+],
+"numbers": [
+"ਤੀਜਾ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 1333) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang1352:2",
+"tokens": [
+"ਰਾਗੁ",
+"ਜੈਜਾਵੰਤੀ",
+"ਮਹਲਾ",
+"੯"
+],
+"numbers": [
+"ਨਾਵਾਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 1352) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang1352:10",
+"tokens": [
+"ਜੈਜਾਵੰਤੀ",
+"ਮਹਲਾ",
+"੯"
+],
+"numbers": [
+"ਨਾਵਾਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 1352) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang1352:18",
+"tokens": [
+"ਜੈਜਾਵੰਤੀ",
+"ਮਹਲਾ",
+"੯"
+],
+"numbers": [
+"ਨਾਵਾਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 1352) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang1352:26",
+"tokens": [
+"ਜੈਜਾਵੰਤੀ",
+"ਮਹਲਾ",
+"੯"
+],
+"numbers": [
+"ਨਾਵਾਂ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 1352) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang1389:14",
+"tokens": [
+"ਸਵਈਏ",
+"ਮਹਲੇ",
+"ਪਹਿਲੇ",
+"ਕੇ",
+"੧"
+],
+"numbers": [
+null
+],
+"source": "Vishraam Pothi note before this title (near Ang 1389) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang1391:1",
+"tokens": [
+"ਸਵਈਏ",
+"ਮਹਲੇ",
+"ਦੂਜੇ",
+"ਕੇ",
+"੨"
+],
+"numbers": [
+null
+],
+"source": "Vishraam Pothi note before this title (near Ang 1391) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang1392:27",
+"tokens": [
+"ਸਵਈਏ",
+"ਮਹਲੇ",
+"ਤੀਜੇ",
+"ਕੇ",
+"੩"
+],
+"numbers": [
+null
+],
+"source": "Vishraam Pothi note before this title (near Ang 1392) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang1396:14",
+"tokens": [
+"ਸਵਈਏ",
+"ਮਹਲੇ",
+"ਚਉਥੇ",
+"ਕੇ",
+"੪"
+],
+"numbers": [
+null
+],
+"source": "Vishraam Pothi note before this title (near Ang 1396) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang1406:27",
+"tokens": [
+"ਸਵਈਏ",
+"ਮਹਲੇ",
+"ਪੰਜਵੇ",
+"ਕੇ",
+"੫"
+],
+"numbers": [
+null
+],
+"source": "Vishraam Pothi note before this title (near Ang 1406) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang528:18",
+"tokens": [
+"ਨਾਨਕ.",
+"ਪਤਿਤ",
+"ਪਵਿਤ",
+"ਮਿਲਿ",
+"ਸੰਗਤਿ;",
+"ਗੁਰ",
+"ਸਤਿਗੁਰ",
+"ਪਾਛੈ",
+"ਛੁਕਟੀ",
+"॥੨॥੬॥",
+"ਛਕਾ",
+"੧"
+],
+"numbers": [
+"ਇੱਕ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 536) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang541:22",
+"tokens": [
+"ਸਹਸ",
+"ਸਿਆਣਪ",
+"ਨਹ",
+"ਮਿਲੈ,",
+"ਮੇਰੀ",
+"ਜਿੰਦੁੜੀਏ;",
+"ਜਨ",
+"ਨਾਨਕ.",
+"ਗੁਰਮੁਖਿ",
+"ਜਾਤਾ",
+"ਰਾਮ",
+"॥੪॥੬॥",
+"ਛਕਾ",
+"੧"
+],
+"numbers": [
+"ਇੱਕ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 536) for the number(s) it names; the general rule for any other number in the line"
+},
+{
+"where": "ang530:30",
+"tokens": [
+"ਨਾਮੁ",
+"ਅਧਾਰੁ",
+"ਦੀਜੈ.",
+"ਨਾਨਕ",
+"ਕਉ;",
+"ਆਨਦ",
+"ਸੂਖ",
+"ਘਨੇਰੈ",
+"॥੨॥੧੨॥",
+"ਛਕੇ",
+"੨"
+],
+"numbers": [
+"ਦੋ"
+],
+"source": "Vishraam Pothi note before this title (near Ang 536) for the number(s) it names; the general rule for any other number in the line"
+}
+]
+}

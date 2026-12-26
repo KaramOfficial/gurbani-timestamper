@@ -3,7 +3,7 @@ sys.path[:0]=['/home/claude/ph','/home/claude/gurbani-timestamper/lib']
 from markers import is_marker
 TS='/home/claude/gurbani-timestamper/v5/testset'
 def audio(a):
-    for d in ['/home/claude/gts_work/audio','/home/claude/work/audio']:
+    for d in ['/home/claude/gts_work/audio','/home/claude/work/audio','/home/claude/work/audio_all']:
         p=f'{d}/ang{a}.mp3'
         if os.path.exists(p): return p
 def lines():

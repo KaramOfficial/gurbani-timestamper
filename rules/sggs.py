@@ -47,15 +47,17 @@ ORDINAL = {'੧': 'ਪਹਿਲਾ', '੨': 'ਦੂਜਾ', '੩': 'ਤੀਜਾ
            '੧੦': 'ਦਸਵਾਂ', '੧੧': 'ਗਿਆਰਵਾਂ', '੧੨': 'ਬਾਰਵਾਂ', '੧੩': 'ਤੇਰਵਾਂ',
            '੧੪': 'ਚੌਦਵਾਂ', '੧੫': 'ਪੰਦਰਵਾਂ', '੧੬': 'ਸੋਲਵਾਂ', '੧੭': 'ਸਤਾਰਵਾਂ'}
 ORDINAL_OBLIQUE = {'੧': 'ਪਹਿਲੇ', '੨': 'ਦੂਜੇ', '੩': 'ਤੀਜੇ', '੪': 'ਚਉਥੇ',
-                   '੫': 'ਪੰਜਵੇ', '੬': 'ਛੇਵੇਂ', '੭': 'ਸਤਵੇਂ', '੮': 'ਅਠਵੇਂ',
+                   '੫': 'ਪੰਜਵੇ', '੬': 'ਛੇਵੇਂ', '੭': 'ਸਤਵੇਂ', '੮': 'ਅੱਠਵੇਂ',
                    '੯': 'ਨਾਵੇਂ', '੧੦': 'ਦਸਵੇਂ', '੧੧': 'ਗਿਆਰਵੇਂ',
                    '੧੨': 'ਬਾਰਵੇਂ', '੧੩': 'ਤੇਰਵੇਂ', '੧੪': 'ਚੌਦਵੇਂ',
                    '੧੫': 'ਪੰਦਰਵੇਂ', '੧੬': 'ਸੋਲ੍ਹਵੇਂ', '੧੭': 'ਸਤਾਰਵੇਂ'}
+# ਤਿੰਨ, ਨੌਂ and ਅੱਠਵੇਂ as the Vishraam Pothi writes them (Angs 368, 390, 369), and as Baal
+# Updesh's counting list writes the cardinals.
 # (੧੬ oblique = ਸੋਲ੍ਹਵੇਂ in the owner's own words for Ang 369's
 # 'ਘਰੁ ੧੬ ਕੇ ੨' — "gharo solvein ke do"; the table previously stopped
 # at ੯ and silently fell back to the plain ordinal.)
-CARDINAL = {'੧': 'ਇੱਕ', '੨': 'ਦੋ', '੩': 'ਤੀਨ', '੪': 'ਚਾਰ', '੫': 'ਪੰਜ',
-            '੬': 'ਛੇ', '੭': 'ਸੱਤ', '੮': 'ਅੱਠ', '੯': 'ਨੌ',
+CARDINAL = {'੧': 'ਇੱਕ', '੨': 'ਦੋ', '੩': 'ਤਿੰਨ', '੪': 'ਚਾਰ', '੫': 'ਪੰਜ',
+            '੬': 'ਛੇ', '੭': 'ਸੱਤ', '੮': 'ਅੱਠ', '੯': 'ਨੌਂ',
             '੧੦': 'ਦਸ', '੧੧': 'ਗਿਆਰਾਂ', '੧੨': 'ਬਾਰਾਂ', '੧੩': 'ਤੇਰਾਂ',
             '੧੪': 'ਚੌਦਾਂ', '੧੫': 'ਪੰਦਰਾਂ', '੧੬': 'ਸੋਲਾਂ', '੧੭': 'ਸਤਾਰਾਂ'}
 SPOKEN_DIGIT = ORDINAL  # default context (kept for older imports)
@@ -68,10 +70,11 @@ CARDINAL_PREV = {'ਛਕਾ', 'ਛਕੇ', 'ਤਿਪਦਾ', 'ਤਿਪਦੇ',
 SPELLED_OBLIQUE = {'ਪਹਿਲੇ', 'ਦੂਜੇ', 'ਤੀਜੇ', 'ਚਉਥੇ', 'ਪੰਜਵੇ'}
 FEMININE_ORDINAL = {'੧': 'ਪਹਿਲੀ', '੨': 'ਦੂਜੀ', '੩': 'ਤੀਜੀ', '੪': 'ਚੌਥੀ',
                     '੫': 'ਪੰਜਵੀਂ', '੬': 'ਛੇਵੀਂ', '੭': 'ਸਤਵੀਂ', '੮': 'ਅਠਵੀਂ',
-                    '੯': 'ਨੌਵੀਂ', '੧੦': 'ਦਸਵੀਂ', '੧੧': 'ਗਿਆਰਵੀਂ',
+                    '੯': 'ਨਾਵੀਂ', '੧੦': 'ਦਸਵੀਂ', '੧੧': 'ਗਿਆਰਵੀਂ',
                     '੧੨': 'ਬਾਰਵੀਂ', '੧੩': 'ਤੇਰਵੀਂ', '੧੪': 'ਚੌਦਵੀਂ',
                     '੧੫': 'ਪੰਦਰਵੀਂ', '੧੬': 'ਸੋਲਵੀਂ', '੧੭': 'ਸਤਾਰਵੀਂ'}
 FEMININE_PREV = {'ਗਉੜੀ', 'ਪੂਰਬੀ'}
+# ੯ feminine is ਨਾਵੀਂ, as the Vishraam Pothi spells it for ਗਉੜੀ ੯ (Ang 337), in line with ਨਾਵਾਂ.
 
 
 def _clean_prev(w):
@@ -80,23 +83,36 @@ def _clean_prev(w):
     w = unicodedata.normalize('NFC', w)
     return ''.join(ch for ch in w if ch not in STRIP)
 
-def spoken_form(bare, prev=None, prev2=None, nxt=None):
-    """Sung form of a bare digit string, or None if it is not sung.
-    Rules settled with the owner + audio, 2026-11-27 (see the edge-cases
-    registry: karamofficial.github.io/gurbani-edge-cases)."""
+def read_digit(bare, prev=None, prev2=None, nxt=None):
+    """(sung form, reason) of a bare digit string written in a title; form None when it is
+    not read. Raises rules.reading.Unread when no rule covers it (never a silent default).
+    Rules settled with the owner + audio, 2026-11-27, and checked note by note against the
+    Vishraam Pothi, 2026-12-26 (rules/READING_RULES.md, tests/pothi_notes.json)."""
+    from rules.reading import Unread
     p, p2, nx = _clean_prev(prev), _clean_prev(prev2), _clean_prev(nxt)
+    def need(table, why):
+        f = table.get(bare)
+        if f is None:
+            raise Unread(f'{bare} after {p!r}: {why} has no form for this number')
+        return f, why
     if p2 == 'ਘਰੁ' and p in (ORDINAL.get(bare), ORDINAL_OBLIQUE.get(bare)):
-        return None  # ਘਰੁ ਦੂਜਾ ੨: the digit twin of a spelled ordinal after ਘਰੁ is not sung
+        return None, 'twin of a spelled ordinal after ਘਰੁ, not read (pothi Ang 23; recording)'
     if p == 'ਕੇ':
         if p2 in SPELLED_OBLIQUE:
-            return None  # unsung set-number (ਸਵਈਏ ਮਹਲੇ ਪਹਿਲੇ ਕੇ ੧)
-        return CARDINAL.get(bare)  # ਵਾਰ ਕਬੀਰ ਜੀਉ ਕੇ ੭ = ਸੱਤ; ਘਰੁ ੬ ਕੇ ੩ = ਤਿੰਨ
+            return None, 'set number after a spelled ordinal and ਕੇ, not read (pothi Angs 1389-1406)'
+        return need(CARDINAL, 'number after ਕੇ is a count')
     if p in CARDINAL_PREV:
-        return CARDINAL.get(bare)
+        return need(CARDINAL, 'number after a tuk-count noun is a count')
     if p == 'ਮਹਲੇ':
-        return ORDINAL_OBLIQUE.get(bare) or ORDINAL.get(bare)
+        return need(ORDINAL_OBLIQUE, 'ordinal after ਮਹਲੇ takes the oblique form')
     if p in FEMININE_PREV:
-        return FEMININE_ORDINAL.get(bare)  # ਗਉੜੀ ੧੧ = ਗਿਆਰਵੀਂ (feminine)
-    if p == 'ਘਰੁ' and nx == 'ਕੇ':
-        return ORDINAL_OBLIQUE.get(bare) or ORDINAL.get(bare)  # ਘਰੁ ਛੇਵੇਂ ਕੇ…
-    return ORDINAL.get(bare)
+        return need(FEMININE_ORDINAL, 'ordinal after a feminine raag name is feminine')
+    if p == 'ਘਰੁ' and nx in ('ਕੇ', 'ਦੇ'):
+        return need(ORDINAL_OBLIQUE, 'ਘਰੁ N before ਕੇ/ਦੇ takes the oblique form (pothi Ang 537)')
+    return need(ORDINAL, 'number in a title gives a position: ordinal')
+
+
+def spoken_form(bare, prev=None, prev2=None, nxt=None):
+    """Sung form of a bare digit string, or None if it is not sung (read_digit without
+    the reason). Raises rules.reading.Unread for a number no rule covers."""
+    return read_digit(bare, prev, prev2, nxt)[0]

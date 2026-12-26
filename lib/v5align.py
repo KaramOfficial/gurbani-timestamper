@@ -41,6 +41,7 @@ import numpy as np
 
 from refine import load_audio, sung_forms, syllable_weight, SR
 from markers import is_marker
+from refine import silent
 
 HOP = 0.01
 NEG = -1e9
@@ -772,7 +773,7 @@ def plan_repeats(data, rules):
     rates = []
     sp_all = []
     for L in lines:
-        sp = [x for x in L["words"] if not is_marker(x["word"]) and x.get("start") is not None]
+        sp = [x for x in L["words"] if not silent(x) and x.get("start") is not None]
         sp_all.append(sp)
         sg = sung_forms(sp, rules) if sp else []
         for x, s_ in zip(sp, sg):
@@ -833,7 +834,7 @@ def _trim_end(lv, s, e, db=20.0, minrun=0.05, pad=0.02):
     return ne if ne - s >= 0.08 else e
 
 
-def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_curves=True, pins=None, F=None, refrains=None):
+def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_curves=True, pins=None, F=None, refrains=None, stem=None):
     """Align every line of one job. data: the V4 final (app_data shape).
     pins: {(line index, word index): start} from a person (overrides);
     those starts are kept. Returns (new_data, report)."""
@@ -841,10 +842,12 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
     pins = pins or {}
     F = F if F is not None else Features(wav)
     d = json.loads(json.dumps(data))
+    from rules.reading import annotate
+    annotate(d, rules.__name__.rsplit('.', 1)[-1], stem=stem)  # what is read: the reading layer
     lines = d["lines"]
     spoken = []
     for L in lines:
-        sp = [k for k, x in enumerate(L["words"]) if not is_marker(x["word"]) and x.get("start") is not None]
+        sp = [k for k, x in enumerate(L["words"]) if not silent(x) and x.get("start") is not None]
         spoken.append(sp)
     # Ang pace from V4 (seconds per weight unit), robust median per line
     rates = []
@@ -883,7 +886,7 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
             lastw = ws[-1]
             e_last = max(0.3, syllable_weight(sung[-1]) * ang_pace) if sung[-1] else 0.5
             if lastw["end"] - lastw["start"] > max(w["repeat_min"], 4 * e_last) and any(
-                    is_marker(x["word"]) for x in L["words"]):
+                    silent(x) for x in L["words"]):
                 rep = [x for x in sung if x]
                 rep_end = lastw["end"]
                 lastw["end"] = round(lastw["start"] + 1.5 * e_last, 2)
@@ -896,7 +899,7 @@ def align_job(data, wav, sess, rules, w=None, v4=None, sentinel=True, report_cur
             # each refrain word rides as an extra word between the last
             # written word and the next line, so the last word keeps only
             # its own sound
-            mk = max(k for k, x in enumerate(L["words"]) if is_marker(x["word"]))
+            mk = max(k for k, x in enumerate(L["words"]) if silent(x))
             # the refrain is sung right after the marker: a written word after
             # it (ਸੁਧੁ closing a Vaar) is sung after the refrain
             pos = sum(1 for k in sp if k < mk)
@@ -1260,7 +1263,7 @@ def fix_line_cuts(data, sess, rules, F, w=None, only=None, skip=(), log=None):
     to leave alone (refrains, repeats)."""
     w = dict(W, **(w or {}))
     lines = data["lines"]
-    spoken = [[k for k, x in enumerate(L["words"]) if not is_marker(x["word"]) and x.get("start") is not None]
+    spoken = [[k for k, x in enumerate(L["words"]) if not silent(x) and x.get("start") is not None]
               for L in lines]
     sungs = [sung_forms(L["words"], rules) for L in lines]
     rates = []
@@ -1338,7 +1341,7 @@ def _park(lines):
     for L in lines:
         last = None
         for x in L["words"]:
-            if is_marker(x["word"]):
+            if silent(x):
                 if x.get("sung"):
                     last = x["end"]
                     continue
@@ -1375,7 +1378,7 @@ def misplaced_first_line(data, rules, ratio=0.5):
     lines = data["lines"]
     rates, first = [], None
     for li, L in enumerate(lines):
-        sp = [x for x in L["words"] if not is_marker(x["word"]) and x.get("start") is not None]
+        sp = [x for x in L["words"] if not silent(x) and x.get("start") is not None]
         if not sp:
             continue
         sg = [s for s in sung_forms(sp, rules)]
@@ -1400,14 +1403,14 @@ def align_in_previous(data, li, prev_data, prev_wav, sess, rules, w=None, F=None
     recording) or None."""
     plines = prev_data["lines"]
     last = max((i for i, L in enumerate(plines)
-                if any(not is_marker(x["word"]) for x in L["words"])), default=None)
+                if any(not silent(x) for x in L["words"])), default=None)
     if last is None:
         return None
     L = json.loads(json.dumps(data["lines"][li]))
     dur = len(prev_wav) / SR
     pl = plines[last]
-    t_last = max(x["start"] for x in pl["words"] if not is_marker(x["word"]))
-    sp = [x for x in L["words"] if not is_marker(x["word"])]
+    t_last = max(x["start"] for x in pl["words"] if not silent(x))
+    sp = [x for x in L["words"] if not silent(x)]
     # spread the line over the previous recording's tail as its rough V4
     t0 = t_last + 0.6
     step = max(0.2, (dur - t0) / max(1, len(sp)))

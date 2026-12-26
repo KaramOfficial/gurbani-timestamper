@@ -10,6 +10,7 @@ from sgap import sgap
 from vstart import vstart,opens_vowel
 from phon import sounds
 from markers import is_marker
+from refine import silent
 import os as _os,sys as _sys
 _sys.path.insert(0,_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','..')))
 from rules.sggs import spoken_form
@@ -21,7 +22,7 @@ def stop_after_vowel(w):
     """A vowel word whose next sound is a stop (ਆਪਿ, ਇਕ, ਅਧਾਰਾ): the stop's closure is a dip of its own just after the
     vowel, so a dip there doesn't mark where the word starts (Japji ਜਾਣੈ ਆਪੁ: the ਆ was before the dip)."""
     x=sounds(w); return len(x)>1 and x[1][0] in STOPS
-def words(L): return [w for w in L['words'] if not is_marker(w['word'])]
+def words(L): return [w for w in L['words'] if not silent(w)]
 def sgap_pass(F,lines,key,log):
     n=0
     for li,L in enumerate(lines):
@@ -49,22 +50,25 @@ def vstart_pass(F,lines,key,log):
     return n
 DIGITS=set('੦੧੨੩੪੫੬੭੮੯')
 def unsung_digit(ws,k):
-    """True for a bare title number (not a ॥N॥ marker) that the granth rules leave unsung."""
-    b=''.join(c for c in ws[k]['word'] if c not in '।॥;,.')
-    if not b or not all(c in DIGITS for c in b) or is_marker(ws[k]['word']): return False
-    g=lambda j: ws[j]['word'] if 0<=j<len(ws) else None
-    return spoken_form(b,g(k-1),g(k-2),g(k+1)) is None
+    """True for a token the reading layer says is not read (rules/reading.annotate marks it read=False)."""
+    return ws[k].get('read') is False
 def unsung_pass(F,lines,key,log):
-    """An unsung title number gets no time. The model gave it the tail of the word before (ਕੇ held long, or the
+    """Since 26 Dec the reading layer (rules/reading.py) runs in v5align, so a fresh run gives unread tokens no
+    time and this pass finds nothing; it stays as the check and repair for output saved before that (round 4's
+    v6fast files that r5_apply starts from). Returns how many it repaired.
+    An unsung title number gets no time. The model gave it the tail of the word before (ਕੇ held long, or the
     second half of ਦੂਜਾ), or, where the voiced stretch is a word of its own, it pushed the words before it one word
     left (1392:27: ਤੀਜੇ's last vowel was given to ਕੇ). The word before takes the number's time; if that word's start
     then sits inside unbroken singing while a break followed by a fresh onset lies just after it, the start moves to
     that onset and the word before it ends at the break. The number keeps zero length at the word's end."""
+    from rules.reading import annotate
+    annotate({'lines':lines},'sggs',stem=f'ang{key}' if isinstance(key,int) else key)
     n=0; fr=lambda t:int(round(t*100))
     for li,L in enumerate(lines):
         ws=L['words']
         for k in range(1,len(ws)):
             if not unsung_digit(ws,k): continue
+            if ws[k]['end']-ws[k]['start']<=0.005: continue  # already holds no time (v5align with the reading layer)
             d=ws[k]; d.pop('sung',None)
             j=k-1
             while j>=0 and is_marker(ws[j]['word']): j-=1

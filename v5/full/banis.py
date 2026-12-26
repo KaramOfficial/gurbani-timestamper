@@ -121,6 +121,8 @@ def main():
             fix_windows(stem, lines)
             n_rep = fix_end_repeat(stem, lines)
             full = V.load_audio(mp3); rules = get_rules(os.environ.get('GTS_GRANTH') or granth)
+            from rules.reading import annotate
+            annotate({'lines': lines}, rules.__name__.rsplit('.', 1)[-1], stem=stem)  # the reading layer, with this Bani's overrides
             # long Banis run in pieces of ~20 min, cut at line starts (one 4-hour run does not fit in memory)
             pieces, cur = [], []
             for ln in lines:

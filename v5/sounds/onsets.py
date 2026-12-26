@@ -11,6 +11,7 @@ def ends_fric(word):
     x=[c for c,o in sounds(word) if not o]
     return bool(x) and x[-1] in ('s','z')
 from markers import is_marker
+from refine import silent
 SRC,DST=sys.argv[1],sys.argv[2]; os.makedirs(DST,exist_ok=True)
 HSTEP=os.environ.get('HSTEP','1')=='1'; SSTEP=os.environ.get('SSTEP','1')=='1'
 
@@ -68,7 +69,7 @@ for f in sorted(glob.glob(f'{SRC}/ang*.v5.json')):
     if not os.path.exists(f'{cfg.FEAT}/ang{a}.feat.npz'): shutil.copy(f,DST); continue
     F=cfg.feat(a); D=json.load(open(f)); vo=F.voiced.astype(bool); prev_end=0.0; lastw=None
     for li,L in enumerate(D['lines']):
-        W=[w for w in L['words'] if not is_marker(w['word'])]
+        W=[w for w in L['words'] if not silent(w)]
         for k,w in enumerate(W):
             s=w['start']; pe=W[k-1]['end'] if k else prev_end
             if HSTEP and k and w['word'].startswith('ਹ') and s-pe<=.35 and not ends_fric(W[k-1]['word']):

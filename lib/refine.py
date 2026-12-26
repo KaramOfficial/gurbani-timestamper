@@ -39,6 +39,11 @@ try:
     from markers import is_marker
 except ImportError:  # imported as lib.refine
     from lib.markers import is_marker
+import sys as _sys
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _REPO not in _sys.path:
+    _sys.path.append(_REPO)
+from rules.reading import read_line, silent
 
 SR = 16000
 HOP = 0.01   # 10 ms frames
@@ -200,41 +205,20 @@ def syllable_weight(word):
 
 
 def sung_forms(words, rules=None):
-    """The sung form of each written token of one line: digits through
-    the granth grammar, ੴ and ਮਃ expanded, markers None."""
+    """The sung form of each written token of one line, from the reading layer
+    (rules/reading.py, the one place that decides what is read): None for verse markers and
+    for tokens that are not read. A token annotate() already marked keeps that answer (it
+    carries the line's overrides). A number no rule covers stops here: no default reading."""
+    granth = (rules.__name__.rsplit('.', 1)[-1] if rules is not None else 'sggs')
+    rd = read_line([w["word"] for w in words], granth)
     out = []
-    bare = lambda s: "".join(c for c in unicodedata.normalize("NFC", s) if c not in _PUNCT)
-    for j, w in enumerate(words):
-        tok = w["word"]
-        if is_marker(tok):
+    for w, r in zip(words, rd):
+        if w.get("read") is False:
             out.append(None)
-            continue
-        b = bare(tok)
-        if b and all(c in "੦੧੨੩੪੫੬੭੮੯" for c in b):
-            sung = None
-            if rules is not None:
-                prev = words[j - 1]["word"] if j >= 1 else None
-                prev2 = words[j - 2]["word"] if j >= 2 else None
-                nxt = words[j + 1]["word"] if j + 1 < len(words) else None
-                sung = rules.spoken_form(b, prev=prev, prev2=prev2, nxt=nxt)
-            out.append(sung or "ਪੰਜਵਾ")  # unknown digit: a typical ordinal's weight
-        elif b and b[-1] in "੦੧੨੩੪੫੬੭੮੯" and b.rstrip("੦੧੨੩੪੫੬੭੮੯"):
-            # digits written onto a word (ਦੇਵਗੰਧਾਰੀ੫): the word, then the digit
-            # sung as its own ordinal (ਦੇਵਗੰਧਾਰੀ ਪੰਜਵਾ)
-            head = b.rstrip("੦੧੨੩੪੫੬੭੮੯")
-            dig = b[len(head):]
-            sung = None
-            if rules is not None:
-                prev2 = words[j - 1]["word"] if j >= 1 else None
-                nxt = words[j + 1]["word"] if j + 1 < len(words) else None
-                sung = rules.spoken_form(dig, prev=head, prev2=prev2, nxt=nxt)
-            out.append(head + " " + (sung or "ਪੰਜਵਾ"))
-        elif b == "ਮਃ":
-            out.append("ਮਹਲਾ")
-        elif b == "ੴ":
-            out.append("ਇਕ ਓਅੰਕਾਰ")
+        elif w.get("sung") and r.form is not None:
+            out.append(w["sung"])
         else:
-            out.append(b)
+            out.append(r.form)
     return out
 
 
@@ -263,7 +247,7 @@ def _letters(word):
 
 
 def _spoken_idx(words):
-    return [k for k, w in enumerate(words) if not is_marker(w["word"])]
+    return [k for k, w in enumerate(words) if not silent(w)]
 
 
 def valley_edges(strip, a, b, clear_db):
@@ -610,7 +594,7 @@ def _park_markers(lines):
     for line in lines:
         last_end = None
         for w in line["words"]:
-            if is_marker(w["word"]):
+            if silent(w):
                 if last_end is not None:
                     w["start"] = w["end"] = last_end
             elif w.get("start") is not None:
@@ -651,7 +635,7 @@ def apply_decisions(data, decisions):
             nws = d["lines"][nl - 1]["words"]
             nws[dec["next_k"]]["start"] = t
         for w in ws[k + 1:]:
-            if is_marker(w["word"]):
+            if silent(w):
                 w["start"] = w["end"] = t
             else:
                 break

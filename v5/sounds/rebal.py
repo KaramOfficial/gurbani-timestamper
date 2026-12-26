@@ -8,6 +8,7 @@ import json,os,glob,shutil,sys,re,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import cfg
 from markers import is_marker
+from refine import silent
 import v5align as V
 from crest import crests,sylrange
 from phon import sounds
@@ -20,7 +21,7 @@ for f in glob.glob(f'{SRC}/ang*.v5.json'):
         shutil.copy(f,f'{DST}/'); continue
     d=json.load(open(f)); F=cfg.feat(a); hs=F.hiss
     for li,L in enumerate(d['lines']):
-        ws=[w for w in L['words'] if not is_marker(w['word'])]
+        ws=[w for w in L['words'] if not silent(w)]
         if len(ws)<2 or ws[0]['start']<.2 or ws[-1]['end']*100>len(F.v)-30: continue
         C=crests(F,ws[0]['start']-.1,ws[-1]['end']+.1,5.0); C2=crests(F,ws[0]['start']-.1,ws[-1]['end']+.1,float(os.environ.get('SOFTPROM','3')))
         if STEP1:

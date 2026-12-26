@@ -4,6 +4,7 @@ import json,os,glob,shutil,sys,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import cfg
 from markers import is_marker
+from refine import silent
 import v5align as V
 from crest import crests,sylrange
 from phon import sounds
@@ -51,7 +52,7 @@ def _main():
         d=json.load(open(f'{cfg.BASE}/ang{a}.v5.json'))
         for L,p in zip(d['lines'],P):
             if not p: continue
-            ws=[w for w in L['words'] if not is_marker(w['word'])]
+            ws=[w for w in L['words'] if not silent(w)]
             if len(ws)!=len(p) or any(x[1] is None for x in p): continue
             lv=[(w['start'],w['end']) for w in ws]; ph=[(x[1],x[2]) for x in p]
             t0=min(lv[0][0],ph[0][0])-.05; t1=max(lv[-1][1],ph[-1][1])+.05

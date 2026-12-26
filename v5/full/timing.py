@@ -150,7 +150,7 @@ def main():
         refr = V.find_refrains(d, prev)
         d, reps = V.plan_repeats(d, rules)
         refr.update(reps)
-        o, rep = align_safe(d, wav, S, rules, pins=pins, F=F, refrains=refr)
+        o, rep = align_safe(d, wav, S, rules, pins=pins, F=F, refrains=refr, stem=f'ang{a}')
         mis = V.misplaced_first_line(d, rules)
         if mis is not None and a > 1 and os.path.exists(f'{adir}/ang{a-1}.mp3') \
                 and os.path.exists(os.path.join(lpdir, f'ang{a-1}.lp.npz')):

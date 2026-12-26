@@ -27,6 +27,8 @@ import json, os, re, sys
 import numpy as np, librosa
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
 from markers import is_marker as _is_marker
+from refine import silent
+from rules.reading import annotate
 
 _arg = sys.argv[1]
 STEM = f"ang{_arg}" if _arg.isdigit() else _arg
@@ -61,6 +63,7 @@ def acoustic_offset(t_from, t_to):
     return None
 
 d = json.load(open(f'output/{STEM}.v5.json'))
+annotate(d, os.environ.get('GTS_GRANTH', 'sggs'), stem=STEM)  # the reading layer decides what holds time
 old = json.loads(json.dumps(d))
 
 for od in OVERRIDES_DIRS:
@@ -74,7 +77,7 @@ for od in OVERRIDES_DIRS:
         print(f'applied overrides from {ov_path}')
         break
 
-def is_marker(w): return _is_marker(w['word'])
+def is_marker(w): return silent(w)  # verse markers and tokens the reading layer leaves unread
 marker_fixes = []
 for li, line in enumerate(d['lines']):
     ws = line['words']

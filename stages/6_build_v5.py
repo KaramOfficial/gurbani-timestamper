@@ -94,7 +94,7 @@ _prev_v3 = -10.0
 for _i, _w in enumerate(W):
     t = _w['v3']
     _new = None
-    if _w['fa'] is not None and not is_marker(_w['word']):
+    if _w['fa'] is not None and not is_marker(_w['word']) and _w.get('read') is not False:
         for run in reversed(_quiet_runs(t - 2.6, t + 0.05)):
             if run[1] / 100.0 < _prev_v3 - 0.02: continue
             O = _onset_after(run)

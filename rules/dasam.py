@@ -24,3 +24,13 @@ def spoken_form(bare, prev=None, prev2=None, nxt=None):
     raise NotImplementedError(
         "Dasam Granth digit grammar is not settled yet — "
         "see the module docstring for the method.")
+
+
+def read_digit(bare, prev=None, prev2=None, nxt=None):
+    """Only what the owner has said: ਪਾਤਸ਼ਾਹੀ ੧੦ is read ਪਾਤਸ਼ਾਹੀ ਦਸਵੀਂ (2026-11-27).
+    Every other Dasam number stops the run until it is settled."""
+    from rules.reading import Unread
+    p = ''.join(c for c in (prev or '') if c not in '।॥;,.·—-() ')
+    if bare == '੧੦' and p in ('ਪਾਤਸਾਹੀ', 'ਪਾਤਿਸਾਹੀ', 'ਪਾਤਸ਼ਾਹੀ'):
+        return 'ਦਸਵੀਂ', "owner: ਪਾਤਸ਼ਾਹੀ ੧੦ is read ਦਸਵੀਂ, feminine like ਪਾਤਸ਼ਾਹੀ (2026-11-27)"
+    raise Unread(f'{bare} after {prev!r}: Dasam Granth numbers are not settled yet')
