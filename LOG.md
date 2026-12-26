@@ -123,11 +123,12 @@ Newest first. See [GUIDE.md](GUIDE.md) for how each step is run.
 - 26 Dec: boundary audit (v5/audit). A frame classifier of this voice (log-mel + level lanes, MLP, trained on word-start/end middles of 160 non-test Angs from live data) scores every start cut: the 80 ms before should sound like the end of the word before (or a gap), the 80 ms after like the start of the word; searches +-0.4 s for the best cut; plus singing left in gaps. Test: catches 1370:27/28 (t84) and 1374:12 (t86) within 0.07 s, 1368 ਸੁਨੁਹੋ (gap singing, real t65 = checker 5ead157f), 23/34 wrong t65 starts; flags 14/341 approved right starts at gain>=1 (2/341 at >=3). On r5 (t90): 335,222 boundaries; strict (gain>=3) 4,885 flagged: A consonant after a pause left in word before 1,425; B consonant with no break left in word before 1,234; C last syllable after an inner stop given to next word 534; D vowel word's first vowel left in word before 292; E vowel word starting in the pause 318; other 1,082; 55 gaps with singing. 30 random passed boundaries read: 28 right, 2 doubtful. Bani tracks: classifier doesn't fit (other recording/bitrate). Page: https://claude.ai/artifact/PjDaCybZtAPnp3zu96K8Kq (20 lines, db ticks).
 - 26 Dec, Karam: Ang 23:21 ਸਿਰੀਰਾਗੁ ਮਹਲਾ ੧ ਘਰੁ ਦੂਜਾ ੨: one ਦੂਜਾ is sung; live gave its ਜਾ to ੨ (ਦੂਜਾ 180.95–181.67, ੨ 181.67–182.19; sound: ਦੂ 180.95–181.6, ਜਾ 181.67–182.19). Text prep (rules/sggs.py spoken_form): after ਘਰੁ, a digit twin of a spelled ordinal is not sung; after ਮਹਲਾ it stays sung twice (Ang 14, heard). Census: these are the only two such titles in the Granth; none in the Banis. Needs Ang 23's model output (Mac) for the next full version: expected ਦੂਜਾ 180.95–182.19, ੨ unsung. Audit addition v5/audit/unsung.py: 74 words with almost no singing in their span (class H, 3 on the page), 2 digit twins.
 
-## Dec 26: reading rules from the books, silent title numbers (reader t91)
+## Dec 26: round r6, reading rules from the books, silent title numbers (reader t91)
 Read Baal Updesh and the Vishraam Pothi (rules/READING_RULES.md). Every title-number rule in them was already in
 rules/sggs.py, and the recording agrees at every doubled ordinal. One gap: a number the rules leave unsung still
 held time from the model (lib/refine.sung_forms gives it "ਪੰਜਵਾ" weight). Census of all Angs and Banis: 6 lines
 (23:21 ਘਰੁ ਦੂਜਾ ੨, and ਸਵਈਏ ਮਹਲੇ … ਕੇ N on 1389, 1391, 1392, 1396, 1406). New step 0 after the main loop
 (steps.unsung_pass): the word before takes the number's time; at 1392:27 ਕੇ had been pushed one word left and now
 starts at its own burst. Applied to round 4 output: 11 words on those 6 lines change, the other 418,669 are the
-same as r5. None of the 6 lines is in Karam's regression set. Live as reader t91.
+same as r5. None of the 6 lines is in Karam's regression set. This dataset is round r6 (rounds/r6/REPORT.md),
+live as reader t91.

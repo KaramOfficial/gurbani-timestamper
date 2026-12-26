@@ -151,6 +151,19 @@ and 99:12.
 - On the 62 Angs checked, t65 has 39 such words and round 4 fixes 34. 1368 is fixed in the full
   run, because the model output for every Ang is on the Mac.
 
+## 7a. After the full run: one pipeline, versions r5 and r6 (25–26 Dec)
+
+- **t85, t86 (25 Dec):** the ਸ-after-silence step on the Angs, then the Banis (Karam's "Jyo plays the s from son").
+- **t89 (26 Dec):** the vowel-start step (1374:12 ਲੇਇ ਉਸਾਸ). 59 Ang and 9 Bani moves were wrong: the dip was a stop
+  inside the word (ਆਪਿ).
+- **r5, t90 (26 Dec):** one pipeline, run on everything: round 4 + ਸ after a short silence + vowel start that skips a
+  stop after the vowel. Took back the 68 wrong moves. rounds/r5/REPORT.md.
+- **r6, t91 (26 Dec):** r5 + silent title numbers. Karam's 23:21 ਘਰੁ ਦੂਜਾ ੨ and the books (Baal Updesh, Vishraam
+  Pothi) showed a number that isn't read still held time; 6 lines fixed, nothing else moved. rounds/r6/REPORT.md,
+  rules/READING_RULES.md.
+- **Boundary audit (26 Dec):** a sound classifier checks every word join (v5/audit); 4,885 of 335,222 joins
+  flagged, clearest examples on Karam's marking page.
+
 ## 8. How the checking changed
 
 1. **Karam's ear on a fixed test set (19–20 Dec).** 23 lines he timed himself, then 114 lines with a
@@ -211,7 +224,8 @@ and 99:12.
 | t65 (live) | 318 | 52 of 674 | 777 of 881 |
 | Round 3b | 318 | 33 (31 Angs) | — |
 | Round 4, ownership | 318 | 6 of 721 | 670 of 721 |
-| Round 4 + ਹ/ਸ rules (full run) | 321 | 8 of 881 | 825 of 881 |
+| Round 4 + ਹ/ਸ rules (full run, t84) | 321 | 8 of 881 | 825 of 881 |
+| r5 (t90) and r6 (t91) | — | — | 825 of 881, none worse than t84 |
 
 Approved cuts grew as Karam marked more pages, so the later counts are out of a larger total.
 
