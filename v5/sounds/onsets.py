@@ -34,7 +34,7 @@ def bstart(F,s,lo):
     if si-b0<5 or not F.sil[max(0,b0-3):b0].any(): return None
     return b0/100
 from sgap import SGAP
-from steps import sgap_pass,vstart_pass
+from steps import unsung_pass,sgap_pass,vstart_pass
 VSTEP=os.environ.get('VSTEP','1')=='1'; plog=[]
 def hstart(F,s,pe,ws,we,frac=None):
     """Where a ਹ word starts. After a silence: where the sound first rises to its level. Otherwise the ਹ is the
@@ -106,6 +106,7 @@ for f in sorted(glob.glob(f'{SRC}/ang*.v5.json')):
         if W and 'start' in L: L['start']=min(L['start'],W[0]['start'])
         if W: lastw=W[-1]; prev_end=W[-1]['end']
     # round r5: the passes after the main loop (steps.py), in order
+    n=unsung_pass(F,D['lines'],a,plog)
     if SGAP: n=sgap_pass(F,D['lines'],a,plog)
     if VSTEP: n=vstart_pass(F,D['lines'],a,plog)
     json.dump(D,open(f'{DST}/ang{a}.v5.json','w'),ensure_ascii=False)
