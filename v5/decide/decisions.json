@@ -210,6 +210,30 @@
    "why": "the ਰ starts where the voice returns after the closure of ਤ",
    "at": "2026-12-26T17:10:46Z",
    "sample": "random sample of doubtful cuts, 26 Dec"
+  },
+  {
+   "ang": 201,
+   "line": 9,
+   "k": 3,
+   "edge": "s",
+   "word": "ਇਸਨਾਂਨਾ",
+   "t": 55.89,
+   "keep": false,
+   "by": "claude",
+   "why": "Karam's note on the audit page (26 Dec): both cuts work, my guess is a bit better",
+   "at": "2026-12-26T21:55:00Z"
+  },
+  {
+   "ang": 202,
+   "line": 8,
+   "k": 4,
+   "edge": "s",
+   "word": "ਆਸਨ",
+   "t": 50.13,
+   "keep": false,
+   "by": "claude",
+   "why": "Karam's note on the audit page (26 Dec): both cuts work, my guess is a bit better",
+   "at": "2026-12-26T21:55:00Z"
   }
  ]
 }
