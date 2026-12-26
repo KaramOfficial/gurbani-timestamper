@@ -78,6 +78,8 @@ def ang_rows(a, D, F, LP):
 if __name__ == '__main__':
     M = pickle.load(open(sys.argv[1], 'rb')); DATA, PAT, OUT = sys.argv[2:5]; os.makedirs(OUT, exist_ok=True)
     for a in map(int, sys.argv[5:]):
+        if os.path.exists(f'{OUT}/ang{a}.json') and not os.environ.get('FORCE'):
+            continue  # done earlier: a stopped run resumes where it left off
         D = json.load(open(f'{DATA}/{PAT.format(a=a)}')); F, LP = probs(M, a)
         rows = ang_rows(a, D, F, LP)
         json.dump(rows, open(f'{OUT}/ang{a}.json', 'w'), ensure_ascii=False)

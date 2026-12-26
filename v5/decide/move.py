@@ -3,6 +3,7 @@ Classes, from my reading of 46 doubtful strips (26 Dec; verdicts in v5/decide/SA
   start-earlier  the next word's first sound sits before its cut (a hiss, a hum, a vowel before its stop)
   start-later    the word before still sounds after the cut (its last syllable, a release, a held vowel)
   line-end       singing goes on after a line's last cut (a held vowel, a final s or kh)
+                 (but not when the stretch is unvoiced and the word starts with ਰ ਲ ਵ ਨ ਮ: that is breath)
   line-start     a line's first word sounds before its cut: moved only when that stretch is voiced, or the
                  word starts with a hiss (ਸ ਹ ਖ ...); a hiss before a voiced first sound is breath
 Never moved: a word starting with ਹ (its start follows the owner's ਹ rules, which the model does not
@@ -14,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(os.path.j
 sys.path[:0] = [f'{R}/v5/audit', f'{R}/v5/sounds', f'{R}/lib', R]
 from rules.reading import annotate, silent
 HISS = {'s', 'h', 'T'}
+VOICED_CONS = {'r', 'l', 'v', 'n', 'y'}
 
 
 def klass(r):
@@ -56,6 +58,8 @@ def move_ang(a, D, rows, F, log, classes):
             continue
         if c == 'line-start' and fs not in HISS and voiced_share(F, r['best'], r['cut']) < .3:
             continue
+        if c == 'start-earlier' and fs in VOICED_CONS and voiced_share(F, r['best'], r['cut']) < .3:
+            continue  # a ਰ ਲ ਵ ਨ ਮ is voiced: an unvoiced stretch before it is breath (blind sample, 26 Dec)
         old = x['start']; x['start'] = round(r['best'], 2)
         if k > 0:
             p = W[k - 1]
