@@ -13,6 +13,7 @@ HEADS={1:["A. A consonant after a pause, left in the word before","After a silen
 4:["D. A vowel word's first vowel, left in the word before","A word like ਅਪਨੈ or ਉਤਰੁ: its first vowel comes before the pause of its stop (ਪ, ਤ), and the cut sits after that pause. I guess the start where that vowel begins."],
 5:["E. A vowel word starting inside the pause before it","The word starts at the start of the silence instead of where its vowel begins. Small, but it adds silence before the word. I guess the start at the vowel."],
 6:["F. Singing left in a gap between words","A stretch of singing sits in a gap that no word covers, so it never plays or highlights. I guess which word it belongs to."],
+8:["H. A written word with almost no singing in its span","74 words like these: the cut leaves the word's own vowel to the next word, or the word isn't sung where its cut is. I have no sure guess; hold the strip on a cut to set it, or leave a note."],
 7:["G. The vowel-start step that is live (12 words)","Live since t89/t90, from your ਲੇਇ ਉਸਾਸ. None of your marked lines test it, so these are for your ear. Top strip: before the step. Lower strip: live now."]}
 # (part, ang, line, word index k of the word whose start moves, new start, note)
 P=[(1,1050,21,None,186.49,"The ਸ hiss of ਸਾਲਾਹੀ (0.4 s after the pause) plays at the end of ਸਚੁ."),
@@ -34,11 +35,15 @@ P=[(1,1050,21,None,186.49,"The ਸ hiss of ਸਾਲਾਹੀ (0.4 s after the p
 (6,1296,32,'end',443.9,"About 0.9 s of singing in the gap after ਘੁਮੇ. I guess it is the end of ਘੁਮੇ."),
 (7,1374,12,None,None,"Your ਲੇਇ ਉਸਾਸ: ਉਸਾਸ 132.21 → 132.50."),
 (7,624,4,None,None,"ਇਸਨਾਨਾ 18.04 → 18.33."),
+(8,1081,11,None,None,"ਹੈ has only its ਹ breath (0.3 s); its vowel seems to sit after the cut, at the start of ਨਾਹੀ."),
+(8,506,25,None,None,"ਸਾ has only its ਸ hiss; its ਾ seems to sit after the cut, at the start of ਵੇਲਾ."),
+(8,481,1,None,None,"ਇਹ sits at the very start of the recording, 0 to 0.22 s, with only a hiss in it. It may be sung at the end of Ang 480's recording."),
 (7,934,2,None,None,"ਉਸਾਰੇ 12.81 → 13.10. ਜੋ and ਉ sound alike, so my sound check couldn't confirm this one.")]
 FL={(r['a'],r['l'],r['B']):r for r in json.load(open('/home/claude/gts_work/audit/r5_flagged.json'))}
 L=[]
 for part,a,l,which,new,note in P:
-    if part==7: now=ws(line(R4,a,l)); gu=ws(line(LIVE,a,l))
+    if part==8: now=ws(line(LIVE,a,l)); gu=None
+    elif part==7: now=ws(line(R4,a,l)); gu=ws(line(LIVE,a,l))
     else:
         now=ws(line(LIVE,a,l)); gu=copy.deepcopy(now)
         if which=='end':
@@ -50,15 +55,16 @@ for part,a,l,which,new,note in P:
             k=[i for i in range(len(now)) if now[i][0]==which][0] if which else min(range(1,len(now)),key=lambda k:abs(now[k][1]-new) if abs(now[k][1]-new)<.6 else 9)
             gu[k][1]=round(new,2)
             if gu[k-1][2]>=now[k][1]-.06 or gu[k-1][2]>new: gu[k-1][2]=round(new,2)
-    diff=[k for k in range(len(now)) if abs(now[k][1]-gu[k][1])>.005 or abs(now[k][2]-gu[k][2])>.005]
-    assert diff,(a,l)
-    t0=round(max(0.0,min(now[0][1],gu[0][1])-.3),2); t1=round(max(now[-1][2],gu[-1][2])+.3,2)
+    G_=gu or now
+    diff=[k for k in range(len(now)) if abs(now[k][1]-G_[k][1])>.005 or abs(now[k][2]-G_[k][2])>.005]
+    assert diff or gu is None,(a,l)
+    t0=round(max(0.0,min(now[0][1],G_[0][1])-.3),2); t1=round(max(now[-1][2],G_[-1][2])+.3,2)
     F=cfg.feat(a); v=F.v[int(t0*100):int(t1*100)]; env=[int(x) for x in np.clip((v+30)/50*100,0,100)][::2]
     clip=f'clips/a{a}_{l}.mp3'
     subprocess.run(['ffmpeg','-loglevel','error','-y','-i',f'{AUDIO}/ang{a}.mp3','-ss',str(t0),'-t',str(round(t1-t0,2)),'-ac','1','-ar','22050','-b:a','64k',f'{OUT}/{clip}'],check=True)
     text=json.load(open(f'{LIVE}/ang{a}.v6fast.json'))['lines'][l-1].get('text','')
-    mv='; '.join(f"{now[k][0].rstrip('.;,')} {'start' if abs(now[k][1]-gu[k][1])>.005 else 'end'} {now[k][1] if abs(now[k][1]-gu[k][1])>.005 else now[k][2]:.2f} → {gu[k][1] if abs(now[k][1]-gu[k][1])>.005 else gu[k][2]:.2f}" for k in diff)
-    L.append(dict(part=part,kind=HEADS[part][0][:1],ang=a,line=l,text=text,label='I think this is off' if part!=7 else 'Live now',note=note+' Moves: '+mv+'.',clip=clip,t0=t0,t1=t1,env=env,now=now,guess=gu,diff=diff,fade=False))
+    mv='; '.join(f"{now[k][0].rstrip('.;,')} {'start' if abs(now[k][1]-G_[k][1])>.005 else 'end'} {now[k][1] if abs(now[k][1]-G_[k][1])>.005 else now[k][2]:.2f} → {G_[k][1] if abs(now[k][1]-G_[k][1])>.005 else G_[k][2]:.2f}" for k in diff)
+    L.append(dict(part=part,kind=HEADS[part][0][:1],ang=a,line=l,text=text,label='I think this is off' if part!=7 else 'Live now',note=note+(' Moves: '+mv+'.' if mv else ''),clip=clip,t0=t0,t1=t1,env=env,now=now,guess=gu,diff=diff,fade=False))
     print(part,a,l,mv)
 t=open('/home/claude/scr/risk_tpl.html').read()
 t=t.replace('<title>Timestamper: risky lines in round 4</title>','<title>Timestamper: audit of the live timings</title>')

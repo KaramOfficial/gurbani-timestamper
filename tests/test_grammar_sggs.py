@@ -16,6 +16,8 @@ from rules.sggs import spoken_form
 # (digit, prev, prev2, next, expected sung form)
 CASES = [
     ("੫", "ਮਹਲਾ", None, None, "ਪੰਜਵਾ"),        # position: which Guru
+    ("੨", "ਦੂਜਾ", "ਘਰੁ", None, None),           # ਘਰੁ ਦੂਜਾ ੨: sung once, ੨ silent (Ang 23, Karam)
+    ("੧", "ਪਹਿਲਾ", "ਮਹਲਾ", None, "ਪਹਿਲਾ"),      # ਮਹਲਾ ਪਹਿਲਾ ੧: sung twice (Ang 14)
     ("੯", "ਮਹਲਾ", None, None, "ਨਾਵਾਂ"),         # 9th Guru = Naawan (classical)
     ("੧", "ਮਰਦਾਨਾ", None, None, "ਪਹਿਲਾ"),       # Mardana salok set 1
     ("੩", "ਸੋਲਹੇ", None, None, "ਤੀਜਾ"),         # Solhe = Mahalla Teeja's

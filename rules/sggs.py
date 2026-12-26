@@ -31,8 +31,12 @@ STRIP = set('।॥;,.·—-()੦੧੨੩੪੫੬੭੮੯₀₁₂₃₄₅�
 #    Singular nouns only ever take ੧; plurals never do. ਮਾਲਾ is NOT in
 #    this set: ਮਾਲਾ ੫ = ਪੰਜਵਾ (position in the garland series; owner's
 #    ear verdict 2026-11-27, Ang 216 — the Granth's only ਮਾਲਾ title).
-#  * A spelled ordinal followed by its digit twin is sung TWICE
-#    (ਮਹਲਾ ਪਹਿਲਾ ੧ = "ਪਹਿਲਾ ਪਹਿਲਾ", heard on Ang 14).
+#  * A spelled ordinal followed by its digit twin is sung TWICE after ਮਹਲਾ
+#    (ਮਹਲਾ ਪਹਿਲਾ ੧ = "ਪਹਿਲਾ ਪਹਿਲਾ", heard on Ang 14), but ONCE after ਘਰੁ:
+#    ਘਰੁ ਦੂਜਾ ੨ = "ਘਰੁ ਦੂਜਾ", the ੨ silent (Karam's ear, 2026-12-26, Ang 23
+#    line 21; the sound shows one ਦੂਜਾ, which the old split gave half to ੨).
+#    These are the Granth's only two spelled-ordinal + digit-twin titles, and
+#    the Nitnem Banis have none (census of the live data, 2026-12-26).
 #  * Digit after ਕੇ: UNSUNG set-number when ਕੇ follows a spelled oblique
 #    ordinal (ਸਵਈਏ ਮਹਲੇ ਪਹਿਲੇ ਕੇ ੧) or ਜੀਉ (ਵਾਰ ਕਬੀਰ ਜੀਉ ਕੇ ੭) — nothing is
 #    heard after ਕੇ in the audio. When ਕੇ follows a bare digit
@@ -81,6 +85,8 @@ def spoken_form(bare, prev=None, prev2=None, nxt=None):
     Rules settled with the owner + audio, 2026-11-27 (see the edge-cases
     registry: karamofficial.github.io/gurbani-edge-cases)."""
     p, p2, nx = _clean_prev(prev), _clean_prev(prev2), _clean_prev(nxt)
+    if p2 == 'ਘਰੁ' and p in (ORDINAL.get(bare), ORDINAL_OBLIQUE.get(bare)):
+        return None  # ਘਰੁ ਦੂਜਾ ੨: the digit twin of a spelled ordinal after ਘਰੁ is not sung
     if p == 'ਕੇ':
         if p2 in SPELLED_OBLIQUE:
             return None  # unsung set-number (ਸਵਈਏ ਮਹਲੇ ਪਹਿਲੇ ਕੇ ੧)
