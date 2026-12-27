@@ -132,3 +132,23 @@ held time from the model (lib/refine.sung_forms gives it "ਪੰਜਵਾ" weigh
 starts at its own burst. Applied to round 4 output: 11 words on those 6 lines change, the other 418,669 are the
 same as r5. None of the 6 lines is in Karam's regression set. This dataset is round r6 (rounds/r6/REPORT.md),
 live as reader t91.
+
+## Dec 27: the Banis' text checked against their recordings (reader t97)
+Karam: Kirtan Sohila's text lacked the first verse of the ਰੱਖਿਆ ਦੇ ਸਬਦ, so its opening was wrongly aligned; "figure out if
+there are any such issues with other Baanis"; "Rest fix the text in the baani"; Jaap Sahib's ending stays "in verse marker".
+- New check, v5/audit/bani_text.py: hears a whole Bani once and lays its consonants beside the page's. All nine read start to end.
+- **Kirtan Sohila**: 0-87 s are two saloks, ਸਿਰ ਮਸ੍ਤਕ ਰਖੵਾ ... ॥੫੨॥ (Ang 1358) and ਘੋਰ ਦੁਖੵੰ ... ॥੧੮॥ (Ang 1355). Six lines added
+  from Gursevak's Ang text (80 -> 86 lines), timed with banis.py on Sohila's own model output (made in the cloud, 4 min).
+  The first shabad's lines 1-4 (30-93 s before) are now at 87.0-105.3 s; every line after them is as it was.
+  LINE_STARTS is empty: the text does its job now.
+- **Sukhmani Sahib**: 10.9-153.7 s is the ਗੁਰਦੇਵ salok and ਏਹੁ ਸਲੋਕੁ ਆਦਿ ਅੰਤਿ ਪੜਣਾ (Ang 262, same recording). Eleven lines
+  added with Ang 262's live timings (2027 -> 2038). 0-10.3 s is the previous Bani's last line (the joined Ang) and stays out,
+  as do Thiti after 14638 s and So Dar after Japji's 2843 s.
+- **Jaap Sahib**: last line on its first singing (2451.0-2455.0, cuts carried from the second singing by matching the two);
+  ॥੧੯੯॥ holds the couplet again and the full Fateh, 2455.83-2470.28. END_REPEATS now has the unwritten words too.
+- Asa di Vaar: two bindis were a private-use letter (ਸੰਤੋਖੀੲਂੀ, ਗੁਰਸਿਖਂੀ), now as on Angs 466 and 450. Japji, Anand, Rehraas,
+  Chaupai, Tav Prasad and Asa: nothing missing, nothing extra.
+- Seen, not changed: Japji's ਐਸਾ ਨਾਮੁ ਨਿਰੰਜਨੁ (Ang 3 line 30) is about 2.5 s late in the Bani file; Ang 3 has it right.
+- **Next full run**: take the Bani text files from the Checker's data/<bani>/ as they are now; an old copy in $W/banis has
+  the old text (delete it so banis.py fetches again). Bani line numbers moved: Sohila +6, Sukhmani +11.
+

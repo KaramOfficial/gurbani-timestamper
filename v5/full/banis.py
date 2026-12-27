@@ -16,22 +16,23 @@ BANIS = [('japji-sahib', 'japji_sahib', 'sggs'), ('jaap-sahib', 'jaap_sahib', 'd
          ('asa-di-vaar', 'asa_di_vaar', 'sggs')]
 # where the recording sings a Bani's first lines, when the source's (V4) line windows are wrong:
 # {stem: [start of line 1, line 2, ...]} in seconds, the last entry where the next line starts.
-# Kirtan Sohila's recording opens with two saloks that are not in its text (0-85 s); its lines 1-4
-# are sung from 87 s (heard on the sound picture, Dec 21).
-LINE_STARTS = {'kirtan_sohila': [87.0, 91.1, 96.7, 101.0, 106.0]}
+# Empty since Dec 27: Kirtan Sohila's entry stood in for two saloks its text lacked; the text has them now.
+LINE_STARTS = {}
 # a Bani's last lines sung again (the Bani-end repeat: words on the first singing, the second
 # singing folded into the closing verse marker, as SGGS's last line on Ang 1430):
-# {stem: (number of last lines, [start of the first of them, ..., end of the last], (repeat start, end))}
-# Jaap Sahib's closing couplet (॥੧੯੯॥) is sung twice; then the full Fateh, which is not in the
-# text, is spoken (2465.6 s to the end) and stays with no word (heard on the model's letters, Dec 22).
-END_REPEATS = {'jaap_sahib': (2, [2446.2, 2450.8, 2455.6], (2455.6, 2465.4))}
+# {stem: (number of last lines, [start of the first of them, ..., end of the last], (repeat start, end),
+#         unwritten words after the repeat)}
+# Jaap Sahib's closing couplet (॥੧੯੯॥) is sung twice, then the full Fateh, which is not in the text:
+# the marker holds both (Karam, Dec 27: "we fixed by putting it in verse marker").
+END_REPEATS = {'jaap_sahib': (2, [2446.2, 2450.8, 2455.6], (2455.8, 2470.3),
+                              'ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖਾਲਸਾ ਵਾਹਿਗੁਰੂ ਜੀ ਕੀ ਫਤਹ')}
 
 
 def fix_end_repeat(stem, lines):
     """Put a Bani's repeated last lines on their first singing (END_REPEATS)."""
     if stem not in END_REPEATS:
         return None
-    n, starts, _ = END_REPEATS[stem]
+    n, starts = END_REPEATS[stem][:2]
     for i, L in enumerate(lines[-n:]):
         a, b = L['start'], L['end']
         na, nb = starts[i], starts[i + 1]
@@ -144,7 +145,7 @@ def main():
                     from markers import is_marker
                     r0, r1 = END_REPEATS[stem][2]
                     ws = [x for L in pc[-n_rep:] for x in L['words'] if not is_marker(x['word'])]
-                    refr[len(pc) - 1] = {'words': [s_ for s_ in V.sung_forms(ws, rules) if s_],
+                    refr[len(pc) - 1] = {'words': [s_ for s_ in V.sung_forms(ws, rules) if s_] + END_REPEATS[stem][3].split(),
                                          'span': (round(r0 - off, 2), round(r1 - off, 2))}
                 po, pr = T.align_safe(d2, wav, S, rules, F=V.Features(wav), refrains=refr)
                 for x in po['lines']:

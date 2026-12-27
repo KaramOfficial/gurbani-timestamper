@@ -86,7 +86,10 @@ W=$W OUT=v6fast_new V4D=$V4D ANGS="92 956" BANIS=0 v5/run/run_v6fast.sh
 ```
 
 Output: `$W/$OUT/ang<N>.v5.json` (+ `.rep.json`, the per-word report), Banis in
-`$W/${OUT}_banis/`. A failed Ang leaves `ang<N>.error.json`. The settings are fixed in
+`$W/${OUT}_banis/`. A failed Ang leaves `ang<N>.error.json`.
+`banis.py` keeps its own copy of each Bani's text in `$W/banis/`: delete a Bani's json there after its
+text changes in the Checker (Sohila and Sukhmani did on Dec 27), or the run times the old text.
+`v5/audit/bani_text.py` tells whether a Bani's page holds all that its recording sings. The settings are fixed in
 `run_v6fast.sh`: `GTS_W='{"fast": 1}'` (the Fast pass), `GTS_CLAMP=1`, `GTS_GRANTH=sggs`.
 
 After a run of chosen Angs, make the folder whole again with the live files for the rest:
