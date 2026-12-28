@@ -62,7 +62,7 @@ def apply_ang(a, D, cuts, log):
             continue
         W = [w for w in L['words'] if not silent(w) and w.get('start') is not None]
         for (k, edge), (word, t, by) in sorted(c.items()):
-            if k >= len(W) or W[k]['word'] != word:
+            if k >= len(W) or W[k]['word'].rstrip(';,.') != word.rstrip(';,.'):  # vishraam marks aside
                 log.append(dict(a=a, l=li + 1, k=k, edge=edge, by=by, skipped='text differs')); continue
             x = W[k]; key = 'start' if edge == 's' else 'end'
             old = x[key]
