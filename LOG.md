@@ -152,3 +152,20 @@ there are any such issues with other Baanis"; "Rest fix the text in the baani"; 
 - **Next full run**: take the Bani text files from the Checker's data/<bani>/ as they are now; an old copy in $W/banis has
   the old text (delete it so banis.py fetches again). Bani line numbers moved: Sohila +6, Sukhmani +11.
 
+
+## Dec 28: words that hold a silence inside them (Jaap, Tav Prasad, Chaupai, Rehraas)
+Karam, Dec 27: "I see Jaap Sahib has issues with words in timestamper"; Dec 28 on the fix: "Put it live".
+- **Cause**: the timer took any silence of 0.2-0.3 s for the space between two words. Slow singing goes silent before a stop
+  letter inside a word too: ਚੱ|ਤ੍ਰ, ਤ੍ਵ|ਪ੍ਰਸਾਦਿ, ਨਮਸ|ਤ੍ਵੰ, ਅ|ਕਾਸ. The Angs' text has no ੱ, so it showed only in the Dasam Banis.
+  The sound model also never writes ੱ (0 of about 140 words), and the timer asked for one.
+- **Fix**: v5align/fastalign weights `hold` (longest silence a word may hold before an inner stop letter, 0.45 s) and `hold_cost`
+  (2 per model frame, nothing before a letter written double), GTS_UNHEARD=1 (ੱ not asked of the model). All off by default, so
+  the Angs' runs are as before. `v5/full/bani_hold.py` then takes from that run only the starts that land closer to where the
+  model hears the word's first letter, and starts a word at its short first syllable (ਅ|ਕਾਸ) when that sat with the word before.
+- **Against live**: starts moved Jaap 61 (49 lines), Rehraas 19, Chaupai 5, Tav Prasad 3; none lands further from the model's
+  mark. Starts more than 0.3 s off: Jaap 67 -> 34 of 2,235 (most of the rest are ਹੈਂ, which the model marks late), Rehraas
+  32 -> 25, Chaupai 16 -> 12, Tav Prasad 6 -> 3. Kirtan Sohila: nothing to gain, not touched. Not heard by ear.
+- **Tried and dropped**: a held silence of any length up to 0.6 s with no cost (short words reached over real pauses); moving every
+  ਅ word off the sound before a silence (moved 120 good starts by 0.1 s).
+- **Still off**: the ਤ੍ਵਪ੍ਰਸਾਦਿ of ਭਗਵਤੀ ਛੰਦ, Jaap 1356.5 s (sung at 1357.1).
+- **Not tried on the Angs**: turning `hold` on there needs a run compared with live first.

@@ -60,13 +60,18 @@ def _tokens():
     return _TOK
 
 
+# letters the sound model never writes: in the Dasam Banis and Rehraas (about 140 words spelled with ੱ) it wrote ੱ
+# 0 times, so asking for one only buys a penalty. Set by the caller (banis.py) for texts that hold them.
+UNHEARD = set("ੱ") if os.environ.get("GTS_UNHEARD") else set()
+
+
 def tokenize(sung):
     """Greedy longest-piece tokenization of a sung form (same pieces and
     rule as stage 5). A space starts a new word piece (ੴ -> two words)."""
     toks, tid = _tokens()
     ids = []
     for part in unicodedata.normalize("NFC", sung).split():
-        w = "".join(c for c in part if unicodedata.category(c)[0] in "LM")
+        w = "".join(c for c in part if unicodedata.category(c)[0] in "LM" and c not in UNHEARD)
         pos, first = 0, True
         while pos < len(w):
             best, bl = None, 0
@@ -94,7 +99,7 @@ def spellings(sung, limit=6):
     toks, tid = _tokens()
     out = [[]]
     for part in unicodedata.normalize("NFC", sung).split():
-        w = "".join(c for c in part if unicodedata.category(c)[0] in "LM")
+        w = "".join(c for c in part if unicodedata.category(c)[0] in "LM" and c not in UNHEARD)
 
         @lru_cache(maxsize=None)
         def rec(pos, fst):
@@ -316,6 +321,8 @@ W = dict(
     break_back=3.0,  # s: how far before the next line's V4 start to look for the breath
     break_letter=2.0,  # weight of the next line's first letter right after a candidate breath  # s: quiet run between lines that closes a line's region (0: off)
     letter_cues=1,  # 1: start cues follow the word's first letter (first_class)
+    hold=0.0,       # s: longest silence a word may hold before a stop letter inside it (ਚੱ|ਤ੍ਰ, ਨਮਸ|ਤ੍ਵੰ, ਅ|ਕ੍ਰਿਸੈ); 0 = off (inner_hold)
+    hold_cost=0.0,  # per 40 ms model frame of that silence
     dip=1.0,        # level dip inside voicing (nasal / liquid onset: ਮ ਨ ਲ ਵ ...)
     closure=0,      # 1: a stop-initial word takes its closure (see closure_start)
 )
@@ -418,6 +425,48 @@ def merge_word_start(lp):
     return out
 
 
+def inner_hold(sung):
+    """True when a stop letter (ਕ ਚ ਟ ਤ ਪ ...) or a doubled letter (ੱ) stands inside the word, after
+    its first letter. The mouth closes for it, so slow singing goes silent there, inside the word."""
+    seen = False
+    for c in unicodedata.normalize("NFC", sung or ""):
+        if seen and (c in STOPS or c == "\u0A71"):
+            return True
+        if unicodedata.category(c)[0] == "L" and c != "\u0A74":
+            seen = True
+    return False
+
+
+def after_addak(sung):
+    """For each piece of tokenize(sung): True when the letter it opens on is written doubled (ੱ before it):
+    the spelling itself says the voice stops there."""
+    toks, _ = _tokens()
+    w = "".join(c for c in unicodedata.normalize("NFC", sung or "") if unicodedata.category(c)[0] in "LM")
+    dbl, n = set(), 0
+    for c in w:
+        if c == "\u0A71":
+            dbl.add(n)
+        if c not in UNHEARD:
+            n += 1
+    out, pos = [], 0
+    for t in tokenize(sung):
+        out.append(pos in dbl); pos += len(toks[t].lstrip("\u2581"))
+    return out
+
+
+def drop_short_runs(m, max_s):
+    """The mask without its runs of max_s or less."""
+    out, i, need = m.copy(), 0, int(round(max_s / HOP))
+    while i < len(m):
+        j = i
+        while j < len(m) and m[j]:
+            j += 1
+        if j > i and j - i <= need:
+            out[i:j] = False
+        i = max(j, i + 1)
+    return out
+
+
 def anchors_mask(F, a, b, run_s):
     """Frames in [a, b) inside a quiet run of run_s or more."""
     q = F.quiet[a:b]
@@ -497,6 +546,9 @@ class Line:
         self.cv = c(F.voiced)
         self.cq = c(F.quiet)
         self.ca = np.r_[0, np.cumsum(self.anch.astype(float))]
+        # a word with a stop letter inside may hold that letter's silence (w["hold"])
+        self.held = [bool(w.get("hold")) and inner_hold(s_) for s_ in sung]
+        self.ca_hold = np.r_[0, np.cumsum(drop_short_runs(self.anch, w["hold"]).astype(float))] if any(self.held) else self.ca
         # word-start evidence: the model marks a word's first letter with a
         # "▁" piece. A span that holds another word's start spike past its
         # own opening has swallowed the start of the next word (or the end
@@ -567,7 +619,8 @@ class Line:
         # hard rules
         core = self.cv[b_] - self.cv[a_]
         quiet = self.cq[b_] - self.cq[a_]
-        anch = self.ca[np.maximum(b_ - 1, a_)] - self.ca[np.minimum(a_ + 1, b_)]
+        ca = self.ca_hold if self.held[k] else self.ca
+        anch = ca[np.maximum(b_ - 1, a_)] - ca[np.minimum(a_ + 1, b_)]
         bad = (~ok) | (core * HOP < w["core"]) | (quiet > 0.5 * d) | (anch > 0)
         if k in self.pins:
             bad = bad | (np.abs(a - self.pins[k]) > 1)

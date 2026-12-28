@@ -89,7 +89,9 @@ Output: `$W/$OUT/ang<N>.v5.json` (+ `.rep.json`, the per-word report), Banis in
 `$W/${OUT}_banis/`. A failed Ang leaves `ang<N>.error.json`.
 `banis.py` keeps its own copy of each Bani's text in `$W/banis/`: delete a Bani's json there after its
 text changes in the Checker (Sohila and Sukhmani did on Dec 27), or the run times the old text.
-`v5/audit/bani_text.py` tells whether a Bani's page holds all that its recording sings. The settings are fixed in
+`v5/audit/bani_text.py` tells whether a Bani's page holds all that its recording sings. After a Bani run,
+`v5/full/bani_hold.py` (usage in its head) mends words cut at a silence inside them (ਚੱ|ਤ੍ਰ, ਤ੍ਵ|ਪ੍ਰਸਾਦਿ, ਅ|ਕਾਸ): Jaap, Tav Prasad,
+Chaupai and Rehraas went live through it on Dec 28, so a new run of those four needs it too. The settings are fixed in
 `run_v6fast.sh`: `GTS_W='{"fast": 1}'` (the Fast pass), `GTS_CLAMP=1`, `GTS_GRANTH=sggs`.
 
 After a run of chosen Angs, make the folder whole again with the live files for the rest:

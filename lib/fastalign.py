@@ -450,6 +450,8 @@ def _breath_split(F, a0, T, idx, starts, ends, w, nlet, sung=None, pace=0.25):
         nk = idx[n + 1]
         if nlet[k] >= w["fast_breath_word"] or ends[k] - starts[k] < 3:
             continue
+        if w.get("hold") and sung is not None and V.inner_hold(sung[k]):
+            continue
         # only a pair that looks wrong by its lengths: this word well over what its letters take
         # and the next well under (one took the other's sound); good pairs are never touched
         if w["fast_split_flag"]:
@@ -513,10 +515,11 @@ def fast_line(F, sess, sung, a0, a1, pace, w):
     minf = max(1, int(round(w["fast_min_letter"] / sh)))
     # states: gap blank, then per word its tokens (chains) with optional
     # in-word blanks, then a gap blank
-    st_tok, st_word, st_gap, loop, skip_src = [], [], [], [], []
+    st_tok, st_word, st_gap, loop, skip_src, st_piece = [], [], [], [], [], []
     last_tok_end = None  # index of the previous token chain's last state
 
-    def add(t, k, gap, lp_, sk=-1):
+    def add(t, k, gap, lp_, sk=-1, j=-1):
+        st_piece.append(j)
         st_tok.append(t); st_word.append(k); st_gap.append(gap); loop.append(lp_); skip_src.append(sk)
 
     add(blank, -1, True, True)
@@ -527,7 +530,7 @@ def fast_line(F, sess, sung, a0, a1, pace, w):
                 add(blank, k, False, True)
             sk = last_tok_end if (last_tok_end is not None and prev_tok != t) else -1
             for c in range(minf):
-                add(t, k, False, c == minf - 1, sk if c == 0 else -1)
+                add(t, k, False, c == minf - 1, sk if c == 0 else -1, j)
             last_tok_end = len(st_tok) - 1
             prev_tok = t
         add(blank, -1, True, True)
@@ -551,7 +554,26 @@ def fast_line(F, sess, sung, a0, a1, pace, w):
         k_ = st_word[s_]
         if k_ >= 0 and not is_tok[s_] and nlet[k_] >= w["fast_breath_word"]:
             ok_wall[s_] = True
+    E0 = E
     E = np.where(wall[:, None] & ~ok_wall[None, :], NEG, E)
+    if w.get("hold"):
+        # the silence of a stop letter inside a word (ਚੱ|ਤ੍ਰ, ਨਮਸ|ਤ੍ਵੰ, ਤ੍ਵ|ਪ੍ਰਸਾਦਿ): the in-word blank just
+        # before that letter may cross a silence of up to w["hold"] s
+        wide = V.drop_short_runs(np.repeat(wall, max(1, int(round(ratio)))), w["hold"])[::max(1, int(round(ratio)))][:M]
+        # the cost per frame keeps a word from reaching over a silence unless its letters are really there;
+        # a doubled letter (ੱ) writes that silence, so it costs nothing
+        hc = np.full(S, np.inf)
+        dbl = {k: V.after_addak(sung[k]) for k in idx}
+        for s_ in range(S - 1):
+            k_ = st_word[s_]
+            if k_ >= 0 and not is_tok[s_] and is_tok[s_ + 1] and st_word[s_ + 1] == k_:
+                if st_piece[s_ + 1] < len(dbl[k_]) and dbl[k_][st_piece[s_ + 1]]:
+                    hc[s_] = 0.0
+                elif toks_[st_tok[s_ + 1]].lstrip("\u2581")[:1] in V.STOPS:
+                    hc[s_] = w["hold_cost"]
+        E = np.where(wall[:, None] & np.isfinite(hc)[None, :] & ~wide[:, None], E0 - np.where(np.isfinite(hc), hc, 0), E)
+        # and no word, long ones included, crosses a longer silence: that is the pause between two words
+        E = np.where(wide[:, None] & ~st_gap[None, :], NEG, E)
     dp = np.full(S, NEG)
     dp[0] = E[0, 0]
     dp[1] = E[0, 1]
