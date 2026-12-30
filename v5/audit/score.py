@@ -16,7 +16,7 @@ def join(F,c,lo,hi):
     if any(F.breath[j] or F.quiet[j] for j in seg): return 'breath'
     if min(F.v[j] for j in seg)<F.v[c]-10: return 'dip'
     return 'unbroken'
-for a in map(int,sys.argv[5:]):
+for a in [int(x) if x.isdigit() else x for x in sys.argv[5:]]:
     D=json.load(open(f'{DATA}/{PAT.format(a=a)}')); F,LP=probs(a); n=len(LP); res=[]
     G=LP[:,CI['gap']]
     for li,W in ang_words(D):

@@ -2,7 +2,7 @@
 usage: train.py LIVE_DIR OUT.pkl ANG..."""
 import sys,json,pickle,random,numpy as np
 from common import *
-LIVE,OUT=sys.argv[1],sys.argv[2]; angs=[int(a) for a in sys.argv[3:]]
+LIVE,OUT=sys.argv[1],sys.argv[2]; angs=[int(a) if a.isdigit() else a for a in sys.argv[3:]]
 X=[];Y=[]
 for a in angs:
     F=cfg.feat(a); L=mel(f'{AUDIO}/ang{a}.mp3'); V=frames(L,F); n=len(V)
