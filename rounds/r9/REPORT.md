@@ -26,3 +26,8 @@ Banis have no approved cuts but today's page finals, which hold. Read by me: 14 
 ## Still open
 Rehraas ਦੂਖ ਰੋਗ: the kh hiss ends 2457.88 and r begins 2457.89, the live cut; "kharog" then "arog" not found.
 Japji ਨਾਨਕ (pauri 38 salok) ends on a breath: a held end, not moved (trimmed ends were turned down on Dec 22).
+
+## Published (Dec 30, ~18:45 UTC, on Karam's "Put it live")
+Checker 1f17c3ea (nine Bani files and their reader files); reader code unchanged (t129). Live check: Rehraas ਦੇਦਾ ਰਹੈ
+476.17. No approved Bani cuts exist but today's page finals (ear checks are all Angs). Rollback: checker af3b2f14.
+Review page of the least certain moves: https://claude.ai/artifact/XZ1MDf2dsfXSWDzGz6WTLE (16 lines).

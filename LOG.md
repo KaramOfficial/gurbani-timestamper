@@ -178,3 +178,4 @@ syllable back, from the sound alone: 109 starts on the Angs, 22 in the Banis, no
   wrong -> no move onto a final stop's release before a vowel word); ਹ starts earlier onto a pause; model start before
   ਰ ਲ ਵ ਨ ਮ; ੧੦ = ਦਸਵੀਂ in Dasam titles; pins in ticks.json and choices.json. 563 starts on 432 Angs, none worse. Not live.
 - Dec 30 ~18:20 UTC: r8 LIVE (checker af3b2f14, reader code t129 unchanged; rollback checker 9d8434ba).
+- Dec 30 ~18:45 UTC: r9 Bani sound pairs LIVE (checker 1f17c3ea, rollback af3b2f14; reader code t129).
