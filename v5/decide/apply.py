@@ -20,18 +20,23 @@ def owner_cuts():
     import data
     from markers import is_marker
     TS = os.path.join(R, 'v5', 'testset')
-    marks = collections.defaultdict(list)          # (a, l) -> [(words, cuts or None)]
+    marks = collections.defaultdict(list)          # (a, l) -> [(words, cuts or None, source)]
     for e in json.load(open(f'{TS}/testset.json'))['original']:
-        marks[(e['ang'], e['line'])].append(([tuple(w) for w in e['final']], None))
-    for t in json.load(open(f'{TS}/ticks.json')).values():
+        marks[(e['ang'], e['line'])].append(([tuple(w) for w in e['final']], None, 'final'))
+    for key, t in json.load(open(f'{TS}/ticks.json')).items():
         ws = [tuple(w) for w in t['words'] if not is_marker(w[0])]
-        marks[(t['ang'], t['line'])].append((ws, {tuple(c) for c in t['cuts']} if 'cuts' in t else None))
+        marks[(t['ang'], t['line'])].append((ws, {tuple(c) for c in t['cuts']} if 'cuts' in t else None, key))
     for k, v in data.lines().items():
-        marks[k].append((v['words'], v['cuts']))
+        marks[k].append((v['words'], v['cuts'], 'hand'))
+    # where his marks disagree, the one he picked on a review page (choices.json: "ang:line" -> source)
+    CH = os.path.join(TS, 'choices.json')
+    for key, src in (json.load(open(CH)) if os.path.exists(CH) else {}).items():
+        a, l = map(int, key.split(':'))
+        marks[(a, l)] = [m for m in marks[(a, l)] if m[2] in (src, 'hand')]
     out = collections.defaultdict(dict)
     for key, ms in marks.items():
         times = collections.defaultdict(list)
-        for ws, cuts in ms:
+        for ws, cuts, _ in ms:
             for k, (w, s, e) in enumerate(ws):
                 for edge, t in (('s', s), ('e', e)):
                     if cuts is None or (k, edge) in cuts:

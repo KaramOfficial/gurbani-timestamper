@@ -174,3 +174,6 @@ Karam, Dec 27: "I see Jaap Sahib has issues with words in timestamper"; Dec 28 o
 Karam, 30 Dec: Ang 1087 ਚਖਾ late (friend's screenshot). The fast aligner since 20 Dec takes a stop's closure inside a
 word for the gap between words (ਚ|ਖਾ). v5/decide/firstsyl.py (in apply.py, before the pins) gives the brief first
 syllable back, from the sound alone: 109 starts on the Angs, 22 in the Banis, no approved cut worse. rounds/r8/REPORT.md.
+- Dec 30, later: his marks on both listen pages folded into r8 (14 of 15 first-syllable moves right; Rehraas ਸੰਤਾਪ ਉਤਰੇ
+  wrong -> no move onto a final stop's release before a vowel word); ਹ starts earlier onto a pause; model start before
+  ਰ ਲ ਵ ਨ ਮ; ੧੦ = ਦਸਵੀਂ in Dasam titles; pins in ticks.json and choices.json. 563 starts on 432 Angs, none worse. Not live.

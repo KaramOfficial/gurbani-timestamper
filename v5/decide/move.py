@@ -3,11 +3,13 @@ Classes, from my reading of 46 doubtful strips (26 Dec; verdicts in v5/decide/SA
   start-earlier  the next word's first sound sits before its cut (a hiss, a hum, a vowel before its stop)
   start-later    the word before still sounds after the cut (its last syllable, a release, a held vowel)
   line-end       singing goes on after a line's last cut (a held vowel, a final s or kh)
-                 (but not when the stretch is unvoiced and the word starts with ਰ ਲ ਵ ਨ ਮ: that is breath)
   line-start     a line's first word sounds before its cut: moved only when that stretch is voiced, or the
                  word starts with a hiss (ਸ ਹ ਖ ...); a hiss before a voiced first sound is breath
-Never moved: a word starting with ਹ (its start follows the owner's ਹ rules, which the model does not
-know), a line end moving earlier, a line start moving later, and every cut the owner set (apply.py pins
+A word starting with ਹ moves only earlier, and only onto a pause: where the 0.1 s before the model's start
+holds no voice, its start is where the h begins (Karam's after-a-silence rule; his tick on 575:19, 30 Dec).
+Before a ਰ ਲ ਵ ਨ ਮ the model's start is taken over an unvoiced stretch too (his picks on 1063:18 and 1170:21,
+30 Dec; until then those 237 moves were left out as breath).
+Never moved: a ਹ start later, a line end moving earlier, a line start moving later, and every cut the owner set (apply.py pins
 them after this step).
 usage: move.py DOUBT_DIR IN_DIR OUT_DIR ANG...   (files ang<N>.v6fast.json)"""
 import sys, os, json, collections
@@ -55,11 +57,11 @@ def move_ang(a, D, rows, F, log, classes):
             continue
         fs = first_sound(x['word'])
         if fs == 'h':
-            continue
+            b = int(round(r['best'] * 100))
+            if c not in ('start-earlier', 'line-start') or F.voiced[max(b - 10, 0):b].mean() >= .2:
+                continue
         if c == 'line-start' and fs not in HISS and voiced_share(F, r['best'], r['cut']) < .3:
             continue
-        if c == 'start-earlier' and fs in VOICED_CONS and voiced_share(F, r['best'], r['cut']) < .3:
-            continue  # a ਰ ਲ ਵ ਨ ਮ is voiced: an unvoiced stretch before it is breath (blind sample, 26 Dec)
         old = x['start']; x['start'] = round(r['best'], 2)
         if k > 0:
             p = W[k - 1]

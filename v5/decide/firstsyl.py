@@ -16,7 +16,9 @@ A start moves to the brief sound when all of these hold:
     before, sung on);
   - when the word before ends in ੁ or ਿ (never silent): the brief sound is not heard mostly as that vowel
     (u/o, i/e) by the sound classifier, since it may be that vowel sung after its consonant's closure
-    (ਏਕੁ, ਹਰਿ ਰੰਗਿ). Without the classifier these words are left alone.
+    (ਏਕੁ, ਹਰਿ ਰੰਗਿ). Without the classifier these words are left alone;
+  - not when the word opens on a vowel letter and the word before ends on a stop: the brief sound is that
+    stop's release after its closure (Rehraas ਸੰਤਾਪ ਉਤਰੇ sounded "pa-utre"; Karam, 30 Dec).
 The word before then ends where its sound last fell (plus 0.03 s), if it reached past the new start.
 His pinned cuts (apply.owner_cuts) are never moved: apply.py runs this before it applies them.
 usage: firstsyl.py IN.json FEAT.npz OUT.json [AUDIO.mp3]   (one Ang or Bani file; prints the moves)
@@ -29,6 +31,8 @@ bh = importlib.util.module_from_spec(_s); _s.loader.exec_module(bh)
 
 
 FINAL = {'ੁ': 'uo', 'ਿ': 'ie'}
+VOWELS = set('ਅਆਇਈਉਊਏਐਓਔ')
+STOPS = set('ਕਖਗਘਚਛਜਝਟਠਡਢਤਥਦਧਪਫਬਭ')
 
 
 def moves(L, F, heard=None):
@@ -45,6 +49,8 @@ def moves(L, F, heard=None):
             continue
         lo, hi = int(round(t * 100)), int(round(w['start'] * 100))
         if F.voiced[lo:hi].sum() < 3 or F.voiced[max(lo - 8, 0):lo].sum() >= 7:
+            continue
+        if w['word'].lstrip()[:1] in VOWELS and p['word'].rstrip(';,. ')[-1:] in STOPS:
             continue
         v = FINAL.get(p['word'].rstrip(';,. ')[-1:])
         if v:
