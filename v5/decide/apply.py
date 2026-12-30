@@ -4,6 +4,7 @@ Two kinds, both kept in the line by word (word text checked, so a changed text d
   claude  my reading of a doubtful cut's strip (v5/decide/decisions.json): time and reason
 An owner cut wins over mine. A moved start also moves the end of the word before when the two
 touched (one cut), and never lets the word before end after it.
+Before the stored cuts: firstsyl.py (a short first syllable left with the word before goes back to its word).
 usage: apply.py IN_DIR OUT_DIR [ANG...]   (files ang<N>.v6fast.json)"""
 import sys, os, json, glob, collections
 HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(os.path.join(HERE, '../..'))
@@ -50,12 +51,30 @@ def claude_cuts():
     return out
 
 
+def first_syllables(a, D, cuts, log):
+    """firstsyl.py: a short first syllable left with the word before goes back to its word. Needs the Ang's
+    sound features; a word or edge that one of the stored cuts sets is left for that cut."""
+    sys.path.insert(0, f'{R}/v5/audit'); from common import cfg, AUDIO
+    if not os.path.exists(f'{cfg.FEAT}/ang{a}.feat.npz'):
+        log.append(dict(a=a, by='firstsyl', skipped='no sound features')); return
+    import firstsyl
+    pin = set()
+    for li, L in enumerate(D['lines']):
+        W = [w for w in L['words'] if not silent(w) and w.get('start') is not None]
+        for (k, edge) in (cuts.get((a, li + 1)) or {}):
+            if k < len(W): pin.add((id(W[k]), edge))
+    fl = []; F = cfg.feat(a)
+    firstsyl.apply(D['lines'], F, lambda w, e: (id(w), e) in pin, fl, heard=firstsyl.classifier(f'{AUDIO}/ang{a}.mp3', F))
+    log += [dict(a=a, by='firstsyl', **x) for x in fl]
+
+
 def apply_ang(a, D, cuts, log):
     annotate(D, 'sggs', stem=f'ang{a}')
     if any(x.get('foot') for L in D['lines'] for x in L['words']):
         from foot import apply_feet
         sys.path.insert(0, f'{R}/v5/audit'); from common import cfg
         apply_feet(D, cfg.feat(a), log, a)
+    first_syllables(a, D, cuts, log)
     for li, L in enumerate(D['lines']):
         c = cuts.get((a, li + 1)) or {}
         if not c and not any(x.get('foot') for x in L['words']):

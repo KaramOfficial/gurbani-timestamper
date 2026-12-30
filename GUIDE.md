@@ -91,7 +91,10 @@ Output: `$W/$OUT/ang<N>.v5.json` (+ `.rep.json`, the per-word report), Banis in
 text changes in the Checker (Sohila and Sukhmani did on Dec 27), or the run times the old text.
 `v5/audit/bani_text.py` tells whether a Bani's page holds all that its recording sings. After a Bani run,
 `v5/full/bani_hold.py` (usage in its head) mends words cut at a silence inside them (ਚੱ|ਤ੍ਰ, ਤ੍ਵ|ਪ੍ਰਸਾਦਿ, ਅ|ਕਾਸ): Jaap, Tav Prasad,
-Chaupai and Rehraas went live through it on Dec 28, so a new run of those four needs it too. The settings are fixed in
+Chaupai and Rehraas went live through it on Dec 28, so a new run of those four needs it too.
+Then, for every Bani, `v5/decide/firstsyl.py BANI.json FEAT.npz OUT.json AUDIO.mp3` gives a short first syllable left
+with the word before back to its word (ਰਸੁ ਚ|ਖਾ). On the Angs `v5/decide/apply.py` runs it before the pins, so every
+build through apply.py has it (needs the sound features; the classifier from GTS_CLF for words after a final ੁ/ਿ). The settings are fixed in
 `run_v6fast.sh`: `GTS_W='{"fast": 1}'` (the Fast pass), `GTS_CLAMP=1`, `GTS_GRANTH=sggs`.
 
 After a run of chosen Angs, make the folder whole again with the live files for the rest:

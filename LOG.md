@@ -169,3 +169,8 @@ Karam, Dec 27: "I see Jaap Sahib has issues with words in timestamper"; Dec 28 o
   ਅ word off the sound before a silence (moved 120 good starts by 0.1 s).
 - **Still off**: the ਤ੍ਵਪ੍ਰਸਾਦਿ of ਭਗਵਤੀ ਛੰਦ, Jaap 1356.5 s (sung at 1357.1).
 - **Not tried on the Angs**: turning `hold` on there needs a run compared with live first.
+
+## Dec 30: a short first syllable given back to its word (round r8, not live)
+Karam, 30 Dec: Ang 1087 ਚਖਾ late (friend's screenshot). The fast aligner since 20 Dec takes a stop's closure inside a
+word for the gap between words (ਚ|ਖਾ). v5/decide/firstsyl.py (in apply.py, before the pins) gives the brief first
+syllable back, from the sound alone: 109 starts on the Angs, 22 in the Banis, no approved cut worse. rounds/r8/REPORT.md.
