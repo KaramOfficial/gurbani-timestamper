@@ -1,0 +1,3674 @@
+[
+{
+"bani": "japji_sahib",
+"l": 1,
+"prev": "ੴ",
+"word": "ਸਤਿਨਾਮੁ.",
+"kind": "early",
+"old": 4.28,
+"new": 4.05
+},
+{
+"bani": "japji_sahib",
+"l": 28,
+"prev": "ਜੁਗਾ",
+"word": "ਜੁਗੰਤਰਿ;",
+"kind": "early",
+"old": 229.44,
+"new": 229.34
+},
+{
+"bani": "japji_sahib",
+"l": 36,
+"prev": "ਮੋਖੁ",
+"word": "ਦੁਆਰੁ",
+"kind": "early",
+"old": 301.65,
+"new": 301.56
+},
+{
+"bani": "japji_sahib",
+"l": 37,
+"prev": "ਸਭੁ",
+"word": "ਆਪੇ",
+"kind": "early",
+"old": 308.99,
+"new": 308.79
+},
+{
+"bani": "japji_sahib",
+"l": 40,
+"prev": "ਜਿਨਿ",
+"word": "ਸੇਵਿਆ;",
+"kind": "early",
+"old": 326.43,
+"new": 326.22
+},
+{
+"bani": "japji_sahib",
+"l": 41,
+"prev": "ਗੁਣੀ",
+"word": "ਨਿਧਾਨੁ",
+"kind": "early",
+"old": 334.9,
+"new": 334.59
+},
+{
+"bani": "japji_sahib",
+"l": 47,
+"prev": "ਇਕ",
+"word": "ਦੇਹਿ",
+"kind": "early",
+"old": 394.31,
+"new": 393.95
+},
+{
+"bani": "japji_sahib",
+"l": 57,
+"prev": "ਨਦਰਿ",
+"word": "ਨ",
+"kind": "early",
+"old": 489.04,
+"new": 488.9
+},
+{
+"bani": "japji_sahib",
+"l": 58,
+"prev": "ਦੋਸੀ.",
+"word": "ਦੋਸੁ",
+"kind": "early",
+"old": 502.71,
+"new": 502.57
+},
+{
+"bani": "japji_sahib",
+"l": 73,
+"prev": "ਸੁਣਿਐ;",
+"word": "ਸਤੁ",
+"kind": "early",
+"old": 613.38,
+"new": 613.16
+},
+{
+"bani": "japji_sahib",
+"l": 95,
+"prev": "ਐਸਾ",
+"word": "ਨਾਮੁ;",
+"kind": "early",
+"old": 759.36,
+"new": 759.26
+},
+{
+"bani": "japji_sahib",
+"l": 117,
+"prev": "ਕੋ",
+"word": "ਬੁਝੈ;",
+"kind": "early",
+"old": 906.13,
+"new": 906.05
+},
+{
+"bani": "japji_sahib",
+"l": 143,
+"prev": "ਭਾਵੈ;",
+"word": "ਸਾਈ",
+"kind": "early",
+"old": 1068.62,
+"new": 1068.36
+},
+{
+"bani": "japji_sahib",
+"l": 145,
+"prev": "ਅਸੰਖ",
+"word": "ਮੂਰਖ;",
+"kind": "early",
+"old": 1078.88,
+"new": 1078.53
+},
+{
+"bani": "japji_sahib",
+"l": 180,
+"prev": "ਹੀ",
+"word": "ਖਾਹੁ",
+"kind": "early",
+"old": 1278.29,
+"new": 1278.15
+},
+{
+"bani": "japji_sahib",
+"l": 189,
+"prev": "ਮਨਿ",
+"word": "ਚਾਉ",
+"kind": "early",
+"old": 1330.31,
+"new": 1330.2
+},
+{
+"bani": "japji_sahib",
+"l": 191,
+"prev": "ਕਵਣਿ",
+"word": "ਸਿ",
+"kind": "early",
+"old": 1348.86,
+"new": 1348.66
+},
+{
+"bani": "japji_sahib",
+"l": 199,
+"prev": "ਕੋ",
+"word": "ਆਪੌ",
+"kind": "early",
+"old": 1425.44,
+"new": 1425.17
+},
+{
+"bani": "japji_sahib",
+"l": 204,
+"prev": "ਜਾਣੈ",
+"word": "ਆਪੁ",
+"kind": "early",
+"old": 1472.56,
+"new": 1472.27
+},
+{
+"bani": "japji_sahib",
+"l": 223,
+"prev": "ਜਾਣੈ",
+"word": "ਆਪਿ",
+"kind": "early",
+"old": 1606.94,
+"new": 1606.74
+},
+{
+"bani": "japji_sahib",
+"l": 223,
+"prev": "ਆਪਿ",
+"word": "ਆਪਿ",
+"kind": "early",
+"old": 1608.06,
+"new": 1607.66
+},
+{
+"bani": "japji_sahib",
+"l": 227,
+"prev": "ਜੋਧ",
+"word": "ਅਪਾਰ",
+"kind": "early",
+"old": 1631.27,
+"new": 1631.12
+},
+{
+"bani": "japji_sahib",
+"l": 239,
+"prev": "ਆਖਹਿ;",
+"word": "ਸਿ",
+"kind": "early",
+"old": 1699.97,
+"new": 1699.81
+},
+{
+"bani": "japji_sahib",
+"l": 249,
+"prev": "ਅਮੁਲੁ",
+"word": "ਫੁਰਮਾਣੁ",
+"kind": "early",
+"old": 1772.26,
+"new": 1772.1
+},
+{
+"bani": "japji_sahib",
+"l": 280,
+"prev": "ਖਾਣੀ",
+"word": "ਚਾਰੇ",
+"kind": "early",
+"old": 2017.05,
+"new": 2016.96
+},
+{
+"bani": "japji_sahib",
+"l": 282,
+"prev": "ਭਗਤ",
+"word": "ਰਸਾਲੇ",
+"kind": "r",
+"old": 2039.7,
+"new": 2039.61
+},
+{
+"bani": "japji_sahib",
+"l": 283,
+"prev": "ਕੇਤੇ",
+"word": "ਗਾਵਨਿ,",
+"kind": "early",
+"old": 2043.97,
+"new": 2043.82
+},
+{
+"bani": "japji_sahib",
+"l": 283,
+"prev": "ਗਾਵਨਿ,",
+"word": "ਸੇ.",
+"kind": "early",
+"old": 2045.99,
+"new": 2045.85
+},
+{
+"bani": "japji_sahib",
+"l": 283,
+"prev": "ਨ",
+"word": "ਆਵਨਿ;",
+"kind": "early",
+"old": 2048.7799999999997,
+"new": 2048.65
+},
+{
+"bani": "japji_sahib",
+"l": 286,
+"prev": "ਜਿਨਿ",
+"word": "ਉਪਾਈ",
+"kind": "early",
+"old": 2080.17,
+"new": 2080.08
+},
+{
+"bani": "japji_sahib",
+"l": 292,
+"prev": "ਜਗੁ",
+"word": "ਜੀਤੁ",
+"kind": "early",
+"old": 2141.96,
+"new": 2141.82
+},
+{
+"bani": "japji_sahib",
+"l": 302,
+"prev": "ਹੋਵੈ",
+"word": "ਫੁਰਮਾਣੁ",
+"kind": "early",
+"old": 2240.19,
+"new": 2240.05
+},
+{
+"bani": "japji_sahib",
+"l": 318,
+"prev": "ਜੋਰੁ",
+"word": "ਨ.",
+"kind": "early",
+"old": 2368.23,
+"new": 2368.05
+},
+{
+"bani": "japji_sahib",
+"l": 319,
+"prev": "ਜੋਰੁ",
+"word": "ਨ.",
+"kind": "early",
+"old": 2377.26,
+"new": 2377.06
+},
+{
+"bani": "japji_sahib",
+"l": 324,
+"prev": "ਨਾਨਕ;",
+"word": "ਉਤਮੁ",
+"kind": "early",
+"old": 2418.1,
+"new": 2417.94
+},
+{
+"bani": "japji_sahib",
+"l": 329,
+"prev": "ਨਾਮ;",
+"word": "ਅਨੇਕ",
+"kind": "early",
+"old": 2449.2799999999997,
+"new": 2449.19
+},
+{
+"bani": "japji_sahib",
+"l": 329,
+"prev": "ਅਨੇਕ",
+"word": "ਅਨੰਤ",
+"kind": "early",
+"old": 2450.24,
+"new": 2449.98
+},
+{
+"bani": "japji_sahib",
+"l": 334,
+"prev": "ਕਚ",
+"word": "ਪਕਾਈ;",
+"kind": "early",
+"old": 2478.49,
+"new": 2478.09
+},
+{
+"bani": "japji_sahib",
+"l": 339,
+"prev": "ਰੂਪ",
+"word": "ਰੰਗ",
+"kind": "r",
+"old": 2513.7999999999997,
+"new": 2513.68
+},
+{
+"bani": "japji_sahib",
+"l": 341,
+"prev": "ਕੇਤੇ",
+"word": "ਇੰਦ",
+"kind": "early",
+"old": 2527.0099999999998,
+"new": 2526.83
+},
+{
+"bani": "japji_sahib",
+"l": 358,
+"prev": "ਸੀਤੋ",
+"word": "ਸੀਤਾ",
+"kind": "early",
+"old": 2652.08,
+"new": 2651.91
+},
+{
+"bani": "japji_sahib",
+"l": 363,
+"prev": "ਅਨੰਦੁ;",
+"word": "ਸਚਾ",
+"kind": "early",
+"old": 2685.39,
+"new": 2685.15
+},
+{
+"bani": "japji_sahib",
+"l": 366,
+"prev": "ਖੰਡ",
+"word": "ਮੰਡਲ;",
+"kind": "early",
+"old": 2702.14,
+"new": 2701.85
+},
+{
+"bani": "japji_sahib",
+"l": 377,
+"prev": "ਕਉ",
+"word": "ਨਦਰਿ",
+"kind": "early",
+"old": 2775.2999999999997,
+"new": 2775.22
+},
+{
+"bani": "kirtan_sohila",
+"l": 6,
+"prev": "ਨਾਮ",
+"word": "ਨਾਨਕ;",
+"kind": "early",
+"old": 76.19,
+"new": 75.87
+},
+{
+"bani": "kirtan_sohila",
+"l": 8,
+"prev": "ਸਬਦੁ",
+"word": "ਰਖਵਾਰੇ",
+"kind": "r",
+"old": 94.71,
+"new": 94.53
+},
+{
+"bani": "kirtan_sohila",
+"l": 29,
+"prev": "ਉਠਿ",
+"word": "ਨੀਤ",
+"kind": "early",
+"old": 248.25,
+"new": 248.16
+},
+{
+"bani": "kirtan_sohila",
+"l": 36,
+"prev": "ਵਾਰੀ;",
+"word": "ਜਿਤੁ",
+"kind": "early",
+"old": 305.5,
+"new": 305.28
+},
+{
+"bani": "kirtan_sohila",
+"l": 74,
+"prev": "ਤੇਰੇ;",
+"word": "ਹਰਿ",
+"kind": "early",
+"old": 690.65,
+"new": 690.25
+},
+{
+"bani": "kirtan_sohila",
+"l": 83,
+"prev": "ਗੁਰ",
+"word": "ਤੇ.",
+"kind": "early",
+"old": 779.49,
+"new": 779.41
+},
+{
+"bani": "anand_sahib",
+"l": 34,
+"prev": "ਆਨੰਦੁ",
+"word": "ਗੁਰੂ",
+"kind": "early",
+"old": 354.9,
+"new": 354.71
+},
+{
+"bani": "anand_sahib",
+"l": 61,
+"prev": "ਅਗਮ",
+"word": "ਅਗੋਚਰਾ;",
+"kind": "early",
+"old": 645.55,
+"new": 645.42
+},
+{
+"bani": "anand_sahib",
+"l": 62,
+"prev": "ਆਪਣਾ",
+"word": "ਆਪੁ",
+"kind": "early",
+"old": 661.08,
+"new": 660.89
+},
+{
+"bani": "anand_sahib",
+"l": 80,
+"prev": "ਸੁਣਾਇਹਿ",
+"word": "ਆਪਣੀ;",
+"kind": "early",
+"old": 862.9,
+"new": 862.69
+},
+{
+"bani": "anand_sahib",
+"l": 89,
+"prev": "ਸਿਉ;",
+"word": "ਪਵਿਤੁ",
+"kind": "early",
+"old": 961.26,
+"new": 960.87
+},
+{
+"bani": "anand_sahib",
+"l": 118,
+"prev": "ਤ",
+"word": "ਗਾਵਹੁ",
+"kind": "early",
+"old": 1296.46,
+"new": 1296.26
+},
+{
+"bani": "anand_sahib",
+"l": 123,
+"prev": "ਕਚੀ",
+"word": "ਬਾਣੀ",
+"kind": "early",
+"old": 1350.2,
+"new": 1350.11
+},
+{
+"bani": "anand_sahib",
+"l": 131,
+"prev": "ਰਤਨੁ",
+"word": "ਆਪੇ;",
+"kind": "early",
+"old": 1426.62,
+"new": 1426.22
+},
+{
+"bani": "anand_sahib",
+"l": 134,
+"prev": "ਵਰਤਾਏ",
+"word": "ਆਪਿ",
+"kind": "early",
+"old": 1460.83,
+"new": 1460.45
+},
+{
+"bani": "anand_sahib",
+"l": 142,
+"prev": "ਨੋ",
+"word": "ਅਨਦਿਨੁ",
+"kind": "early",
+"old": 1560.53,
+"new": 1560.44
+},
+{
+"bani": "anand_sahib",
+"l": 144,
+"prev": "ਵਿਸਾਰੀਐ,",
+"word": "ਏਵਡੁ",
+"kind": "early",
+"old": 1586.58,
+"new": 1586.27
+},
+{
+"bani": "anand_sahib",
+"l": 146,
+"prev": "ਲਿਵ",
+"word": "ਆਪੇ",
+"kind": "early",
+"old": 1614.92,
+"new": 1614.53
+},
+{
+"bani": "anand_sahib",
+"l": 149,
+"prev": "ਸਭ",
+"word": "ਇਕੋ",
+"kind": "early",
+"old": 1645.94,
+"new": 1645.79
+},
+{
+"bani": "anand_sahib",
+"l": 157,
+"prev": "ਮਿਲਿ",
+"word": "ਰਹੈ;",
+"kind": "r",
+"old": 1741.76,
+"new": 1741.64
+},
+{
+"bani": "anand_sahib",
+"l": 178,
+"prev": "ਅਨਹਤ",
+"word": "ਬਾਣੀ.",
+"kind": "early",
+"old": 1999.5,
+"new": 1999.11
+},
+{
+"bani": "anand_sahib",
+"l": 179,
+"prev": "ਪ੍ਰਭੁ",
+"word": "ਆਪਿ",
+"kind": "early",
+"old": 2015.31,
+"new": 2014.97
+},
+{
+"bani": "anand_sahib",
+"l": 180,
+"prev": "ਕਿਆ",
+"word": "ਤੁਧੁ",
+"kind": "early",
+"old": 2034.4499999999998,
+"new": 2034.35
+},
+{
+"bani": "anand_sahib",
+"l": 192,
+"prev": "ਹਰਿਆ",
+"word": "ਹੋਆ;",
+"kind": "early",
+"old": 2197.33,
+"new": 2197.2
+},
+{
+"bani": "anand_sahib",
+"l": 198,
+"prev": "ਅਨੇਕ",
+"word": "ਰੂਪ",
+"kind": "r",
+"old": 2267.71,
+"new": 2267.59
+},
+{
+"bani": "anand_sahib",
+"l": 207,
+"prev": "ਦੂਖ",
+"word": "ਰੋਗ",
+"kind": "r",
+"old": 2374.27,
+"new": 2374.22
+},
+{
+"bani": "sukhmani_sahib",
+"l": 16,
+"prev": "ਜੁਗਾਦਿ",
+"word": "ਗੁਰ",
+"kind": "early",
+"old": 184.1,
+"new": 183.99
+},
+{
+"bani": "sukhmani_sahib",
+"l": 22,
+"prev": "ਜਾਸੁ;",
+"word": "ਬਿਸੁੰਭਰ",
+"kind": "early",
+"old": 223.64999999999998,
+"new": 223.52
+},
+{
+"bani": "sukhmani_sahib",
+"l": 27,
+"prev": "ਨ",
+"word": "ਆਵੈ",
+"kind": "early",
+"old": 266.1,
+"new": 265.81
+},
+{
+"bani": "sukhmani_sahib",
+"l": 67,
+"prev": "ਕੇ",
+"word": "ਰਾਜੇ",
+"kind": "r",
+"old": 591.25,
+"new": 591.1
+},
+{
+"bani": "sukhmani_sahib",
+"l": 96,
+"prev": "ਧਾਰੀ",
+"word": "ਸਭ",
+"kind": "early",
+"old": 820.98,
+"new": 820.71
+},
+{
+"bani": "sukhmani_sahib",
+"l": 108,
+"prev": "ਭਇਆਨ;",
+"word": "ਦੂਤਜਮ",
+"kind": "early",
+"old": 918.5699999999999,
+"new": 918.36
+},
+{
+"bani": "sukhmani_sahib",
+"l": 119,
+"prev": "ਨਾਮੁ",
+"word": "ਜਪਤ;",
+"kind": "early",
+"old": 1001.55,
+"new": 1001.38
+},
+{
+"bani": "sukhmani_sahib",
+"l": 122,
+"prev": "ਜਾਤ",
+"word": "ਇਕੇਲਾ",
+"kind": "early",
+"old": 1025.0,
+"new": 1024.87
+},
+{
+"bani": "sukhmani_sahib",
+"l": 129,
+"prev": "ਕਾ",
+"word": "ਨਾਮੁ;",
+"kind": "early",
+"old": 1068.66,
+"new": 1068.45
+},
+{
+"bani": "sukhmani_sahib",
+"l": 131,
+"prev": "ਨਾਮੁ",
+"word": "ਜਪਤ;",
+"kind": "early",
+"old": 1082.4,
+"new": 1082.24
+},
+{
+"bani": "sukhmani_sahib",
+"l": 167,
+"prev": "ਕਉ;",
+"word": "ਆਪਿ",
+"kind": "early",
+"old": 1353.57,
+"new": 1353.47
+},
+{
+"bani": "sukhmani_sahib",
+"l": 214,
+"prev": "ਦੇਹੀ",
+"word": "ਕਉ;",
+"kind": "early",
+"old": 1714.14,
+"new": 1714.04
+},
+{
+"bani": "sukhmani_sahib",
+"l": 232,
+"prev": "ਕੋ",
+"word": "ਆਪੁਨਾ;",
+"kind": "early",
+"old": 1854.5700000000002,
+"new": 1854.19
+},
+{
+"bani": "sukhmani_sahib",
+"l": 280,
+"prev": "ਭਇਆ;",
+"word": "ਊਪਰਿ",
+"kind": "early",
+"old": 2200.45,
+"new": 2200.05
+},
+{
+"bani": "sukhmani_sahib",
+"l": 353,
+"prev": "ਨਾਨਕ",
+"word": "ਦਾਸ;",
+"kind": "early",
+"old": 2698.32,
+"new": 2697.92
+},
+{
+"bani": "sukhmani_sahib",
+"l": 363,
+"prev": "ਕੀਜੈ",
+"word": "ਸਦ",
+"kind": "early",
+"old": 2764.76,
+"new": 2764.52
+},
+{
+"bani": "sukhmani_sahib",
+"l": 388,
+"prev": "ਧਨੁ;",
+"word": "ਕੁਟੰਬੁ",
+"kind": "early",
+"old": 2940.9700000000003,
+"new": 2940.57
+},
+{
+"bani": "sukhmani_sahib",
+"l": 420,
+"prev": "ਪ੍ਰਭੂ",
+"word": "ਪਰਬੀਨ",
+"kind": "early",
+"old": 3177.03,
+"new": 3176.94
+},
+{
+"bani": "sukhmani_sahib",
+"l": 422,
+"prev": "ਉਪਦੇਸੈ;",
+"word": "ਆਪਿ",
+"kind": "early",
+"old": 3189.49,
+"new": 3189.2
+},
+{
+"bani": "sukhmani_sahib",
+"l": 430,
+"prev": "ਆਪ;",
+"word": "ਆਪਿ",
+"kind": "early",
+"old": 3240.02,
+"new": 3239.93
+},
+{
+"bani": "sukhmani_sahib",
+"l": 472,
+"prev": "ਆਭੂਖਨ",
+"word": "ਪਹਿਰੀਜੈ",
+"kind": "early",
+"old": 3573.67,
+"new": 3573.56
+},
+{
+"bani": "sukhmani_sahib",
+"l": 529,
+"prev": "ਸਗਲੀ",
+"word": "ਖੋਤ",
+"kind": "early",
+"old": 3986.58,
+"new": 3986.45
+},
+{
+"bani": "sukhmani_sahib",
+"l": 545,
+"prev": "ਸਾਧਸੰਗਿ;",
+"word": "ਅਸਥਿਤਿ",
+"kind": "early",
+"old": 4101.0,
+"new": 4100.89
+},
+{
+"bani": "sukhmani_sahib",
+"l": 589,
+"prev": "ਕੇ",
+"word": "ਗੁਨ",
+"kind": "early",
+"old": 4410.2,
+"new": 4410.09
+},
+{
+"bani": "sukhmani_sahib",
+"l": 624,
+"prev": "ਜੈਸੇ",
+"word": "ਮੈਲੁ;",
+"kind": "early",
+"old": 4652.68,
+"new": 4652.56
+},
+{
+"bani": "sukhmani_sahib",
+"l": 650,
+"prev": "ਸੁਫਲ",
+"word": "ਫਲਾ",
+"kind": "early",
+"old": 4827.77,
+"new": 4827.68
+},
+{
+"bani": "sukhmani_sahib",
+"l": 700,
+"prev": "ਨਿਰੰਜਨ",
+"word": "ਦਰਸ",
+"kind": "early",
+"old": 5172.4,
+"new": 5172.3
+},
+{
+"bani": "sukhmani_sahib",
+"l": 704,
+"prev": "ਜਾਨੈ;",
+"word": "ਆਪਸ",
+"kind": "early",
+"old": 5200.4,
+"new": 5200.29
+},
+{
+"bani": "sukhmani_sahib",
+"l": 730,
+"prev": "ਆਤਮ",
+"word": "ਮਹਿ",
+"kind": "early",
+"old": 5399.13,
+"new": 5398.8
+},
+{
+"bani": "sukhmani_sahib",
+"l": 740,
+"prev": "ਵਰਨਾ",
+"word": "ਮਹਿ;",
+"kind": "early",
+"old": 5471.36,
+"new": 5471.07
+},
+{
+"bani": "sukhmani_sahib",
+"l": 742,
+"prev": "ਪਾਵੈ",
+"word": "ਜਨੁ",
+"kind": "early",
+"old": 5486.79,
+"new": 5486.58
+},
+{
+"bani": "sukhmani_sahib",
+"l": 746,
+"prev": "ਗੁਣ",
+"word": "ਗਾਮ",
+"kind": "early",
+"old": 5516.4,
+"new": 5516.2
+},
+{
+"bani": "sukhmani_sahib",
+"l": 749,
+"prev": "ਕੈ",
+"word": "ਮਨਿ;",
+"kind": "early",
+"old": 5539.24,
+"new": 5539.11
+},
+{
+"bani": "sukhmani_sahib",
+"l": 756,
+"prev": "ਤਿਸੁ",
+"word": "ਦਾਸ",
+"kind": "early",
+"old": 5592.71,
+"new": 5592.61
+},
+{
+"bani": "sukhmani_sahib",
+"l": 774,
+"prev": "ਨ",
+"word": "ਜਾਹਿ;",
+"kind": "early",
+"old": 5717.7,
+"new": 5717.56
+},
+{
+"bani": "sukhmani_sahib",
+"l": 787,
+"prev": "ਕੋਟਿ;",
+"word": "ਬੇਦ",
+"kind": "early",
+"old": 5809.26,
+"new": 5809.09
+},
+{
+"bani": "sukhmani_sahib",
+"l": 841,
+"prev": "ਹੋਏ;",
+"word": "ਆਪਿ",
+"kind": "early",
+"old": 6178.77,
+"new": 6178.54
+},
+{
+"bani": "sukhmani_sahib",
+"l": 844,
+"prev": "ਕੋਟਿ;",
+"word": "ਅਕਾਸ",
+"kind": "early",
+"old": 6194.84,
+"new": 6194.71
+},
+{
+"bani": "sukhmani_sahib",
+"l": 852,
+"prev": "ਆਪੇ",
+"word": "ਆਪਿ;",
+"kind": "early",
+"old": 6238.63,
+"new": 6238.39
+},
+{
+"bani": "sukhmani_sahib",
+"l": 886,
+"prev": "ਅਵਰੁ.",
+"word": "ਨ",
+"kind": "early",
+"old": 6453.8,
+"new": 6453.62
+},
+{
+"bani": "sukhmani_sahib",
+"l": 892,
+"prev": "ਆਪਨ",
+"word": "ਆਪ",
+"kind": "early",
+"old": 6492.96,
+"new": 6492.59
+},
+{
+"bani": "sukhmani_sahib",
+"l": 900,
+"prev": "ਤਿਸੁ",
+"word": "ਤਤਕਾਲ;",
+"kind": "early",
+"old": 6546.64,
+"new": 6546.3
+},
+{
+"bani": "sukhmani_sahib",
+"l": 959,
+"prev": "ਗਰੀਬੀ",
+"word": "ਬਸਾਵੈ",
+"kind": "early",
+"old": 6924.56,
+"new": 6924.46
+},
+{
+"bani": "sukhmani_sahib",
+"l": 976,
+"prev": "ਕੈਸੇ",
+"word": "ਗਵੈ",
+"kind": "early",
+"old": 7048.74,
+"new": 7048.62
+},
+{
+"bani": "sukhmani_sahib",
+"l": 981,
+"prev": "ਮੁਝ",
+"word": "ਤੇ",
+"kind": "early",
+"old": 7080.7,
+"new": 7080.34
+},
+{
+"bani": "sukhmani_sahib",
+"l": 999,
+"prev": "ਕਰਾਵਨ;",
+"word": "ਆਪੇ",
+"kind": "early",
+"old": 7207.77,
+"new": 7207.5
+},
+{
+"bani": "sukhmani_sahib",
+"l": 999,
+"prev": "ਆਪੇ",
+"word": "ਆਪਿ",
+"kind": "early",
+"old": 7208.8099999999995,
+"new": 7208.44
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1003,
+"prev": "ਜੈਸੀ",
+"word": "ਦ੍ਰਿਸਟਿ",
+"kind": "early",
+"old": 7231.5599999999995,
+"new": 7231.4
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1007,
+"prev": "ਕਰੈ",
+"word": "ਬਿਬੇਕ",
+"kind": "early",
+"old": 7262.3099999999995,
+"new": 7262.22
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1014,
+"prev": "ਸਭੁ",
+"word": "ਕਛੁ",
+"kind": "early",
+"old": 7301.71,
+"new": 7301.53
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1017,
+"prev": "ਚਲਿਤ;",
+"word": "ਆਪਿ",
+"kind": "early",
+"old": 7324.75,
+"new": 7324.35
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1025,
+"prev": "ਤੇਰਾ",
+"word": "ਰੂਪ",
+"kind": "r",
+"old": 7378.43,
+"new": 7378.31
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1053,
+"prev": "ਸੰਤ",
+"word": "ਦੋਖੀ",
+"kind": "early",
+"old": 7599.89,
+"new": 7599.49
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1068,
+"prev": "ਸੰਤ",
+"word": "ਕੇ",
+"kind": "early",
+"old": 7718.1900000000005,
+"new": 7717.79
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1079,
+"prev": "ਦੋਖੀ;",
+"word": "ਅੰਤਰ",
+"kind": "early",
+"old": 7796.820000000001,
+"new": 7796.71
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1083,
+"prev": "ਸੰਤ",
+"word": "ਕੇ",
+"kind": "early",
+"old": 7824.01,
+"new": 7823.64
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1085,
+"prev": "ਦੋਖੀ;",
+"word": "ਇਉ",
+"kind": "early",
+"old": 7842.63,
+"new": 7842.44
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1098,
+"prev": "ਨ",
+"word": "ਮਰੈ.",
+"kind": "early",
+"old": 7943.05,
+"new": 7942.81
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1117,
+"prev": "ਨਾਨਕ.",
+"word": "ਦੂਖੁ",
+"kind": "early",
+"old": 8084.27,
+"new": 8084.16
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1131,
+"prev": "ਅੰਮ੍ਰਿਤੁ",
+"word": "ਪੀਉ",
+"kind": "early",
+"old": 8185.43,
+"new": 8185.28
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1149,
+"prev": "ਆਪਨ",
+"word": "ਆਪੁ",
+"kind": "early",
+"old": 8310.220000000001,
+"new": 8310.13
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1173,
+"prev": "ਆਪੇ",
+"word": "ਆਪਿ;",
+"kind": "early",
+"old": 8483.130000000001,
+"new": 8482.96
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1177,
+"prev": "ਅਲਖ",
+"word": "ਅਭੇਵ;",
+"kind": "early",
+"old": 8509.51,
+"new": 8509.11
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1178,
+"prev": "ਤ",
+"word": "ਨਾਨਕ.",
+"kind": "early",
+"old": 8518.34,
+"new": 8518.18
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1196,
+"prev": "ਸੁਖ",
+"word": "ਨਿਧਾਨ;",
+"kind": "early",
+"old": 8638.179999999998,
+"new": 8637.84
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1197,
+"prev": "ਕਉ;",
+"word": "ਆਪਿ",
+"kind": "early",
+"old": 8647.539999999999,
+"new": 8647.46
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1204,
+"prev": "ਜੀਆ",
+"word": "ਆਪੇ",
+"kind": "early",
+"old": 8695.179999999998,
+"new": 8695.04
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1208,
+"prev": "ਪ੍ਰਭੁ;",
+"word": "ਆਪੇ",
+"kind": "early",
+"old": 8723.039999999999,
+"new": 8722.66
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1220,
+"prev": "ਜਾਨੈ",
+"word": "ਗਾਵਾਰੁ",
+"kind": "early",
+"old": 8802.64,
+"new": 8802.52
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1268,
+"prev": "ਤਿਸੁ",
+"word": "ਬਿਨੁ;",
+"kind": "early",
+"old": 9149.289999999999,
+"new": 9149.11
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1276,
+"prev": "ਹਿਰਦੈ;",
+"word": "ਏਕੋ",
+"kind": "early",
+"old": 9210.849999999999,
+"new": 9210.7
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1290,
+"prev": "ਨਿਰੰਤਰਿ;",
+"word": "ਏਕੋ",
+"kind": "early",
+"old": 9305.509999999998,
+"new": 9305.24
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1307,
+"prev": "ਮਿਤਿ",
+"word": "ਨਾਹਿ",
+"kind": "early",
+"old": 9427.199999999999,
+"new": 9427.07
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1309,
+"prev": "ਕਾ",
+"word": "ਜਨਮੁ;",
+"kind": "early",
+"old": 9436.769999999999,
+"new": 9436.55
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1314,
+"prev": "ਜਨਮਿ",
+"word": "ਮਰੈ;",
+"kind": "early",
+"old": 9471.99,
+"new": 9471.86
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1346,
+"prev": "ਬਿਸ੍ਵਾਸੁ",
+"word": "ਸਤਿ;",
+"kind": "early",
+"old": 9699.15,
+"new": 9698.98
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1396,
+"prev": "ਕੈ",
+"word": "ਰੰਗਿ",
+"kind": "r",
+"old": 10039.52,
+"new": 10039.35
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1405,
+"prev": "ਪਤਿ",
+"word": "ਰਾਖੈ",
+"kind": "r",
+"old": 10102.2,
+"new": 10102.06
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1420,
+"prev": "ਜਪਿ",
+"word": "ਨਾਨਕ;",
+"kind": "early",
+"old": 10199.230000000001,
+"new": 10199.12
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1459,
+"prev": "ਸਿਖ",
+"word": "ਕੇ;",
+"kind": "early",
+"old": 10468.380000000001,
+"new": 10467.98
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1462,
+"prev": "ਕਾ",
+"word": "ਸਿਖੁ;",
+"kind": "early",
+"old": 10488.82,
+"new": 10488.64
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1531,
+"prev": "ਰੂਪ",
+"word": "ਰੰਗ",
+"kind": "r",
+"old": 10989.13,
+"new": 10988.99
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1542,
+"prev": "ਚਰਨਕਮਲ;",
+"word": "ਰਿਦ",
+"kind": "r",
+"old": 11060.88,
+"new": 11060.74
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1584,
+"prev": "ਕਵਨ",
+"word": "ਛੁਟਕਾਰ",
+"kind": "early",
+"old": 11362.98,
+"new": 11362.59
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1587,
+"prev": "ਜਿਨਿ",
+"word": "ਦੀਏ;",
+"kind": "early",
+"old": 11379.66,
+"new": 11379.48
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1589,
+"prev": "ਲੇਹਿ",
+"word": "ਇਆਨੇ",
+"kind": "early",
+"old": 11398.83,
+"new": 11398.68
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1613,
+"prev": "ਹਰਿ",
+"word": "ਆਪਿ",
+"kind": "early",
+"old": 11572.57,
+"new": 11572.26
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1647,
+"prev": "ਮੁਕਤਿ",
+"word": "ਜਨੁ",
+"kind": "early",
+"old": 11802.3,
+"new": 11802.11
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1705,
+"prev": "ਨਾਨਕਾ;",
+"word": "ਆਪੇ",
+"kind": "early",
+"old": 12201.820000000002,
+"new": 12201.68
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1709,
+"prev": "ਧਾਰੀ;",
+"word": "ਆਪਨ",
+"kind": "early",
+"old": 12225.480000000001,
+"new": 12225.24
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1713,
+"prev": "ਆਪ;",
+"word": "ਆਪਿ",
+"kind": "early",
+"old": 12259.11,
+"new": 12259.01
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1723,
+"prev": "ਜਬ",
+"word": "ਆਪਹਿ",
+"kind": "early",
+"old": 12331.910000000002,
+"new": 12331.59
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1723,
+"prev": "ਆਪਹਿ",
+"word": "ਆਪਿ;",
+"kind": "early",
+"old": 12333.960000000001,
+"new": 12333.86
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1723,
+"prev": "ਆਪਿ;",
+"word": "ਅਪਨੀ",
+"kind": "early",
+"old": 12334.87,
+"new": 12334.73
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1725,
+"prev": "ਚਲਿਤ;",
+"word": "ਆਪਿ",
+"kind": "early",
+"old": 12350.580000000002,
+"new": 12350.23
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1735,
+"prev": "ਆਪਨ",
+"word": "ਆਪ;",
+"kind": "early",
+"old": 12425.630000000001,
+"new": 12425.24
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1747,
+"prev": "ਸੋਭਾ;",
+"word": "ਆਪਨ",
+"kind": "early",
+"old": 12522.28,
+"new": 12522.13
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1753,
+"prev": "ਊਚ;",
+"word": "ਆਪਨ",
+"kind": "early",
+"old": 12570.580000000002,
+"new": 12570.24
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1761,
+"prev": "ਏਕਹਿ",
+"word": "ਏਕ;",
+"kind": "early",
+"old": 12626.830000000002,
+"new": 12626.51
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1766,
+"prev": "ਨਾਨਕ",
+"word": "ਆਪਸ",
+"kind": "early",
+"old": 12665.18,
+"new": 12664.93
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1783,
+"prev": "ਤਿਸੁ.",
+"word": "ਆਪਨ",
+"kind": "early",
+"old": 12792.36,
+"new": 12792.0
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1785,
+"prev": "ਅਗਨਤ",
+"word": "ਅਤੋਲੈ",
+"kind": "early",
+"old": 12811.27,
+"new": 12811.05
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1791,
+"prev": "ਕਥੈ;",
+"word": "ਆਪਿ",
+"kind": "early",
+"old": 12847.820000000002,
+"new": 12847.7
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1905,
+"prev": "ਸੰਤ",
+"word": "ਜਨਾ",
+"kind": "early",
+"old": 13680.98,
+"new": 13680.59
+},
+{
+"bani": "sukhmani_sahib",
+"l": 1912,
+"prev": "ਕਰਾਵਨਹਾਰੁ;",
+"word": "ਪ੍ਰਭੁ",
+"kind": "early",
+"old": 13734.96,
+"new": 13734.81
+},
+{
+"bani": "sukhmani_sahib",
+"l": 2006,
+"prev": "ਨ",
+"word": "ਹੋਵੈ;",
+"kind": "early",
+"old": 14382.68,
+"new": 14382.54
+},
+{
+"bani": "sukhmani_sahib",
+"l": 2029,
+"prev": "ਜਿਸੁ",
+"word": "ਮਨਿ",
+"kind": "early",
+"old": 14558.11,
+"new": 14557.99
+},
+{
+"bani": "sukhmani_sahib",
+"l": 2036,
+"prev": "ਸਾਧ",
+"word": "ਨਾਮ;",
+"kind": "early",
+"old": 14615.24,
+"new": 14614.87
+},
+{
+"bani": "sukhmani_sahib",
+"l": 2038,
+"prev": "ਇਹ",
+"word": "ਗੁਣਿ;",
+"kind": "early",
+"old": 14633.56,
+"new": 14633.39
+},
+{
+"bani": "asa_di_vaar",
+"l": 11,
+"prev": "ਬਲਿਹਾਰੀ",
+"word": "ਗੁਰ",
+"kind": "early",
+"old": 107.09,
+"new": 106.96
+},
+{
+"bani": "asa_di_vaar",
+"l": 43,
+"prev": "ਜੋ",
+"word": "ਮਰਿ",
+"kind": "early",
+"old": 354.87,
+"new": 354.78
+},
+{
+"bani": "asa_di_vaar",
+"l": 57,
+"prev": "ਇਕਨੑਾ.",
+"word": "ਮਾਇਆ",
+"kind": "early",
+"old": 432.16,
+"new": 432.06
+},
+{
+"bani": "asa_di_vaar",
+"l": 69,
+"prev": "ਮਿਲਿ",
+"word": "ਸੰਤ",
+"kind": "early",
+"old": 541.77,
+"new": 541.66
+},
+{
+"bani": "asa_di_vaar",
+"l": 88,
+"prev": "ਦਿਸੈ.",
+"word": "ਕੁਦਰਤਿ",
+"kind": "early",
+"old": 680.13,
+"new": 680.05
+},
+{
+"bani": "asa_di_vaar",
+"l": 135,
+"prev": "ਨਹੀ;",
+"word": "ਸਭਿ",
+"kind": "early",
+"old": 1083.14,
+"new": 1083.02
+},
+{
+"bani": "asa_di_vaar",
+"l": 136,
+"prev": "ਮਿਲਿਐ.",
+"word": "ਸਚੁ",
+"kind": "early",
+"old": 1092.07,
+"new": 1091.94
+},
+{
+"bani": "asa_di_vaar",
+"l": 145,
+"prev": "ਚੰਦੁ",
+"word": "ਸੂਰਜੁ",
+"kind": "early",
+"old": 1163.2,
+"new": 1163.12
+},
+{
+"bani": "asa_di_vaar",
+"l": 170,
+"prev": "ਨਚੈ",
+"word": "ਸਭੁ",
+"kind": "early",
+"old": 1318.49,
+"new": 1318.37
+},
+{
+"bani": "asa_di_vaar",
+"l": 172,
+"prev": "ਸਿਧ.",
+"word": "ਨ",
+"kind": "early",
+"old": 1331.45,
+"new": 1331.18
+},
+{
+"bani": "asa_di_vaar",
+"l": 180,
+"prev": "ਰਹੈ",
+"word": "ਨ;",
+"kind": "early",
+"old": 1393.77,
+"new": 1393.66
+},
+{
+"bani": "asa_di_vaar",
+"l": 183,
+"prev": "ਹੈ;",
+"word": "ਹਉਮੈ",
+"kind": "early",
+"old": 1426.3300000000002,
+"new": 1426.2
+},
+{
+"bani": "asa_di_vaar",
+"l": 195,
+"prev": "ਚਲਹਿ",
+"word": "ਐਥਾਊ;",
+"kind": "early",
+"old": 1542.0,
+"new": 1541.61
+},
+{
+"bani": "asa_di_vaar",
+"l": 197,
+"prev": "ਭਿ.",
+"word": "ਤੇਰੀ",
+"kind": "early",
+"old": 1564.39,
+"new": 1564.26
+},
+{
+"bani": "asa_di_vaar",
+"l": 207,
+"prev": "ਵਿਚਿ.",
+"word": "ਆਪੁ",
+"kind": "early",
+"old": 1642.92,
+"new": 1642.84
+},
+{
+"bani": "asa_di_vaar",
+"l": 216,
+"prev": "ਆਇਆ;",
+"word": "ਹਉ",
+"kind": "early",
+"old": 1729.21,
+"new": 1729.06
+},
+{
+"bani": "asa_di_vaar",
+"l": 217,
+"prev": "ਜੰਮਿਆ;",
+"word": "ਹਉ",
+"kind": "early",
+"old": 1735.0800000000002,
+"new": 1734.98
+},
+{
+"bani": "asa_di_vaar",
+"l": 226,
+"prev": "ਮੂਰਖੁ;",
+"word": "ਹਉ",
+"kind": "early",
+"old": 1795.89,
+"new": 1795.78
+},
+{
+"bani": "asa_di_vaar",
+"l": 263,
+"prev": "ਲਖ",
+"word": "ਨੇਕੀਆ",
+"kind": "early",
+"old": 2079.83,
+"new": 2079.46
+},
+{
+"bani": "asa_di_vaar",
+"l": 264,
+"prev": "ਤੀਰਥਾਂ;",
+"word": "ਸਹਜ",
+"kind": "early",
+"old": 2093.78,
+"new": 2093.68
+},
+{
+"bani": "asa_di_vaar",
+"l": 272,
+"prev": "ਮਿਲਿਐ.",
+"word": "ਸਚੁ",
+"kind": "early",
+"old": 2166.44,
+"new": 2166.33
+},
+{
+"bani": "asa_di_vaar",
+"l": 272,
+"prev": "ਹਿਰਦੈ",
+"word": "ਸਚੁ",
+"kind": "early",
+"old": 2171.82,
+"new": 2171.67
+},
+{
+"bani": "asa_di_vaar",
+"l": 273,
+"prev": "ਸਚੁ",
+"word": "ਨ",
+"kind": "early",
+"old": 2177.03,
+"new": 2176.81
+},
+{
+"bani": "asa_di_vaar",
+"l": 276,
+"prev": "ਸਤਿਗੁਰ",
+"word": "ਪਾਸੇ.",
+"kind": "early",
+"old": 2201.1400000000003,
+"new": 2201.04
+},
+{
+"bani": "asa_di_vaar",
+"l": 298,
+"prev": "ਥਾਇ",
+"word": "ਨ",
+"kind": "early",
+"old": 2372.09,
+"new": 2371.81
+},
+{
+"bani": "asa_di_vaar",
+"l": 303,
+"prev": "ਸੋ",
+"word": "ਪਾਏ",
+"kind": "early",
+"old": 2405.11,
+"new": 2404.99
+},
+{
+"bani": "asa_di_vaar",
+"l": 308,
+"prev": "ਅਣਹੋਦਾ",
+"word": "ਆਪੁ",
+"kind": "early",
+"old": 2446.71,
+"new": 2446.56
+},
+{
+"bani": "asa_di_vaar",
+"l": 309,
+"prev": "ਉਤਮ",
+"word": "ਜਾਤਿ",
+"kind": "early",
+"old": 2457.74,
+"new": 2457.61
+},
+{
+"bani": "asa_di_vaar",
+"l": 326,
+"prev": "ਰਿਦੈ",
+"word": "ਸਚਾ",
+"kind": "early",
+"old": 2617.25,
+"new": 2617.1
+},
+{
+"bani": "asa_di_vaar",
+"l": 326,
+"prev": "ਸਚਾ",
+"word": "ਹੋਇ",
+"kind": "early",
+"old": 2618.17,
+"new": 2618.07
+},
+{
+"bani": "asa_di_vaar",
+"l": 344,
+"prev": "ਵਿਥਰਹ",
+"word": "ਸੁਆਮੀ;",
+"kind": "early",
+"old": 2770.3999999999996,
+"new": 2770.27
+},
+{
+"bani": "asa_di_vaar",
+"l": 357,
+"prev": "ਨੇਬੁ",
+"word": "ਸਦਿ.",
+"kind": "early",
+"old": 2889.5499999999997,
+"new": 2889.36
+},
+{
+"bani": "asa_di_vaar",
+"l": 377,
+"prev": "ਲੈ;",
+"word": "ਹਮ",
+"kind": "early",
+"old": 3073.38,
+"new": 3073.19
+},
+{
+"bani": "asa_di_vaar",
+"l": 404,
+"prev": "ਕਲਾ.",
+"word": "ਨ",
+"kind": "early",
+"old": 3303.23,
+"new": 3303.03
+},
+{
+"bani": "asa_di_vaar",
+"l": 410,
+"prev": "ਬਹੁੜਿ",
+"word": "ਨ",
+"kind": "early",
+"old": 3358.97,
+"new": 3358.75
+},
+{
+"bani": "asa_di_vaar",
+"l": 421,
+"prev": "ਸਚਿ",
+"word": "ਸਮਾਵੈ",
+"kind": "early",
+"old": 3458.6099999999997,
+"new": 3458.49
+},
+{
+"bani": "asa_di_vaar",
+"l": 440,
+"prev": "ਸੇ",
+"word": "ਕਾਹੇ.",
+"kind": "early",
+"old": 3615.15,
+"new": 3615.06
+},
+{
+"bani": "asa_di_vaar",
+"l": 442,
+"prev": "ਭੁਖਾ.",
+"word": "ਕਿਆ",
+"kind": "early",
+"old": 3642.0499999999997,
+"new": 3641.96
+},
+{
+"bani": "asa_di_vaar",
+"l": 443,
+"prev": "ਮਨਮੁਖਾ",
+"word": "ਨੋ",
+"kind": "early",
+"old": 3645.75,
+"new": 3645.66
+},
+{
+"bani": "asa_di_vaar",
+"l": 449,
+"prev": "ਨਿਵੈ",
+"word": "ਨ",
+"kind": "early",
+"old": 3706.8399999999997,
+"new": 3706.52
+},
+{
+"bani": "asa_di_vaar",
+"l": 466,
+"prev": "ਮੰਦਾ",
+"word": "ਚੰਗਾ",
+"kind": "early",
+"old": 3807.79,
+"new": 3807.68
+},
+{
+"bani": "asa_di_vaar",
+"l": 470,
+"prev": "ਹਰਿ.",
+"word": "ਤੇਰਾ",
+"kind": "early",
+"old": 3838.54,
+"new": 3838.38
+},
+{
+"bani": "asa_di_vaar",
+"l": 490,
+"prev": "ਸਚੁ",
+"word": "ਸੂਤੁ",
+"kind": "early",
+"old": 4019.48,
+"new": 4019.39
+},
+{
+"bani": "asa_di_vaar",
+"l": 501,
+"prev": "ਲੋਕਾ;",
+"word": "ਏਹੁ",
+"kind": "early",
+"old": 4077.56,
+"new": 4077.44
+},
+{
+"bani": "asa_di_vaar",
+"l": 507,
+"prev": "ਸੋ",
+"word": "ਕਰੇ;",
+"kind": "early",
+"old": 4125.09,
+"new": 4124.99
+},
+{
+"bani": "asa_di_vaar",
+"l": 507,
+"prev": "ਸੋ",
+"word": "ਫਲੁ",
+"kind": "early",
+"old": 4129.13,
+"new": 4129.02
+},
+{
+"bani": "asa_di_vaar",
+"l": 511,
+"prev": "ਜਾਣਦਾ;",
+"word": "ਸਿਰਿ",
+"kind": "early",
+"old": 4169.75,
+"new": 4169.49
+},
+{
+"bani": "asa_di_vaar",
+"l": 527,
+"prev": "ਕੂੜੁ",
+"word": "ਰਹਿਆ",
+"kind": "r",
+"old": 4276.59,
+"new": 4276.41
+},
+{
+"bani": "asa_di_vaar",
+"l": 551,
+"prev": "ਸੰਤਾ",
+"word": "ਨੋ",
+"kind": "early",
+"old": 4433.13,
+"new": 4432.94
+},
+{
+"bani": "asa_di_vaar",
+"l": 551,
+"prev": "ਨਾਹੀ;",
+"word": "ਹਰਿ",
+"kind": "early",
+"old": 4437.8099999999995,
+"new": 4437.46
+},
+{
+"bani": "asa_di_vaar",
+"l": 552,
+"prev": "ਤਾਣੁ",
+"word": "ਸਤਾਣੇ",
+"kind": "early",
+"old": 4451.98,
+"new": 4451.7
+},
+{
+"bani": "asa_di_vaar",
+"l": 569,
+"prev": "ਜਿਥੈ",
+"word": "ਜਾਇ",
+"kind": "early",
+"old": 4581.18,
+"new": 4581.07
+},
+{
+"bani": "asa_di_vaar",
+"l": 571,
+"prev": "ਪਈ;",
+"word": "ਜਿਨ",
+"kind": "early",
+"old": 4606.45,
+"new": 4606.34
+},
+{
+"bani": "asa_di_vaar",
+"l": 593,
+"prev": "ਤਾ",
+"word": "ਮਨਿ",
+"kind": "early",
+"old": 4786.61,
+"new": 4786.52
+},
+{
+"bani": "asa_di_vaar",
+"l": 598,
+"prev": "ਭੁਖ.",
+"word": "ਸਭ",
+"kind": "early",
+"old": 4835.86,
+"new": 4835.76
+},
+{
+"bani": "asa_di_vaar",
+"l": 608,
+"prev": "ਰਸ",
+"word": "ਖਾਹਿ",
+"kind": "early",
+"old": 4922.99,
+"new": 4922.89
+},
+{
+"bani": "asa_di_vaar",
+"l": 615,
+"prev": "ਭੰਡੁ",
+"word": "ਊਪਜੈ;",
+"kind": "early",
+"old": 4976.79,
+"new": 4976.48
+},
+{
+"bani": "asa_di_vaar",
+"l": 615,
+"prev": "ਬਾਝੁ.",
+"word": "ਨ",
+"kind": "early",
+"old": 4981.11,
+"new": 4980.89
+},
+{
+"bani": "asa_di_vaar",
+"l": 616,
+"prev": "ਸਚਾ",
+"word": "ਸੋਇ",
+"kind": "early",
+"old": 4989.46,
+"new": 4989.26
+},
+{
+"bani": "asa_di_vaar",
+"l": 620,
+"prev": "ਆਖੈ",
+"word": "ਆਪਣਾ;",
+"kind": "early",
+"old": 5014.16,
+"new": 5014.06
+},
+{
+"bani": "asa_di_vaar",
+"l": 621,
+"prev": "ਆਪੋ",
+"word": "ਆਪਣਾ;",
+"kind": "early",
+"old": 5023.26,
+"new": 5023.16
+},
+{
+"bani": "asa_di_vaar",
+"l": 623,
+"prev": "ਨ",
+"word": "ਆਖੀਐ;",
+"kind": "early",
+"old": 5041.72,
+"new": 5041.62
+},
+{
+"bani": "asa_di_vaar",
+"l": 626,
+"prev": "ਕਰਿ",
+"word": "ਗਲ",
+"kind": "early",
+"old": 5069.14,
+"new": 5069.02
+},
+{
+"bani": "asa_di_vaar",
+"l": 627,
+"prev": "ਜਿਨੑਾ",
+"word": "ਮੇਰਾ",
+"kind": "early",
+"old": 5090.53,
+"new": 5090.32
+},
+{
+"bani": "asa_di_vaar",
+"l": 628,
+"prev": "ਨਾਨਕੁ.",
+"word": "ਹਰਿ",
+"kind": "early",
+"old": 5098.51,
+"new": 5098.4
+},
+{
+"bani": "asa_di_vaar",
+"l": 630,
+"prev": "ਫਿਕਾ",
+"word": "ਹੋਇ",
+"kind": "early",
+"old": 5117.39,
+"new": 5117.28
+},
+{
+"bani": "asa_di_vaar",
+"l": 641,
+"prev": "ਜਬੈ",
+"word": "ਦੇਇ.",
+"kind": "early",
+"old": 5215.08,
+"new": 5214.99
+},
+{
+"bani": "asa_di_vaar",
+"l": 651,
+"prev": "ਪੂਰਾ",
+"word": "ਸਤਿਗੁਰੂ;",
+"kind": "early",
+"old": 5290.72,
+"new": 5290.55
+},
+{
+"bani": "asa_di_vaar",
+"l": 652,
+"prev": "ਤਿਸ",
+"word": "ਕੀ",
+"kind": "early",
+"old": 5301.71,
+"new": 5301.62
+},
+{
+"bani": "asa_di_vaar",
+"l": 652,
+"prev": "ਸਭ",
+"word": "ਉਤਰੈ;",
+"kind": "early",
+"old": 5305.82,
+"new": 5305.51
+},
+{
+"bani": "asa_di_vaar",
+"l": 652,
+"prev": "ਜੋ",
+"word": "ਹਰਿ",
+"kind": "early",
+"old": 5308.41,
+"new": 5308.3
+},
+{
+"bani": "asa_di_vaar",
+"l": 653,
+"prev": "ਨ",
+"word": "ਆਵੈ",
+"kind": "early",
+"old": 5322.39,
+"new": 5322.16
+},
+{
+"bani": "asa_di_vaar",
+"l": 656,
+"prev": "ਲਗੈ",
+"word": "ਜਾਇ",
+"kind": "early",
+"old": 5348.52,
+"new": 5348.44
+},
+{
+"bani": "asa_di_vaar",
+"l": 664,
+"prev": "ਸੋ",
+"word": "ਸਾਹਿਬੁ",
+"kind": "early",
+"old": 5404.02,
+"new": 5403.89
+},
+{
+"bani": "asa_di_vaar",
+"l": 665,
+"prev": "ਘਾਲ",
+"word": "ਬੁਰੀ.",
+"kind": "early",
+"old": 5415.15,
+"new": 5415.06
+},
+{
+"bani": "asa_di_vaar",
+"l": 671,
+"prev": "ਸੁਖੁ",
+"word": "ਸਦ",
+"kind": "early",
+"old": 5476.29,
+"new": 5476.19
+},
+{
+"bani": "asa_di_vaar",
+"l": 672,
+"prev": "ਜਿਨੑਾ",
+"word": "ਨਾਨਕੁ.",
+"kind": "early",
+"old": 5479.28,
+"new": 5479.0
+},
+{
+"bani": "asa_di_vaar",
+"l": 675,
+"prev": "ਘਣੇਰੀਆ;",
+"word": "ਖਸਮ.",
+"kind": "early",
+"old": 5504.05,
+"new": 5503.94
+},
+{
+"bani": "asa_di_vaar",
+"l": 680,
+"prev": "ਬੀਜੇ",
+"word": "ਬਿਖੁ",
+"kind": "early",
+"old": 5540.65,
+"new": 5540.56
+},
+{
+"bani": "asa_di_vaar",
+"l": 682,
+"prev": "ਨ",
+"word": "ਆਵੈ",
+"kind": "early",
+"old": 5556.02,
+"new": 5555.9
+},
+{
+"bani": "asa_di_vaar",
+"l": 692,
+"prev": "ਇਕ",
+"word": "ਅਧ",
+"kind": "early",
+"old": 5635.96,
+"new": 5635.56
+},
+{
+"bani": "asa_di_vaar",
+"l": 709,
+"prev": "ਨਾਨਕ.",
+"word": "ਸੇਵਕੁ",
+"kind": "early",
+"old": 5778.32,
+"new": 5778.15
+},
+{
+"bani": "asa_di_vaar",
+"l": 714,
+"prev": "ਕਰੇ",
+"word": "ਆਪਿ;",
+"kind": "early",
+"old": 5819.56,
+"new": 5819.45
+},
+{
+"bani": "asa_di_vaar",
+"l": 719,
+"prev": "ਹਰਿ",
+"word": "ਸੇਵਿਆ;",
+"kind": "early",
+"old": 5873.4,
+"new": 5873.31
+},
+{
+"bani": "asa_di_vaar",
+"l": 726,
+"prev": "ਕਰੇ",
+"word": "ਆਪਿ;",
+"kind": "early",
+"old": 5924.55,
+"new": 5924.45
+},
+{
+"bani": "jaap_sahib",
+"l": 1,
+"prev": "ਕੀ",
+"word": "ਫਤਹ",
+"kind": "early",
+"old": 14.11,
+"new": 13.91
+},
+{
+"bani": "jaap_sahib",
+"l": 8,
+"prev": "ਕੋਟਿ",
+"word": "ਇੰਦ੍ਰ",
+"kind": "early",
+"old": 61.97,
+"new": 61.72
+},
+{
+"bani": "jaap_sahib",
+"l": 9,
+"prev": "ਨੇਤ",
+"word": "ਨੇਤ",
+"kind": "early",
+"old": 77.29,
+"new": 76.98
+},
+{
+"bani": "jaap_sahib",
+"l": 10,
+"prev": "ਸਰਬ",
+"word": "ਨਾਮ.",
+"kind": "early",
+"old": 84.52,
+"new": 84.12
+},
+{
+"bani": "jaap_sahib",
+"l": 23,
+"prev": "ਨਮਸਤੰ",
+"word": "ਅਛੇਦੇ",
+"kind": "early",
+"old": 148.39,
+"new": 148.11
+},
+{
+"bani": "jaap_sahib",
+"l": 55,
+"prev": "ਨਮਸਤੰ",
+"word": "ਅਮਰਨੇ",
+"kind": "early",
+"old": 292.98,
+"new": 292.59
+},
+{
+"bani": "jaap_sahib",
+"l": 57,
+"prev": "ਨਮੋਸਤ",
+"word": "ਅਬੰਧੇ",
+"kind": "early",
+"old": 303.75,
+"new": 303.35
+},
+{
+"bani": "jaap_sahib",
+"l": 89,
+"prev": "ਅਜੰਮ",
+"word": "ਹੈਂ",
+"kind": "early",
+"old": 458.22,
+"new": 458.08
+},
+{
+"bani": "jaap_sahib",
+"l": 95,
+"prev": "ਅਮਾਨ",
+"word": "ਹੈਂ",
+"kind": "early",
+"old": 484.03,
+"new": 483.91
+},
+{
+"bani": "jaap_sahib",
+"l": 99,
+"prev": "ਅਭੇਖੀ",
+"word": "ਅਭੇਵੇ",
+"kind": "early",
+"old": 507.57,
+"new": 507.45
+},
+{
+"bani": "jaap_sahib",
+"l": 101,
+"prev": "ਸਰਬ",
+"word": "ਭਉਣੇ",
+"kind": "early",
+"old": 518.9,
+"new": 518.5
+},
+{
+"bani": "jaap_sahib",
+"l": 105,
+"prev": "ਨਮੋ",
+"word": "ਗੀਤ",
+"kind": "early",
+"old": 536.68,
+"new": 536.58
+},
+{
+"bani": "jaap_sahib",
+"l": 111,
+"prev": "ਰਾਜ",
+"word": "ਰਾਜੇਸ੍ਵਰੰ;",
+"kind": "r",
+"old": 569.51,
+"new": 569.34
+},
+{
+"bani": "jaap_sahib",
+"l": 112,
+"prev": "ਨਮੋ",
+"word": "ਜੋਗ",
+"kind": "early",
+"old": 574.53,
+"new": 574.37
+},
+{
+"bani": "jaap_sahib",
+"l": 114,
+"prev": "ਸਸਤ੍ਰ",
+"word": "ਪਾਣੇ",
+"kind": "early",
+"old": 587.05,
+"new": 586.72
+},
+{
+"bani": "jaap_sahib",
+"l": 119,
+"prev": "ਪ੍ਰੇਤ",
+"word": "ਅਪ੍ਰੇਤ;",
+"kind": "early",
+"old": 610.38,
+"new": 610.2
+},
+{
+"bani": "jaap_sahib",
+"l": 122,
+"prev": "ਦਾਨ",
+"word": "ਦਾਨੇ;",
+"kind": "early",
+"old": 627.48,
+"new": 627.4
+},
+{
+"bani": "jaap_sahib",
+"l": 133,
+"prev": "ਸਮਸਤੋਪਰਾਜੀ;",
+"word": "ਸਮਸਤੱਸਤੁ",
+"kind": "early",
+"old": 692.91,
+"new": 692.77
+},
+{
+"bani": "jaap_sahib",
+"l": 158,
+"prev": "ਸਰੂਪੇ;",
+"word": "ਕੁਕਰਮੰ",
+"kind": "early",
+"old": 829.19,
+"new": 828.87
+},
+{
+"bani": "jaap_sahib",
+"l": 166,
+"prev": "ਭਾਨੇ",
+"word": "ਸਰਬੰ",
+"kind": "early",
+"old": 862.45,
+"new": 862.37
+},
+{
+"bani": "jaap_sahib",
+"l": 166,
+"prev": "ਸਰਬੰ",
+"word": "ਮਾਨੇ",
+"kind": "early",
+"old": 863.13,
+"new": 862.8
+},
+{
+"bani": "jaap_sahib",
+"l": 179,
+"prev": "ਵਿਸਾ;",
+"word": "ਹੁਇ",
+"kind": "early",
+"old": 963.06,
+"new": 962.86
+},
+{
+"bani": "jaap_sahib",
+"l": 181,
+"prev": "ਮਾਨ",
+"word": "ਸਰਬੱਤ੍ਰ",
+"kind": "early",
+"old": 976.8,
+"new": 976.68
+},
+{
+"bani": "jaap_sahib",
+"l": 181,
+"prev": "ਸਰਬੱਤ੍ਰ",
+"word": "ਮਾਨ;",
+"kind": "early",
+"old": 977.82,
+"new": 977.72
+},
+{
+"bani": "jaap_sahib",
+"l": 187,
+"prev": "ਬੱਕ੍ਰ",
+"word": "ਫਿਰੈ",
+"kind": "early",
+"old": 1030.23,
+"new": 1030.03
+},
+{
+"bani": "jaap_sahib",
+"l": 190,
+"prev": "ਪੁਰਖੁ",
+"word": "ਅਪਾਰ",
+"kind": "early",
+"old": 1066.31,
+"new": 1066.22
+},
+{
+"bani": "jaap_sahib",
+"l": 192,
+"prev": "ਕਲਾ",
+"word": "ਸੰਜੁਗਤਿ;",
+"kind": "early",
+"old": 1081.56,
+"new": 1081.45
+},
+{
+"bani": "jaap_sahib",
+"l": 216,
+"prev": "ਗਤਿ",
+"word": "ਅਖੰਡ",
+"kind": "early",
+"old": 1264.62,
+"new": 1264.34
+},
+{
+"bani": "jaap_sahib",
+"l": 235,
+"prev": "ਆਭਿੱਜ",
+"word": "ਭੇਸੈ",
+"kind": "early",
+"old": 1364.31,
+"new": 1363.93
+},
+{
+"bani": "jaap_sahib",
+"l": 262,
+"prev": "ਕਿ",
+"word": "ਸਰਬਤ੍ਰ",
+"kind": "early",
+"old": 1537.02,
+"new": 1536.93
+},
+{
+"bani": "jaap_sahib",
+"l": 282,
+"prev": "ਹੈਂ",
+"word": "ਸਦਾ",
+"kind": "early",
+"old": 1650.8,
+"new": 1650.68
+},
+{
+"bani": "jaap_sahib",
+"l": 283,
+"prev": "ਅਕਾਮ",
+"word": "ਹੈਂ",
+"kind": "late",
+"old": 1659.12,
+"new": 1659.34
+},
+{
+"bani": "jaap_sahib",
+"l": 284,
+"prev": "ਅਗਾਧਿ",
+"word": "ਹੈਂ.",
+"kind": "late",
+"old": 1663.86,
+"new": 1664.11
+},
+{
+"bani": "jaap_sahib",
+"l": 289,
+"prev": "ਸਰੂਪ",
+"word": "ਹੈਂ",
+"kind": "late",
+"old": 1685.81,
+"new": 1685.92
+},
+{
+"bani": "jaap_sahib",
+"l": 289,
+"prev": "ਅਛੂਤ",
+"word": "ਹੈਂ",
+"kind": "late",
+"old": 1688.15,
+"new": 1688.51
+},
+{
+"bani": "jaap_sahib",
+"l": 336,
+"prev": "ਕਰੀਮ",
+"word": "ਹੈਂ",
+"kind": "late",
+"old": 1905.12,
+"new": 1905.33
+},
+{
+"bani": "jaap_sahib",
+"l": 341,
+"prev": "ਸਮਸਤੁਲ",
+"word": "ਨਿਵਾਸ",
+"kind": "early",
+"old": 1937.88,
+"new": 1937.8
+},
+{
+"bani": "jaap_sahib",
+"l": 356,
+"prev": "ਮੁਨਿ",
+"word": "ਮਨਿ",
+"kind": "early",
+"old": 2037.81,
+"new": 2037.62
+},
+{
+"bani": "jaap_sahib",
+"l": 369,
+"prev": "ਖਿਆਲ",
+"word": "ਗੁਰ",
+"kind": "early",
+"old": 2103.3,
+"new": 2103.13
+},
+{
+"bani": "jaap_sahib",
+"l": 373,
+"prev": "ਅਨਟੁਟ",
+"word": "ਭੰਡਾਰ",
+"kind": "early",
+"old": 2122.52,
+"new": 2122.13
+},
+{
+"bani": "jaap_sahib",
+"l": 373,
+"prev": "ਅਨਠਟ",
+"word": "ਅਪਾਰ",
+"kind": "early",
+"old": 2124.44,
+"new": 2124.17
+},
+{
+"bani": "jaap_sahib",
+"l": 381,
+"prev": "ਕਰਨ",
+"word": "ਹੈਂ",
+"kind": "late",
+"old": 2167.99,
+"new": 2168.14
+},
+{
+"bani": "jaap_sahib",
+"l": 383,
+"prev": "ਕਰ",
+"word": "ਹੈਂ",
+"kind": "late",
+"old": 2178.33,
+"new": 2178.43
+},
+{
+"bani": "jaap_sahib",
+"l": 389,
+"prev": "ਅਥਪਾ",
+"word": "ਥਪ",
+"kind": "early",
+"old": 2208.12,
+"new": 2207.8
+},
+{
+"bani": "jaap_sahib",
+"l": 402,
+"prev": "ਹਰਿ",
+"word": "ਹੈਂ",
+"kind": "late",
+"old": 2261.8,
+"new": 2261.99
+},
+{
+"bani": "jaap_sahib",
+"l": 406,
+"prev": "ਨਮੋ",
+"word": "ਸੂਰਜ",
+"kind": "early",
+"old": 2280.5299999999997,
+"new": 2280.44
+},
+{
+"bani": "jaap_sahib",
+"l": 407,
+"prev": "ਰਾਜ",
+"word": "ਰਾਜੇ;",
+"kind": "r",
+"old": 2286.41,
+"new": 2286.28
+},
+{
+"bani": "jaap_sahib",
+"l": 425,
+"prev": "ਅਗੰਜ",
+"word": "ਅਭੰਜ",
+"kind": "early",
+"old": 2369.23,
+"new": 2368.86
+},
+{
+"bani": "jaap_sahib",
+"l": 425,
+"prev": "ਅਲੱਖ",
+"word": "ਅਭੱਖ",
+"kind": "early",
+"old": 2371.46,
+"new": 2371.37
+},
+{
+"bani": "jaap_sahib",
+"l": 426,
+"prev": "ਅਲੇਖ",
+"word": "ਅਭੇਖ",
+"kind": "early",
+"old": 2374.75,
+"new": 2374.6
+},
+{
+"bani": "rehraas_sahib",
+"l": 12,
+"prev": "ਜਿਨਿ",
+"word": "ਕੀਤੀ.",
+"kind": "early",
+"old": 96.56,
+"new": 96.32
+},
+{
+"bani": "rehraas_sahib",
+"l": 13,
+"prev": "ਕਰਤੇ",
+"word": "ਕੀਆ",
+"kind": "early",
+"old": 101.9,
+"new": 101.6
+},
+{
+"bani": "rehraas_sahib",
+"l": 15,
+"prev": "ੴ",
+"word": "ਸਤਿਗੁਰ",
+"kind": "early",
+"old": 120.01,
+"new": 119.77
+},
+{
+"bani": "rehraas_sahib",
+"l": 17,
+"prev": "ਅਨੇਕ",
+"word": "ਅਸੰਖਾ;",
+"kind": "early",
+"old": 136.57,
+"new": 136.28
+},
+{
+"bani": "rehraas_sahib",
+"l": 18,
+"prev": "ਕੇਤੇ",
+"word": "ਤੇਰੇ",
+"kind": "early",
+"old": 141.78,
+"new": 141.39
+},
+{
+"bani": "rehraas_sahib",
+"l": 22,
+"prev": "ਦੇਵਤਿਆ",
+"word": "ਦਰਿ",
+"kind": "early",
+"old": 187.12,
+"new": 186.97
+},
+{
+"bani": "rehraas_sahib",
+"l": 23,
+"prev": "ਸਮਾਧੀ",
+"word": "ਅੰਦਰਿ;",
+"kind": "early",
+"old": 192.86,
+"new": 192.75
+},
+{
+"bani": "rehraas_sahib",
+"l": 28,
+"prev": "ਜੋਧ",
+"word": "ਮਹਾਬਲ",
+"kind": "early",
+"old": 240.8,
+"new": 240.49
+},
+{
+"bani": "rehraas_sahib",
+"l": 31,
+"prev": "ਚਿਤਿ",
+"word": "ਨ",
+"kind": "early",
+"old": 271.85,
+"new": 271.75
+},
+{
+"bani": "rehraas_sahib",
+"l": 40,
+"prev": "ਵਡਾ;",
+"word": "ਡੀਠਾ",
+"kind": "early",
+"old": 340.82,
+"new": 340.6
+},
+{
+"bani": "rehraas_sahib",
+"l": 69,
+"prev": "ਦੇਦਾ",
+"word": "ਰਹੈ;",
+"kind": "r",
+"old": 476.32,
+"new": 476.17
+},
+{
+"bani": "rehraas_sahib",
+"l": 71,
+"prev": "ਕੋ",
+"word": "ਹੋਆ;",
+"kind": "late",
+"old": 484.37,
+"new": 484.61
+},
+{
+"bani": "rehraas_sahib",
+"l": 89,
+"prev": "ਜੰਤ",
+"word": "ਉਪਾਏ;",
+"kind": "early",
+"old": 638.94,
+"new": 638.85
+},
+{
+"bani": "rehraas_sahib",
+"l": 94,
+"prev": "ਪਾਛੈ",
+"word": "ਬਚਰੇ",
+"kind": "early",
+"old": 690.7,
+"new": 690.62
+},
+{
+"bani": "rehraas_sahib",
+"l": 104,
+"prev": "ਹਰਿ",
+"word": "ਆਪੇ",
+"kind": "early",
+"old": 780.41,
+"new": 780.14
+},
+{
+"bani": "rehraas_sahib",
+"l": 105,
+"prev": "ਸਰਬ",
+"word": "ਨਿਰੰਤਰਿ",
+"kind": "early",
+"old": 791.42,
+"new": 791.1
+},
+{
+"bani": "rehraas_sahib",
+"l": 111,
+"prev": "ਕੀ",
+"word": "ਫਾਸੀ",
+"kind": "early",
+"old": 856.19,
+"new": 856.11
+},
+{
+"bani": "rehraas_sahib",
+"l": 112,
+"prev": "ਨਿਰਭਉ",
+"word": "ਧਿਆਇਆ",
+"kind": "early",
+"old": 861.44,
+"new": 861.05
+},
+{
+"bani": "rehraas_sahib",
+"l": 116,
+"prev": "ਅਨੇਕ",
+"word": "ਅਨੰਤਾ",
+"kind": "early",
+"old": 907.69,
+"new": 907.55
+},
+{
+"bani": "rehraas_sahib",
+"l": 118,
+"prev": "ਪੜਹਿ",
+"word": "ਬਹੁ",
+"kind": "early",
+"old": 922.47,
+"new": 922.33
+},
+{
+"bani": "rehraas_sahib",
+"l": 122,
+"prev": "ਤੁਧੁ",
+"word": "ਆਪੇ",
+"kind": "early",
+"old": 959.84,
+"new": 959.62
+},
+{
+"bani": "rehraas_sahib",
+"l": 122,
+"prev": "ਤੂੰ",
+"word": "ਆਪੇ",
+"kind": "early",
+"old": 963.41,
+"new": 963.08
+},
+{
+"bani": "rehraas_sahib",
+"l": 122,
+"prev": "ਸੁ",
+"word": "ਹੋਈ",
+"kind": "late",
+"old": 964.87,
+"new": 965.12
+},
+{
+"bani": "rehraas_sahib",
+"l": 123,
+"prev": "ਤੁਧੁ",
+"word": "ਆਪੇ",
+"kind": "early",
+"old": 967.21,
+"new": 966.9
+},
+{
+"bani": "rehraas_sahib",
+"l": 123,
+"prev": "ਤੁਧੁ",
+"word": "ਆਪੇ",
+"kind": "early",
+"old": 972.69,
+"new": 972.38
+},
+{
+"bani": "rehraas_sahib",
+"l": 148,
+"prev": "ਗਲਿਆ",
+"word": "ਰਹਾਉ",
+"kind": "r",
+"old": 1113.23,
+"new": 1113.04
+},
+{
+"bani": "rehraas_sahib",
+"l": 153,
+"prev": "ਗੋਬਿੰਦ",
+"word": "ਮਿਲਣ",
+"kind": "early",
+"old": 1141.68,
+"new": 1141.4
+},
+{
+"bani": "rehraas_sahib",
+"l": 153,
+"prev": "ਕੀ;",
+"word": "ਇਹ",
+"kind": "early",
+"old": 1142.77,
+"new": 1142.43
+},
+{
+"bani": "rehraas_sahib",
+"l": 157,
+"prev": "ਕੈ",
+"word": "ਰਹਾਉ",
+"kind": "r",
+"old": 1168.81,
+"new": 1168.67
+},
+{
+"bani": "rehraas_sahib",
+"l": 180,
+"prev": "ਹਾਥ",
+"word": "ਦੈ;",
+"kind": "early",
+"old": 1277.76,
+"new": 1277.57
+},
+{
+"bani": "rehraas_sahib",
+"l": 199,
+"prev": "ਬ੍ਰਹਮਾ",
+"word": "ਬਪੁ",
+"kind": "early",
+"old": 1387.1200000000001,
+"new": 1386.98
+},
+{
+"bani": "rehraas_sahib",
+"l": 207,
+"prev": "ਜਗਤ",
+"word": "ਬਨਾਯੋ",
+"kind": "early",
+"old": 1425.92,
+"new": 1425.56
+},
+{
+"bani": "rehraas_sahib",
+"l": 209,
+"prev": "ਆਦਿ",
+"word": "ਅੰਤਿ;",
+"kind": "early",
+"old": 1434.0800000000002,
+"new": 1433.97
+},
+{
+"bani": "rehraas_sahib",
+"l": 221,
+"prev": "ਏਕ",
+"word": "ਏਕ",
+"kind": "early",
+"old": 1493.2,
+"new": 1493.11
+},
+{
+"bani": "rehraas_sahib",
+"l": 222,
+"prev": "ਪਟ",
+"word": "ਕੀ",
+"kind": "early",
+"old": 1500.0,
+"new": 1499.71
+},
+{
+"bani": "rehraas_sahib",
+"l": 236,
+"prev": "ਭੇਦ",
+"word": "ਨ",
+"kind": "early",
+"old": 1573.0700000000002,
+"new": 1572.83
+},
+{
+"bani": "rehraas_sahib",
+"l": 257,
+"prev": "ਪੁਰਖ",
+"word": "ਜਵਨ;",
+"kind": "early",
+"old": 1680.42,
+"new": 1680.03
+},
+{
+"bani": "rehraas_sahib",
+"l": 264,
+"prev": "ਤਨਕ",
+"word": "ਮਹਿ",
+"kind": "early",
+"old": 1717.7,
+"new": 1717.41
+},
+{
+"bani": "rehraas_sahib",
+"l": 270,
+"prev": "ਤੇ",
+"word": "ਰਹਾ",
+"kind": "r",
+"old": 1744.92,
+"new": 1744.77
+},
+{
+"bani": "rehraas_sahib",
+"l": 271,
+"prev": "ਖੜਗਕੇਤ;",
+"word": "ਮੈ",
+"kind": "early",
+"old": 1747.29,
+"new": 1746.95
+},
+{
+"bani": "rehraas_sahib",
+"l": 279,
+"prev": "ਜਬ",
+"word": "ਭਏ",
+"kind": "early",
+"old": 1785.72,
+"new": 1785.43
+},
+{
+"bani": "rehraas_sahib",
+"l": 287,
+"prev": "ਯਾਕੀ",
+"word": "ਇਕ",
+"kind": "early",
+"old": 1817.77,
+"new": 1817.48
+},
+{
+"bani": "rehraas_sahib",
+"l": 293,
+"prev": "ਚਰਿਤ੍ਰੋ",
+"word": "ਪਖ੍ਯਾਨੇ,",
+"kind": "early",
+"old": 1840.88,
+"new": 1840.5
+},
+{
+"bani": "rehraas_sahib",
+"l": 298,
+"prev": "ਪ੍ਰਿਥਮ",
+"word": "ਮਨਾਊਂ",
+"kind": "early",
+"old": 1884.44,
+"new": 1884.25
+},
+{
+"bani": "rehraas_sahib",
+"l": 315,
+"prev": "ਆਪੇ",
+"word": "ਆਪੁ;",
+"kind": "early",
+"old": 1950.3000000000002,
+"new": 1950.13
+},
+{
+"bani": "rehraas_sahib",
+"l": 323,
+"prev": "ਬਿਧਿ",
+"word": "ਨਾਨਾ",
+"kind": "early",
+"old": 1985.64,
+"new": 1985.53
+},
+{
+"bani": "rehraas_sahib",
+"l": 327,
+"prev": "ਜੋ",
+"word": "ਨਿਜ",
+"kind": "early",
+"old": 2002.56,
+"new": 2002.4
+},
+{
+"bani": "rehraas_sahib",
+"l": 334,
+"prev": "ਅਬ",
+"word": "ਮੈ",
+"kind": "early",
+"old": 2051.34,
+"new": 2051.04
+},
+{
+"bani": "rehraas_sahib",
+"l": 345,
+"prev": "ਜੁਗ",
+"word": "ਜੁਗ",
+"kind": "early",
+"old": 2116.75,
+"new": 2116.41
+},
+{
+"bani": "rehraas_sahib",
+"l": 357,
+"prev": "ਤਰ;",
+"word": "ਸਤੁਦ੍ਰੱਵ",
+"kind": "early",
+"old": 2167.21,
+"new": 2167.02
+},
+{
+"bani": "rehraas_sahib",
+"l": 359,
+"prev": "ਜਾਨੋ",
+"word": "ਨਹੀ;",
+"kind": "early",
+"old": 2183.4700000000003,
+"new": 2183.27
+},
+{
+"bani": "rehraas_sahib",
+"l": 362,
+"prev": "ਜਬ",
+"word": "ਤੇ",
+"kind": "early",
+"old": 2202.21,
+"new": 2201.81
+},
+{
+"bani": "rehraas_sahib",
+"l": 363,
+"prev": "ਕਹੈਂ",
+"word": "ਮਤ;",
+"kind": "early",
+"old": 2212.3,
+"new": 2212.19
+},
+{
+"bani": "rehraas_sahib",
+"l": 371,
+"prev": "ਮਾਏ;",
+"word": "ਸਤਿਗੁਰੂ.",
+"kind": "early",
+"old": 2268.11,
+"new": 2268.0
+},
+{
+"bani": "rehraas_sahib",
+"l": 384,
+"prev": "ਸਬਦ",
+"word": "ਘਨੇਰੇ",
+"kind": "early",
+"old": 2359.76,
+"new": 2359.49
+},
+{
+"bani": "rehraas_sahib",
+"l": 386,
+"prev": "ਸਾਚਾ",
+"word": "ਨਾਮੁ;",
+"kind": "early",
+"old": 2369.1400000000003,
+"new": 2368.97
+},
+{
+"bani": "rehraas_sahib",
+"l": 401,
+"prev": "ਕਹਤੇ",
+"word": "ਪਵਿਤੁ;",
+"kind": "early",
+"old": 2470.72,
+"new": 2470.32
+},
+{
+"bani": "rehraas_sahib",
+"l": 405,
+"prev": "ਅੰਮ੍ਰਿਤ",
+"word": "ਨਾਮੁ.",
+"kind": "early",
+"old": 2501.0099999999998,
+"new": 2500.67
+},
+{
+"bani": "rehraas_sahib",
+"l": 407,
+"prev": "ਨਿਤ",
+"word": "ਰਖੁ",
+"kind": "r",
+"old": 2520.94,
+"new": 2520.87
+},
+{
+"bani": "rehraas_sahib",
+"l": 408,
+"prev": "ਨਾਨਕ",
+"word": "ਬ੍ਰਹਮ",
+"kind": "early",
+"old": 2530.64,
+"new": 2530.29
+},
+{
+"bani": "rehraas_sahib",
+"l": 409,
+"prev": "ਸਲੋਕ",
+"word": "ਮਹਲਾ",
+"kind": "early",
+"old": 2535.0,
+"new": 2534.7
+},
+{
+"bani": "rehraas_sahib",
+"l": 415,
+"prev": "ਤਿਥੈ",
+"word": "ਤੂ",
+"kind": "early",
+"old": 2570.9,
+"new": 2570.5
+},
+{
+"bani": "rehraas_sahib",
+"l": 419,
+"prev": "ਸੇਇ",
+"word": "ਖਾਹਿ",
+"kind": "early",
+"old": 2602.16,
+"new": 2602.07
+},
+{
+"bani": "rehraas_sahib",
+"l": 420,
+"prev": "ਪੁੰਨੁ;",
+"word": "ਗੁਣ",
+"kind": "early",
+"old": 2608.47,
+"new": 2608.32
+},
+{
+"bani": "rehraas_sahib",
+"l": 421,
+"prev": "ਸਮੑਾਲੇ",
+"word": "ਸਾਹਿ",
+"kind": "early",
+"old": 2617.3199999999997,
+"new": 2617.23
+},
+{
+"bani": "chaupai_sahib",
+"l": 1,
+"prev": "ਕੀ",
+"word": "ਫ਼ਤਹ",
+"kind": "early",
+"old": 6.76,
+"new": 6.56
+},
+{
+"bani": "chaupai_sahib",
+"l": 5,
+"prev": "ਹਾਥ",
+"word": "ਦੈ",
+"kind": "early",
+"old": 19.8,
+"new": 19.4
+},
+{
+"bani": "chaupai_sahib",
+"l": 28,
+"prev": "ਤੁਮ",
+"word": "ਹੋ,",
+"kind": "early",
+"old": 147.68,
+"new": 147.57
+},
+{
+"bani": "chaupai_sahib",
+"l": 36,
+"prev": "ਨਮਸਕਾਰ",
+"word": "ਹੈ",
+"kind": "late",
+"old": 189.9,
+"new": 190.05
+},
+{
+"bani": "chaupai_sahib",
+"l": 37,
+"prev": "ਜਗਤ",
+"word": "ਬਨਾਯੋ",
+"kind": "early",
+"old": 196.84,
+"new": 196.44
+},
+{
+"bani": "chaupai_sahib",
+"l": 48,
+"prev": "ਕਰ;",
+"word": "ਫੂਲਾ",
+"kind": "early",
+"old": 255.03,
+"new": 254.9
+},
+{
+"bani": "chaupai_sahib",
+"l": 57,
+"prev": "ਬਦਨ;",
+"word": "ਸ੍ਰਿਸਟਿ",
+"kind": "early",
+"old": 298.58,
+"new": 298.48
+},
+{
+"bani": "chaupai_sahib",
+"l": 57,
+"prev": "ਸਭ",
+"word": "ਧਾਰੈ",
+"kind": "early",
+"old": 300.95,
+"new": 300.65
+},
+{
+"bani": "chaupai_sahib",
+"l": 59,
+"prev": "ਸਭ",
+"word": "ਹੀ",
+"kind": "late",
+"old": 309.46,
+"new": 309.74
+},
+{
+"bani": "chaupai_sahib",
+"l": 76,
+"prev": "ਖਾਨਿ;",
+"word": "ਬਹੁਰਿ",
+"kind": "early",
+"old": 391.58,
+"new": 391.45
+},
+{
+"bani": "chaupai_sahib",
+"l": 89,
+"prev": "ਇਕ",
+"word": "ਬਾਰ",
+"kind": "early",
+"old": 460.27,
+"new": 459.87
+},
+{
+"bani": "chaupai_sahib",
+"l": 98,
+"prev": "ਕਾਲ",
+"word": "ਫਾਸ",
+"kind": "early",
+"old": 509.59,
+"new": 509.44
+},
+{
+"bani": "chaupai_sahib",
+"l": 125,
+"prev": "ਰਾਮ",
+"word": "ਰਹੀਮ",
+"kind": "r",
+"old": 656.15,
+"new": 655.99
+},
+{
+"bani": "chaupai_sahib",
+"l": 127,
+"prev": "ਮੈ",
+"word": "ਨ",
+"kind": "early",
+"old": 684.21,
+"new": 684.11
+},
+{
+"bani": "chaupai_sahib",
+"l": 130,
+"prev": "ਅਸ;",
+"word": "ਗੋਬਿੰਦ",
+"kind": "early",
+"old": 707.29,
+"new": 707.13
+},
+{
+"bani": "tav_prasad_savaiye",
+"l": 8,
+"prev": "ਅਨੂਪ",
+"word": "ਉਤੰਗ",
+"kind": "early",
+"old": 69.17,
+"new": 68.94
+},
+{
+"bani": "tav_prasad_savaiye",
+"l": 12,
+"prev": "ਜੀਤ",
+"word": "ਫਿਰੈ",
+"kind": "early",
+"old": 106.95,
+"new": 106.55
+},
+{
+"bani": "tav_prasad_savaiye",
+"l": 12,
+"prev": "ਦੇਸ",
+"word": "ਦਿਸਾਨ",
+"kind": "early",
+"old": 109.65,
+"new": 109.53
+},
+{
+"bani": "tav_prasad_savaiye",
+"l": 13,
+"prev": "ਗੁੰਜਤ",
+"word": "ਗੂੜ.",
+"kind": "early",
+"old": 118.14,
+"new": 117.74
+},
+{
+"bani": "tav_prasad_savaiye",
+"l": 19,
+"prev": "ਰਤੀ",
+"word": "ਬਿਨੁ",
+"kind": "early",
+"old": 192.6,
+"new": 192.44
+},
+{
+"bani": "tav_prasad_savaiye",
+"l": 20,
+"prev": "ਸੁ",
+"word": "ਸਾਜਿ",
+"kind": "early",
+"old": 203.75,
+"new": 203.64
+},
+{
+"bani": "tav_prasad_savaiye",
+"l": 21,
+"prev": "ਮਨ",
+"word": "ਮੈ;",
+"kind": "early",
+"old": 213.21,
+"new": 213.11
+},
+{
+"bani": "tav_prasad_savaiye",
+"l": 27,
+"prev": "ਜਾਚਿਕ",
+"word": "ਅਨੇਕ",
+"kind": "early",
+"old": 276.73,
+"new": 276.33
+},
+{
+"bani": "tav_prasad_savaiye",
+"l": 29,
+"prev": "ਜੀਵ",
+"word": "ਜਿਤੇ",
+"kind": "early",
+"old": 292.17,
+"new": 292.08
+},
+{
+"bani": "tav_prasad_savaiye",
+"l": 35,
+"prev": "ਨਰ",
+"word": "ਸ੍ਰੀ",
+"kind": "early",
+"old": 353.46,
+"new": 353.37
+},
+{
+"bani": "tav_prasad_savaiye",
+"l": 35,
+"prev": "ਪ੍ਰਸ",
+"word": "ਹੈਂ",
+"kind": "late",
+"old": 356.44,
+"new": 356.58
+},
+{
+"bani": "tav_prasad_savaiye",
+"l": 37,
+"prev": "ਲੋਕ",
+"word": "ਗਇਓ",
+"kind": "early",
+"old": 384.92,
+"new": 384.52
+},
+{
+"bani": "tav_prasad_savaiye",
+"l": 37,
+"prev": "ਪਰਲੋਕ",
+"word": "ਗਵਾਇਓ",
+"kind": "early",
+"old": 386.9,
+"new": 386.56
+},
+{
+"bani": "tav_prasad_savaiye",
+"l": 43,
+"prev": "ਸਭ",
+"word": "ਹੀ",
+"kind": "late",
+"old": 450.71,
+"new": 450.81
+}
+]
