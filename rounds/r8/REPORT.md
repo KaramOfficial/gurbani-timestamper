@@ -49,3 +49,8 @@ in general, usage-efficient.
 
 ## Not done
 The hold weights (fastalign) on the Angs need model output for all Angs: a Mac run, on his yes.
+
+## Published (Dec 30, 18:2x UTC, on Karam's "Put it live")
+Checker af3b2f14 (data/backup/v6fast and reader-v6fast: 432 Angs + Sukhmani, Jaap, Rehraas, Chaupai, Tav Prasad).
+The reader loads it from the checker's site; reader code unchanged (build t129). Live check: Ang 1087 ਚਖਾ 458.57.
+Rollback: checker 9d8434ba.
