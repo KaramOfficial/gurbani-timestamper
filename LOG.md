@@ -180,3 +180,4 @@ syllable back, from the sound alone: 109 starts on the Angs, 22 in the Banis, no
 - Dec 30 ~18:20 UTC: r8 LIVE (checker af3b2f14, reader code t129 unchanged; rollback checker 9d8434ba).
 - Dec 30 ~18:45 UTC: r9 Bani sound pairs LIVE (checker 1f17c3ea, rollback af3b2f14; reader code t129).
 - Dec 31: r10 Bani test version from his r9 page marks (not live): rounds/r10/REPORT.md.
+- Dec 31 ~05:30 UTC: r10 Banis LIVE (checker 9847a430, rollback 1f17c3ea; reader code t129). Angs unchanged by his choice.

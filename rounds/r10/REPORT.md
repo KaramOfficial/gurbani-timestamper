@@ -21,3 +21,7 @@ Against live r9: of 408 moves, 344 kept, 63 back (42 by rule 1, 21 ਰ starts), 
 
 Angs, finding only: 4,246 of 12,756 Ang ਰ words touch the word before. Their ਰ start is already the model's (r8),
 so the finding would only end the word before earlier, where r is first heard; that needs the Ang sound check.
+
+## Published (Dec 31, ~05:30 UTC, on Karam's "Only the Banis")
+Checker 9847a430 (nine Bani files and their reader files); reader code unchanged (t129). Live check: Anand ਮਿਲਿ ends
+1741.64, ਰਹੈ starts 1741.76. Rollback: checker 1f17c3ea. No Ang version: he chose the Banis only.
